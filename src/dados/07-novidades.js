@@ -11,6 +11,7 @@
 const NOVIDADES = [
   {
     v: "Beta 1.9.7",
+    ate: "1.9.7.1", // a lista junta os ajustes até essa versão
     data: "29/11/2026",
     nome: "O Ano Todo em Festa",
     t: "O jogo ganhou mais datas pra comemorar, um jeito de jogar pra quem tem 60 ou mais e um cadastro que não deixa ninguém preso.",
@@ -24,6 +25,7 @@ const NOVIDADES = [
       "💬 Rapaz…: o C.A.O.S. não usa mais o bordão logo antes do nome de alguém (era chamar a pessoa duas vezes).",
       "🔐 PIN zerado: se o seu PIN foi zerado, a janela do nick já ajuda a criar o PIN novo, sem ficar dando volta.",
       "▶️ Começo mais rápido: a partida começa direto, sem a pergunta das travas antes de jogar.",
+      "🎄 Natal mais cedo: a Edição de Natal agora começa no domingo depois da Black Friday e vai até 30 de dezembro.",
     ],
   },
   {

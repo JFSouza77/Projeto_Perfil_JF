@@ -27,8 +27,9 @@ const { acharMestre, abrirNavegador } = require("./_navegador");
       [2026, 10, 6, "criancas"],
       [2026, 11, 10, null],
       [2026, 11, 27, "blackfriday"], // 4ª quinta de nov/2026 = 26
-      [2026, 11, 29, "blackfriday"],
-      [2026, 11, 30, null],
+      [2026, 11, 28, "blackfriday"],
+      [2026, 11, 29, "natal"], // 1.9.7.1 (JF): o Natal começa no domingo depois da Black Friday
+      [2026, 11, 30, "natal"],
       [2026, 12, 1, "natal"],
       [2026, 12, 24, "natal"],
       [2026, 12, 31, "anoNovo"], // ganha do Natal
@@ -728,7 +729,7 @@ const { acharMestre, abrirNavegador } = require("./_navegador");
           [2026, 10, 1, "criancas:adiantado"], [2026, 10, 11, "criancas:adiantado"], [2026, 10, 12, "criancas:nodia"],
           [2026, 10, 13, "criancas:atrasado"], [2026, 10, 20, "criancas:atrasado"], [2026, 10, 21, "halloween:nodia"],
           [2026, 10, 31, "halloween:nodia"], [2026, 11, 5, "blackfriday:adiantado"], [2026, 11, 27, "blackfriday:nodia"],
-          [2026, 11, 30, "blackfriday:nodia"], [2026, 12, 2, "natal:adiantado"], [2026, 12, 24, "natal:nodia"],
+          [2026, 11, 28, "blackfriday:nodia"], [2026, 11, 30, "natal:adiantado"], [2026, 12, 2, "natal:adiantado"], [2026, 12, 24, "natal:nodia"],
           [2026, 12, 25, "natal:nodia"], [2026, 12, 27, "natal:atrasado"], [2026, 12, 30, "anoNovo:adiantado"],
           [2026, 12, 31, "anoNovo:nodia"], [2027, 1, 1, "anoNovo:nodia"], [2027, 1, 2, "aniversario:nodia"],
           [2027, 1, 5, "anoNovo:atrasado"], [2027, 2, 1, "carnaval:adiantado"], [2027, 2, 9, "carnaval:nodia"],
