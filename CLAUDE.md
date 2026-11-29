@@ -9,6 +9,10 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
 - Versão do C.A.O.S. e tamanho do log: `docs/Regras_dos_Logs.md`.
 - **Pedido urgente do JF vem primeiro (26/10/2026):** quando ele pedir algo "pra agora", parar testes e tudo que
   estiver em segundo plano e focar só naquilo; publicar e só depois voltar pros testes e pendências.
+- **Beta 2.0 (JF, 29/11/2026):** a IA online do C.A.O.S. (tirar teima, conversa) virou a Beta 2.0 ("arquitetura grande
+  bastante"). O Rework Update (lista abaixo) passa a ser a próxima versão grande depois dela.
+- **Cartas de Ano (JF, 29/11/2026):** quando o JF mandar, entram de modo discreto, sem anúncio nas novidades e sem
+  alarde (nem versão de correção por causa delas). Não são prioridade.
 - **Próximas versões (26/10/2026):** 1.9 = T2 viva (a tela do celular com dicas, C.A.O.S. mexendo com quem espera);
   Beta 2.0 = Rework Update (reestruturar tudo, tradução, 1.500+ cartas, falas revistas e 50 mil combinações,
   testes lógicos e de desempenho, modo claro e acessibilidade). Detalhes: `docs/Roteiro_1.9_e_2.0.md`.
