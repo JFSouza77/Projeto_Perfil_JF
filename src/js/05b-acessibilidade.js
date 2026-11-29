@@ -125,7 +125,7 @@ function acessPainelAbrir() {
       <button type="button" data-tog="contraste"${sel(acessCfg.contraste)}>🌗 Alto contraste <small>texto mais forte, sem brilho neon</small></button>
       <button type="button" data-tog="calmo"${sel(acessCfg.calmo)}>🐢 Menos movimento <small>nada treme, pula, gira ou desliza. Cores, neon e brilho continuam</small></button>
       <button type="button" data-tog="temporadas"${sel(acessCfg.temporadas)}>🎄 Temporadas <small>o jogo entra no clima das datas (Natal, Halloween, Carnaval...). Desligado, fica sempre o visual normal</small></button>
-      <button type="button" data-tog="avatar"${sel(acessCfg.avatar)}>🤖 Avatar do C.A.O.S. <small>em teste: no Modo C.A.O.S., ele aparece no canto da tela e muda de forma com o humor</small></button>
+      <button type="button" data-tog="avatar"${sel(acessCfg.avatar)}>🤖 Avatar do C.A.O.S. <small>em teste: em qualquer modo, ele aparece no canto da tela e muda de forma com o humor</small></button>
       <div class="acess-grupo"><label class="acess-rot" for="acessVolVoz">🗣️ Volume da voz <b>${Math.round(acessCfg.volVoz * 100)}%</b></label>
         <input id="acessVolVoz" type="range" min="0" max="1" step="0.05" value="${acessCfg.volVoz}"></div>
       <div class="acess-grupo"><label class="acess-rot" for="acessVolSom">🎵 Volume dos sons <b>${Math.round(acessCfg.volSom * 100)}%</b></label>

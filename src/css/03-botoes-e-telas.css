@@ -679,6 +679,44 @@ body.batata-mode .number-btn:not(:disabled):before {
   color: #6d28d9;
   border-color: #a78bfa;
 }
+/* 1.9.8 (pedido do JF, 29/11/2026): tirar teima com o C.A.O.S. Âmbar = a balança do juiz (neutro, nem verde nem vermelho) */
+.mesa-btns .btn-teima {
+  color: #b45309;
+  border-color: #f59e0b;
+}
+.ia-quem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+.ia-quem-btn {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #a855f7;
+  background: transparent;
+  color: #e9d5ff;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.ia-quem-btn[aria-pressed="true"] {
+  background: #7c3aed;
+  color: #fff;
+}
+.ia-conversa-inp {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 0 0 16px;
+  border-radius: 8px;
+  border: 1px solid #555a7a;
+  background: #0f0f1e;
+  color: #fff;
+  font-size: 16px;
+  font-family: inherit;
+}
 .continue-btn {
   background: #2b2d3a;
 }

@@ -938,7 +938,7 @@ function render() {
           ${palpiteHtml}${corridaItensHostHtml()}` : `<div class="guess-btns" style="flex-direction:column;">
             ${correctButtonsHtml}
             <button class="btn-wrong" id="wrongBtn">✕ Errou</button>
-            ${'<div class="mesa-btns"><button type="button" class="btn-pular" id="pularBtn" title="A pessoa não tinha palpite: passa a vez sem contar como erro" aria-label="Pulou: não tinha palpite, passa a vez">» Pulou</button><button type="button" class="btn-absurdo" id="absurdoBtn" title="O chute foi absurdo (nada a ver com a dica): conta como erro e o C.A.O.S. fica sabendo" aria-label="Absurdo: o chute não tinha nada a ver, conta como erro">⚠︎ Absurdo</button></div>'}
+            ${'<div class="mesa-btns"><button type="button" class="btn-pular" id="pularBtn" title="A pessoa não tinha palpite: passa a vez sem contar como erro" aria-label="Pulou: não tinha palpite, passa a vez">» Pulou</button><button type="button" class="btn-absurdo" id="absurdoBtn" title="O chute foi absurdo (nada a ver com a dica): conta como erro e o C.A.O.S. fica sabendo" aria-label="Absurdo: o chute não tinha nada a ver, conta como erro">⚠︎ Absurdo</button>' + iaTeimaBtnHtml() + '</div>'}
           </div>
           ${palpiteHtml}${CURRENT_MODE === "corrida" ? corridaItensHostHtml() : ""}`}`;
       }
@@ -987,6 +987,8 @@ function render() {
     if (podeDesistirCarta())
       extraBtnsHtml += `<button class="discard-btn" id="giveUpBtn" style="color:#b45309;border-color:rgba(180,83,9,.5);margin-top:8px">🏳️ Desistir desta carta (ninguém acerta)</button>`;
     // 25/10/2026 (pedido do JF): reportar direto da carta, com o print da tela (o da pausa continua)
+    // 1.9.8 (pedido do JF, 29/11/2026): brincar com o C.A.O.S. durante a partida (IA online; some sem a IA)
+    extraBtnsHtml += iaConversaBtnHtml();
     extraBtnsHtml += `<button class="discard-btn rep-carta-btn" id="cartaReportarBtn" type="button">⚑ Reportar esta carta (fato errado, entrega a resposta…)</button>`;
     area.style.setProperty("--card-glow", (GEM_INFO[gemCategoryFor(currentCard.category)] || {}).color || "#a78bfa");
     const bonusBannerRevealedHtml = currentCard.isBonus ? renderBonusBanner() : "";
@@ -1010,6 +1012,7 @@ function render() {
     wireAnswerToggle();
     const repBt = document.getElementById("cartaReportarBtn");
     if (repBt) repBt.addEventListener("click", () => cartaReportarAbrir());
+    document.getElementById("iaConversaBtn")?.addEventListener("click", () => iaConversaAbrir());
     area.querySelectorAll("[data-cr-usar]").forEach((b) => b.addEventListener("click", () => dispatchAction({ type: "corridaUsar", data: [b.dataset.crUsar, b.dataset.crQuem] })));
     if (CURRENT_MODE === "express") updateTimerDisplay();
     if (pendingIndex !== null) {
@@ -1049,6 +1052,11 @@ function render() {
           if (pb) pb.addEventListener("click", () => markWrong("pular"));
           const ab = document.getElementById("absurdoBtn");
           if (ab) ab.addEventListener("click", () => markWrong("absurdo"));
+          // 1.9.8 (pedido do JF): tirar teima com o C.A.O.S. (ele propõe, o Mestre confirma)
+          document.getElementById("teimaBtn")?.addEventListener("click", () => {
+            const cb = document.getElementById("correctBtn");
+            iaTeimaAbrir(cb ? parseInt(cb.dataset.scorer) : responderIndex);
+          });
         }
       }
     } else {
