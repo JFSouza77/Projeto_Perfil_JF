@@ -127,6 +127,39 @@ function caosComentFato(d) {
       return { fr: `${n} acertou uma carta em ${v} segundos`, np: `acertar em ${v} segundos` };
     case "anoNovoPromessa":
       return { fr: `${n} errou ${v} ${pl(d.v, "palpite", "palpites")} e prometeu melhorar no ano que vem`, np: `errar ${v} palpites` };
+    // Temporadas (item 10) · Títulos do aniversário do criador
+    case "aniversarioBolo":
+      return { fr: `${n} fez ${v} pontos e ficou com a maior fatia do bolo`, np: `fazer ${v} pontos` };
+    case "aniversarioVelas":
+      return { fr: `${n} acertou uma carta com ${v} ${pl(d.v, "dica", "dicas")}, de um sopro só`, np: `acertar com ${v} dicas` };
+    case "aniversarioBalao":
+      return { fr: `${n} acertou ${v} ${pl(d.v, "carta", "cartas")} e foi o balão mais alto da festa`, np: `acertar ${v} cartas` };
+    case "aniversarioAtrasado":
+      return { fr: `${n} levou ${v} segundos numa carta e chegou depois do parabéns`, np: `levar ${v} segundos numa carta` };
+    case "aniversarioPenetra":
+      return { fr: `${n} chutou ${v} ${pl(d.v, "palpite", "palpites")} errados, feito penetra na festa`, np: `errar ${v} palpites` };
+    // Temporadas (item 11, 20/11/2026) · Títulos de Carnaval
+    case "carnavalDestaque":
+      return { fr: `${n} acertou ${v} ${pl(d.v, "carta", "cartas")} e foi o destaque da folia`, np: `acertar ${v} cartas` };
+    case "carnavalFrente":
+      return { fr: `${n} acertou a primeira carta e abriu o desfile`, np: `acertar a primeira carta` };
+    case "carnavalBateria":
+      return { fr: `${n} acertou uma carta em ${v} segundos, no ritmo da bateria`, np: `acertar em ${v} segundos` };
+    case "carnavalNotaDez":
+      return { fr: `${n} acertou uma carta com ${v} ${pl(d.v, "dica", "dicas")} e levou nota dez`, np: `acertar com ${v} dicas` };
+    case "carnavalPerdido":
+      return { fr: `${n} chutou ${v} ${pl(d.v, "palpite", "palpites")} errados e perdeu o bloco`, np: `errar ${v} palpites` };
+    // Temporadas (item 11, 26/11/2026) · Títulos do Dia da Mulher (todos elogio)
+    case "mulherBrilhante":
+      return { fr: `${n} acertou ${v} ${pl(d.v, "carta", "cartas")} com cabeça de cientista`, np: `acertar ${v} cartas` };
+    case "mulherCaminho":
+      return { fr: `${n} acertou a primeira carta e abriu o caminho`, np: `acertar a primeira carta` };
+    case "mulherCraque":
+      return { fr: `${n} acertou uma carta em ${v} segundos, velocidade de craque`, np: `acertar em ${v} segundos` };
+    case "mulherCientista":
+      return { fr: `${n} acertou uma carta com ${v} ${pl(d.v, "dica", "dicas")}, precisão de cientista`, np: `acertar com ${v} dicas` };
+    case "mulherPersistente":
+      return { fr: `${n} tentou ${v} ${pl(d.v, "palpite", "palpites")} e não desistiu`, np: `tentar ${v} palpites` };
     case "notamestre":
       return { fr: `${n} tirou nota ${v} como Mestre`, np: `tirar nota ${v} como Mestre` };
     case "precoce":
@@ -235,7 +268,8 @@ const CAOS_BORDAO_CHANCE = 0.12;
 let caosBordaoEstado = { n: 0, carta: -99 };
 function caosBordaoPode() {
   if (CURRENT_MODE === "junior" || !players.length) return false;
-  if (players.some((p) => !p || (idadeNorm(p.idade) !== "doze" && idadeNorm(p.idade) !== "dezesseis"))) return false;
+  // 1.9.7: "60 ou mais" também é adulto pro bordão
+  if (players.some((p) => !p || !["doze", "dezesseis", "sessenta"].includes(idadeNorm(p.idade)))) return false;
   return caosBordaoEstado.n < 3 && stats.totalDrawn - caosBordaoEstado.carta >= 6;
 }
 function caosBordao(msg) {
@@ -245,6 +279,11 @@ function caosBordao(msg) {
     if (corpo.length < 30 || corpo.length > 160 || /\?\s*$/.test(corpo)) return msg;
     // já começa com interjeição, nome entre colchetes ou emoji: deixa como está
     if (/^(rapaz|ah|ai|ih|eita|opa|ops|olha|uau|nossa|hm+|ué|oxe|vish|caramba|\p{Extended_Pictographic}|\[|\(|"|«)/iu.test(corpo)) return msg;
+    // 1.9.7 · núcleo 2.0.1 (pedido do JF, 25/11): "Rapaz… JF, ..." é chamar a pessoa duas vezes. Fala que já começa
+    // chamando alguém (nome de quem está na mesa, ou um apelido seguido de vírgula, como "Campeã, ...") fica sem bordão.
+    if (/^\p{Lu}[\p{L}\p{N}'’ .-]{0,24},/u.test(corpo)) return msg;
+    const ini = corpo.toLowerCase();
+    if ((players || []).some((p) => p && p.name && ini.indexOf(String(p.name).toLowerCase()) === 0)) return msg;
     if (!caosBordaoPode() || Math.random() >= CAOS_BORDAO_CHANCE) return msg;
     caosBordaoEstado.n++;
     caosBordaoEstado.carta = stats.totalDrawn;
@@ -531,7 +570,7 @@ function caosReviewReport() {
     if (e.rated && e.r === -1) b.down++;
   });
   const linhas = [
-    "PERFIL JF — RELATÓRIO DO C.A.O.S. (Beta 1.9.6.1 · C.A.O.S. 5.7.0)",
+    "PERFIL JF — RELATÓRIO DO C.A.O.S. (Beta 1.9.7 · C.A.O.S. 5.8.0)",
     `Data: ${new Date().toLocaleString("pt-BR")} · Modo: ${modo} (${CURRENT_FORMAT === "equipe" ? "Equipe" : "Versus"}) · Jogadores: ${players.length} · Cartas: ${stats.totalDrawn} · Falas: ${caosMatchLog.length}`,
     `Notas: 👍 ${up} · 😐 ${meh} · 👎 ${down} · sem nota ${sem}`,
     "",

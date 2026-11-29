@@ -373,7 +373,7 @@ function caosInspectorEstado() {
       <div class="ci-kv"><span>🎬 Ações da partida</span><b class="ci-mono">${(() => { const a = acoesResumo(); return "revisão " + a.revisao + " · " + a.total + " no registro" + (a.ultimas.length ? "<br>" + a.ultimas.map(escapeHtml).join("<br>") : ""); })()}</b></div>
       <div class="ci-kv"><span>🧯 Erros da página (só neste aparelho)</span><b class="ci-mono">${caosErrosPaginaResumo()}</b></div>
       <div class="ci-kv"><span>🔇 Silenciado nesta carta</span><b class="ci-mono">${caosMudoCarta ? "SIM (por " + escapeHtml(caosMudoPor || "?") + ") · dá pra religar na Pausa" : "não"}</b></div>
-      <div class="ci-kv"><span>Versão</span><b class="ci-mono">Beta 1.9.6.1 · C.A.O.S. 5.7.0</b></div>
+      <div class="ci-kv"><span>Versão</span><b class="ci-mono">Beta 1.9.7 · C.A.O.S. 5.8.0</b></div>
       <div class="ci-kv"><span>⚠️ Avisos dos dados</span><b class="ci-mono">${avisosDados.length ? avisosDados.map(escapeHtml).join("<br>") : "nenhum"}</b></div></div>`;
   wrap.appendChild(grid);
   const sEst = ciSecao("⚡ Estados dinâmicos do cérebro");
@@ -1437,26 +1437,7 @@ function caosInspectorFalas() {
   pre.textContent = caosDiagText();
   sec.appendChild(pre);
   wrap.appendChild(sec);
-  const secA = ciSecao("👸 Conteúdo da Anne", anneLigada() ? "ligado" : "desligado");
-  secA.insertAdjacentHTML(
-    "beforeend",
-    `<div class="ci-note">Cor Princesa, emoji 👸, falas, apelidos, entradas especiais e memória do C.A.O.S. ligadas à Anne. ${anneLigada() ? "Está ligado: o C.A.O.S. reconhece a Anne." : "Está desligado: ninguém é reconhecido como a Anne."} Vale neste aparelho.</div>`,
-  );
-  const bA = document.createElement("button");
-  bA.type = "button";
-  bA.id = "ciAnneBtn";
-  bA.className = "ci-btn ci-wide" + (anneLigada() ? " ci-btn-red" : " ci-btn-gold");
-  bA.textContent = anneLigada() ? "⏻ Desligar" : "⏻ Ligar";
-  bA.addEventListener("click", () => {
-    anneLigar(!anneLigada());
-    caosLog("adm", "conteúdo da Anne " + (anneLigada() ? "ligado" : "desligado"));
-    try {
-      if (typeof renderScoreboard === "function") renderScoreboard();
-    } catch (e) {}
-    wrap.replaceWith(caosInspectorFalas());
-  });
-  secA.appendChild(bA);
-  wrap.appendChild(secA);
+  // 1.9.7 (pedido do JF, 27/11/2026): o botão "Conteúdo da Anne" saiu; ela é reconhecida pelo cadastro, como os outros
   const secK = ciSecao("🔑 Chave do criador");
   let propria = null;
   try {
