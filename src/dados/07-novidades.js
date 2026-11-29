@@ -10,6 +10,23 @@
 //  · o que ainda não entrou fica em docs/Novidades_Rascunho.md.
 const NOVIDADES = [
   {
+    v: "Beta 1.9.7",
+    data: "29/11/2026",
+    nome: "O Ano Todo em Festa",
+    t: "O jogo ganhou mais datas pra comemorar, um jeito de jogar pra quem tem 60 ou mais e um cadastro que não deixa ninguém preso.",
+    itens: [
+      "🎭 Carnaval: na época da folia, o jogo ganha confete e serpentina, falas do C.A.O.S., cores e emojis da festa, itens na lojinha, títulos no fim da partida e 10 cartas de Carnaval valendo o dobro.",
+      "💐 Dia da Mulher: no 8 de março, pétalas e flores na tela, falas carinhosas, cores e emojis da data, itens na lojinha, títulos de elogio e 10 cartas de mulheres marcantes valendo o dobro, como Nise da Silveira e Chiquinha Gonzaga.",
+      "🎂 Aniversário do criador: no 2 de janeiro, 10 cartas de festa entram no baralho e valem o dobro.",
+      "👴 60 ou mais: nova opção de idade no cadastro. Com alguém de 60 ou mais na mesa, o C.A.O.S. fala um pouco mais calmo, e quando essa pessoa é o Mestre ela ganha tempo extra pra ler.",
+    ],
+    qol: [
+      "💬 Rapaz…: o C.A.O.S. não usa mais o bordão logo antes do nome de alguém (era chamar a pessoa duas vezes).",
+      "🔐 PIN zerado: se o seu PIN foi zerado, a janela do nick já ajuda a criar o PIN novo, sem ficar dando volta.",
+      "▶️ Começo mais rápido: a partida começa direto, sem a pergunta das travas antes de jogar.",
+    ],
+  },
+  {
     v: "Beta 1.9.6",
     ate: "1.9.6.1", // a lista junta os ajustes até essa versão
     data: "20/11/2026",

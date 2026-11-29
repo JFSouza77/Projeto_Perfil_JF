@@ -37,6 +37,12 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 29/11/2026 · 1.9.7 · O Ano Todo em Festa (ok do JF: "o que estiver agarrado, pode lançar")
+
+- Juntou o branch `temporadas-2` (aniversário do criador, Carnaval, Dia da Mulher) e o `perfil-fds-26-11` (bordão,
+  60+, Travas ADM, Anne, PIN zerado). Única briga: o inventário de falas, gerado de novo. Bateria: `build.js --testar`,
+  20 testes de navegador, `teste_contas` e `teste_voz` com o servidor local, `teste_rede`. Tudo ok.
+
 ### 27/11/2026 · botão de idade "60 ou mais" (pedido do JF)
 
 - **Anne como os outros jogadores (pedido do JF, 27/11).** O conteúdo dela (cor Princesa, 👸, falas bonitas) fica, mas
