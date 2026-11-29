@@ -18,7 +18,7 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 608 | showToastMessage | - |
+| 590 | showToastMessage | - |
 
 ## js/04-turno-e-rodada.js (47)
 
@@ -106,8 +106,8 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 260 | caosFalaAgendar | - |
-| 307 | showToastMessage | - |
+| 272 | caosFalaAgendar | - |
+| 319 | showToastMessage | - |
 
 ## js/05g-acoes.js (2)
 
@@ -202,9 +202,9 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 415 | caosFalaAgendar, getRandomReaction | vozCalada |
-| 595 | getRandomReaction | vozRecusada |
-| 597 | showToastMessage | - |
+| 420 | caosFalaAgendar, getRandomReaction | vozCalada |
+| 600 | getRandomReaction | vozRecusada |
+| 602 | showToastMessage | - |
 
 ## js/07-caos/01-nucleo-e-falas.js (62)
 
@@ -498,15 +498,15 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
 | 232 | showToastMessage | - |
-| 621 | caosGerarFala | gerador pausaHumor |
-| 622 | getRandomReaction | pausaHumor |
-| 651 | caosFalaAgendar | - |
-| 653 | caosGerarFala | gerador pausaVolta |
-| 654 | getRandomReaction | pausaVolta |
-| 678 | caosFalaAgendar | - |
-| 679 | getRandomReaction | retaFinal |
-| 698 | getRandomReaction | - |
-| 700 | showToastMessage | - |
+| 627 | caosGerarFala | gerador pausaHumor |
+| 628 | getRandomReaction | pausaHumor |
+| 657 | caosFalaAgendar | - |
+| 659 | caosGerarFala | gerador pausaVolta |
+| 660 | getRandomReaction | pausaVolta |
+| 684 | caosFalaAgendar | - |
+| 685 | getRandomReaction | retaFinal |
+| 704 | getRandomReaction | - |
+| 706 | showToastMessage | - |
 
 ## js/07-caos/09-vinculos-silencio-e-balao.js (22)
 
@@ -581,5 +581,5 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 463 | getRandomReaction | nickRepertorio |
 | 464 | getRandomReaction | nickSugestaoAceita |
 | 508 | getRandomReaction | botaoEncerrar |
-| 773 | showToastMessage | - |
-| 774 | getRandomReaction | inicioInvalido |
+| 770 | showToastMessage | - |
+| 771 | getRandomReaction | inicioInvalido |
