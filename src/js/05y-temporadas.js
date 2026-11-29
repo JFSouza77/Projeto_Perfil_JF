@@ -30,8 +30,10 @@ const TEMPORADAS = [
   { id: "aniversarioCaos", nome: "Aniversário do C.A.O.S.", selo: "Edição de aniversário do C.A.O.S.", emoji: "🤖", prio: 2, vale: (d, m) => m === 9 && d === 20 },
   { id: "criancas", nome: "Dia das Crianças", selo: "Edição Dia das Crianças", emoji: "🧸", prio: 1, vale: (d, m) => m === 10 && d >= 6 && d <= 12 },
   { id: "halloween", nome: "Halloween", selo: "Edição Halloween", emoji: "🎃", prio: 1, vale: (d, m) => m === 10 && d >= 20 },
-  { id: "blackfriday", nome: "Black Friday", selo: "Edição Black Friday", emoji: "🏷️", prio: 1, vale: (d, m, a, t) => temporadaEntre(t, temporadaBlackFriday(a), 0, 2) },
-  { id: "natal", nome: "Natal", selo: "Edição de Natal", emoji: "🎄", prio: 0, vale: (d, m) => m === 12 && d <= 30 },
+  // 1.9.7.1 (pedido do JF, 29/11/2026: "pode ativar o Natal logo hoje"): a Black Friday fica na sexta e no sábado, e o
+  // Natal começa no domingo seguinte (o último domingo de novembro, perto do 1º domingo do Advento) e vai até 30/12.
+  { id: "blackfriday", nome: "Black Friday", selo: "Edição Black Friday", emoji: "🏷️", prio: 1, vale: (d, m, a, t) => temporadaEntre(t, temporadaBlackFriday(a), 0, 1) },
+  { id: "natal", nome: "Natal", selo: "Edição de Natal", emoji: "🎄", prio: 0, vale: (d, m, a, t) => (m === 12 && d <= 30) || (m === 11 && temporadaDiaN(t) >= temporadaDiaN(temporadaMais(temporadaBlackFriday(a), 2))) },
 ];
 // Domingo de Páscoa (calendário gregoriano, algoritmo de Meeus/Jones/Butcher), como Date local ao meio-dia
 function temporadaPascoa(a) {
@@ -646,8 +648,9 @@ function temporadaEspiritoPerdoar() {
 const TEMPORADA_PRESENTE_DATAS = [
   { id: "criancas", ini: (a) => new Date(a, 9, 12, 12), dias: 1, antes: 11, depois: 8 },
   { id: "halloween", ini: (a) => new Date(a, 9, 21, 12), dias: 11, antes: 0, depois: 0 },
-  { id: "blackfriday", ini: (a) => temporadaBlackFriday(a), dias: 4, antes: 27, depois: 1 },
-  { id: "natal", ini: (a) => new Date(a, 11, 24, 12), dias: 2, antes: 23, depois: 3 },
+  // 1.9.7.1: Black Friday sexta e sábado; o presente "adiantado" do Natal começa junto com a temporada (fim de novembro)
+  { id: "blackfriday", ini: (a) => temporadaBlackFriday(a), dias: 2, antes: 27, depois: 0 },
+  { id: "natal", ini: (a) => new Date(a, 11, 24, 12), dias: 2, antes: 30, depois: 3 },
   { id: "anoNovo", ini: (a) => new Date(a, 11, 31, 12), dias: 2, antes: 2, depois: 9 },
   { id: "aniversario", ini: (a) => new Date(a, 0, 2, 12), dias: 1, antes: 0, depois: 0 },
   { id: "carnaval", ini: (a) => temporadaMais(temporadaPascoa(a), -50), dias: 5, antes: 10, depois: 4 },

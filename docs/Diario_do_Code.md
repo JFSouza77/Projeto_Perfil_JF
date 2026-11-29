@@ -33,9 +33,21 @@ segura**. Sem rodeio: é pra achar rápido.
 | Botão da página das contas ou dos reportes dá `{"erro":"origem"}` | ordem no `atender` (servidor/worker.js): rota com senha tem que vir **antes** do `if (!ok)` da origem; e o JF precisa ter feito o deploy |
 | Esqueceu a senha do ADM | `ADM_CRIADOR_HASH` (01-configuracao); o JF gera o código novo em `ferramentas/codigo_adm.html` e manda só o código |
 | "Rapaz…" em lugar estranho | `caosBordao` (08-hall): filtros de fala curta, pergunta, interjeição e fala que já chama alguém |
+| Jogo lento / botão demorando a responder só numa temporada | enfeite animando `background-position` (redesenha a tela toda): `11-temporadas.css`, tem que ser `transform` |
 | Voz do C.A.O.S. mais lenta que o normal | alguém de 60+ na mesa: `caosVelVoz` (06-voz) e `mesaTem60` (05d) |
 
 ## Registro (mais novo primeiro)
+
+### 29/11/2026 · 1.9.7.1 · Natal mais cedo (pedido do JF: "pode ativar o Natal logo hoje")
+
+- **Natal desde o domingo depois da Black Friday.** A Black Friday ficou na sexta e no sábado; o Natal vale do domingo
+  seguinte até 30/12 (o presente "adiantado" também). Teste: `teste_temporadas` (28/11 Black Friday, 29 e 30/11 Natal).
+- **(achado no build) neve pesada.** Com o Natal ligado, o teste do build travava de vez em quando ("modo ok",
+  "começar": botão "não fica parado"). Causa: a neve caía mexendo no `background-position`, o que redesenha a tela
+  inteira a cada quadro; com o aparelho ocupado, os cliques não passavam. Prova: com a máquina carregada, 5 falhas em
+  12 com a neve, 0 em 12 com ela parada. Mudou: todas as camadas que caem/sobem (Natal, Ano Novo, aniversário,
+  Carnaval, Dia da Mulher) andam com `transform` (::before e ::after, um azulejo `--t` a mais). Depois: 0 em 12.
+  Segura: `build.js --testar` (as quatro versões).
 
 ### 29/11/2026 · 1.9.7 · O Ano Todo em Festa (ok do JF: "o que estiver agarrado, pode lançar")
 

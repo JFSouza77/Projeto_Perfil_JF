@@ -1,3 +1,7 @@
+/* 1.9.7.1 (29/11/2026, ao ligar o Natal mais cedo): a neve (e os confetes, pétalas e balões) caía mexendo no
+   background-position, o que redesenha a tela inteira a cada quadro; em aparelho fraco (e no teste do build) os botões
+   ficavam lentos pra responder. Agora cada camada (::before e ::after) anda com transform, que a placa de vídeo move
+   pronta. A camada é um azulejo (--t) mais alta e anda exatamente um azulejo, então a volta não aparece. */
 /* Temporadas (docs/Temporadas.md). A camada #temporadaEnfeite fica atrás do conteúdo (z-index -1, sem toque), então
    os enfeites aparecem no fundo e nunca cobrem texto nem botão. Cada temporada pendura em html[data-temporada]. */
 .tmp-enfeite {
@@ -28,10 +32,17 @@
 html[data-temporada="natal"] .tmp-enfeite {
   display: block;
 }
-html[data-temporada="natal"] .tmp-neve,
-html[data-temporada="natal"] .tmp-neve::after {
+html[data-temporada="natal"] .tmp-neve {
   position: absolute;
   inset: 0;
+}
+html[data-temporada="natal"] .tmp-neve::before,
+html[data-temporada="natal"] .tmp-neve::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--t)) 0 0 -40px;
+  --t: 240px;
+  will-change: transform;
   background-image:
     radial-gradient(2px 2px at 20px 30px, #ffffffd9 50%, transparent 51%),
     radial-gradient(3px 3px at 90px 120px, #ffffffb3 50%, transparent 51%),
@@ -45,16 +56,17 @@ html[data-temporada="natal"] .tmp-neve::after {
 }
 html[data-temporada="natal"] .tmp-neve::after {
   content: "";
+  --t: 170px;
   background-size: 170px 170px;
   opacity: 0.4;
   animation-duration: 34s;
 }
 @keyframes tmpNeve {
   from {
-    background-position: 0 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    background-position: 30px 240px;
+    transform: translate3d(30px, var(--t), 0);
   }
 }
 html[data-temporada="natal"] .tmp-luzes {
@@ -90,10 +102,17 @@ html[data-temporada="natal"] .splash-temporada {
 html[data-temporada="anoNovo"] .tmp-enfeite {
   display: block;
 }
-html[data-temporada="anoNovo"] .tmp-neve,
-html[data-temporada="anoNovo"] .tmp-neve::after {
+html[data-temporada="anoNovo"] .tmp-neve {
   position: absolute;
   inset: 0;
+}
+html[data-temporada="anoNovo"] .tmp-neve::before,
+html[data-temporada="anoNovo"] .tmp-neve::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--t)) 0 0 -40px;
+  --t: 240px;
+  will-change: transform;
   background-image:
     radial-gradient(3px 2px at 20px 30px, #facc15d9 50%, transparent 51%),
     radial-gradient(2px 3px at 90px 120px, #f472b6c0 50%, transparent 51%),
@@ -107,6 +126,7 @@ html[data-temporada="anoNovo"] .tmp-neve::after {
 }
 html[data-temporada="anoNovo"] .tmp-neve::after {
   content: "";
+  --t: 180px;
   background-size: 180px 180px;
   opacity: 0.35;
   animation-duration: 38s;
@@ -139,18 +159,18 @@ html[data-temporada="anoNovo"] .splash-temporada {
   border-color: #fde68a99;
 }
 /* modo claro: neve azulada pra aparecer no fundo claro */
-html[data-temporada="natal"] body.claro .tmp-neve,
+html[data-temporada="natal"] body.claro .tmp-neve::before,
 html[data-temporada="natal"] body.claro .tmp-neve::after {
   filter: invert(0.55) sepia(0.4) hue-rotate(180deg);
 }
 /* menos movimento: enfeite parado; Modo Batata: sem neve (economia) */
-html.acess-calmo .tmp-neve,
+html.acess-calmo .tmp-neve::before,
 html.acess-calmo .tmp-neve::after,
 html.acess-calmo .tmp-luzes {
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .tmp-neve,
+  .tmp-neve::before,
   .tmp-neve::after,
   .tmp-luzes {
     animation: none !important;
@@ -198,10 +218,17 @@ html[data-temporada="natal"] .rede-fala-rosto {
 html[data-temporada="aniversario"] .tmp-enfeite {
   display: block;
 }
-html[data-temporada="aniversario"] .tmp-neve,
-html[data-temporada="aniversario"] .tmp-neve::after {
+html[data-temporada="aniversario"] .tmp-neve {
   position: absolute;
   inset: 0;
+}
+html[data-temporada="aniversario"] .tmp-neve::before,
+html[data-temporada="aniversario"] .tmp-neve::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--t)) -40px;
+  --t: 260px;
+  will-change: transform;
   background-image:
     radial-gradient(7px 9px at 30px 60px, #f472b6b0 60%, transparent 62%),
     radial-gradient(7px 9px at 120px 150px, #38bdf8b0 60%, transparent 62%),
@@ -214,16 +241,17 @@ html[data-temporada="aniversario"] .tmp-neve::after {
 }
 html[data-temporada="aniversario"] .tmp-neve::after {
   content: "";
+  --t: 200px;
   background-size: 200px 200px;
   opacity: 0.3;
   animation-duration: 46s;
 }
 @keyframes tmpSobe {
   from {
-    background-position: 0 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    background-position: -20px -260px;
+    transform: translate3d(-20px, calc(-1 * var(--t)), 0);
   }
 }
 html[data-temporada="aniversario"] .splash-temporada {
@@ -235,10 +263,17 @@ html[data-temporada="aniversario"] .splash-temporada {
 html[data-temporada="carnaval"] .tmp-enfeite {
   display: block;
 }
-html[data-temporada="carnaval"] .tmp-neve,
-html[data-temporada="carnaval"] .tmp-neve::after {
+html[data-temporada="carnaval"] .tmp-neve {
   position: absolute;
   inset: 0;
+}
+html[data-temporada="carnaval"] .tmp-neve::before,
+html[data-temporada="carnaval"] .tmp-neve::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--t)) 0 0 -40px;
+  --t: 220px;
+  will-change: transform;
   background-image:
     radial-gradient(3px 3px at 20px 30px, #facc15d9 50%, transparent 51%),
     radial-gradient(3px 2px at 90px 120px, #22d3eec0 50%, transparent 51%),
@@ -252,6 +287,7 @@ html[data-temporada="carnaval"] .tmp-neve::after {
 }
 html[data-temporada="carnaval"] .tmp-neve::after {
   content: "";
+  --t: 170px;
   background-size: 170px 170px;
   opacity: 0.4;
   animation-duration: 34s;
@@ -290,10 +326,17 @@ html[data-temporada="carnaval"] .splash-temporada {
 html[data-temporada="mulher"] .tmp-enfeite {
   display: block;
 }
-html[data-temporada="mulher"] .tmp-neve,
-html[data-temporada="mulher"] .tmp-neve::after {
+html[data-temporada="mulher"] .tmp-neve {
   position: absolute;
   inset: 0;
+}
+html[data-temporada="mulher"] .tmp-neve::before,
+html[data-temporada="mulher"] .tmp-neve::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--t)) 0 0 -40px;
+  --t: 230px;
+  will-change: transform;
   background-image:
     radial-gradient(4px 3px at 30px 40px, #c084fcc0 50%, transparent 51%),
     radial-gradient(3px 4px at 110px 140px, #f0abfcb0 50%, transparent 51%),
@@ -305,6 +348,7 @@ html[data-temporada="mulher"] .tmp-neve::after {
 }
 html[data-temporada="mulher"] .tmp-neve::after {
   content: "";
+  --t: 180px;
   background-size: 180px 180px;
   opacity: 0.35;
   animation-duration: 42s;
