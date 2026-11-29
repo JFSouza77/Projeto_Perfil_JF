@@ -180,16 +180,16 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 198 | getRandomReaction | - |
-| 199 | showToastMessage | - |
-| 298 | getRandomReaction | - |
-| 299 | showToastMessage | - |
-| 597 | caosFalarDepois | - |
-| 598 | showToastMessage | - |
-| 619 | getRandomReaction | - |
-| 625 | getRandomReaction | - |
-| 639 | getRandomReaction | - |
-| 711 | getRandomReaction | - |
+| 200 | getRandomReaction | - |
+| 201 | showToastMessage | - |
+| 300 | getRandomReaction | - |
+| 301 | showToastMessage | - |
+| 599 | caosFalarDepois | - |
+| 600 | showToastMessage | - |
+| 621 | getRandomReaction | - |
+| 627 | getRandomReaction | - |
+| 641 | getRandomReaction | - |
+| 714 | getRandomReaction | - |
 
 ## js/05y2-medalhas.js (2)
 
