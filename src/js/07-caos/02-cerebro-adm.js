@@ -373,7 +373,7 @@ function caosInspectorEstado() {
       <div class="ci-kv"><span>🎬 Ações da partida</span><b class="ci-mono">${(() => { const a = acoesResumo(); return "revisão " + a.revisao + " · " + a.total + " no registro" + (a.ultimas.length ? "<br>" + a.ultimas.map(escapeHtml).join("<br>") : ""); })()}</b></div>
       <div class="ci-kv"><span>🧯 Erros da página (só neste aparelho)</span><b class="ci-mono">${caosErrosPaginaResumo()}</b></div>
       <div class="ci-kv"><span>🔇 Silenciado nesta carta</span><b class="ci-mono">${caosMudoCarta ? "SIM (por " + escapeHtml(caosMudoPor || "?") + ") · dá pra religar na Pausa" : "não"}</b></div>
-      <div class="ci-kv"><span>Versão</span><b class="ci-mono">Beta 2.0.2 · C.A.O.S. 6.0.2</b></div>
+      <div class="ci-kv"><span>Versão</span><b class="ci-mono">Beta 2.0.3 · C.A.O.S. 6.0.3</b></div>
       <div class="ci-kv"><span>⚠️ Avisos dos dados</span><b class="ci-mono">${avisosDados.length ? avisosDados.map(escapeHtml).join("<br>") : "nenhum"}</b></div></div>`;
   wrap.appendChild(grid);
   const sEst = ciSecao("⚡ Estados dinâmicos do cérebro");
@@ -982,7 +982,7 @@ function caosInspectorConsole() {
       <div class="ci-note">Limiar ${F.limiar} · sai abaixo de ${F.saida} · troca com margem ${F.margem} · mínimo ${F.dwell} falas. Tensão, calor e paciência só modulam.</div></div>
       <div class="ci-card">${barras}</div>
       <div class="ci-card"><div class="ci-section-title">🤖 Avatar: o que ele veste em cada momento</div><div class="ci-note">${escapeHtml(
-        "Carta: Pessoa = Detetive, Lugar = Turista, Coisa = Pesquisador, Ano = Vovô, Animal = Pet Lover. Absurdo = Sem reação. Acerto na 1ª ou 2ª dica = Surpreso; depois = Festeiro. Palpite = Vidente. Descarte = Distraído. Desistiu = Decepcionado. Tempo acabou = Lembrete. Bônus = Sortudo. Emoção forte = a forma da emoção. Calmo = gira a cada 25 s (Anjinho, Curioso, Pensador, Parceiro, Detetive, Calmo). Natal: o Anjinho vira Papai Noel. Teima = Juiz.",
+        "Carta: Pessoa = Detetive, Lugar = Turista, Coisa = Pesquisador, Ano = Vovô, Animal = Pet Lover. Absurdo = Sem reação. Acerto na 1ª ou 2ª dica = Surpreso; depois = Festeiro. Palpite = Vidente. Descarte = Distraído. Desistiu = Decepcionado. Tempo acabou = Lembrete. Bônus = Sortudo. Emoção forte = a forma da emoção. Calmo = gira a cada 25 s (Anjinho, Curioso, Pensador, Parceiro, Detetive, Calmo). Temporada: o Anjinho vira a forma da data (Natal = Papai Noel, Ano Novo, Aniversário, Carnaval = Folião, Mães e Mulher = Florzinha, Namorados = Apaixonado, Junina = Caipira, Pais = Paizão, Crianças = Criançona, Halloween = Abóbora). Teima = Juiz. Campeão = Campeão.",
       )}</div></div>
       <div class="ci-card"><div class="ci-section-title">📜 Últimos gatilhos</div><div class="ci-note ci-mono">${C.log.slice(-12).reverse().map(escapeHtml).join("<br>") || "—"}</div></div></div>`;
     const b = document.createElement("button");

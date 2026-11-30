@@ -33,13 +33,33 @@ const telaIni = { av: null, modo: 0, timer: null, pausado: false };
 function telaInicialMovimento() {
   return !(typeof semMovimento === "function" && semMovimento());
 }
-function telaInicialNatal() {
+// 2.0.3 (pedido do JF, 30/11/2026: formas de temporada): a forma do C.A.O.S. em cada data. Ela entra no lugar do
+// Anjinho (tela inicial e mesa) e abre a tela inicial. Datas sem forma própria usam a de sempre.
+const TEMPORADA_FORMA = {
+  natal: "noel",
+  anoNovo: "anoNovo",
+  aniversario: "aniversario",
+  aniversarioJogo: "aniversario",
+  aniversarioCaos: "aniversario",
+  carnaval: "carnaval",
+  mulher: "maes",
+  maes: "maes",
+  namorados: "namorados",
+  junina: "junina",
+  pais: "pais",
+  criancas: "criancas",
+  halloween: "halloween",
+};
+function temporadaForma() {
   try {
     const t = typeof temporadaAtual === "function" ? temporadaAtual() : null;
-    return !!t && t.id === "natal";
+    return (t && TEMPORADA_FORMA[t.id]) || null;
   } catch (e) {
-    return false;
+    return null;
   }
+}
+function telaInicialNatal() {
+  return temporadaForma() === "noel";
 }
 function telaInicialIniciar() {
   try {
@@ -70,8 +90,10 @@ function telaInicialRecado(emo) {
   } catch (e) {
     forma = "calmo";
   }
-  // 2.0 (forma nova): no Natal, o Anjinho vira o Papai Noel
-  if (forma === "anjinho" && telaInicialNatal()) forma = "noel";
+  // 2.0.3: na temporada, o Anjinho vira a forma da data, e o 1º recado já abre com ela
+  const tf = temporadaForma();
+  if (tf && (forma === "anjinho" || !telaIni.jaAbriu)) forma = tf;
+  telaIni.jaAbriu = true;
   av.mostrar(forma);
   const cor = ((CaosAvatar.FORMAS || {})[forma] || {}).cor || "#3ef0ff";
   const heroi = document.getElementById("splashHeroi");

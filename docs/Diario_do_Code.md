@@ -38,6 +38,15 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.3 · formas de temporada (pedido do JF)
+
+- 10 formas de temporada (grupo `temporada`): Papai Noel, Ano Novo, Aniversariante, Folião, Florzinha (Mães e Mulher),
+  Apaixonado, Caipira, Paizão, Criançona, Abóbora; Campeão e Torcedor na casa (`casaPerfil` = 5). Total 80 (0 ou 5).
+  Acessórios novos: `chapeuBruxa`, `mascara`, `flor`. `TEMPORADA_FORMA` (05z2) liga cada data à forma; a da data
+  entra no lugar do Anjinho na tela inicial e na mesa (`caosAvatarNatal`, nome antigo mantido) e abre a tela inicial.
+- Tela inicial: Online com a coluna maior e mais cheio; Como jogar discreto; "Modos" maior, no amarelo dos títulos.
+- Núcleo 2.0.4 (`avatar.formasDeTemporada`, vida). Wally recebeu as 16 formas e os 3 acessórios pelo correio.
+
 ### 30/11/2026 · 2.0.2 · avatar mais presente (pedido do JF)
 
 - **Mesa:** `17b-avatar-mesa.js` ouve as jogadas (`acoesAoMudar`) e veste a forma do momento por alguns segundos

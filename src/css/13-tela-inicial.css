@@ -700,3 +700,39 @@ body.batata-mode .ini-modo {
   height: 100%;
   overflow: visible;
 }
+
+/* 2.0.3 (pedido do JF, 30/11/2026): "o Jogar online deveria estar um pouquinho maior que o Como jogar, ou pelo menos
+   mais evidente" e "a palavra Modos ficou muito pequena; um pouco maior e de outra cor". Online ganha a coluna maior,
+   fundo mais cheio e brilho; Como jogar fica mais discreto. "Modos" maior, no amarelo dos títulos (o mesmo da frase). */
+.ini-lado {
+  grid-template-columns: 1.35fr 1fr;
+}
+#splashEmBreve.ini-tile {
+  min-height: 70px;
+  border-width: 2px;
+  background: color-mix(in srgb, var(--c) 24%, #0c0c1c);
+  box-shadow: 0 0 18px -2px var(--c);
+}
+#splashEmBreve .ini-tile-tx {
+  font-size: 1.14rem;
+}
+#btnTutorial.ini-tile {
+  background: transparent;
+  box-shadow: none;
+}
+#btnTutorial .ini-tile-tx {
+  font-size: 0.96rem;
+}
+.ini-modos-tit {
+  font-size: 1.02rem;
+  letter-spacing: 0.12em;
+  color: #fde68a;
+  text-shadow: 0 0 10px #fde68a55;
+}
+body.claro .ini-modos-tit {
+  color: #a16207;
+  text-shadow: none;
+}
+body.claro #splashEmBreve.ini-tile {
+  background: color-mix(in srgb, var(--c) 18%, #ffffff);
+}

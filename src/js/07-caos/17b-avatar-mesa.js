@@ -85,12 +85,14 @@ function caosAvatarOuvirJogada(e) {
       break;
     case "bonusAdversario":
     case "bonusMestre":
-      caosAvatarMomento("sortudo", 4000, "casa de bônus");
+      caosAvatarMomento(Math.random() < 0.5 ? "sortudo" : "torcedor", 4000, "casa de bônus"); // 2.0.3: o Torcedor torce no duelo
       break;
   }
 }
+// 2.0.3: na temporada, o Anjinho vira a forma da data (Papai Noel no Natal, Abóbora no Halloween...)
 function caosAvatarNatal(f) {
-  return f === "anjinho" && typeof telaInicialNatal === "function" && telaInicialNatal() ? "noel" : f;
+  const tf = typeof temporadaForma === "function" ? temporadaForma() : null;
+  return f === "anjinho" && tf ? tf : f;
 }
 function caosAvatarForma() {
   if (caosAvatarMom.forma && Date.now() < caosAvatarMom.ate) return caosAvatarNatal(caosAvatarMom.forma);

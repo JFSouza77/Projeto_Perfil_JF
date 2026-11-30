@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.0.2** · Beta 2.0.2 · Cara Nova (30/11/2026). Núcleo 2.0.3.
+**Versão atual no Perfil:** C.A.O.S. **6.0.3** · Beta 2.0.3 · Cara Nova (30/11/2026). Núcleo 2.0.4.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
@@ -12,6 +12,7 @@ Como ler a coluna **Porte**:
 
 | Versão | Data | O que mudou | Porte |
 |---|---|---|---|
+| 6.0.3 | 30/11 | 10 formas de temporada (a da data no lugar do Anjinho) e Campeão e Torcedor; acessórios novos: chapéu de bruxa, máscara, flor; 80 formas | ✅ Formas e acessórios (cada casa liga às datas dela) |
 | 6.0.2 | 30/11 | Avatar da mesa muda com o momento da partida (carta, absurdo, acerto de primeira, palpite...) e o calmo gira entre formas; o Cérebro mostra a forma e o porquê; núcleo 2.0.3 (vida e avatar na frente dos rostinhos) | 🔶 A ideia do momento vale; os momentos são do jogo |
 | 6.0.1 | 30/11 | 4 formas nascidas no Perfil (Juiz, Crupiê, Apresentador, Papai Noel); balança com pratos mesmo parada | ✅ Formas e o conserto da balança |
 | 6.0.0 | 29-30/11 | Avatar no Perfil pra todo mundo (tela inicial, carregamento, tutorial, mesa); IA online pronta no servidor (juiz e conversa) | 🔶 A Carteira já tem os dois |

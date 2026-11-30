@@ -67,10 +67,10 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       return document.getElementById("caosAvatarMesa").dataset.forma;
     }, emo);
     // 2.0.1 (formas novas): no Natal, o Anjinho da mesa vira o Papai Noel
-    const natal = await page.evaluate(() => typeof telaInicialNatal === "function" && telaInicialNatal());
+    const tf = await page.evaluate(() => (typeof temporadaForma === "function" ? temporadaForma() : null)); // 2.0.3
     // 2.0.2: calmo e carinho giram entre formas tranquilas (CAOS_AVATAR_CALMOS); no Natal o Anjinho vira Papai Noel
     const calmos = await page.evaluate(() => CAOS_AVATAR_CALMOS.slice());
-    const ok = forma === "anjinho" ? calmos.map((c) => (natal && c === "anjinho" ? "noel" : c)).includes(f) : f === forma;
+    const ok = forma === "anjinho" ? calmos.map((c) => (tf && c === "anjinho" ? tf : c)).includes(f) : f === forma;
     r.formas[emo] = ok;
     if (PRINTS) {
       await page.waitForTimeout(900);
