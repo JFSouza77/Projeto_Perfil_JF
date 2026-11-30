@@ -38,6 +38,13 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.5.1 · cartas pareciam cartões de crédito (JF viu no Aniversário do Perfil)
+
+- Causa: o acessório `cartoes` é da Carteira (cartões deitados, com tarja) e foi reusado nas formas do Perfil.
+- Mudou: acessório novo `baralho` (cartas em pé, brancas, com naipe e um Ás de copas na frente) no Crupiê e no
+  Aniversário do Perfil. O `cartoes` continua na forma da Carteira que usa cartão de verdade.
+- Teste que segura: `teste_avatar.js` e o print conferido.
+
 ### 30/11/2026 · 2.0.5 · datas pontuais (pedido do JF)
 
 - Temporadas novas (20 no total, fechou a conta do 0 ou 5 que esperava o JF escolher): Dia dos Povos Indígenas (19/4),

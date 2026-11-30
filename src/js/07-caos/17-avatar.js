@@ -416,7 +416,7 @@ const FORMAS = Object.freeze({
     olhoE:{ d:'M156 194 h16 v14 h-16 z', cheio:true }, olhoD:{ d:'M236 194 h16 v14 h-16 z', cheio:true },
     sob:'M148 182 L 176 182 M224 182 L 252 182', boca:'M184 250 L 216 250', extra:'' },
   crupie:    { nome:'🃏 Crupiê', quando:'embaralhando: carregamento e sorteio de quem começa', cor:'#10b981', modo:'anel', grupo:'casaPerfil',
-    acc:['viseira','terno','cartoes'], corpo:'rotate(-3deg)',
+    acc:['viseira','terno','baralho'], corpo:'rotate(-3deg)',
     olhoE:{ d:'M150 204 Q 161 194, 172 204', cheio:false }, olhoD:{ d:'M230 196 h18 v16 h-18 z', cheio:true },
     sob:'M226 182 L 252 176', boca:'M178 246 Q 202 258, 226 242', extra:'' },
   apresentador:{ nome:'🎙️ Apresentador', quando:'abre e fecha a partida, chama o Mestre', cor:'#e879f9', modo:'festa', grupo:'casaPerfil',
@@ -517,7 +517,7 @@ const FORMAS = Object.freeze({
     olhoE:{ d:'M148 206 Q 161 196, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 196, 252 206', cheio:false },
     sob:'', boca:'M184 244 Q 200 256, 216 244', extra:'' },
   aniversarioJogo:{ nome:'🃏 Aniversário do Perfil', quando:'aniversário do Perfil JF (6 de setembro)', cor:'#e94560', modo:'festa', grupo:'temporada',
-    acc:['chapeu','cartoes','brilhoOlho'], corpo:'translateY(-10px) scale(1.04)', anim:'pulo',
+    acc:['chapeu','baralho','brilhoOlho'], corpo:'translateY(-10px) scale(1.04)', anim:'pulo',
     olhoE:{ d:'M148 208 Q 161 186, 174 208', cheio:false }, olhoD:{ d:'M226 208 Q 239 186, 252 208', cheio:false },
     sob:'', boca:'M166 236 Q 200 276, 234 236 Z', extra:'' },
 });
@@ -533,7 +533,7 @@ const ANIM_ACC = Object.freeze({
   furadeira:'vaivem', mochila:'sobe', livro:'balanca', oculos3d:'sobe', pipoca:'balanca', notebook:'pulsa', chapeuPalha:'balanca', cesta:'balanca', boia:'balanca', // 2.3.4.4
   bombaGas:'balanca', orelhasPet:'balanca', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'balanca', colher:'vaivem', // 17/11
   chapeuGuia:'balanca', bandeira:'balanca', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
-  cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
+  baralho:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
   orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
   medidor:'balanca', evolucao:'sobe', capelo:'balanca', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
 });
@@ -666,6 +666,13 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <rect class="neon" x="55" y="219" width="26" height="11" rx="2" fill="none" stroke-width="2"/>
 <rect class="tecla" x="54" y="236" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.00s"/><rect class="tecla" x="64" y="236" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.37s"/><rect class="tecla" x="74" y="236" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.74s"/><rect class="tecla" x="54" y="246" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.11s"/><rect class="tecla" x="64" y="246" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.48s"/><rect class="tecla" x="74" y="246" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.85s"/><rect class="tecla" x="54" y="256" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.32s"/><rect class="tecla" x="64" y="256" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.69s"/><rect class="tecla" x="74" y="256" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.06s"/>
 </g>
+<!-- 2.0.5.1 (pedido do JF, 30/11/2026: "as cartas mais parecem cartões de crédito"): baralho de verdade pras formas do
+     Perfil (Crupiê e Aniversário do Perfil): cartas em pé, brancas, com naipe. O "cartoes" fica pros cartões da Carteira. -->
+<g class="acc" data-acc="baralho"><g class="av-leque">
+<g transform="rotate(-36 331 300)"><rect x="312" y="222" width="38" height="54" rx="5" fill="#f1f5f9" stroke="var(--cor)" stroke-width="3"/><text x="318" y="237" font-size="12" font-weight="900" fill="#0f172a">♠</text></g><g transform="rotate(-12 331 300)"><rect x="312" y="222" width="38" height="54" rx="5" fill="#f1f5f9" stroke="var(--cor)" stroke-width="3"/><text x="318" y="237" font-size="12" font-weight="900" fill="#dc2626">♦</text></g><g transform="rotate(12 331 300)"><rect x="312" y="222" width="38" height="54" rx="5" fill="#f1f5f9" stroke="var(--cor)" stroke-width="3"/><text x="318" y="237" font-size="12" font-weight="900" fill="#0f172a">♣</text></g><g transform="rotate(36 331 300)"><rect x="312" y="222" width="38" height="54" rx="5" fill="#f1f5f9" stroke="var(--cor)" stroke-width="3"/>
+<text x="317" y="238" font-size="14" font-weight="900" fill="#dc2626">A</text>
+<text x="331" y="262" text-anchor="middle" font-size="22" fill="#dc2626">♥</text></g>
+</g></g>
 <g class="acc" data-acc="cartoes"><g class="av-leque">
 <rect class="neon" x="314" y="200" width="54" height="34" rx="6" fill="#0f1320" stroke-width="3" transform="rotate(-24 330 240)"/>
 <rect class="neon" x="314" y="200" width="54" height="34" rx="6" fill="#0f1320" stroke-width="3" transform="rotate(-8 330 240)"/>
