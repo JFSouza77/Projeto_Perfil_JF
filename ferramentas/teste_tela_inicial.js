@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// 2.0 (pedido do JF, 30/11/2026): teste da tela inicial nova, da tela de carregamento e do tutorial com o avatar.
+// Segura: o avatar do C.A.O.S. aparece animado e sem fundo na tela inicial; o balão pega a cor da forma; o carrossel
+// tem os 7 modos e troca pelos pontinhos; Online e Como jogar continuam funcionando; a tela de carregamento traz as
+// 4 formas desenhadas (sem JS); o tutorial mostra uma forma por passo.
+//   node ferramentas/teste_tela_inicial.js [arquivo.html]
+const fs = require("fs");
+const { acharMestre, abrirNavegador } = require("./_navegador");
+const ARQ = acharMestre(process.argv[2]);
+(async () => {
+  const b = await abrirNavegador();
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const erros = [];
+  p.on("pageerror", (e) => erros.push(e.message));
+  await p.route(/fonts\./, (r) => r.abort());
+  await p.addInitScript(() => {
+    try {
+      localStorage.setItem("perfil5_tutorial_visto", "x");
+    } catch (e) {}
+    if (window.speechSynthesis) window.speechSynthesis.speak = () => {};
+  });
+  // tela de carregamento: o desenho vem pronto no HTML (antes do jogo rodar)
+  const html = fs.readFileSync(ARQ, "utf8");
+  const carr = (html.match(/<div id="carregando"[\s\S]*?<!-- avatar-carregando:fim -->/) || [""])[0];
+  const out = {};
+  out.carregandoTem4Formas = (carr.match(/class="caos-avatar caos-avatar-grande carr-av/g) || []).length === 4 && /<svg/.test(carr);
+  out.carregandoSemFundo = !/<rect[^>]*width="(360|400)"/.test(carr);
+  await p.goto("file://" + ARQ);
+  await p.waitForFunction(() => typeof iniciar === "function" && !document.getElementById("goToRulesBtn").disabled);
+  await p.waitForTimeout(600);
+  await p.evaluate(() => document.querySelectorAll(".caos-modal-ov,#novidadesModal").forEach((o) => o.remove()));
+  const r = await p.evaluate(async () => {
+    const o = {};
+    const av = document.querySelector("#splashAvatar svg");
+    o.avatarNaTela = !!av && av.getBoundingClientRect().width > 60;
+    o.avatarSemFundo = getComputedStyle(document.getElementById("splashAvatar")).backgroundColor === "rgba(0, 0, 0, 0)";
+    o.avatarAnimado = !document.getElementById("splashAvatar").classList.contains("parado");
+    const heroi = document.getElementById("splashHeroi");
+    const recado = document.getElementById("splashCaos");
+    const cor1 = heroi.style.getPropertyValue("--av-cor");
+    let mudou = false;
+    for (let i = 0; i < 6 && !mudou; i++) {
+      recado.click();
+      await new Promise((r) => setTimeout(r, 30));
+      mudou = heroi.style.getPropertyValue("--av-cor") !== cor1;
+    }
+    o.balaoNaCorDoAvatar = mudou && heroi.style.getPropertyValue("--av-cor") === CaosAvatar.FORMAS[document.getElementById("splashAvatar").dataset.forma].cor;
+    o.carrosselTem7 = document.querySelectorAll("#splashModosPalco .ini-modo").length === 7 && document.querySelectorAll("#splashModosPontos .ini-ponto").length === 7;
+    document.querySelectorAll("#splashModosPontos .ini-ponto")[3].click();
+    o.pontinhoTroca = document.querySelectorAll("#splashModosPalco .ini-modo")[3].classList.contains("on") && document.querySelectorAll("#splashModosPontos .ini-ponto")[3].getAttribute("aria-pressed") === "true";
+    o.soUmVisivel = [...document.querySelectorAll("#splashModosPalco .ini-modo")].filter((m) => m.getAttribute("aria-hidden") !== "true").length === 1;
+    o.jogarVermelho = /255, 31, 75/.test(getComputedStyle(document.getElementById("goToRulesBtn")).boxShadow) || document.getElementById("goToRulesBtn").style.getPropertyValue("--mc").trim() === "#ff1f4b";
+    o.ladoALado = (() => {
+      const a = document.getElementById("splashEmBreve").getBoundingClientRect(),
+        t = document.getElementById("btnTutorial").getBoundingClientRect();
+      return Math.abs(a.top - t.top) < 2 && a.right <= t.left + 1;
+    })();
+    o.textoCentralizado = getComputedStyle(document.getElementById("btnTutorial")).textAlign === "center";
+    o.semPalavrasNoFundo = getComputedStyle(document.getElementById("floatingWordsContainer")).display === "none";
+    o.semRolarDeLado = document.documentElement.scrollWidth <= 390;
+    return o;
+  });
+  Object.assign(out, r);
+  // Como jogar abre o tutorial com o avatar
+  await p.click("#btnTutorial");
+  await p.waitForTimeout(500);
+  await p.evaluate(() => document.querySelectorAll(".caos-modal-ov").forEach((o) => [...o.querySelectorAll("button")][0]?.click()));
+  await p.waitForTimeout(300);
+  out.tutorialComAvatar = await p.evaluate(() => {
+    if (!document.getElementById("tutorialOverlay")) openTutorial();
+    const el = document.getElementById("tutIcon");
+    return !!el.querySelector("svg") && !!el.dataset.forma;
+  });
+  out.erros = erros.slice(0, 3);
+  await b.close();
+  const falhas = Object.entries(out).filter(([, v]) => v === false);
+  Object.entries(out).forEach(([k, v]) => k !== "erros" && console.log((v ? "ok   " : "FALHA") + "  " + k));
+  if (falhas.length || erros.length) {
+    console.log("FALHOU:", falhas.map((x) => x[0]).join(", "), erros.join(" | "));
+    process.exit(1);
+  }
+  console.log("TELA INICIAL OK");
+})();

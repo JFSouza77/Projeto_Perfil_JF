@@ -11,6 +11,7 @@ css/09-tabuleiro.css
 css/10-rede.css
 css/11-temporadas.css
 css/12-avatar.css
+css/13-tela-inicial.css
 html/02-corpo.html
 js/01-configuracao.js
 js/02-estado.js
@@ -23,6 +24,8 @@ js/05-tela.js
 js/05b-acessibilidade.js
 js/05y-temporadas.js
 js/05y2-medalhas.js
+js/05z-ia-online.js
+js/05z2-tela-inicial.js
 js/05c-sugestao-tutorial.js
 js/05d-ajuda-do-mestre.js
 js/05e-tutorial-vitoria.js

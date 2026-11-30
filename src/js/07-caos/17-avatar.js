@@ -1015,6 +1015,9 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
   const a = { el, atual: null, pedacos, moedas, proximaMoeda: 0, piscaEm: 0, olhaEm: 0, lado: 1 };
 
   function desenharRosto(f) {
+    // 1.9.8 (pedido do JF, 29/11/2026: trazer o avatar da Carteira pra cá): a mesma correção da Carteira 2.3.6.7. A troca
+    // espera 150 ms; se a tela trocou o avatar nesse meio-tempo, os pedaços do rosto não existem mais. Sem rosto, não desenha.
+    if (!q('olhoE') || !q('boca')) return;
     for (const lado of ['olhoE', 'olhoD']) {
       q(lado).setAttribute('d', f[lado].d);
       q(lado).style.fill = f[lado].cheio ? f.cor : 'none';

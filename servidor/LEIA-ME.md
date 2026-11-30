@@ -75,6 +75,23 @@ dá no máximo uns US$ 6 por mês. Crie também um alerta de orçamento no Azure
 
 Conferir: `.../voz/estado` tem que mostrar `{"ligada":true}`. Sem isso (ou sem internet), o C.A.O.S. fala com a voz do aparelho, como antes.
 
+### 3e. IA online do C.A.O.S. (1.9.8: juiz da teima e conversa)
+O C.A.O.S. passa a julgar a teima ("Einstein vale pra Albert Einstein?") e a conversar com a mesa durante a partida,
+usando a IA da Anthropic, igual à Carteira. Sem isso, o jogo continua igual: a mesa decide a teima e ele fala as falas
+de sempre.
+1. Pegue uma chave da Anthropic em **console.anthropic.com → API Keys** (pode ser a mesma da Carteira ou uma nova só
+   pro Perfil, que fica mais fácil de ver o gasto separado).
+2. No Cloudflare, em **Workers & Pages → perfil-jf-sala → Settings → Variables and Secrets → Add**: tipo **Secret**,
+   nome `ANTHROPIC_API_KEY`, valor = a chave. Toque em **Deploy**.
+   (Pelo terminal, na pasta `servidor`: `npx wrangler secret put ANTHROPIC_API_KEY` e cole a chave quando pedir.)
+3. Opcional: `IA_TETO_MES` (padrão 500 pedidos por mês, somando juiz e conversa: cabe numa chave de US$ 5),
+   `IA_MODELO` (juiz, padrão `claude-opus-5-5`) e `IA_MODELO_CONVERSA` (conversa, padrão `claude-sonnet-5-5`).
+   Conta de padeiro (30/11/2026): o juiz no Opus sai perto de 1 centavo de dólar por teima; a conversa no Sonnet, perto
+   de meio centavo. Dica: no console.anthropic.com dá pra pôr um limite de gasto na chave (Limits), pra nunca passar.
+4. Conferir: `https://perfil-jf-sala.SEU-NOME.workers.dev/ia/estado` deve mostrar `{"ligada":true}`.
+A chave nunca vai pro jogo nem pro GitHub: só o servidor conhece. O C.A.O.S. nunca recebe a resposta da carta na
+conversa (não tem como entregar o jogo) nem o nome de ninguém.
+
 ### 4. Conferir
 - Abra `https://perfil-jf-sala.SEU-NOME.workers.dev/`: deve aparecer "Perfil JF · servidor da sala".
 - Abra `.../ponte`: deve aparecer uma lista `iceServers` com `turn.cloudflare.com`. Se vier vazia, confira os dois segredos.
@@ -93,6 +110,8 @@ Se algum dia a conta parar, o jogo continua funcionando pelos servidores públic
 
 ```
 cd servidor
+npm install
+npm test            # IA online com uma Anthropic de mentira (não gasta nada)
 npx wrangler dev --port 8787
 node ../ferramentas/teste_rede.js --servidor=8787
 ```

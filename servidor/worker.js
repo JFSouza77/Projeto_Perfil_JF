@@ -23,6 +23,11 @@
  *   GET  /voz/estado       → { ligada } (1.7.10.2: a voz nova do C.A.O.S. está configurada?)
  *   POST /voz              → { t, r, p } → MP3 da fala (Azure, voz pt-BR). Cada fala gerada fica guardada
  *                            (as falas se repetem muito) e há um teto de letras por mês (VOZ_TETO_MES).
+ *   GET  /ia/estado        → { ligada } (1.9.8: a IA online do C.A.O.S. está configurada? segredo ANTHROPIC_API_KEY)
+ *   POST /ia/juiz          → { resposta, palpite, categoria } → { vale, motivo } (tirar teima; a mesa confirma)
+ *   POST /ia/conversa      → { mensagem, tom, emocao, modo, momento } → { texto } (brincar com o C.A.O.S.; sem a
+ *                            resposta da carta e sem nomes; ele escreve {nome} e o jogo troca pelo nick)
+ *                            Ritmo por endereço e teto de pedidos por mês (IA_TETO_MES, padrão 500: cabe numa chave de US$ 5, JF 30/11).
  *   POST /conta/existe     → { nick } → { existe, semPin } (11/2026 · cadastro opcional do jogador: nick + PIN)
  *   POST /conta/criar      → { nick, pin } → { token, ficha } (o PIN fica só embaralhado, PBKDF2 com sal)
  *   POST /conta/entrar     → { nick, pin } → { token, ficha } (5 PINs errados seguidos = 15 min bloqueado)
@@ -36,6 +41,8 @@
  * AZURE_SPEECH_REGION (e, opcional, AZURE_MAI_KEY + AZURE_MAI_REGION: voz com emoção, com a grátis de reserva). Variáveis: ORIGENS (sites aceitos), AZURE_VOZ (nome da voz), AZURE_ESTILOS (1 = a voz tem estilos de emoção) e VOZ_TETO_MES.
  * Como publicar: servidor/LEIA-ME.md.
  */
+// 1.9.8 (pedido do JF, 29/11/2026): IA online do C.A.O.S. (juiz da teima e conversa), igual à Carteira
+import { iaLigada, iaJuiz, iaConversa, juizEntrada, conversaEntrada } from "./ia.js";
 const CHAVE = "perfiljf";
 const PREFIXO_SALA = "perfiljf-sala-";
 const MORTO_MS = 20000; // sem batida (o PeerJS bate a cada 5 s) por 20 s = aparelho sumiu
@@ -295,6 +302,16 @@ async function atender(req, env) {
       Object.entries(h).forEach(([k, v]) => cab.set(k, v));
       return new Response(r.body, { status: r.status, headers: cab });
     }
+    // 1.9.8 (pedido do JF, 29/11/2026): IA online. A instância "ia" do Durable Object conta o ritmo e o teto do mês
+    const ia = () => env.SINAL.get(env.SINAL.idFromName("ia"));
+    if (p === "/ia/estado" && req.method === "GET") return json({ ligada: iaLigada(env) }, 200, h);
+    if ((p === "/ia/juiz" || p === "/ia/conversa") && req.method === "POST") {
+      if (!iaLigada(env)) return json({ erro: "sem_ia" }, 503, h);
+      const corpo = await lerCorpoLimitado(req, 4000);
+      if (corpo === null) return json({ erro: "grande" }, 413, h);
+      const r = await doFetch(ia(), new Request("https://ia" + p, { method: "POST", body: corpo, headers: { "CF-Connecting-IP": req.headers.get("CF-Connecting-IP") || "" } }));
+      return json(await r.json(), r.status, h);
+    }
     if (p === "/ponte" && req.method === "GET") {
       try {
         return json(await ponte(env), 200, h);
@@ -334,6 +351,7 @@ export class Sinal {
     if (url.pathname === "/reportes/apagar") return this.apagarReportes(req);
     if (url.pathname === "/reportes/img") return this.imagemReporte(url);
     if (url.pathname === "/voz") return this.falar(await req.text(), ip);
+    if (url.pathname === "/ia/juiz" || url.pathname === "/ia/conversa") return this.pensar(url.pathname.slice(4), await req.text(), ip);
     if (url.pathname.startsWith("/conta/")) return this.conta(url.pathname.slice(7), await req.text(), ip);
     if (url.pathname === "/contas") return this.paginaContas(url);
     if (url.pathname.startsWith("/contas/")) return this.adminContas(url.pathname.slice(8), req);
@@ -408,6 +426,51 @@ export class Sinal {
       return mp3(dados, "nova:" + v.id);
     }
     return json({ erro: "azure", status: ultimo }, 502);
+  }
+  /* --- 1.9.8 · IA online do C.A.O.S. (instância "ia") ---
+     Pedido do JF (29/11/2026): o C.A.O.S. julga a teima e conversa com a mesa usando a IA da Anthropic.
+     Ritmo por endereço (em memória) e teto de pedidos por mês (IA_TETO_MES, padrão 500: cabe numa chave de US$ 5, JF 30/11) pra conta não
+     disparar. A teima igual (mesma resposta e mesmo palpite) sai guardada: o juiz não muda de ideia. */
+  async pensar(tipo, corpo, ip) {
+    let d;
+    try {
+      d = JSON.parse(corpo);
+    } catch (e) {
+      return json({ erro: "json" }, 400);
+    }
+    const juiz = tipo === "juiz";
+    const e = juiz ? juizEntrada(d) : conversaEntrada(d);
+    if (!e) return json({ erro: "vazio" }, 400);
+    const st = this.ctx.storage;
+    let chave = "";
+    if (juiz) {
+      chave = "j:" + (await sha256hex([e.categoria, e.resposta.toLowerCase(), e.palpite.toLowerCase()].join("|"))).slice(0, 40);
+      const g = await st.get(chave);
+      if (g) return json({ ...g, guardada: true });
+    }
+    const agora = Date.now();
+    this.ritmoIa = this.ritmoIa || new Map();
+    const lim = juiz ? 60 : 120; // por hora, por endereço (uma mesa inteira sai pelo mesmo Wi-Fi)
+    const k = tipo + ":" + ip;
+    const ri = (this.ritmoIa.get(k) || []).filter((x) => agora - x < 3600e3);
+    if (ri.length >= lim) return json({ erro: "calma" }, 429);
+    const mes = new Date().toISOString().slice(0, 7);
+    const teto = Number(this.env.IA_TETO_MES) > 0 ? Number(this.env.IA_TETO_MES) : 500;
+    const gasto = (await st.get("ia:" + mes)) || 0;
+    if (gasto >= teto) return json({ erro: "teto" }, 429);
+    ri.push(agora);
+    this.ritmoIa.set(k, ri);
+    let r = null;
+    try {
+      r = juiz ? await iaJuiz(this.env, e) : await iaConversa(this.env, e);
+    } catch (err) {
+      console.error("erro na IA:", tipo, err && err.status, err && err.message);
+      return json({ erro: "ia", status: (err && err.status) || 0 }, 502);
+    }
+    await st.put("ia:" + mes, gasto + 1);
+    if (!r) return json({ erro: "sem_resposta" }, 502);
+    if (juiz) await st.put(chave, r);
+    return json(r);
   }
   /* --- 1.7.10 · Reportes de cartas (instância "reportes"; storage do Durable Object) ---
      Guarda só o que serve pra conferir a carta: id, resposta, categoria, dica, motivo, nota curta, modo,

@@ -10,6 +10,19 @@
 //  · o que ainda não entrou fica em docs/Novidades_Rascunho.md.
 const NOVIDADES = [
   {
+    v: "Beta 2.0",
+    data: "30/11/2026",
+    nome: "Cara Nova",
+    t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
+    itens: [
+      "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
+      "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias.",
+      "🤖 C.A.O.S. na mesa: em qualquer modo ele aparece no canto da tela durante a partida e muda de forma com o humor. Dá pra desligar em Acessibilidade.",
+      "🌐 Jogar online sem selo de teste: o online já é parte do jogo.",
+    ],
+    qol: [],
+  },
+  {
     v: "Beta 1.9.7",
     ate: "1.9.7.1", // a lista junta os ajustes até essa versão
     data: "29/11/2026",

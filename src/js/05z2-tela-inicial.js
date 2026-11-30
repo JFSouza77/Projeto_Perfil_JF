@@ -1,0 +1,202 @@
+/* --- 2.0 · Tela inicial nova (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara") ---
+   Não reinventa a roda: os mesmos botões e o mesmo recado do C.A.O.S., com cara nova.
+   · O C.A.O.S. de corpo inteiro: o avatar animado (o mesmo da Carteira, sem fundo) muda de forma com o recado, e o
+     balão pega a cor da forma (JF: "as cores do balão têm que acompanhar as cores do avatar").
+   · Carrossel dos modos: um modo de cada vez, com uma frase curta do que ele tem de diferente (JF: "um carrossel
+     passando os modos, com uma frase bem simples"). Passa sozinho; com Menos movimento ou Batata, só pelos pontinhos.
+   · Sua mesa: o maior campeão e o sniper da 1ª dica, tirados das fichas que o jogo já guarda (some se não tiver).
+   Quem chama: iniciar() em 11-iniciar.js (telaInicialIniciar). O recado chama telaInicialRecado (06-humanizacao). */
+const TELA_INICIAL_MODOS = [
+  { id: "classico", ic: "🃏", nome: "Clássico", cor: "#34d399", frase: "O Perfil de sempre: 20 dicas por carta." },
+  { id: "junior", ic: "🧒", nome: "Júnior", cor: "#38bdf8", frase: "Cartas pra criançada, com bichos e C.A.O.S. mais leve." },
+  { id: "hardcore", ic: "💀", nome: "Hardcore", cor: "#f87171", frase: "Só 10 dicas, menos tempo e pontos em dobro." },
+  { id: "oldschool", ic: "📻", nome: "Old School", cor: "#d6a15e", frase: "Cartas pra quem viveu a época." },
+  { id: "express", ic: "🔥", nome: "Express", cor: "#f97316", frase: "Rápido e sem tabuleiro." },
+  { id: "corrida", ic: "⏱️", nome: "Corrida contra o Tempo", cor: "#22d3ee", frase: "Contra o relógio: quem acerta fica com a carta." },
+  { id: "caos", ic: "🌀", nome: "Modo C.A.O.S.", cor: "#e879f9", frase: "Cada um com a sua carta secreta, lojinha e o C.A.O.S. aprontando." },
+];
+// recado do C.A.O.S. (emoção da frase) → forma do avatar; o resto vem do formaPara do avatar
+const TELA_INICIAL_FORMA_DA_EMO = { desafio: "tentado", carinho: "anjinho", tedio: "sonolento" };
+const telaIni = { av: null, modo: 0, timer: null, pausado: false };
+
+function telaInicialMovimento() {
+  return !(typeof semMovimento === "function" && semMovimento());
+}
+function telaInicialIniciar() {
+  try {
+    const caixa = document.getElementById("splashAvatar");
+    if (caixa && typeof CaosAvatar === "object" && !telaIni.av) {
+      CaosAvatar.configurarAvatar({ menosMovimento: () => !telaInicialMovimento() });
+      telaIni.av = CaosAvatar.criarAvatar(caixa, { tamanho: "grande", forma: "anjinho" });
+      const recado = document.getElementById("splashCaos");
+      if (recado && recado.dataset.emo) telaInicialRecado(recado.dataset.emo);
+    }
+  } catch (e) {}
+  telaInicialModos();
+  telaInicialMesa();
+  const nov = document.getElementById("splashNovosModos");
+  if (nov && !nov._ok) {
+    nov._ok = true;
+    nov.addEventListener("click", () => document.getElementById("btnNovidades")?.click());
+  }
+}
+// chamado a cada recado novo: troca a forma do avatar e pinta o balão com a cor dela; a boca mexe enquanto o balão "fala"
+function telaInicialRecado(emo) {
+  const av = telaIni.av;
+  if (!av) return;
+  let forma = TELA_INICIAL_FORMA_DA_EMO[emo];
+  try {
+    if (!forma) forma = CaosAvatar.formaPara({ rosto: { emo, nome: emo } });
+  } catch (e) {
+    forma = "calmo";
+  }
+  av.mostrar(forma);
+  const cor = ((CaosAvatar.FORMAS || {})[forma] || {}).cor || "#3ef0ff";
+  const heroi = document.getElementById("splashHeroi");
+  if (heroi) heroi.style.setProperty("--av-cor", cor);
+  if (telaInicialMovimento()) {
+    av.falando(true);
+    clearTimeout(telaIni.fala);
+    telaIni.fala = setTimeout(() => av.falando(false), 1600);
+  }
+}
+function telaInicialModos() {
+  const palco = document.getElementById("splashModosPalco"),
+    pontos = document.getElementById("splashModosPontos");
+  if (!palco || !pontos || palco._ok) return;
+  palco._ok = true;
+  palco.innerHTML = TELA_INICIAL_MODOS.map(
+    (m, i) =>
+      `<div class="ini-modo${i ? "" : " on"}" style="--c:${m.cor};" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${TELA_INICIAL_MODOS.length}: ${escapeHtml(m.nome)}"${i ? ' aria-hidden="true"' : ""}><span class="ini-modo-ic" aria-hidden="true">${m.ic}</span><span class="ini-modo-tx"><b>${escapeHtml(m.nome)}</b><span>${escapeHtml(m.frase)}</span></span></div>`,
+  ).join("");
+  pontos.innerHTML = TELA_INICIAL_MODOS.map(
+    (m, i) => `<button type="button" class="ini-ponto" style="--c:${m.cor};" aria-label="Ver ${escapeHtml(m.nome)}" aria-pressed="${i === 0}"></button>`,
+  ).join("");
+  document.getElementById("splashModos").style.setProperty("--c", TELA_INICIAL_MODOS[0].cor);
+  pontos.querySelectorAll(".ini-ponto").forEach((b, i) =>
+    b.addEventListener("click", () => {
+      telaInicialModoIr(i);
+      telaInicialModosAgendar(); // tocar reinicia a contagem
+    }),
+  );
+  // tocar no modo abre o Jogar (a escolha do modo continua na tela de modos)
+  palco.addEventListener("click", () => document.getElementById("goToRulesBtn")?.click());
+  const caixa = document.getElementById("splashModos");
+  caixa.addEventListener("pointerenter", () => (telaIni.pausado = true));
+  caixa.addEventListener("pointerleave", () => (telaIni.pausado = false));
+  caixa.addEventListener("focusin", () => (telaIni.pausado = true));
+  caixa.addEventListener("focusout", () => (telaIni.pausado = false));
+  telaInicialModosAgendar();
+}
+function telaInicialModosAgendar() {
+  clearInterval(telaIni.timer);
+  telaIni.timer = setInterval(() => {
+    const tela = document.getElementById("splashScreen");
+    if (telaIni.pausado || !telaInicialMovimento() || document.hidden || !tela || tela.style.display === "none") return;
+    telaInicialModoIr((telaIni.modo + 1) % TELA_INICIAL_MODOS.length);
+  }, 3500);
+}
+function telaInicialModoIr(i) {
+  telaIni.modo = i;
+  document.getElementById("splashModos")?.style.setProperty("--c", TELA_INICIAL_MODOS[i].cor);
+  document.querySelectorAll("#splashModosPalco .ini-modo").forEach((el, k) => {
+    el.classList.toggle("on", k === i);
+    if (k === i) el.removeAttribute("aria-hidden");
+    else el.setAttribute("aria-hidden", "true");
+  });
+  document.querySelectorAll("#splashModosPontos .ini-ponto").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+}
+// Sua mesa (como na proposta que o JF aprovou): o último campeão e quando foi; sem partida ainda, some.
+// Vem da última partida guardada (MEM_ULTIMA_KEY); se a última não teve campeão único, usa o maior campeão das fichas.
+function telaInicialMesa() {
+  const el = document.getElementById("splashMesa");
+  if (!el) return;
+  let u = null,
+    fichas = [];
+  try {
+    u = memLer(MEM_ULTIMA_KEY, null);
+    fichas = Object.values(fichasTodas()).map((f) => fichaLimpa(f));
+  } catch (e) {}
+  const quando = (t) => {
+    const d = Math.floor((Date.now() - t) / 864e5);
+    return d <= 0 ? "hoje" : d === 1 ? "ontem" : d < 30 ? `há ${d} dias` : "faz tempo";
+  };
+  let html = "";
+  if (u && u.vencedor) html = `<span>🏆 Último campeão: <b>${escapeHtml(u.vencedor)}</b></span><span>${escapeHtml(quando(memNum(u.data, Date.now())))}</span>`;
+  else {
+    const c = fichas.filter((f) => f.vitorias > 0).sort((a, b) => b.vitorias - a.vitorias || a.partidas - b.partidas)[0];
+    if (c) html = `<span>🏆 Maior campeão: <b>${escapeHtml(c.nome)}</b></span><span>${c.vitorias} ${c.vitorias === 1 ? "vitória" : "vitórias"}</span>`;
+  }
+  el.innerHTML = html;
+  el.hidden = !html;
+}
+
+/* --- 2.0 · Tutorial com o C.A.O.S. explicando (pedido do JF, 30/11/2026: "os avatares do C.A.O.S. ajudarem no
+   tutorial") --- cada passo mostra a forma do avatar que combina com o assunto, no lugar do emoji. Passo sem forma
+   (tutorial rápido, passos da vitória) usa o Guia. Sem o avatar (erro ao carregar), volta o emoji de sempre. */
+const TUT_FORMA_DO_TITULO = {
+  "O que é o Perfil?": "guia",
+  "O que vale em cada categoria": "professor",
+  "O caminho até a partida": "guia",
+  "Versus ou Equipe?": "amigao",
+  "Os modos (e as idades)": "gamer",
+  "Seu nick": "curioso",
+  "Avatar e cor": "feliz",
+  "Nível de zoeira": "tentado",
+  "Primeira vez? Modo iniciante": "anjinho",
+  "Idade e tempo extra": "vovo",
+  "Quem começa?": "sortudo",
+  "O Mestre": "professor",
+  "1. Anuncie a categoria": "humorista",
+  "2. A resposta (só pro Mestre)": "detetive",
+  "3. Quem está na vez escolhe um número": "pensando",
+  "4. Um palpite só": "vidente",
+  "Bilhete só pro Mestre": "desconfiado",
+  "5. Instruções especiais": "surpreso",
+  "Ficha de palpite": "vidente",
+  "Pontos e tabuleiro": "treinador",
+  "A Moda da Casa": "confiante",
+  "Última rodada": "medo",
+  "Casa de bônus": "sortudo",
+  Joias: "orgulhoso",
+  "Carta difícil demais?": "decepcionado",
+  "E o Express?": "treinador",
+  "Quem é o C.A.O.S.?": "feliz",
+  "Como calar (ou silenciar) o C.A.O.S.": "sonolento",
+  "O humor dele (e o seu)": "tentado",
+  "Como ler o humor do C.A.O.S.": "pensando",
+  "Ele tem memória": "detetive",
+  "Pausa (e o ADM)": "zen",
+  "Save de Bolso": "lembrete",
+  "Ajustes do aparelho": "pensando",
+  "Fim de jogo": "orgulhoso",
+  "Jogar online: como funciona": "guia",
+  "Abrir uma sala (no aparelho do host)": "professor",
+  "Entrar na sala (no seu dispositivo)": "curioso",
+  "Quem toca o quê": "professor",
+  "Se a conexão cair": "recalculando",
+  "Pronto!": "feliz",
+};
+let tutAvatar = null;
+// devolve true quando desenhou o avatar (aí o emoji não aparece)
+function tutAvatarMostrar(el, passo) {
+  try {
+    if (!el || typeof CaosAvatar !== "object") return false;
+    const forma = (passo && (passo.forma || TUT_FORMA_DO_TITULO[passo.title])) || "guia";
+    if (!tutAvatar || !tutAvatar.el.isConnected || tutAvatar.el !== el) {
+      el.textContent = "";
+      el.classList.add("tut-av");
+      CaosAvatar.configurarAvatar({ menosMovimento: () => !telaInicialMovimento() });
+      tutAvatar = CaosAvatar.criarAvatar(el, { tamanho: "medio", forma });
+    }
+    tutAvatar.mostrar(forma);
+    if (telaInicialMovimento()) {
+      tutAvatar.falando(true);
+      clearTimeout(tutAvatar._fala);
+      tutAvatar._fala = setTimeout(() => tutAvatar && tutAvatar.falando(false), 1400);
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}

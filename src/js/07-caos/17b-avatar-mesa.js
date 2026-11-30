@@ -1,5 +1,5 @@
 /* --- 1.9.6 · Avatar do C.A.O.S. na mesa (teste, pedido do JF; adiado de 06/11 pra 19/11) ---
- * Só no Modo C.A.O.S. e só com a opção "🤖 Avatar do C.A.O.S." ligada na Acessibilidade (começa desligada).
+ * (1.9.8: em todos os modos) Só com a opção "🤖 Avatar do C.A.O.S." ligada na Acessibilidade (começa desligada).
  * Ele flutua no canto da tela e muda de forma com o humor (as formas que o JF escolheu em 06/11):
  *   carinho e calmo → anjinho · alegria → festeiro · raiva → capetinha (forte: capeta bravo)
  *   tristeza → tristinho · medo e ansiedade → sirene · curiosidade → pensador · tédio → sonolento
@@ -25,9 +25,10 @@ let caosAvatarTique = null;
 function caosAvatarLigado() {
   return typeof acessCfg !== "undefined" && acessCfg.avatar === true;
 }
-// No Modo C.A.O.S. com a partida rodando, no host ou no celular de quem joga
+// Com a partida rodando, no host ou no celular de quem joga.
+// 1.9.8 (pedido do JF, 29/11/2026: "add ao perfil"): vale em todos os modos, não só no Modo C.A.O.S.
 function caosAvatarNaHora() {
-  if (!caosAvatarLigado() || typeof CURRENT_MODE === "undefined" || CURRENT_MODE !== "caos") return false;
+  if (!caosAvatarLigado()) return false;
   if (typeof gameEnded !== "undefined" && gameEnded) return false;
   const tela = document.getElementById("gameScreen");
   const noCelular = typeof rede !== "undefined" && rede && rede.papel === "convidado";
