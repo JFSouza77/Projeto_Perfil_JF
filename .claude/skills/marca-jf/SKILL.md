@@ -1,0 +1,97 @@
+---
+name: marca-jf
+description: Jeito visual e de escrita dos projetos do JF (Perfil JF e Carteira JF, a "casa JF"). Use antes de criar ou mudar qualquer tela, botão, cor, animação, tela de carregamento, tutorial, avatar do C.A.O.S. ou texto que o jogador/usuário lê, e quando o JF pedir "deixar mais bonito", "nova cara", "mais moderno" ou "padronizar".
+---
+
+# Marca JF
+
+Criada em 30/11/2026 a pedido do JF ("uma skill pra, em qualquer chat, a gente saber como está fazendo as coisas").
+Vale pro Perfil JF (jogo de cartas de adivinhação) e pra Carteira JF (app de finanças). Os dois são da mesma casa:
+quem abre um tem que reconhecer o outro.
+
+## A frase que resume
+
+**Escuro com neon, cada cor quer dizer alguma coisa, e o C.A.O.S. está sempre por perto.** "Às vezes o menos é mais"
+(JF): colorido e vivo, sim; carnaval de cor, nunca. Não reinventar a roda: deixar a roda mais bonita e mais resistente.
+
+## Identidade
+
+- **Fundo escuro** com brilho neon nas bordas e nos destaques. O modo claro existe e precisa funcionar, mas o escuro é
+  a cara da casa.
+- **Fonte de título: Baloo 2** (600/800), embutida no arquivo offline. Texto corrido: a fonte do sistema (Perfil) ou a
+  do app (Carteira). Corpo 16 px; nada abaixo de 13 px.
+- **Ícones de traço** (linha, sem preenchimento) nos botões de interface; emoji só onde ele é conteúdo (avatar do
+  jogador, selo de modo, enfeite de temporada).
+- **Botão marcado/neon vazado:** fundo translúcido da cor, borda de 1,5 px e brilho (Carteira: `--fill`, `--fill-glow`).
+  No claro, vira sólido.
+- Cantos arredondados (16 px nos cartões), toque de no mínimo 44 px.
+
+## Cores (cada uma com sentido)
+
+**Perfil:**
+| Sentido | Cor |
+|---|---|
+| Ano | `#3b82f6` (azul, hexágono) |
+| Pessoa | `#ef4444` (vermelho, redonda) |
+| Lugar | `#10b981` (verde, losango) |
+| Coisa | `#a855f7` (roxo, esmeralda) |
+| Animal (Júnior) | `#f59e0b` (âmbar, triângulo) |
+| Ação principal (Jogar) | `#e94560` |
+| C.A.O.S. / IA | ciano `#3ef0ff` |
+| Juiz / teima | âmbar `#f59e0b` (neutro: nem verde nem vermelho) |
+| Modos | Júnior `#38bdf8`, Clássico `#34d399`, Hardcore `#f87171`, Old School `#d6a15e`, Express `#f97316`, Corrida `#22d3ee`, C.A.O.S. `#e879f9` |
+
+**Carteira:** fundo `#0d0f14`, cartão `#161a22`, destaque lima `#c8ff2e`, C.A.O.S. rosa `#ff3d7f`, ok `#3ddc97`,
+alerta `#ffb020`, perigo `#ff4d4d`, e uma cor por categoria de gasto (contraste 4,5:1 conferido).
+
+Regra: antes de pôr uma cor nova, diga o que ela significa. Se não significa nada, use o neutro.
+
+## O C.A.O.S. (núcleo único)
+
+- É um só nas duas casas: `docs/CAOS_Anatomia/caos_nucleo.json` (Perfil) é a fonte. Mudou algo que é dele (avatar,
+  forma nova, jeito de falar): vai pro núcleo e é avisado ao outro lado pelo correio **no mesmo dia**.
+- **Avatar:** telinha neon que flutua, com pedacinhos girando em volta; 65 formas (`FORMAS` em
+  `src/js/07-caos/17-avatar.js` no Perfil, `js/avatar.js` na Carteira, mesmo desenho). Cada humor, momento ou assunto
+  escolhe uma forma (anjinho = calmo, Professor = explicação, Guia = tutorial, Detetive = investigar…). Forma nova
+  ganha nome, "quando" e rostinho que combina.
+- Fala em balão de verdade, com o rostinho (kaomoji) da forma; voz natural quando ligada.
+- Jeito: caótico leal, implicante do bem, nunca humilha; com criança na mesa, nada de zoeira pesada.
+
+## Movimento
+
+- Uma animação com propósito por tela; tudo completo parado.
+- **Anime só `transform` e `opacity`.** Nunca `background-position`, `width`, `top/left` em loop: redesenha a tela
+  inteira e trava aparelho fraco (lição do Natal, 29/11/2026: a neve deixava os botões sem responder).
+- Respeitar "Menos movimento" (`html.acess-calmo` no Perfil, `.menos-mov` na Carteira), `prefers-reduced-motion` e o
+  Modo Batata (Perfil): parado ou sem enfeite.
+
+## Acessibilidade (sempre)
+
+Contraste 4,5:1 no texto; letra grande (Perfil `acessCfg.letra`, Carteira `data-letra`); alto contraste; leitor de
+tela (`aria-label` nos botões só de ícone, `role="status"` no que muda sozinho); idade 60+ ganha voz mais calma e
+tempo extra; nada só por cor (joias têm forma além da cor).
+
+## Escrita (o que o jogador lê)
+
+- Português simples, frases curtas, sem bastidores (não falar de IA/código nas novidades, a não ser que o recurso
+  seja isso mesmo, como "C.A.O.S. com IA online").
+- Novidades: "emoji Título: explicação" (título até 34 letras), no máximo 7 itens e 7 ajustes por versão.
+- **Quantidades terminam em 0 ou 5** (falas, cartas, itens, formas novas por leva).
+- Nome de criança nunca vai pro código.
+
+## Código
+
+- Todo trecho novo leva comentário com o porquê e a versão: `// 2.0 (pedido do JF, 30/11/2026): ...`.
+- Perfil: fonte em `src/`, `node montar.js` e `node build.js --testar --publicar`; nunca editar o Mestre.
+- Cores em variáveis CSS (uma definição por cor, com a versão clara ao lado).
+
+## Checklist de tela nova (ou "deixar mais bonita")
+
+1. Qual é a ação principal? Ela manda na tela (um botão grande); o resto fica menor e agrupado.
+2. O C.A.O.S. está presente com a forma certa? (avatar, não só emoji)
+3. Cada cor tem sentido? Fundo calmo atrás de texto (nada de palavras ou padrões passando por trás da letra).
+4. Mostra a variedade que o app tem (modos, temporada, histórico) sem virar lista longa: fileira que desliza.
+5. Funciona com 360 px de largura, sem rolar de lado, e fica bonito no tablet/PC (duas colunas).
+6. Movimento só com transform/opacity e desliga no Menos movimento.
+7. Modo claro, letra grande e alto contraste conferidos.
+8. Print no celular (390×844) antes de mostrar pro JF; o JF aprova antes de ir pro ar.
