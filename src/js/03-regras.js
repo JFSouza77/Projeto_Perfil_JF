@@ -139,6 +139,7 @@ function expandDeck(compact) {
     category: c.cat,
     label: CATEGORY_LABELS[c.cat],
     answer: c.a,
+    aceitas: Array.isArray(c.ac) ? c.ac : [], // 2.0.7: outros jeitos aceitos de dizer a resposta (Às Cegas)
     classificacao: c.class || "adulto",
     oldschool: !!c.os || c.class === "oldschool",
     soExpressHardcore: !!c.xh || c.class === "hardcore",
