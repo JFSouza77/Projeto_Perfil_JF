@@ -34,7 +34,12 @@ function caosAvatarNaHora() {
   const noCelular = typeof rede !== "undefined" && rede && rede.papel === "convidado";
   return noCelular || !!(tela && tela.style.display !== "none");
 }
+// 2.0 (formas novas do Perfil, ok do JF em 30/11/2026): no Natal, o Anjinho da mesa vira o Papai Noel
 function caosAvatarForma() {
+  const f = caosAvatarFormaBase();
+  return f === "anjinho" && typeof telaInicialNatal === "function" && telaInicialNatal() ? "noel" : f;
+}
+function caosAvatarFormaBase() {
   try {
     const c = typeof caosConsole !== "undefined" ? caosConsole : null;
     if (c && c.atual) {

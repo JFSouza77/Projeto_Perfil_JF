@@ -22,6 +22,14 @@ const telaIni = { av: null, modo: 0, timer: null, pausado: false };
 function telaInicialMovimento() {
   return !(typeof semMovimento === "function" && semMovimento());
 }
+function telaInicialNatal() {
+  try {
+    const t = typeof temporadaAtual === "function" ? temporadaAtual() : null;
+    return !!t && t.id === "natal";
+  } catch (e) {
+    return false;
+  }
+}
 function telaInicialIniciar() {
   try {
     const caixa = document.getElementById("splashAvatar");
@@ -50,6 +58,8 @@ function telaInicialRecado(emo) {
   } catch (e) {
     forma = "calmo";
   }
+  // 2.0 (forma nova): no Natal, o Anjinho vira o Papai Noel
+  if (forma === "anjinho" && telaInicialNatal()) forma = "noel";
   av.mostrar(forma);
   const cor = ((CaosAvatar.FORMAS || {})[forma] || {}).cor || "#3ef0ff";
   const heroi = document.getElementById("splashHeroi");
@@ -145,9 +155,9 @@ const TUT_FORMA_DO_TITULO = {
   "Nível de zoeira": "tentado",
   "Primeira vez? Modo iniciante": "anjinho",
   "Idade e tempo extra": "vovo",
-  "Quem começa?": "sortudo",
-  "O Mestre": "professor",
-  "1. Anuncie a categoria": "humorista",
+  "Quem começa?": "crupie", // 2.0: forma nova do Perfil
+  "O Mestre": "apresentador", // 2.0: forma nova do Perfil
+  "1. Anuncie a categoria": "apresentador",
   "2. A resposta (só pro Mestre)": "detetive",
   "3. Quem está na vez escolhe um número": "pensando",
   "4. Um palpite só": "vidente",

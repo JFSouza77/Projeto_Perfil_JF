@@ -66,7 +66,9 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       caosAvatarAtualizar();
       return document.getElementById("caosAvatarMesa").dataset.forma;
     }, emo);
-    r.formas[emo] = f === forma;
+    // 2.0.1 (formas novas): no Natal, o Anjinho da mesa vira o Papai Noel
+    const natal = await page.evaluate(() => typeof telaInicialNatal === "function" && telaInicialNatal());
+    r.formas[emo] = f === (natal && forma === "anjinho" ? "noel" : forma);
     if (PRINTS) {
       await page.waitForTimeout(900);
       await page.locator("#caosAvatarMesa").screenshot({ path: path.join(PRINTS, `avatar_${emo}.png`) });

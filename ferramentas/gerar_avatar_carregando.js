@@ -7,7 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const { acharMestre, abrirNavegador } = require("./_navegador");
-const FORMAS = ["gamer", "pensando", "guia", "feliz"]; // a mesma sequência que o JF viu na proposta
+const FORMAS = ["crupie", "pensando", "guia", "feliz"]; // 2.0: o Crupiê (embaralha) abre; depois a sequência da proposta
 (async () => {
   const b = await abrirNavegador();
   const p = await b.newPage();

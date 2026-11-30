@@ -123,8 +123,19 @@ function iaTeimaVeredito(scorerIdx, palpite, v) {
     }),
     caosModalBtn("Deixar como está", "#444a66", fechar),
   );
-  box.append(tit, sub, row);
+  // 2.0 (forma nova do Perfil): quem dá o veredito é o C.A.O.S. de Juiz, com a balança "VALE / NÃO VALE"
+  const juiz = document.createElement("div");
+  juiz.className = "ia-teima-juiz";
+  juiz.setAttribute("aria-hidden", "true");
+  box.append(juiz, tit, sub, row);
   document.body.appendChild(ov);
+  try {
+    const a = CaosAvatar.criarAvatar(juiz, { tamanho: "medio", forma: "juiz" });
+    a.falando(true);
+    setTimeout(() => a.falando(false), 1800);
+  } catch (e) {
+    juiz.remove();
+  }
   try {
     caosSpeak((v.vale ? "Vale. " : "Não vale. ") + (v.motivo || ""));
   } catch (e) {}

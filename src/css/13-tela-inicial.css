@@ -658,3 +658,14 @@ body.batata-mode .ini-modo {
   height: 100%;
   overflow: visible;
 }
+/* 2.0 · o Juiz na janela da teima */
+.ia-teima-juiz {
+  width: 110px;
+  height: 104px;
+  margin: -6px auto 4px;
+}
+.ia-teima-juiz svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

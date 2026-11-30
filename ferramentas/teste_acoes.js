@@ -739,7 +739,7 @@ const ARQ = acharMestre(process.argv[2]);
       const f = cartaReporteFila(), it = f[0] || {}, txt = JSON.stringify(it);
       out.problema = !!ov && f.length === 1 && it.tipo === 'problema' && it.cat === 'placar' && it.nota === 'placar pulou' && !!it.anexo &&
         it.anexo.jog.length === 2 && it.anexo.jog[0][0] === 'J1' && it.anexo.carta === currentCard.id &&
-        !/Zuleica|Teodoro/.test(JSON.stringify(it.anexo)) && !JSON.stringify(it.anexo).toLowerCase().includes(String(currentCard.answer).toLowerCase()) &&
+        !/Zuleica|Teodoro/.test(JSON.stringify(it.anexo)) && !JSON.stringify({ ...it.anexo, v: '', b: 0 }).toLowerCase().includes(String(currentCard.answer).toLowerCase()) && // 2.0.1: tira versão e build (o build 2001 batia com a carta "2001")
         Array.isArray(it.imagens) && it.imagens.length === 1 && it.imagens[0].length <= 280000 && JSON.stringify({ ...it, imagens: [] }).length < 2900 && partidaRevisao === rev0;
       out.problemaDiag = JSON.stringify({ n: f.length, cat: it.cat, tam: txt.length, imgs: (it.imagens || []).length });
       if (ov) ov.remove();
