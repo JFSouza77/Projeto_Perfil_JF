@@ -45,7 +45,7 @@ const ARQ = acharMestre(process.argv[2]);
       mudou = heroi.style.getPropertyValue("--av-cor") !== cor1;
     }
     o.balaoNaCorDoAvatar = mudou && heroi.style.getPropertyValue("--av-cor") === CaosAvatar.FORMAS[document.getElementById("splashAvatar").dataset.forma].cor;
-    o.carrosselTem7 = document.querySelectorAll("#splashModosPalco .ini-modo").length === 7 && document.querySelectorAll("#splashModosPontos .ini-ponto").length === 7;
+    o.carrosselTemTodosOsModos = document.querySelectorAll("#splashModosPalco .ini-modo").length === TELA_INICIAL_MODOS.length && document.querySelectorAll("#splashModosPontos .ini-ponto").length === TELA_INICIAL_MODOS.length && TELA_INICIAL_MODOS.length === 8; // 2.0.7: 8 com o Às Cegas
     document.querySelectorAll("#splashModosPontos .ini-ponto")[3].click();
     o.pontinhoTroca = document.querySelectorAll("#splashModosPalco .ini-modo")[3].classList.contains("on") && document.querySelectorAll("#splashModosPontos .ini-ponto")[3].getAttribute("aria-pressed") === "true";
     o.soUmVisivel = [...document.querySelectorAll("#splashModosPalco .ini-modo")].filter((m) => m.getAttribute("aria-hidden") !== "true").length === 1;

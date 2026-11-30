@@ -1678,6 +1678,7 @@ const REDE_SO_HOST = ["tempoAcabou", "expressCartaPerdida", "admRemover", "encer
 function redePodeComandar(acao, jid, dados) {
   if (!jid || jogadorIdxPorId(jid) < 0) return false;
   if (/^mc[A-Z]/.test(acao)) return CURRENT_MODE === "caos" && mcPodeComandar(acao, jid, dados); // 1.7.10.6
+  if (/^cg[A-Z]/.test(acao)) return CURRENT_MODE === "cegas" && cgPodeComandar(acao, jid, dados); // 2.0.7: Perfil às Cegas
   if (REDE_SO_HOST.includes(acao)) return false;
   if (REDE_QUALQUER_UM.includes(acao)) return true;
   if (acao === "pedirCaos") return !!dados && dados[0] === jid;
@@ -1724,6 +1725,7 @@ function redeHostComando(m, jid) {
 /* --- Painel de cada jogador: os botões que ele pode tocar agora (o host calcula) --- */
 function redeOpcoes(jid) {
   if (CURRENT_MODE === "caos" && typeof mc !== "undefined" && mc) return mcOpcoes(jid); // 1.7.10.6: o painel é do Modo C.A.O.S.
+  if (CURRENT_MODE === "cegas" && typeof cg !== "undefined" && cg) return cgOpcoes(jid); // 2.0.7: o painel é do Perfil às Cegas
   const op = [];
   const add = (a, d, t, c, g) => op.push({ a, d: d || [], t, ...(c ? { c } : {}), ...(g ? { g } : {}) });
   if (!starterChosen || gameEnded || jogadorIdxPorId(jid) < 0) return op;
@@ -2063,7 +2065,7 @@ function redeDefinirNoHost(ids) {
 function redeMestreLonge() {
   if (!rede || rede.papel !== "host" || !starterChosen || gameEnded) return false;
   // 1.7.10.6.1 (print do JF): no Modo C.A.O.S. o host tem a tela própria do modo (com a dica e a categoria)
-  if (CURRENT_MODE === "caos") return false;
+  if (CURRENT_MODE === "caos" || CURRENT_MODE === "cegas") return false; // 2.0.7: o Às Cegas também tem tela própria
   if (typeof tabLobbyFimEm === "function" && tabLobbyFimEm()) return false;
   const mid = jogadorIdDe(mestreIndex);
   return !!mid && !redeNoHost(mid) && redeOnline(rede.assentos[mid]);
@@ -2990,6 +2992,7 @@ function redeConvidadoDesenhar() {
     return;
   }
   if (rede.retrato.mc) return mcDesenharConvidado(box); // 1.7.10.6: Modo C.A.O.S. tem tela própria
+  if (rede.retrato.cg) return cgDesenharConvidado(box); // 2.0.7: Perfil às Cegas também
   telaoUltimo = rede.retrato;
   telaoDesenhar(rede.retrato);
   // troca o "sair do telão" pelo "sair da sala" e põe a sala e os botões do meu papel

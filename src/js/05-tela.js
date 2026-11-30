@@ -590,6 +590,7 @@ function anunciarVez() {
 }
 function render() {
   if (CURRENT_MODE === "caos" && typeof mc !== "undefined" && mc && !gameEnded) return mcDesenharHost(); // 1.7.10.6
+  if (CURRENT_MODE === "cegas" && typeof cg !== "undefined" && cg && !gameEnded) return cgDesenharHost(); // 2.0.7
   anunciarVez();
   const area = document.getElementById("cardArea");
   const drawBtn = document.getElementById("drawBtn");
@@ -1376,7 +1377,7 @@ function renderBonusDuelInfo() {
 function renderBoardTrack() {
   const track = document.getElementById("boardTrack");
   if (!track) return;
-  if (CURRENT_MODE === "express" || CURRENT_MODE === "corrida" || CURRENT_MODE === "caos" || players.length === 0) {
+  if (CURRENT_MODE === "express" || CURRENT_MODE === "corrida" || CURRENT_MODE === "caos" || CURRENT_MODE === "cegas" || players.length === 0) {
     track.innerHTML = "";
     return;
   }
@@ -2337,13 +2338,13 @@ function renderFinalScreen() {
   const corridaTxt = (v) =>
     corridaVitoria === "tempo" ? `${Math.floor(v)} pts e ${cartasTxt(Math.round((v % 1) * 1000))}` : cartasTxt(v);
   const rankTxt = (v) =>
-    wc === "caos" ? cartasTxt(v) : wc === "corrida" ? corridaTxt(v) : wc === "pontos" ? `${v} pts` : wc === "joias" ? `${v} joia${v === 1 ? "" : "s"}` : `casa ${v}`;
+    wc === "caos" ? cartasTxt(v) : wc === "cegas" ? `${v} pts` : wc === "corrida" ? corridaTxt(v) : wc === "pontos" ? `${v} pts` : wc === "joias" ? `${v} joia${v === 1 ? "" : "s"}` : `casa ${v}`;
   const rankHead = (v) =>
     wc === "caos"
       ? `capturou ${cartasTxt(v)}`
       : wc === "corrida"
       ? `${corridaVitoria === "tempo" ? "somou" : "ficou com"} ${corridaTxt(v)}${corridaDesempateFeito ? " (no desempate relâmpago)" : ""}`
-      : wc === "pontos"
+      : wc === "pontos" || wc === "cegas"
       ? `com ${v} pontos`
       : wc === "joias"
         ? `com ${v} joia${v === 1 ? "" : "s"} (o baralho acabou antes das ${GEMS_TO_WIN})`
@@ -2406,7 +2407,7 @@ function renderFinalScreen() {
     } else if (allZero) {
       headerHtml = isExpress
         ? `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">Ninguém pontuou nessa partida</p>`
-        : `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">${wc === "corrida" || wc === "caos" ? "Ninguém ficou com carta" : wc === "pontos" ? "Ninguém pontuou" : wc === "joias" ? "Ninguém ganhou joia" : "Ninguém andou casa"} nessa partida</p>`;
+        : `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">${wc === "corrida" || wc === "caos" ? "Ninguém ficou com carta" : wc === "pontos" || wc === "cegas" ? "Ninguém pontuou" : wc === "joias" ? "Ninguém ganhou joia" : "Ninguém andou casa"} nessa partida</p>`;
     } else if (tiedTop.length > 1) {
       const names = tiedTop.map((p) => escapeHtml(p.name)).join(" e ");
       headerHtml = isExpress
@@ -2422,7 +2423,7 @@ function renderFinalScreen() {
         (p) => `
     <li class="${p.rank === 1 && !allZero ? "first-place" : ""}">
       <span>${(!allZero && medals[p.rank - 1]) || p.rank + "º"} ${playerNameHtml(p.name, p.color, p.avatar)}</span>
-      <span>${wc === "caos" ? `🃏 ${cartasTxt(p.score || 0)}` : wc === "corrida" ? (corridaVitoria === "tempo" ? "⏱️ " : "🃏 ") + corridaValorTxt(p) : isExpress ? `${p.score} ponto${p.score === 1 ? "" : "s"}` : `${p.score} pts — casa ${p.position}`}${gemBadgesHtml(p)}</span>
+      <span>${wc === "caos" ? `🃏 ${cartasTxt(p.score || 0)}` : wc === "cegas" ? `🙈 ${p.score || 0} pts` : wc === "corrida" ? (corridaVitoria === "tempo" ? "⏱️ " : "🃏 ") + corridaValorTxt(p) : isExpress ? `${p.score} ponto${p.score === 1 ? "" : "s"}` : `${p.score} pts — casa ${p.position}`}${gemBadgesHtml(p)}</span>
     </li>
   `,
       )
@@ -2677,6 +2678,10 @@ function renderModeCardDescs() {
     `Só online, cada um no seu dispositivo. Todo mundo tem uma carta secreta; quem acertar primeiro captura. ${MC_TEMPO_MS / 60e3} min, lojinha com Pontos de Caos e o C.A.O.S. aprontando de verdade.`,
   );
   set(
+    "mcDescCegas",
+    `Só online, cada um no seu dispositivo. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. ${CG_CARTAS} cartas.`,
+  );
+  set(
     "mcDescCorrida",
     `Relógio de ${CORRIDA_TEMPO_MS / 60e3} min (+${CORRIDA_BONUS_MS / 1e3} s por acerto), carta de ${corridaRelogioTxt(CORRIDA_CARTA_MS)}, vez de ${CORRIDA_ESCOLHA_SEG}+${CORRIDA_VEZ_SEG} s. Duas vitórias: ⏱️ Tempo (a carta vale os segundos que sobravam) ou 🃏 Cartas.`,
   );
@@ -2704,6 +2709,7 @@ function atualizarRotuloModo() {
     express: `🔥 Express ${expressFlavor === "hardcore" ? "Hardcore" : "Clássico"}`,
     corrida: `⏱️ Corrida · ${corridaVitoria === "tempo" ? "Tempo" : "Cartas"}${corridaExtreme ? " 🔥" : corridaHardcore ? " 💀" : ""}`,
     caos: "🌀 Modo C.A.O.S.",
+    cegas: "🙈 Perfil às Cegas",
   };
   el.textContent = `${nomes[CURRENT_MODE] || CURRENT_MODE} · ${CURRENT_FORMAT === "equipe" ? "Equipe" : "Versus"}`;
 }
@@ -2719,6 +2725,7 @@ function resetModeSelectionUI() {
   document.getElementById("modeWrapJunior").style.display = equipeMode ? "none" : "";
   document.getElementById("modeWrapCorrida").style.display = ""; // 1.7.10.6: Corrida também em equipe
   document.getElementById("modeWrapCaos").style.display = equipeMode ? "none" : "";
+  document.getElementById("modeWrapCegas").style.display = equipeMode ? "none" : ""; // 2.0.7: só Versus (cada um por si)
   document.querySelectorAll(".expressCatChk").forEach((cb) => {
     cb.checked = false;
     cb.disabled = false;
@@ -2834,7 +2841,7 @@ function casaAnunciar() {
 function renderWinCondPicker() {
   const wrap = document.getElementById("winCondWrap");
   if (!wrap) return;
-  if (CURRENT_MODE === "express" || CURRENT_MODE === "corrida" || CURRENT_MODE === "caos") {
+  if (CURRENT_MODE === "express" || CURRENT_MODE === "corrida" || CURRENT_MODE === "caos" || CURRENT_MODE === "cegas") {
     wrap.style.display = "none";
     return;
   }
@@ -2888,6 +2895,7 @@ function buildRulesSummaryHtml() {
     li = [];
   if (CURRENT_MODE === "corrida") return corridaRegrasHtml(true);
   if (CURRENT_MODE === "caos") return mcRegrasHtml();
+  if (CURRENT_MODE === "cegas") return cgRegrasHtml(); // 2.0.7
   if (c.express) {
     li.push("🎯 <b>Objetivo:</b> somar mais pontos até o baralho acabar.");
     li.push(
@@ -2918,6 +2926,7 @@ function buildRulesHtml() {
     li = [];
   if (CURRENT_MODE === "corrida") return corridaRegrasHtml(false);
   if (CURRENT_MODE === "caos") return mcRegrasHtml();
+  if (CURRENT_MODE === "cegas") return cgRegrasHtml(); // 2.0.7
   // 1. Objetivo
   li.push(
     c.express

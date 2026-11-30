@@ -2260,3 +2260,169 @@ body::before {
   margin-top: 10px;
 }
 
+
+/* 2.0.7 (ideia do JF, 30/11/2026): Perfil às Cegas. Mesmo jeito da casa: escuro, neon na cor da categoria (--cg),
+   toque de 44 px, barra de prazo que encolhe com transform. */
+.cg-tela {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 16px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.cg-topo {
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+.cg-carta {
+  border: 2px solid var(--cg);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  background: color-mix(in srgb, var(--cg) 10%, #10102a);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cg) 45%, transparent);
+}
+.cg-cat {
+  font: 800 1.9rem var(--font-display, sans-serif);
+  color: var(--cg);
+  letter-spacing: 0.04em;
+}
+.cg-sub {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.cg-barra {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.cg-barra i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #22c55e, #84cc16);
+  transition: transform 0.25s linear;
+}
+.cg-barra.cg-barra-fim i {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+.cg-vez,
+.cg-ultimo {
+  text-align: center;
+  margin: 0;
+}
+.cg-dica-nova {
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid color-mix(in srgb, var(--cg) 60%, transparent);
+  text-align: center;
+}
+.cg-rot {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cg-dica-txt {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.cg-chute-form {
+  display: flex;
+  gap: 8px;
+}
+.cg-chute-txt {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--cg);
+  background: #0f1320;
+  color: inherit;
+  padding: 0 12px;
+  font-size: 1.05rem;
+}
+.cg-chute-form button {
+  min-height: 48px;
+  min-width: 110px;
+  border-radius: 12px;
+  border: 1.5px solid #22c55e;
+  background: rgba(34, 197, 94, 0.18);
+  color: inherit;
+  font-weight: 800;
+}
+.cg-dicas {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cg-dicas li {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.cg-dicas li b {
+  color: var(--cg);
+  margin-right: 6px;
+}
+.cg-ops-tit {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.cg-nums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+}
+.cg-num {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--cg);
+  background: color-mix(in srgb, var(--cg) 14%, #10102a);
+  color: inherit;
+  font: 800 1.1rem var(--font-display, sans-serif);
+}
+.cg-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.cg-revela {
+  text-align: center;
+  padding: 10px;
+}
+.cg-resp {
+  font: 800 2rem var(--font-display, sans-serif);
+  color: #fde68a;
+}
+.cg-placar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.cg-placar li {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.cg-placar li.cg-davez {
+  outline: 2px solid var(--cg);
+}
+html.acess-calmo .cg-barra i {
+  transition: none;
+}

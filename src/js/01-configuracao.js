@@ -14,7 +14,7 @@
 // 1.7.10 (pedido do Klaus pra Release 1.0) · BUILD: inteiro que só cresce a cada versão publicada (nunca volta).
 // É ele que diz qual versão é mais nova (rede e ferramentas, versao.js). O nome que aparece pra quem joga
 // ("Beta 1.7.10", "Release 1.0", no <title>) é só texto: pode até "voltar" de 1.7.x pra 1.0 sem confundir nada.
-const JOGO_BUILD = 2060; // 2.0.6: segue o padrão 1.9.7.1 = 1971 (a.b.c.d → a·1000 + b·100 + c·10 + d); tem que ser maior que o da 2.0.5.2 (2052)
+const JOGO_BUILD = 2070; // 2.0.7 (2.0.6 era 2060): segue o padrão 1.9.7.1 = 1971 (a.b.c.d → a·1000 + b·100 + c·10 + d); tem que ser maior que o da 2.0.5.2 (2052)
 
 /* ======================================================================
  * 1. CONFIGURAÇÃO (CONSTANTES DE REGRA, LIMITES, TEMPOS E CHAVES DE SALVAMENTO)
@@ -1167,6 +1167,7 @@ const MODE_WRAP_IDS = {
   oldschool: "modeWrapOldschool",
   corrida: "modeWrapCorrida",
   caos: "modeWrapCaos",
+  cegas: "modeWrapCegas", // 2.0.7
   random: "modeWrapRandom",
 };
 const MODE_LABELS = {
@@ -1177,6 +1178,7 @@ const MODE_LABELS = {
   oldschool: "Perfil Old School",
   corrida: "Corrida contra o Tempo",
   caos: "Modo C.A.O.S.",
+  cegas: "Perfil às Cegas", // 2.0.7
 };
 const PAUSE_TIP_MS = 8e3;
 // ENDEREÇOS (1.7.10.5.5, portas pro domínio próprio): pra trocar o endereço do jogo, muda SÓ aqui

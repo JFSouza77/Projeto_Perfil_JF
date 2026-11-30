@@ -12,8 +12,9 @@ planejado; nada foi feito no jogo.
 - **Dia dos Povos Indígenas:** o JF não tem preferência de nome; fica o oficial.
 - **Feito na 2.0.6:** Curiosidades (sem IA + servidor pronto). **Falta:** mais lotes do banco (Pessoa, Ano e o resto),
   botão "isso tá errado?" no balão, Perfil às Cegas (só online).
-- **Pergunta aberta:** o JF disse que o Modo C.A.O.S. e "outro modo que não lembro" também só funcionam bem online.
-  Confirmar antes de tirar algum modo da sala local (hoje o Modo C.A.O.S. funciona nos dois).
+- **Feito na 2.0.7:** Perfil às Cegas (só online). O Modo C.A.O.S. já era só online desde a 1.7.10.6.
+- **Pergunta aberta:** o JF falou em 3 modos que só funcionam online (Modo C.A.O.S., Às Cegas e "outro que não lembro").
+  Confirmar qual é o terceiro antes de mexer (a Corrida tem a Lojinha só online, mas joga nos dois).
 
 ## Para a quinta, 3/12 (pedido do JF em 30/11/2026: "deixar o Perfil muito mais bonito, muito mais completo")
 

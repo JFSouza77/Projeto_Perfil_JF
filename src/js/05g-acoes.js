@@ -58,6 +58,12 @@ const ACOES = {
   corridaProxima: { fn: "corridaRelampagoProxima", pode: () => acoesComDica() && CURRENT_MODE === "corrida" && corridaRelampago() },
   // 1.7.10.6 · Modo C.A.O.S. (quem pode mandar cada um, a rede confere em mcPodeComandar)
   mcPalpitar: { fn: "mcPalpitar", pode: (id) => mcPodePalpitar(id) },
+  // 2.0.7: Perfil às Cegas (05q2)
+  cgDica: { fn: "cgDica", pode: (id, n) => cgPodeDica(id, n) },
+  cgChutar: { fn: "cgChutar", pode: (id, txt) => cgPodeChutar(id, txt) },
+  cgPassar: { fn: "cgPassar", pode: (id) => cgPodeDecidir(id) },
+  cgContestar: { fn: "cgContestar", pode: (id) => cgPodeContestar(id) },
+  cgVotar: { fn: "cgVotar", pode: (id, sim) => cgPodeVotar(id, sim) },
   mcVeredito: { fn: "mcVeredito", pode: (ok) => mcPodeVeredito() && typeof ok === "boolean" },
   mcDesfib: { fn: "mcUsarDesfib", pode: (id) => mcAtivo() && mc.fase === "desfibOferta" && !!mc.desfib && !!mc.desfib.oferta && mc.desfib.oferta.includes(id) },
   mcBatataPassar: { fn: "mcBatataPassar", pode: (id) => mcPodeBatata(id) },
@@ -192,10 +198,11 @@ function acoesFoto() {
 function acoesFotoModos() {
   try {
     const pedidos = players.some((p) => p.pedeCaos) ? "|pc" + JSON.stringify(players.map((p) => p.pedeCaos || 0)) : "";
-    if (pedidos && CURRENT_MODE !== "corrida" && CURRENT_MODE !== "caos") return pedidos;
+    if (pedidos && CURRENT_MODE !== "corrida" && CURRENT_MODE !== "caos" && CURRENT_MODE !== "cegas") return pedidos;
     if (CURRENT_MODE === "corrida")
       return pedidos + "|cr" + JSON.stringify([corridaItens, corridaEstoque, corridaPrecos, corridaCofrinho, corridaIma, corridaEscudo, corridaFolego, corridaCongelaMs > 0, Math.round(corridaCartaRestaMs / 1000)]);
     if (CURRENT_MODE === "caos" && typeof mcFoto === "function") return pedidos + "|mc" + mcFoto();
+    if (CURRENT_MODE === "cegas" && typeof cgFoto === "function") return pedidos + "|cg" + cgFoto(); // 2.0.7
   } catch (e) {}
   return "";
 }
@@ -422,6 +429,7 @@ function retratoPartida(papel) {
     relogio: { tipo: timerKind || null, fimEm: relogioParede(timerEndAt) || null, cartaFimEm: relogioParede(cardEndAt) || null, pausado: !!pausedAt },
     corrida: typeof corridaRetrato === "function" ? corridaRetrato() : null, // 1.7.10.6: relógios da Corrida
     mc: typeof mcRetrato === "function" ? mcRetrato() : null, // 1.7.10.6: Modo C.A.O.S. (só o público)
+    cg: typeof cgRetrato === "function" ? cgRetrato() : null, // 2.0.7: Perfil às Cegas (a resposta só no fim da carta)
     // 1.7.10.5.6 (pedido do JF): resumo da partida pra T2 e pro lobby: tempo de jogo (sem pausa), cartas viradas e as
     // últimas cartas resolvidas (só carta encerrada, então a resposta pode ir)
     partida: {

@@ -213,6 +213,10 @@
 }
 /* área de toque de 44 px (acessibilidade) com o pontinho no meio */
 .ini-ponto {
+  /* 2.0.7: com 8 modos, as áreas de toque se sobrepõem um pouco (cada uma continua com 44 px; o pontinho fica a 36 px
+     do vizinho) pra caber no celular de 390 px sem encolher o toque */
+  flex: 0 0 44px;
+  margin-inline: -4px;
   width: 44px;
   height: 44px;
   border: 0;

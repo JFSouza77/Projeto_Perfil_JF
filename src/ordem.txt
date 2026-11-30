@@ -27,6 +27,7 @@ js/05y2-medalhas.js
 js/05z-ia-online.js
 js/05z2-tela-inicial.js
 js/05z3-curiosidades.js
+js/05z4-conferir-resposta.js
 js/05c-sugestao-tutorial.js
 js/05d-ajuda-do-mestre.js
 js/05e-tutorial-vitoria.js
@@ -47,6 +48,7 @@ js/05t-contas.js
 js/05o-corrida.js
 js/05p-corrida-eventos.js
 js/05q-modo-caos.js
+js/05q2-as-cegas.js
 js/05r-aviso-mesa.js
 js/06-voz-som-vibracao.js
 js/07-caos/01-nucleo-e-falas.js

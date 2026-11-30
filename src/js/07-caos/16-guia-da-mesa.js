@@ -43,7 +43,7 @@ function guiaDefinirLigado(v) {
 // Quem a mesa está esperando agora e o que essa pessoa tem que fazer (null = ninguém / o jogo está andando sozinho)
 function guiaQuemAge() {
   if (!starterChosen || gameEnded || pausedAt || !players.length) return null;
-  if (CURRENT_MODE === "caos" || CURRENT_MODE === "express" || CURRENT_FORMAT === "equipe") return null;
+  if (CURRENT_MODE === "caos" || CURRENT_MODE === "cegas" || CURRENT_MODE === "express" || CURRENT_FORMAT === "equipe") return null; // 2.0.7: no Às Cegas a tela própria já diz de quem é a vez
   if (typeof relogioParado === "function" && relogioParado()) return null;
   if (typeof avisoMesaAtivo === "function" && avisoMesaAtivo()) return null;
   if (timeoutOverlayMessage) return null;

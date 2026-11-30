@@ -4,7 +4,8 @@ Brainstorm do JF ("é só um rascunho... se quiser lapidar, fique à vontade"). 
 
 **Andamento:** as Curiosidades entraram na Beta 2.0.6 (balão, sorteio, opção, banco de 500 escritas à mão e a rota do
 servidor pronta pra quando a chave chegar). O JF pediu de 5 a 10 por carta: o banco tem 5 e a IA completa até 10.
-O Perfil às Cegas é **só online** (JF, 30/11: "cada um no seu dispositivo é muito melhor"), em sala local não aparece.
+O Perfil às Cegas entrou na Beta 2.0.7, **só online** (JF, 30/11: "cada um no seu dispositivo é muito melhor"). Decisões
+tomadas pelo Code (o JF liberou): chute errado só passa a vez; um chute por vez; partida de 10 cartas; baralho do Clássico.
 
 ---
 
