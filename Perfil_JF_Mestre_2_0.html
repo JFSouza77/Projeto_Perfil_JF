@@ -7,7 +7,7 @@
 
   HISTÓRICO (uma linha por versão). Numeração: 1.7.N.M; depois do .9 sobe o número do meio. Log com no máximo 7 itens
   por versão; o 3º número só sobe com o OK do JF; o 2º, com a série fechada + 7 coisas grandes: docs/Regras_dos_Logs.md.
-  2.0 · 29/11/2026 · C.A.O.S. ONLINE · C.A.O.S. 6.0.0. Build 2000. Pedido do JF ("arquitetura grande bastante pra subir pra 2.0"): IA online do C.A.O.S. (tirar teima e conversa, servidor/ia.js), avatar em todos os modos, online sem o selo Beta.
+  2.0 · 30/11/2026 · CARA NOVA · C.A.O.S. 6.0.0. Build 2000. Pedido do JF ("arquitetura grande bastante pra subir pra 2.0"): tela inicial nova (avatar animado, carrossel dos modos, último campeão), carregamento com baralho embaralhando, tutorial com o avatar, avatar na mesa ligado pra todo mundo, online sem selo Beta; IA online do C.A.O.S. pronta no servidor (liga quando a chave entrar).
   1.9.7.1 · 29/11/2026 · Natal a partir de hoje (pedido do JF): a Edição de Natal começa no domingo depois da Black Friday. Build 1971.
   1.9.7 · 29/11/2026 · O ANO TODO EM FESTA · C.A.O.S. 5.8.0. Build 1970. Carnaval, Dia da Mulher e cartas do aniversário do criador (temporadas); idade 60+; núcleo 2.0.1 ("Rapaz…" sem o nome); sem a pergunta das Travas ADM; Anne como os outros jogadores; PIN zerado cria o novo na hora (pedido do JF: "o que estiver agarrado, pode lançar").
   1.9.6.1 · 24/11/2026 · troca da senha do ADM (pedido do JF). Build 1961.
@@ -13176,10 +13176,11 @@ body.batata-mode .ini-modo {
       <div class="ini-modos-pontos" id="splashModosPontos" role="group" aria-label="Escolher modo"></div>
     </div>
     <div class="ini-mesa" id="splashMesa" hidden></div>
-    <button type="button" class="ini-nov" id="splashNovosModos"><span class="eb-selo" aria-hidden="true">✦</span> Beta 2.0 · C.A.O.S. com IA online <span aria-hidden="true">›</span></button>
+    <!-- 2.0 (JF, 30/11/2026): sai antes da chave da IA; a faixa fala da cara nova até a IA ligar (aí volta "C.A.O.S. com IA online") -->
+    <button type="button" class="ini-nov" id="splashNovosModos"><span class="eb-selo" aria-hidden="true">✦</span> Beta 2.0 · Cara nova e C.A.O.S. de corpo inteiro <span aria-hidden="true">›</span></button>
     <div class="splash-settings">
       <div id="storageStatus" style="margin-top:8px; font-size:0.68rem;"></div>
-      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0 · C.A.O.S. Online<br>C.A.O.S. 6.0.0 · Atualizada em 30/11/2026</div>
+      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0 · Cara Nova<br>C.A.O.S. 6.0.0 · Atualizada em 30/11/2026</div>
     </div>
   </section>
 
@@ -22862,7 +22863,7 @@ function trofeusHtml(larga) {
 const ACESS_KEY = "perfil5_acessibilidade";
 // Segundos a mais por tipo de relógio quando "Mais tempo" está ligado.
 const ACESS_TEMPO_EXTRA = { pick: 15, response: 30, special: 10, turn: 5 };
-const ACESS_PADRAO = { letra: 0, tempo: false, lerDicas: false, volVoz: 1, volSom: 1, contraste: false, calmo: false, temporadas: true, avatar: false };
+const ACESS_PADRAO = { letra: 0, tempo: false, lerDicas: false, volVoz: 1, volSom: 1, contraste: false, calmo: false, temporadas: true, avatar: true }; // 2.0 (JF, 30/11/2026): avatar ligado pra todo mundo
 let acessCfg = { ...ACESS_PADRAO };
 function acessCarregar() {
   try {
@@ -22878,6 +22879,9 @@ function acessCarregar() {
       acessCfg[k] = acessCfg[k] === true;
     });
     acessCfg.temporadas = acessCfg.temporadas !== false; // temporadas: ligadas, a não ser que desligue
+    // 2.0 (pedido do JF, 30/11/2026: "avatar na mesa ligado pra todo mundo, com a função de desligar"): quem tinha o
+    // "desligado" salvo de antes (era o padrão) passa a ver o avatar; só vale o desligado escolhido a partir da 2.0.
+    acessCfg.avatar = ok.avatarV2 === true ? ok.avatar === true : true;
     acessCfg.letra = [0, 1, 2].includes(acessCfg.letra) ? acessCfg.letra : 0;
     ["volVoz", "volSom"].forEach((k) => {
       const v = Number(acessCfg[k]);
@@ -22889,7 +22893,7 @@ function acessCarregar() {
 }
 function acessSalvar() {
   try {
-    JFStore.setItem(ACESS_KEY, JSON.stringify(acessCfg));
+    JFStore.setItem(ACESS_KEY, JSON.stringify({ ...acessCfg, avatarV2: true }));
   } catch (e) {}
 }
 // Segundos a mais no relógio (o Old School Acessibilidade já vem com mais tempo de resposta).
@@ -22972,7 +22976,7 @@ function acessPainelAbrir() {
       <button type="button" data-tog="contraste"${sel(acessCfg.contraste)}>🌗 Alto contraste <small>texto mais forte, sem brilho neon</small></button>
       <button type="button" data-tog="calmo"${sel(acessCfg.calmo)}>🐢 Menos movimento <small>nada treme, pula, gira ou desliza. Cores, neon e brilho continuam</small></button>
       <button type="button" data-tog="temporadas"${sel(acessCfg.temporadas)}>🎄 Temporadas <small>o jogo entra no clima das datas (Natal, Halloween, Carnaval...). Desligado, fica sempre o visual normal</small></button>
-      <button type="button" data-tog="avatar"${sel(acessCfg.avatar)}>🤖 Avatar do C.A.O.S. <small>em teste: em qualquer modo, ele aparece no canto da tela e muda de forma com o humor</small></button>
+      <button type="button" data-tog="avatar"${sel(acessCfg.avatar)}>🤖 Avatar do C.A.O.S. <small>ele aparece no canto da tela durante a partida e muda de forma com o humor (toque pra desligar)</small></button>
       <div class="acess-grupo"><label class="acess-rot" for="acessVolVoz">🗣️ Volume da voz <b>${Math.round(acessCfg.volVoz * 100)}%</b></label>
         <input id="acessVolVoz" type="range" min="0" max="1" step="0.05" value="${acessCfg.volVoz}"></div>
       <div class="acess-grupo"><label class="acess-rot" for="acessVolSom">🎵 Volume dos sons <b>${Math.round(acessCfg.volSom * 100)}%</b></label>
@@ -89687,14 +89691,12 @@ const NOVIDADES = [
   {
     v: "Beta 2.0",
     data: "30/11/2026",
-    nome: "C.A.O.S. Online",
-    t: "O C.A.O.S. ficou mais esperto e o jogo ganhou cara nova: ele resolve a teima, conversa com a mesa e apresenta a tela inicial.",
+    nome: "Cara Nova",
+    t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
     itens: [
-      "⚖️ Tirar teima: a pessoa disse Einstein e a carta era Albert Einstein? Toque em Tirar teima, escreva o que foi dito e o C.A.O.S. julga se vale, sem puxar sardinha pra ninguém. Ele só dá a opinião: quem confirma é o Mestre.",
-      "💬 Falar com o C.A.O.S.: no meio da partida, escolha quem está falando, escreva o que quiser e ele responde no balão e na voz. Pode tentar arrancar a resposta da carta, mas ele não sabe (e não entrega).",
       "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
       "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias.",
-      "🤖 Avatar em todos os modos: ligado em Acessibilidade, o C.A.O.S. aparece no canto da tela em qualquer modo, mudando de forma com o humor.",
+      "🤖 C.A.O.S. na mesa: em qualquer modo ele aparece no canto da tela durante a partida e muda de forma com o humor. Dá pra desligar em Acessibilidade.",
       "🌐 Jogar online sem selo de teste: o online já é parte do jogo.",
     ],
     qol: [],

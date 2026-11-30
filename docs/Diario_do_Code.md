@@ -38,6 +38,15 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0 sai (ok do JF: "pode soltar a 2.0")
+
+- Sai antes da chave da IA (o JF põe no fim de semana): faixa "Cara nova", nome da versão "Cara Nova" e os itens da IA
+  guardados em `docs/Novidades_Rascunho.md` pra voltarem na 2.0.1. Sem a chave, os botões da IA nem aparecem.
+- **Avatar da mesa ligado pra todo mundo** (JF): padrão `avatar: true`; quem tinha "desligado" salvo de antes (era o
+  padrão) passa a ver; só vale o desligado escolhido a partir da 2.0 (`avatarV2` no salvo). Teste: `teste_avatar`.
+- **(achado) `teste_corrida` falhava no Natal** ("estoque"): a vitrine tem os 4 itens de sempre + até 2 da temporada,
+  de propósito; o teste contava tudo junto. Falhava também na 1.9.7.1. Corrigido o teste (conta separado).
+
 ### 30/11/2026 · 2.0 · tela inicial nova, carregamento e tutorial com o avatar (pedido do JF)
 
 - **Tela inicial nova** (`05z2-tela-inicial.js`, `13-tela-inicial.css`): avatar animado sem fundo com o recado num

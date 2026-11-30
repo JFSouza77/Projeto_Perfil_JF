@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Teste do avatar do C.A.O.S. (1.9.6, em teste). Confere:
-//   1. começa desligado (opção na Acessibilidade) e não aparece fora da partida;
+//   1. começa ligado (2.0, pedido do JF; dá pra desligar na Acessibilidade) e não aparece fora da partida;
 //   2. ligado, em qualquer modo (1.9.8, pedido do JF), aparece no canto e não pega toque;
 //   3. cada humor do console vira a forma combinada com o JF (e raiva forte vira o capeta bravo);
 //   4. desligar a opção some com ele na hora; sem erro na página.
@@ -24,7 +24,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     await page.evaluate(() => {
       document.querySelectorAll(".caos-modal-ov, #novidadesModal").forEach((o) => o.remove());
       const out = {};
-      out.padraoDesligado = acessCfg.avatar === false;
+      out.padraoLigado = acessCfg.avatar === true; // 2.0 (JF): ligado pra todo mundo
       CURRENT_MODE = "classico";
       gameEnded = false;
       // 1.9.8: fora da partida (tela do jogo escondida) não aparece; no Clássico, com a partida, aparece
@@ -90,7 +90,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
   });
   await b.close();
   const linhas = [
-    ["Começa desligado", r.padraoDesligado],
+    ["Começa ligado (2.0)", r.padraoLigado],
     ["Ligado, mas fora da partida: não aparece", r.foraDaPartida],
     ["Ligado no Clássico (1.9.8: todos os modos): aparece", r.noClassico],
     ["Ligado no Modo C.A.O.S.: aparece no canto, sem pegar toque", r.aparece],

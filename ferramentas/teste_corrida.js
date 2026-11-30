@@ -416,7 +416,11 @@ const ARQ = acharMestre(process.argv[2]);
       corridaLojaPreparar();
       vitrines.push(JSON.stringify(Object.keys(corridaEstoque).sort()));
       const ks = Object.keys(corridaEstoque);
-      if (ks.length !== CORRIDA_VITRINE || ks.some((k) => !CORRIDA_LOJA[k] || corridaEstoque[k] < 1 || corridaEstoque[k] > (CORRIDA_LOJA[k].max || 3) || corridaPrecos[k] % 5 || Math.abs(corridaPrecos[k] - CORRIDA_LOJA[k].preco) > CORRIDA_LOJA[k].preco * 0.2 + 2.5)) o.estoque = false;
+      // 2.0 (achado em 30/11/2026, Natal ativo): na temporada a vitrine tem os CORRIDA_VITRINE itens de sempre MAIS até
+      // LOJA_TEMPORADA_VITRINE itens da temporada (de propósito); o teste contava tudo junto e falhava no Natal.
+      const deSempre = ks.filter((k) => !(CORRIDA_LOJA[k] || {}).temporada).length,
+        daEpoca = ks.length - deSempre;
+      if (deSempre !== CORRIDA_VITRINE || daEpoca > (typeof LOJA_TEMPORADA_VITRINE === "number" ? LOJA_TEMPORADA_VITRINE : 0) || ks.some((k) => !CORRIDA_LOJA[k] || corridaEstoque[k] < 1 || corridaEstoque[k] > (CORRIDA_LOJA[k].max || 3) || corridaPrecos[k] % 5 || Math.abs(corridaPrecos[k] - CORRIDA_LOJA[k].preco) > CORRIDA_LOJA[k].preco * 0.2 + 2.5)) o.estoque = false;
     }
     if (o.estoque !== false) o.estoque = true;
     o.vitrineVaria = new Set(vitrines).size > 5;
