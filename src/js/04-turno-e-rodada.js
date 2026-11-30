@@ -174,7 +174,7 @@ function joiasTravaAvisar(scorerIdx) {
 }
 // Moda da Casa: sorteia o modo da mesa (sem repetir o da partida anterior) e anuncia com suspense.
 function casaSortearModo() {
-  if (CURRENT_MODE === "express" || CURRENT_MODE === "corrida" || CURRENT_MODE === "caos" || WIN_CONDITION !== "casa" || casaSorteado) return;
+  if (CURRENT_MODE === "express" || CURRENT_MODE === "corrida" || CURRENT_MODE === "caos" || CURRENT_MODE === "cegas" || WIN_CONDITION !== "casa" || casaSorteado) return;
   let ultimo = "";
   try {
     ultimo = JFStore.getItem(CASA_ULTIMO_KEY) || "";
@@ -1802,6 +1802,11 @@ function endGame() {
     mcTique = null;
     document.getElementById("mcTela")?.remove();
   }
+  if (CURRENT_MODE === "cegas") {
+    clearInterval(cgTique);
+    cgTique = null;
+    document.getElementById("cgTela")?.remove();
+  }
   clearTimer();
   clearCardTimer();
   clearOverlayTimeout();
@@ -1983,6 +1988,9 @@ function selectMode(mode, expressCategories, flavor) {
     );
   } else if (mode === "caos") {
     WINNING_SCORE = 0;
+    allCards = baralhoClassico();
+  } else if (mode === "cegas") {
+    WINNING_SCORE = 0; // 2.0.7: Perfil às Cegas: 10 cartas do baralho Clássico, vence quem somar mais pontos
     allCards = baralhoClassico();
   } else if (mode === "corrida") {
     WINNING_SCORE = 0;
@@ -2239,6 +2247,7 @@ function beginGameplay() {
     return;
   }
   if (CURRENT_MODE === "caos" && !mcPodeComecar()) return;
+  if (CURRENT_MODE === "cegas" && !cgPodeComecar()) return;
   starterChosen = true;
   if (!caosPartidaInicioAt) {
     caosPartidaInicioAt = Date.now();
@@ -2267,6 +2276,14 @@ function beginGameplay() {
     syncGameplayPanels();
     requestWakeLock();
     mcIniciar();
+    saveGameState();
+    return;
+  }
+  if (CURRENT_MODE === "cegas") {
+    // 2.0.7: Perfil às Cegas: o C.A.O.S. é o Mestre e desenha a própria tela
+    syncGameplayPanels();
+    requestWakeLock();
+    cgIniciar();
     saveGameState();
     return;
   }

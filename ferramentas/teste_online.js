@@ -131,7 +131,7 @@ async function montar(host, cen) {
     const pa = document.getElementById("playAreaSection");
     if (pa) pa.style.display = "block";
     // 1.7.10.6: o Modo C.A.O.S. só começa com a sala aberta e todo mundo dentro (o teste começa depois)
-    if (cen.modo === "caos") return redeAbrirSala("internet");
+    if (cen.modo === "caos" || cen.modo === "cegas") return redeAbrirSala("internet"); // 2.0.7: Às Cegas também
     beginGameplay();
     // 1.7.10.6: a Corrida começa com o relógio curto (senão a partida do teste dura 30 min)
     if (cen.modo === "corrida") {
@@ -432,6 +432,105 @@ async function partidaModoCaos(b, sv) {
     const placar = await host.evaluate(() => JSON.stringify(players.map((p) => [p.id, p.score])));
     conf(`[${rot}] O placar dos dispositivos bate com o do host`, await c1.g.evaluate((pl) => JSON.stringify((rede.retrato.jogadores || []).map((p) => [p.id, p.pontos])) === pl, placar));
     conf(`[${rot}] Teve palpite e veredito pela rede`, vistos.has("mcPalpitar") && vistos.has("mcVeredito"));
+  } finally {
+    await m.fechar();
+  }
+}
+
+// 2.0.7 (ideia do JF, 30/11/2026): Perfil às Cegas até o fim, com 3 aparelhos. Cada um joga pelo próprio painel:
+// escolhe a dica, chuta (às vezes a resposta certa, que o teste pega no host; às vezes errado), passa, contesta e vota.
+const PASSO_CG = ([ehHost, certa]) => {
+  const ids = ehHost ? redeJogadoresNoHost() : [rede && rede.eu];
+  const r = ehHost ? null : rede && rede.retrato;
+  if (!ehHost && (!rede || rede.estado !== "dentro" || !r || r.fim || Object.keys(rede.pendentes || {}).length)) return "nada";
+  if (ehHost && (!starterChosen || gameEnded)) return "nada";
+  if (ehHost && activeToastState) closeActiveToast();
+  for (const id of ids) {
+    const ops = ehHost ? redeOpcoes(id) : (rede.painel && rede.painel.opcoes) || [];
+    const G = ehHost ? cgRetrato() : r.cg;
+    const manda = (a, ...d) => (ehHost ? dispatchAction({ type: a, data: d }) : redeMandar(a, ...d));
+    const tem = (a) => ops.filter((o) => o.a === a);
+    if (tem("continuar").length) {
+      manda("continuar");
+      return "continuar";
+    }
+    if (tem("cgVotar").length) {
+      const o = tem("cgVotar")[Math.random() < 0.5 ? 0 : 1];
+      manda(o.a, ...o.d);
+      return "cgVotar";
+    }
+    if (tem("cgContestar").length && Math.random() < 0.35) {
+      manda("cgContestar", id);
+      return "cgContestar";
+    }
+    if (tem("cgDica").length) {
+      const l = tem("cgDica");
+      const o = l[Math.floor(Math.random() * l.length)];
+      manda(o.a, ...o.d);
+      return "cgDica";
+    }
+    if (G && G.fase === "decidir" && G.vez === id) {
+      const s = Math.random();
+      if (s < 0.3 && certa) manda("cgChutar", id, certa);
+      else if (s < 0.6) manda("cgChutar", id, ["Brasil", "Pelé", "Albert Einstein", "1999", "Cadeira"][Math.floor(Math.random() * 5)]);
+      else manda("cgPassar", id);
+      return "cgChutar|cgPassar";
+    }
+  }
+  return "nada";
+};
+async function partidaAsCegas(b, sv) {
+  const rot = "Perfil às Cegas até o fim";
+  const m = await mesa(b, sv, rot);
+  try {
+    const host = await m.abrir("");
+    const cen = { formato: "versus", modo: "cegas", nomes: ["Ana", "Beto", "Caio"] };
+    const sala = await montar(host, cen);
+    conf(`[${rot}] Sala aberta`, await esperar(host, () => rede && rede.transporte.estado === "aberta"));
+    const c1 = await entrar(m, host, sala, "Beto");
+    const c2 = await entrar(m, host, sala, "Caio");
+    conf(`[${rot}] Os 2 dispositivos entraram`, c1.ok && c2.ok);
+    await host.evaluate((id) => redeDefinirNoHost([id]), await host.evaluate(() => players.find((p) => p.name === "Ana").id));
+    await host.evaluate(() => {
+      beginGameplay();
+      if (activeToastState) closeActiveToast();
+    });
+    conf(`[${rot}] Começou (uma carta pra todos, só a categoria)`, await host.evaluate(() => !!cg && !!cg.carta && cg.fase === "escolher"));
+    conf(`[${rot}] A resposta não vai pros celulares`, await (async () => {
+      await c1.g.waitForTimeout(1500);
+      const resp = await host.evaluate(() => cg.carta.resp);
+      const t = await c1.g.evaluate(() => JSON.stringify(rede.retrato.cg || {}) + JSON.stringify(rede.painel || {}));
+      return !!t && t.length > 20 && !t.includes(JSON.stringify(resp));
+    })());
+    const SHOTS = process.env.CG_SHOTS;
+    const t0 = Date.now();
+    let passos = 0,
+      fotos = 0;
+    const vistos = new Set();
+    const veredictos = new Set();
+    while (Date.now() - t0 < 360000) {
+      if (await host.evaluate(() => gameEnded).catch(() => false)) break;
+      const certa = await host.evaluate(() => (cg && cg.carta ? cg.carta.resp : null)).catch(() => null);
+      vistos.add(await host.evaluate(PASSO_CG, [true, certa]).catch(() => "erro"));
+      for (const g of [c1.g, c2.g]) vistos.add(await g.evaluate(PASSO_CG, [false, certa]).catch(() => "erro"));
+      const v = await host.evaluate(() => cg && cg.ultimo && cg.ultimo.v).catch(() => null);
+      if (v) veredictos.add(v);
+      if (SHOTS && fotos < 3 && (await c1.g.evaluate(() => rede.retrato && rede.retrato.cg && rede.retrato.cg.fase).catch(() => "")) === ["decidir", "votacao", "revela"][fotos]) {
+        await c1.g.screenshot({ path: SHOTS + "/cg_" + fotos + ".png", fullPage: true });
+        fotos++;
+      }
+      await host.waitForTimeout(200);
+      passos++;
+    }
+    const fim = await host.evaluate(() => gameEnded).catch(() => false);
+    if (!fim) console.log("DIAG CG: " + (await host.evaluate(() => JSON.stringify({ fase: cg && cg.fase, carta: cg && cg.cartaN, abertas: cg && cg.abertas.length }))));
+    console.log("CG ações vistas: " + [...vistos].join(", ") + " · vereditos: " + [...veredictos].join(", "));
+    conf(`[${rot}] A partida foi até o fim (${passos} passos, ${Math.round((Date.now() - t0) / 1000)} s)`, fim);
+    conf(`[${rot}] Os dispositivos viram o fim`, (await esperar(c1.g, () => rede.retrato && rede.retrato.fim, null, 15000)) && (await esperar(c2.g, () => rede.retrato && rede.retrato.fim, null, 15000)));
+    const placar = await host.evaluate(() => JSON.stringify(players.map((p) => [p.id, p.score])));
+    conf(`[${rot}] O placar dos dispositivos bate com o do host`, await c1.g.evaluate((pl) => JSON.stringify((rede.retrato.jogadores || []).map((p) => [p.id, p.pontos])) === pl, placar));
+    conf(`[${rot}] Teve dica, chute e acerto pela rede`, vistos.has("cgDica") && vistos.has("cgChutar|cgPassar") && veredictos.has("certo"));
+    conf(`[${rot}] Alguém pontuou`, await host.evaluate(() => players.some((p) => p.score > 0)));
   } finally {
     await m.fechar();
   }
@@ -739,6 +838,7 @@ async function dueloOnline(b, sv) {
       await partida({ rot: "Corrida · Tempo Hardcore até o fim", formato: "versus", modo: "corrida", sabor: "tempo-hc", relogio: 120e3, nomes: ["Ana", "Beto", "Caio"] });
     }
     if (!SO || SO === "partidas" || SO === "caos") await cenario("Modo C.A.O.S.", () => partidaModoCaos(b, sv));
+    if (!SO || SO === "partidas" || SO === "cegas") await cenario("Perfil às Cegas", () => partidaAsCegas(b, sv)); // 2.0.7
     if (!SO || SO === "partidas" || SO === "duelo") await cenario("Duelo online", () => dueloOnline(b, sv));
     if (!SO || SO === "fundo") await cenario("Segundo plano", () => segundoPlano(b, sv));
     if (!SO || SO === "fundo" || SO === "caiu") await cenario("Host caiu", () => hostMorreu(b, sv));

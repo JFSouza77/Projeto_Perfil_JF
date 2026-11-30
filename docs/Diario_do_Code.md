@@ -39,6 +39,23 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.7 · Perfil às Cegas (ideia do JF)
+
+- **Modo novo, só online** (`05q2-as-cegas.js`, no mesmo desenho do Modo C.A.O.S.): o C.A.O.S. é o Mestre, a carta é
+  a mesma pra todos e só a categoria aparece. Na vez: escolhe o número da dica (25 s), lê em voz alta e chuta digitando
+  ou passa (45 s). Pontos: até 2 dicas = 10, depois −1 por dica (mínimo 1). 10 cartas. Contestar: Juiz da teima (IA)
+  ou votação da mesa (maioria; empate não vale). A resposta só sai do host no fim da carta (o teste confere).
+- **Juiz de resposta** (`05z4-conferir-resposta.js`): acento, maiúscula, hífen, "o/a/de"; erro de digitação pelo
+  tamanho (até 4 letras, nenhum: "Pato" ≠ "Rato"); sobrenome na Pessoa; ano exato (±2 = quase); "absurdo" = resposta
+  de outra categoria. **Achado:** sem cuidado, "Cobra" valia pra "Cabra" e "Grilo" pra "Grifo"; regra: chute que é a
+  resposta EXATA de outra carta nunca conta como erro de digitação. `teste_conferir.js` passa as 1.000 cartas contra
+  todas da mesma categoria: zero falso positivo.
+- Carta pode ganhar `ac: [...]` (outros jeitos aceitos), vira `aceitas` no `expandDeck`.
+- Tela inicial: 8 modos no carrossel; as áreas de toque das bolinhas se sobrepõem 4 px pra caber com 44 px cada.
+- Testes: `teste_online.js --so=cegas` (3 aparelhos, partida inteira, 9/9), `teste_conferir.js`, Modo C.A.O.S. online
+  8/8. O `teste_rede` falhou em "o novo host joga com o próprio jogador", que **também falha na 2.0.6** e já estava
+  anotado como intermitente (linha da 1.9.x acima): não é desta versão.
+
 ### 30/11/2026 · 2.0.6 · Curiosidades do C.A.O.S. e Aniversário do Perfil colorido (pedido do JF)
 
 - **Curiosidades:** `05z3-curiosidades.js` ouve as jogadas (`acoesAoMudar`); guarda a carta no virar/sacar e, quando ela

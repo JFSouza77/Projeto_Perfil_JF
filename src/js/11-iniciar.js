@@ -607,6 +607,7 @@ function iniciar() {
     ["oldschool", "modeBtnOldschool"],
     ["corrida", "modeBtnCorrida"],
     ["caos", "modeBtnCaos"],
+    ["cegas", "modeBtnCegas"], // 2.0.7
   ].forEach(([m, id]) =>
     document.getElementById(id).addEventListener("click", () => {
       unlockAudio();

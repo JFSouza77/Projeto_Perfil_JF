@@ -439,6 +439,7 @@ function saveGameState() {
       cardEndAt: relogioParede(cardEndAt),
       corrida: corridaSalvar(),
       mc: typeof mcSalvar === "function" ? mcSalvar() : null,
+      cg: typeof cgSalvar === "function" ? cgSalvar() : null, // 2.0.7: Perfil às Cegas
       pausedCardRemaining,
       expressWhoFreeze,
       bonusOrigMestreIdx,
@@ -503,7 +504,7 @@ function saveSegundos(v) {
 }
 function sanitizeLoadedState(s) {
   if (!s || typeof s !== "object") return;
-  const MODES = ["classico", "hardcore", "express", "junior", "oldschool", "corrida", "caos"];
+  const MODES = ["classico", "hardcore", "express", "junior", "oldschool", "corrida", "caos", "cegas"];
   if (!MODES.includes(s.CURRENT_MODE)) s.CURRENT_MODE = "classico";
   if (s.CURRENT_FORMAT !== "versus" && s.CURRENT_FORMAT !== "equipe") s.CURRENT_FORMAT = "versus";
   const num = (v, d) => (typeof v === "number" && Number.isFinite(v) ? v : d);
@@ -946,6 +947,7 @@ function loadGameState() {
     cardEndAt = relogioDaParede(saveNum(state.cardEndAt)) || null;
     corridaZerar();
     if (CURRENT_MODE === "caos") mcRetomar(state.mc);
+    if (CURRENT_MODE === "cegas" && typeof cgRetomar === "function") cgRetomar(state.cg); // 2.0.7
     if (CURRENT_MODE === "corrida" && state.corrida && typeof state.corrida === "object") corridaRetomar(state.corrida);
     if (state.expressWhoFreeze && typeof state.expressWhoFreeze === "object" && CURRENT_MODE === "express") {
       const f = state.expressWhoFreeze,
@@ -1038,6 +1040,7 @@ function loadGameState() {
       render();
       if (CURRENT_MODE === "corrida" && starterChosen) corridaIniciar();
       if (CURRENT_MODE === "caos" && starterChosen && mc && !mcTique) mcTique = setInterval(mcTicar, 250);
+      if (CURRENT_MODE === "cegas" && starterChosen && cg && !cgTique) cgTique = setInterval(cgTicar, 250);
       if (CURRENT_MODE === "express" && cardEndAt && cardSecondsLeft() <= 0) {
         expressCardLost();
       } else if (timerEndAt && timerKind) {
@@ -1807,6 +1810,8 @@ function caosPartidaMarkdown() {
           ? corridaVitoria === "tempo" ? "Corrida · por Tempo (pontos)" : "Corrida · por Cartas"
           : CURRENT_MODE === "caos"
             ? "Modo C.A.O.S. (mais cartas em 10 min)"
+            : CURRENT_MODE === "cegas"
+            ? "Perfil às Cegas (mais pontos em 10 cartas)"
             : WIN_CONDITIONS[WIN_CONDITION]
           ? WIN_CONDITIONS[WIN_CONDITION].label +
             (WIN_CONDITION === "casa" && CASA_MODOS.includes(casaSorteado) ? " (sorteado: " + casaSorteado + ")" : "")
@@ -1830,7 +1835,7 @@ function caosPartidaMarkdown() {
   const minutos = caosPartidaInicioAt ? caosMinutosPartida() : null;
   L.push("# Perfil JF — Dados da partida", "");
   L.push("- **Exportado em:** " + agora.toLocaleString("pt-BR"));
-  L.push("- **Versão:** Beta 2.0.6 · C.A.O.S. 6.0.6");
+  L.push("- **Versão:** Beta 2.0.7 · C.A.O.S. 6.0.7");
   if (matchId) L.push("- **Partida:** `" + matchId + "`");
   L.push("- **Modo:** " + modoNome + " · **Formato:** " + (equipe ? "Equipe" : "Versus"));
   L.push("- **Condição de vitória:** " + wcLabel);
@@ -2372,7 +2377,7 @@ function caosPartidaMarkdown() {
     raw = JSON.stringify(
       {
         exportadoEm: agora.toISOString(),
-        versao: "Beta 2.0.6 · C.A.O.S. 6.0.6",
+        versao: "Beta 2.0.7 · C.A.O.S. 6.0.7",
         modo: CURRENT_MODE,
         formato: CURRENT_FORMAT,
         condicaoVitoria: wc,
