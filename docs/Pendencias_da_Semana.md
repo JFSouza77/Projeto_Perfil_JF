@@ -1,5 +1,16 @@
 # Pendências da semana
 
+## Ideias do JF pra depois da chave da IA (30/11/2026)
+
+Rascunho lapidado em `docs/Ideias_Curiosidades_e_Perfil_as_Cegas.md`. O JF disse que é só brainstorm, sem nada
+planejado; nada foi feito no jogo.
+- **Curiosidades do C.A.O.S.:** entre as cartas, de vez em quando (Júnior: 1 a cada 5 a 10; outros modos: 1 a cada 15
+  a 20), ele conta uma curiosidade da carta. Ordem: banco escrito à mão, memória do servidor (compartilhada), memória do
+  aparelho e só então a IA. Teto: 5 por carta, pra sempre.
+- **Perfil às Cegas:** o C.A.O.S. é o mestre, ninguém sabe a resposta; os jogadores leem as dicas, chutam digitando e
+  ele julga (com tolerância a erro de digitação e sobrenome). Funciona sem IA; com IA, o Juiz entra no "Contestar".
+- **Dia dos Povos Indígenas:** o JF não tem preferência de nome; fica o oficial.
+
 ## Para a quinta, 3/12 (pedido do JF em 30/11/2026: "deixar o Perfil muito mais bonito, muito mais completo")
 
 Proposta mandada ao JF (página "C.A.O.S. no Perfil"). Começar quando ele disser o que vai:
