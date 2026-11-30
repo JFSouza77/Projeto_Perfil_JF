@@ -517,7 +517,7 @@ const FORMAS = Object.freeze({
     olhoE:{ d:'M148 206 Q 161 196, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 196, 252 206', cheio:false },
     sob:'', boca:'M184 244 Q 200 256, 216 244', extra:'' },
   aniversarioJogo:{ nome:'🃏 Aniversário do Perfil', quando:'aniversário do Perfil JF (6 de setembro)', cor:'#e94560', modo:'festa', grupo:'temporada',
-    acc:['chapeu','baralho','brilhoOlho'], corpo:'translateY(-10px) scale(1.04)', anim:'pulo',
+    acc:['chapeu','cartasPerfil','brilhoOlho'], corpo:'translateY(-10px) scale(1.04)', anim:'pulo',
     olhoE:{ d:'M148 208 Q 161 186, 174 208', cheio:false }, olhoD:{ d:'M226 208 Q 239 186, 252 208', cheio:false },
     sob:'', boca:'M166 236 Q 200 276, 234 236 Z', extra:'' },
 });
@@ -533,7 +533,7 @@ const ANIM_ACC = Object.freeze({
   furadeira:'vaivem', mochila:'sobe', livro:'balanca', oculos3d:'sobe', pipoca:'balanca', notebook:'pulsa', chapeuPalha:'balanca', cesta:'balanca', boia:'balanca', // 2.3.4.4
   bombaGas:'balanca', orelhasPet:'balanca', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'balanca', colher:'vaivem', // 17/11
   chapeuGuia:'balanca', bandeira:'balanca', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
-  baralho:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
+  baralho:'balanca', cartasPerfil:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
   orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
   medidor:'balanca', evolucao:'sobe', capelo:'balanca', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
 });
@@ -666,6 +666,12 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <rect class="neon" x="55" y="219" width="26" height="11" rx="2" fill="none" stroke-width="2"/>
 <rect class="tecla" x="54" y="236" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.00s"/><rect class="tecla" x="64" y="236" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.37s"/><rect class="tecla" x="74" y="236" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.74s"/><rect class="tecla" x="54" y="246" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.11s"/><rect class="tecla" x="64" y="246" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.48s"/><rect class="tecla" x="74" y="246" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.85s"/><rect class="tecla" x="54" y="256" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.32s"/><rect class="tecla" x="64" y="256" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:0.69s"/><rect class="tecla" x="74" y="256" width="8" height="6" rx="1.5" fill="var(--cor)" style="animation-delay:1.06s"/>
 </g>
+<!-- 2.0.5.2 (pedido do JF, 30/11/2026: "no dia do Perfil, é só colocar as mesmas cartas da tela de carregamento"):
+     as 4 cartas das categorias (Ano, Pessoa, Lugar, Coisa), escuras com a borda e a letra na cor de cada uma.
+     O Crupiê continua com o baralho de naipes. -->
+<g class="acc" data-acc="cartasPerfil"><g class="av-leque">
+<g transform="rotate(-33 338 352)"><rect x="321" y="262" width="34" height="50" rx="6" fill="#10102a" stroke="#3b82f6" stroke-width="3" filter="url(#av-brilho)"/><text x="338" y="295" text-anchor="middle" font-size="22" font-weight="800" font-family="'Baloo 2', sans-serif" fill="#3b82f6">A</text></g><g transform="rotate(-11 338 352)"><rect x="321" y="262" width="34" height="50" rx="6" fill="#10102a" stroke="#ef4444" stroke-width="3" filter="url(#av-brilho)"/><text x="338" y="295" text-anchor="middle" font-size="22" font-weight="800" font-family="'Baloo 2', sans-serif" fill="#ef4444">P</text></g><g transform="rotate(11 338 352)"><rect x="321" y="262" width="34" height="50" rx="6" fill="#10102a" stroke="#10b981" stroke-width="3" filter="url(#av-brilho)"/><text x="338" y="295" text-anchor="middle" font-size="22" font-weight="800" font-family="'Baloo 2', sans-serif" fill="#10b981">L</text></g><g transform="rotate(33 338 352)"><rect x="321" y="262" width="34" height="50" rx="6" fill="#10102a" stroke="#a855f7" stroke-width="3" filter="url(#av-brilho)"/><text x="338" y="295" text-anchor="middle" font-size="22" font-weight="800" font-family="'Baloo 2', sans-serif" fill="#a855f7">C</text></g>
+</g></g>
 <!-- 2.0.5.1 (pedido do JF, 30/11/2026: "as cartas mais parecem cartões de crédito"): baralho de verdade pras formas do
      Perfil (Crupiê e Aniversário do Perfil): cartas em pé, brancas, com naipe. O "cartoes" fica pros cartões da Carteira. -->
 <g class="acc" data-acc="baralho"><g class="av-leque">
