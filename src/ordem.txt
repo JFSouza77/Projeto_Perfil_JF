@@ -69,6 +69,7 @@ js/07-caos/15-cerebro-sombra.js
 js/07-caos/16-guia-da-mesa.js
 js/07-caos/17-avatar.js
 js/07-caos/17b-avatar-mesa.js
+js/07-caos/17c-avatar-balao.js
 js/07-caos/17-afeto-da-ficha.js
 js/08-salvamento.js
 js/09-utilitarios.js

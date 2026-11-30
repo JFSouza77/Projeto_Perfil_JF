@@ -575,6 +575,7 @@ function caosToastEmo(toast, emo, bank) {
     toast.removeAttribute("data-face");
     toast.style.removeProperty("--emo-cor");
     toast.style.removeProperty("--emo-bg");
+    if (typeof caosBalaoAvatarTirar === "function") caosBalaoAvatarTirar(toast); // 2.0.8
     return;
   }
   toast.dataset.emo = emo;
@@ -593,6 +594,8 @@ function caosToastEmo(toast, emo, bank) {
   toast.dataset.fl = toast._frames.some((f) => f.length > 9) ? "1" : "";
   toast.style.setProperty("--emo-cor", E.cor);
   toast.style.setProperty("--emo-bg", E.bg);
+  // 2.0.8 (pedido do JF): o avatar entra no lugar do rostinho de texto (17c-avatar-balao.js)
+  if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(toast, emo);
 }
 function caosViradaLimpar() {
   caosViradaDesde = 99;

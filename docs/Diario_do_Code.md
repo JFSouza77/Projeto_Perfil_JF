@@ -39,6 +39,23 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.8 · avatar no balão, toque no avatar, Papai Noel novo (pedido do JF)
+
+- **Rostinhos aposentados no balão** (JF: "dois rostos ao mesmo tempo fica confuso"): `17c-avatar-balao.js`. O
+  `caosToastEmo` chama `caosBalaoAvatar`, que põe o avatar pequeno no lugar do `::before` (o rostinho de texto) e,
+  enquanto o balão está aberto, troca só o ROSTO entre 3 formas da mesma emoção (`CAOS_ROSTOS_DA_EMO`; método novo
+  `a.rosto()` no avatar). O avatar do canto some enquanto o balão está na tela. Avatar desligado: volta o rostinho.
+- **Achados:** (1) o balão reescreve o próprio conteúdo depois da emoção e apagava o avatar: ele mora num elemento
+  guardado e volta pro começo por `MutationObserver`; (2) o balão é `position: fixed`, então `offsetParent` é sempre
+  null: pra saber se está aberto, vale a classe `show`.
+- **Tocar no avatar** (`17b`): ele responde no humor do console (`CAOS_TOQUE_FALAS`, 11 emoções × 5 = 55), um toque a
+  cada 6 s. O avatar do canto virou botão (role, rótulo, Enter/Espaço).
+- **Papai Noel:** gorro vermelho com barra e pompom brancos (`gorroNoel`) e barba (`barbaNoel`); saiu o cachecol escuro.
+- Categoria do Às Cegas em maiúsculas.
+- Build: a compacta falhou 1 vez em "começar" (tempo esgotado) e passou nas 2 seguintes; a offline, com o mesmo JS,
+  passou sempre. Fica anotado como instável sob carga.
+- Teste que segura: `teste_avatar.js` (balão com avatar, canto some e volta, rosto varia, toque fala, 55 falas).
+
 ### 30/11/2026 · 2.0.7 · Perfil às Cegas (ideia do JF)
 
 - **Modo novo, só online** (`05q2-as-cegas.js`, no mesmo desenho do Modo C.A.O.S.): o C.A.O.S. é o Mestre, a carta é

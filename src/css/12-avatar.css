@@ -152,6 +152,14 @@
 .caos-avatar .av-boca.voz { transform-box:fill-box; transform-origin:center; animation:none; }
 
 /* 1.9.6 · lugar do avatar na mesa: flutua no canto de baixo, sem pegar toque (não atrapalha botão nenhum) */
-.caos-avatar-mesa { position: fixed; left: 8px; bottom: 76px; width: 92px; z-index: 40; pointer-events: none; }
+.caos-avatar-mesa { position: fixed; left: 8px; bottom: 76px; width: 92px; z-index: 40; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; } /* 2.0.8: tocável (ele fala) */
 .caos-avatar-mesa[hidden] { display: none; }
 @media (min-width: 900px) { .caos-avatar-mesa { width: 128px; left: 16px; bottom: 24px; } }
+
+/* 2.0.8 (pedido do JF, 30/11/2026: "aposentar os rostinhos e usar o avatarzinho com o balão de fala do lado"):
+   no balão, o avatar pequeno entra no lugar do rostinho de texto (o ::before some) */
+.jf-toast-overlay.caos-emo.toast-av-on:before { display: none; }
+.jf-toast-overlay .toast-av { display: none; }
+.jf-toast-overlay.toast-av-on .toast-av { display: block; flex: 0 0 64px; width: 64px; align-self: center; }
+.jf-toast-overlay.toast-av-on .toast-av.caos-avatar { --cor: var(--emo-cor, #7dd3fc); }
+@media (min-width: 900px) { .jf-toast-overlay.toast-av-on .toast-av { flex-basis: 76px; width: 76px; } }
