@@ -12432,17 +12432,562 @@ html[data-temporada="mulher"] .splash-temporada {
 .caos-avatar-mesa { position: fixed; left: 8px; bottom: 76px; width: 92px; z-index: 40; pointer-events: none; }
 .caos-avatar-mesa[hidden] { display: none; }
 @media (min-width: 900px) { .caos-avatar-mesa { width: 128px; left: 16px; bottom: 24px; } }
+/* 2.0 · Tela inicial nova (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara").
+   Regras da skill marca-jf: Jogar continua vermelho e manda na tela; cada cor quer dizer algo (o balão é da cor da
+   forma do avatar, cada modo tem a sua); fundo calmo atrás do texto; movimento só com transform/opacity. */
+
+/* fundo calmo: as palavras flutuando saíram (brigavam com o texto); fica um brilho suave nas cores do C.A.O.S. */
+#splashScreen #floatingWordsContainer {
+  display: none;
+}
+#splashScreen {
+  background:
+    radial-gradient(70% 38% at 18% 20%, #3ef0ff1c, transparent 70%),
+    radial-gradient(60% 34% at 88% 62%, #a855f71c, transparent 70%);
+  gap: 12px;
+  padding: 64px max(16px, env(safe-area-inset-right, 0px)) 22px max(16px, env(safe-area-inset-left, 0px));
+  justify-content: flex-start;
+}
+#splashScreen > * {
+  width: min(100%, 460px);
+}
+#splashScreen > .splash-topo {
+  width: auto;
+}
+
+/* o C.A.O.S. de corpo inteiro + o recado num balão da cor dele */
+.ini-heroi {
+  --av-cor: #9fe8ff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+.ini-avatar {
+  flex: 0 0 118px;
+  width: 118px;
+  height: 112px;
+}
+.ini-avatar svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.splash-caos.ini-balao {
+  margin: 0;
+  position: relative;
+  flex: 1 1 auto;
+  border-radius: 18px 18px 18px 6px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--av-cor);
+  background: color-mix(in srgb, var(--av-cor) 10%, #0a0a18);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--av-cor) 45%, transparent);
+  transition: border-color 0.4s, box-shadow 0.4s, background-color 0.4s;
+}
+/* rabinho do balão apontando pro avatar */
+.splash-caos.ini-balao::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  bottom: 12px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 1.5px solid var(--av-cor);
+  border-bottom: 1.5px solid var(--av-cor);
+  transform: rotate(45deg);
+  border-radius: 0 0 0 4px;
+}
+/* o rostinho de texto saiu: quem faz a cara agora é o avatar */
+.splash-caos.ini-balao .sc-face {
+  display: none;
+}
+.splash-caos.ini-balao .sc-txt {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+/* Jogar: o mesmo vermelho de sempre, maior, com o que tem dentro */
+#splashScreen .splash-go-flutua {
+  display: flex;
+  justify-content: center;
+}
+#splashScreen .btn-start.btn-neo.splash-go {
+  width: 100%;
+  max-width: 460px;
+}
+.splash-go .sg-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.88;
+}
+
+/* Online e Como jogar lado a lado, texto centralizado (pedido do JF) */
+.ini-lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  z-index: 2;
+}
+.ini-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 64px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  border: 1.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  box-shadow: 0 0 12px -3px var(--c);
+  color: #f1f1f7;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.ini-tile-tx {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.1;
+}
+.ini-tile small {
+  font-size: 0.74rem;
+  color: #c9c9da;
+  line-height: 1.2;
+}
+.ini-tile:focus-visible,
+.ini-ponto:focus-visible,
+.ini-nov:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* carrossel dos modos: um de cada vez, com a frase do que ele tem de diferente */
+.ini-modos {
+  z-index: 2;
+  text-align: left;
+}
+.ini-modos-tit {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  margin: 0 0 6px 2px;
+  color: #e4e4f0;
+}
+.ini-modos-palco {
+  position: relative;
+  height: 76px;
+  cursor: pointer;
+}
+.ini-modo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 11%, #0c0c1c);
+  box-shadow: 0 0 14px -4px var(--c);
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.ini-modo.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ini-modo-ic {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.ini-modo-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ini-modo-tx b {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--c);
+  line-height: 1.1;
+}
+.ini-modo-tx span {
+  font-size: 0.86rem;
+  color: #e9e9f3;
+  line-height: 1.25;
+}
+.ini-modos-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 0;
+}
+/* área de toque de 44 px (acessibilidade) com o pontinho no meio */
+.ini-ponto {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ini-ponto::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #ffffff40;
+  transition: width 0.3s, background-color 0.3s;
+}
+.ini-ponto[aria-pressed="true"]::before {
+  width: 18px;
+  background: var(--c);
+}
+
+/* sua mesa */
+.ini-mesa {
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #15152e;
+  border: 1px solid #2a2a48;
+  font-size: 0.82rem;
+  color: #d8d8e6;
+}
+.ini-mesa[hidden] {
+  display: none;
+}
+
+/* novidade numa faixa */
+.ini-nov {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px dashed #3ef0ff;
+  background: transparent;
+  color: #3ef0ff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.ini-nov .eb-selo {
+  font-size: 1rem;
+}
+#splashScreen .splash-settings {
+  margin-top: auto;
+  opacity: 0.8;
+}
+
+/* PC e tablet deitado: a mesma coluna, um pouco maior */
+@media (min-width: 900px) {
+  #splashScreen > * {
+    width: min(100%, 520px);
+  }
+  .ini-avatar {
+    flex-basis: 140px;
+    width: 140px;
+    height: 132px;
+  }
+}
+
+/* modo claro */
+body.claro .splash-caos.ini-balao {
+  background: color-mix(in srgb, var(--av-cor) 14%, #ffffff);
+}
+body.claro .splash-caos.ini-balao .sc-txt,
+body.claro .ini-tile,
+body.claro .ini-modo-tx span,
+body.claro .ini-modos-tit,
+body.claro .ini-mesa {
+  color: #16213e;
+}
+body.claro .ini-tile small {
+  color: #3d4560;
+}
+body.claro .ini-modo {
+  background: color-mix(in srgb, var(--c) 14%, #ffffff);
+}
+body.claro .ini-modo-tx b {
+  color: color-mix(in srgb, var(--c) 55%, #000);
+}
+body.claro .ini-mesa {
+  background: #ffffff;
+  border-color: #d5dbe5;
+}
+body.claro .ini-nov {
+  color: #0e7490;
+  border-color: #0e7490;
+}
+
+/* Menos movimento e Batata: carrossel troca sem deslizar */
+html.acess-calmo .ini-modo,
+body.batata-mode .ini-modo {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ini-modo {
+    transition: none;
+    transform: none;
+  }
+}
+/* título mais perto do C.A.O.S. e do Jogar (a tela nova tem mais coisa e não pode sobrar buraco) */
+#splashScreen .splash-title {
+  margin: 0;
+}
+#splashScreen .splash-tagline {
+  margin: -4px auto 0;
+}
+#splashScreen .splash-subtitle {
+  margin: -6px auto 2px;
+}
+
+/* 2.0 · Tela de carregamento nova (pedido do JF, 30/11/2026: "adorei", mas o avatar sem fundo e animado, igual na
+   Carteira). O jogo ainda não rodou: o avatar é o desenho pronto (gerar_avatar_carregando.js) e tudo mexe só com CSS,
+   usando transform/opacity (skill marca-jf). Troca de forma a cada 1,1 s; pisca, mexe a boca e flutua. */
+.carr-palco {
+  position: relative;
+  width: min(46vw, 200px);
+  height: min(44vw, 190px);
+  animation: carrBoia 3s ease-in-out infinite;
+}
+@keyframes carrBoia {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.carr-av {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: carrTroca 4.4s steps(1) infinite;
+}
+.carr-av svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.carr-av-1 {
+  animation-delay: 0s;
+}
+.carr-av-2 {
+  animation-delay: 1.1s;
+}
+.carr-av-3 {
+  animation-delay: 2.2s;
+}
+.carr-av-4 {
+  animation-delay: 3.3s;
+}
+@keyframes carrTroca {
+  0% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+/* olho piscando e boca falando, sem JS */
+.carr-av .av-olhos {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: carrPisca 2.2s infinite;
+}
+@keyframes carrPisca {
+  0%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.1);
+  }
+}
+.carr-av .av-boca {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: carrFala 0.32s ease-in-out infinite alternate;
+}
+@keyframes carrFala {
+  from {
+    transform: scale(1, 0.55);
+  }
+  to {
+    transform: scale(1.05, 1.15);
+  }
+}
+/* pedacinhos do "caos" girando em volta (CSS, nas cores das joias) */
+.carr-pedacos {
+  position: absolute;
+  inset: -14%;
+  animation: carrGira 9s linear infinite;
+}
+.carr-pedacos i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  border: 2px solid var(--pc, #3ef0ff);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+.carr-pedacos i:nth-child(1) { transform: rotate(0deg) translateX(118px) rotate(20deg); --pc: #3b82f6; }
+.carr-pedacos i:nth-child(2) { transform: rotate(45deg) translateX(104px) rotate(40deg); --pc: #ef4444; }
+.carr-pedacos i:nth-child(3) { transform: rotate(90deg) translateX(112px) rotate(10deg); --pc: #10b981; }
+.carr-pedacos i:nth-child(4) { transform: rotate(135deg) translateX(98px) rotate(60deg); --pc: #a855f7; }
+.carr-pedacos i:nth-child(5) { transform: rotate(180deg) translateX(116px) rotate(30deg); --pc: #3ef0ff; }
+.carr-pedacos i:nth-child(6) { transform: rotate(225deg) translateX(102px) rotate(70deg); --pc: #3b82f6; }
+.carr-pedacos i:nth-child(7) { transform: rotate(270deg) translateX(110px) rotate(15deg); --pc: #ef4444; }
+.carr-pedacos i:nth-child(8) { transform: rotate(315deg) translateX(100px) rotate(50deg); --pc: #10b981; }
+@keyframes carrGira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* as 4 cartas das categorias abrindo em leque */
+.carr-cartas {
+  position: relative;
+  width: 190px;
+  height: 92px;
+  margin-top: 1vh;
+}
+.carr-cartas i {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 56px;
+  height: 80px;
+  margin-left: -28px;
+  border-radius: 9px;
+  border: 2px solid var(--c);
+  background: #10102a;
+  box-shadow: 0 0 12px var(--c);
+  display: grid;
+  place-items: center;
+  font: 800 26px var(--font-display, sans-serif);
+  font-style: normal;
+  color: var(--c);
+  animation: carrLeque 2.4s ease-in-out infinite;
+}
+@keyframes carrLeque {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translateX(var(--x)) rotate(var(--r));
+  }
+}
+/* a frase muda enquanto carrega */
+.carr-frases {
+  position: relative;
+  height: 1.5em;
+  width: min(80vw, 320px);
+  text-align: center;
+}
+.carr-frases span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: carrFrase 7.2s infinite;
+}
+.carr-frases span:nth-child(2) { animation-delay: 1.8s; }
+.carr-frases span:nth-child(3) { animation-delay: 3.6s; }
+.carr-frases span:nth-child(4) { animation-delay: 5.4s; }
+@keyframes carrFrase {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+.carregando .carregando-nome {
+  margin-top: 0.6vh;
+  text-shadow: 0 0 12px #3ef0ffaa, 0 0 26px #3ef0ff55;
+}
+.carregando .carregando-barra i {
+  background: linear-gradient(90deg, #3b82f6, #ef4444, #10b981, #a855f7);
+}
+/* Menos movimento: só a primeira forma, parada; a frase fica a primeira */
+@media (prefers-reduced-motion: reduce) {
+  .carr-palco,
+  .carr-av,
+  .carr-av .av-olhos,
+  .carr-av .av-boca,
+  .carr-pedacos,
+  .carr-cartas i,
+  .carr-frases span {
+    animation: none;
+  }
+  .carr-av-1,
+  .carr-frases span:first-child {
+    opacity: 1;
+  }
+}
+/* 2.0 · tutorial: o avatar do C.A.O.S. no lugar do emoji do passo */
+.tut-icon.tut-av {
+  width: 132px;
+  height: 124px;
+  margin: 0 auto;
+  font-size: 0;
+}
+.tut-icon.tut-av svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
 </style>
 </head>
 <body class="noturno">
   <!-- 1.7.9.11 (relato do JF: no iPhone não aparecia tela de carregamento): aparece na hora, com a mesma
        cara da abertura do iPhone, e sai quando o jogo está pronto (carregandoSair, 11-iniciar.js). Se algo
        der errado, o próprio CSS esconde depois de 15 s. -->
+  <!-- 2.0 (pedido do JF, 30/11/2026: "a tela de carregamento eu adorei", com o avatar sem fundo e animado): o C.A.O.S.
+       troca de forma, as 4 cartas das categorias abrem em leque, a barra tem as cores das joias e a frase muda. Tudo só
+       com CSS (o jogo ainda não rodou); o desenho do avatar vem de ferramentas/gerar_avatar_carregando.js. -->
   <div id="carregando" class="carregando" role="status" aria-label="Carregando o jogo">
-    <img src="icones/icone-192.png" alt="" class="carregando-ic" onerror="this.remove()">
+    <div class="carr-palco">
+    <div class="carr-pedacos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- avatar-carregando:inicio (gerado por ferramentas/gerar_avatar_carregando.js; não edite à mão) -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="av-brilho" filterUnits="userSpaceOnUse" x="-60" y="-60" width="520" height="520"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+    <div class="caos-avatar caos-avatar-grande carr-av carr-av-1" data-forma="gamer" style="--cor:#a78bfa" aria-hidden="true"><svg viewBox="20 40 360 340" focusable="false"><g class="av-particulas"></g> <g class="av-flutua"><g class="av-forma balanca" style="transform: rotate(-3deg);"> <g class="acc on" data-acc="fone"><g class="mexe mexe-sobe" style="animation-delay: 0.31s;"> <path class="neon" fill="none" stroke-width="7" stroke-linecap="round" d="M94 196 Q 94 92, 200 92 Q 306 92, 306 196"></path> <rect class="neon" x="78" y="172" width="26" height="50" rx="10" fill="#0f1320" stroke-width="4"></rect> <rect class="neon" x="296" y="172" width="26" height="50" rx="10" fill="#0f1320" stroke-width="4"></rect> <path class="neon" fill="none" stroke-width="4" stroke-linecap="round" d="M90 222 Q 88 288, 132 302"></path> <circle class="neon" cx="138" cy="303" r="7" fill="var(--cor)" stroke-width="2"></circle> </g></g> <g class="acc on" data-acc="controle"><g class="mexe mexe-balanca" style="animation-delay: 0.6s;"><g class="av-controle"> <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M312 246 Q 314 232, 330 232 h28 Q 374 232, 376 246 l 6 22 Q 384 282, 372 282 Q 364 282, 358 272 h-28 Q 324 282, 316 282 Q 304 282, 306 268 Z"></path> <path class="neon" fill="none" stroke-width="3" stroke-linecap="round" d="M328 248 v12 M322 254 h12"></path> <circle cx="360" cy="250" r="3.5" fill="var(--cor)"></circle><circle cx="368" cy="258" r="3.5" fill="var(--cor)"></circle> </g></g></g> <rect class="neon" x="100" y="135" width="200" height="150" rx="34" fill="#0f1320" stroke-width="5"></rect> <rect x="114" y="149" width="172" height="122" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"></rect> <g class="av-rosto"> <g class="av-olhar"><g class="av-olhos"> <path class="av-olhoE neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M150 200 h22 v14 h-22 z" style="fill: rgb(167, 139, 250);"></path> <path class="av-olhoD neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M228 200 h22 v14 h-22 z" style="fill: rgb(167, 139, 250);"></path> </g></g> <path class="av-sobrancelhas neon" fill="none" stroke-width="4" stroke-linecap="round" d="M148 188 L 174 184 M226 184 L 252 188"></path> <path class="av-boca neon" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M174 242 Q 202 262, 228 242" style="fill: none;"></path> <text class="av-extra" x="200" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="var(--cor)" filter="url(#av-brilho)"></text> </g> </g></g></svg></div>
+    <div class="caos-avatar caos-avatar-grande carr-av carr-av-2" data-forma="pensando" style="--cor:#3ef0ff" aria-hidden="true"><svg viewBox="20 40 360 340" focusable="false"><g class="av-particulas"></g> <g class="av-flutua"><g class="av-forma" style="transform: rotate(-3deg);"> <g class="acc on" data-acc="lampada"> <path class="neon" fill="none" stroke-width="4" stroke-linecap="round" d="M200 136 L200 116"></path> <circle class="av-lampada-luz neon" cx="200" cy="100" r="13" fill="none" stroke-width="4"></circle> <path class="neon" fill="none" stroke-width="3" d="M194 113 h12"></path> </g> <rect class="neon" x="100" y="135" width="200" height="150" rx="34" fill="#0f1320" stroke-width="5"></rect> <rect x="114" y="149" width="172" height="122" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"></rect> <g class="acc on" data-acc="oculos"><g class="mexe mexe-sobe" style="animation-delay: 0.39s;"> <circle class="neon" cx="161" cy="198" r="21" fill="none" stroke-width="3"></circle> <circle class="neon" cx="241" cy="198" r="21" fill="none" stroke-width="3"></circle> <path class="neon" fill="none" stroke-width="3" d="M182 196 Q 201 188, 220 196"></path> </g></g> <g class="av-rosto"> <g class="av-olhar"><g class="av-olhos"> <path class="av-olhoE neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M156 186 h16 v18 h-16 z" style="fill: rgb(62, 240, 255);"></path> <path class="av-olhoD neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M236 186 h16 v18 h-16 z" style="fill: rgb(62, 240, 255);"></path> </g></g> <path class="av-sobrancelhas neon" fill="none" stroke-width="4" stroke-linecap="round" d="M0 0" style="display: none;"></path> <path class="av-boca neon" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M180 252 q 10 -6 20 0 t 20 0" style="fill: none;"></path> <text class="av-extra" x="200" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="var(--cor)" filter="url(#av-brilho)"></text> </g> </g></g></svg></div>
+    <div class="caos-avatar caos-avatar-grande carr-av carr-av-3" data-forma="guia" style="--cor:#34d399" aria-hidden="true"><svg viewBox="20 40 360 340" focusable="false"><g class="av-particulas"></g> <g class="av-flutua"><g class="av-forma balanca" style="transform: translateY(-4px) rotate(-2deg);"> <rect class="neon" x="100" y="135" width="200" height="150" rx="34" fill="#0f1320" stroke-width="5"></rect> <rect x="114" y="149" width="172" height="122" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"></rect> <g class="acc on" data-acc="chapeuGuia"><g class="mexe mexe-balanca" style="animation-delay: 0.06s;"> <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M98 146 Q 200 120, 302 146 Q 200 164, 98 146 Z"></path> <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M150 140 Q 150 96, 200 92 Q 250 96, 250 140 Z"></path> <path fill="none" stroke="var(--cor)" stroke-width="7" filter="url(#av-brilho)" d="M152 128 Q 200 118, 248 128"></path> </g></g> <g class="acc on" data-acc="bandeira"><g class="mexe mexe-balanca" style="animation-delay: 0.35s;"><g class="av-bandeira"> <path class="neon" fill="none" stroke-width="5" stroke-linecap="round" d="M80 336 L 80 120"></path> <path class="neon" fill="color-mix(in srgb, var(--cor) 35%, transparent)" stroke-width="4" stroke-linejoin="round" d="M80 122 L 146 138 L 80 158 Z"></path> <circle class="neon" cx="80" cy="116" r="5" fill="var(--cor)" stroke-width="2"></circle> </g></g></g> <g class="acc on" data-acc="bochechas"><g class="mexe mexe-pulsa" style="animation-delay: 0.97s;"> <ellipse cx="144" cy="236" rx="12" ry="6" fill="#ff8fb3" opacity=".55"></ellipse> <ellipse cx="256" cy="236" rx="12" ry="6" fill="#ff8fb3" opacity=".55"></ellipse> </g></g> <g class="av-rosto"> <g class="av-olhar"><g class="av-olhos"> <path class="av-olhoE neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M148 206 Q 161 194, 174 206" style="fill: none;"></path> <path class="av-olhoD neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M226 206 Q 239 194, 252 206" style="fill: none;"></path> </g></g> <path class="av-sobrancelhas neon" fill="none" stroke-width="4" stroke-linecap="round" d="M0 0" style="display: none;"></path> <path class="av-boca neon" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M174 240 Q 200 264, 226 240" style="fill: none;"></path> <text class="av-extra" x="200" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="var(--cor)" filter="url(#av-brilho)"></text> </g> </g></g></svg></div>
+    <div class="caos-avatar caos-avatar-grande carr-av carr-av-4" data-forma="feliz" style="--cor:#ffd24a" aria-hidden="true"><svg viewBox="20 40 360 340" focusable="false"><g class="av-particulas"></g> <g class="av-flutua"><g class="av-forma" style="transform: translateY(-10px) scale(1.04);"> <g class="acc on" data-acc="chapeu"><g class="mexe mexe-balanca" style="animation-delay: 0.44s;"> <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" transform="rotate(12 200 120)" d="M176 140 L200 78 L224 140 Z"></path> <path class="neon" fill="none" stroke-width="3" transform="rotate(12 200 120)" d="M186 116 L214 116 M193 98 L207 98"></path> <circle class="neon" cx="213" cy="76" r="7" fill="none" stroke-width="3"></circle> </g></g> <rect class="neon" x="100" y="135" width="200" height="150" rx="34" fill="#0f1320" stroke-width="5"></rect> <rect x="114" y="149" width="172" height="122" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"></rect> <g class="acc on" data-acc="bochechas"><g class="mexe mexe-pulsa" style="animation-delay: 0.97s;"> <ellipse cx="144" cy="236" rx="12" ry="6" fill="#ff8fb3" opacity=".55"></ellipse> <ellipse cx="256" cy="236" rx="12" ry="6" fill="#ff8fb3" opacity=".55"></ellipse> </g></g> <g class="av-rosto"> <g class="av-olhar"><g class="av-olhos"> <path class="av-olhoE neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M148 208 Q 161 186, 174 208" style="fill: none;"></path> <path class="av-olhoD neon" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M226 208 Q 239 186, 252 208" style="fill: none;"></path> </g></g> <path class="av-sobrancelhas neon" fill="none" stroke-width="4" stroke-linecap="round" d="M0 0" style="display: none;"></path> <path class="av-boca neon" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M166 236 Q 200 276, 234 236 Z" style="fill: rgb(15, 19, 32);"></path> <text class="av-extra" x="200" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="var(--cor)" filter="url(#av-brilho)"></text> </g> </g></g></svg></div>
+    <!-- avatar-carregando:fim -->
+    </div>
+    <div class="carr-cartas" aria-hidden="true"><i style="--c:#3b82f6;--x:-66px;--r:-14deg">A</i><i style="--c:#ef4444;--x:-22px;--r:-5deg">P</i><i style="--c:#10b981;--x:22px;--r:5deg">L</i><i style="--c:#a855f7;--x:66px;--r:14deg">C</i></div>
     <div class="carregando-nome">Perfil JF</div>
     <div class="carregando-barra"><i></i></div>
-    <div class="carregando-txt">Embaralhando as cartas…</div>
+    <div class="carregando-txt carr-frases"><span>Embaralhando as cartas…</span><span>Acordando o C.A.O.S.…</span><span>Polindo as joias…</span><span>Escondendo as respostas…</span></div>
   </div>
   
   <section class="splash-screen" id="splashScreen">
@@ -12479,23 +13024,34 @@ html[data-temporada="mulher"] .splash-temporada {
       </div>
     </div>
     <div id="floatingWordsContainer" aria-hidden="true"></div>
-    <div class="splash-dice" aria-hidden="true">🎲</div>
-    <div class="splash-title splash-neon grad-anim">Perfil JF</div> 
+    <!-- 2.0 (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara", sem reinventar a roda):
+         o C.A.O.S. de corpo inteiro (avatar animado, sem fundo) com o recado num balão da cor dele; Jogar continua
+         vermelho e manda na tela; Online e Como jogar lado a lado; carrossel dos modos com uma frase curta de cada;
+         a novidade numa faixa e a versão no rodapé. As palavras flutuando saíram (brigavam com o texto). -->
+    <div class="ini-heroi" id="splashHeroi">
+      <div class="ini-avatar" id="splashAvatar" aria-hidden="true"></div>
+      <div class="splash-caos ini-balao" id="splashCaos" role="button" tabindex="0" aria-label="Recado do C.A.O.S. (toque pra outra frase)"><span class="sc-face" aria-hidden="true" data-f="(•‿•)"></span><span class="sc-txt">Oi!</span></div>
+    </div>
+    <div class="splash-title splash-neon grad-anim">Perfil JF</div>
     <div class="splash-tagline">Quantas dicas você vai precisar pra descobrir quem eu sou?</div>
     <div class="splash-subtitle" id="splashSubtitle">Preparando as cartas…</div>
-    
-    <div class="splash-go-flutua"><button class="btn-start btn-neo neo-solid neo-still splash-go" id="goToRulesBtn" style="--mc:#ff1f4b; --mc-glow:rgba(255,31,75,0.55);"><span class="sg-ic">🎮</span><span class="sg-tx">Jogar</span></button></div>
-    <div class="splash-caos" id="splashCaos" role="button" tabindex="0" aria-label="Recado do C.A.O.S. (toque pra outra frase)"><span class="sc-face" aria-hidden="true" data-f="(•‿•)"></span><span class="sc-txt">Oi!</span></div>
-    <button class="btn-start btn-neo neo-solid neo-still neo-ghost splash-go2" id="btnTutorial" style="--mc:#22d3ee; --mc-glow:rgba(34,211,238,0.35);"><span class="sg-ic">🎓</span><span class="sg-tx">Como jogar</span></button>
+
+    <div class="splash-go-flutua"><button class="btn-start btn-neo neo-solid neo-still splash-go" id="goToRulesBtn" style="--mc:#ff1f4b; --mc-glow:rgba(255,31,75,0.55);"><span class="sg-ic">🎮</span><span class="sg-tx">Jogar</span><span class="sg-sub" id="splashGoSub">7 modos · com ou sem internet</span></button></div>
+    <div class="ini-lado">
+      <button type="button" class="ini-tile" id="splashEmBreve" style="--c:#22d3ee;"><span class="ini-tile-tx">🌐 Jogar online</span><small>Entrar com o código</small></button>
+      <button type="button" class="ini-tile" id="btnTutorial" style="--c:#34d399;"><span class="ini-tile-tx">🎓 Como jogar</span><small>O C.A.O.S. explica</small></button>
+    </div>
+    <div class="ini-modos" id="splashModos" role="region" aria-roledescription="carrossel" aria-label="Modos de jogo">
+      <div class="ini-modos-tit">Modos</div>
+      <div class="ini-modos-palco" id="splashModosPalco" aria-live="off"></div>
+      <div class="ini-modos-pontos" id="splashModosPontos" role="group" aria-label="Escolher modo"></div>
+    </div>
+    <div class="ini-mesa" id="splashMesa" hidden></div>
+    <button type="button" class="ini-nov" id="splashNovosModos"><span class="eb-selo">🆕</span> Beta 2.0 · C.A.O.S. com IA online <span aria-hidden="true">›</span></button>
     <div class="splash-settings">
       <div id="storageStatus" style="margin-top:8px; font-size:0.68rem;"></div>
-      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0 · C.A.O.S. Online<br>C.A.O.S. 6.0.0 · Atualizada em 29/11/2026</div>
+      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0 · C.A.O.S. Online<br>C.A.O.S. 6.0.0 · Atualizada em 30/11/2026</div>
     </div>
-    <!-- 1.7.9.10: o online chegou em beta (abre pela pausa). O lançamento completo é a 1.7.10. -->
-    <!-- 2.0 (pedido do JF, 29/11/2026): o online saiu do teste, sem o selo "Beta" --><button type="button" class="splash-embreve" id="splashEmBreve"><b class="eb-titulo">🌐 Jogar online</b><span class="eb-sub">Entrar numa sala com o código · ou abra a sua em Jogar</span></button>
-    <!-- 1.7.10.6: os modos chegaram (o aviso "Em breve" da 1.7.10.5.7 virou "Novo") -->
-    <!-- 2.0 (pedido do JF, 29/11/2026: "a tela já saturou"): o "Novo" fala do C.A.O.S. com IA online no lugar dos 2 modos -->
-    <div class="splash-embreve splash-novos" id="splashNovosModos" role="note" aria-label="Novo: o C.A.O.S. agora com IA online, tira teima e conversa durante a partida"><span class="eb-selo">🆕 Novo</span><b class="eb-titulo">C.A.O.S. com IA online</b><span class="eb-sub">⚖️ Tira teima · 💬 Conversa durante a partida</span></div>
   </section>
 
   
@@ -21127,7 +21683,9 @@ function renderTutorial() {
   const vitoria = tutorialTipo.indexOf("vitoria:") === 0;
   const s = tutorialLista[tutorialPos],
     last = tutorialPos === tutorialLista.length - 1;
-  document.getElementById("tutIcon").textContent = s.icon;
+  // 2.0 (pedido do JF, 30/11/2026): o C.A.O.S. explica o tutorial (forma do avatar por assunto); sem avatar, o emoji
+  if (!(typeof tutAvatarMostrar === "function" && tutAvatarMostrar(document.getElementById("tutIcon"), s)))
+    document.getElementById("tutIcon").textContent = s.icon;
   document.getElementById("tutTitle").textContent = s.title;
   document.getElementById("tutText").innerHTML = s.text;
   const mock = document.getElementById("tutMock");
@@ -23494,6 +24052,202 @@ function iaConversaEnviar(quemIdx, msg) {
     })
     .catch((e) => showToastMessage(iaOnlineErroTexto(e)))
     .finally(() => (iaOnline.ocupado = false));
+}
+/* --- 2.0 · Tela inicial nova (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara") ---
+   Não reinventa a roda: os mesmos botões e o mesmo recado do C.A.O.S., com cara nova.
+   · O C.A.O.S. de corpo inteiro: o avatar animado (o mesmo da Carteira, sem fundo) muda de forma com o recado, e o
+     balão pega a cor da forma (JF: "as cores do balão têm que acompanhar as cores do avatar").
+   · Carrossel dos modos: um modo de cada vez, com uma frase curta do que ele tem de diferente (JF: "um carrossel
+     passando os modos, com uma frase bem simples"). Passa sozinho; com Menos movimento ou Batata, só pelos pontinhos.
+   · Sua mesa: o maior campeão e o sniper da 1ª dica, tirados das fichas que o jogo já guarda (some se não tiver).
+   Quem chama: iniciar() em 11-iniciar.js (telaInicialIniciar). O recado chama telaInicialRecado (06-humanizacao). */
+const TELA_INICIAL_MODOS = [
+  { id: "classico", ic: "🃏", nome: "Clássico", cor: "#34d399", frase: "O Perfil de sempre: 20 dicas por carta." },
+  { id: "junior", ic: "🧒", nome: "Júnior", cor: "#38bdf8", frase: "Cartas pra criançada, com bichos e C.A.O.S. mais leve." },
+  { id: "hardcore", ic: "💀", nome: "Hardcore", cor: "#f87171", frase: "Só 10 dicas, menos tempo e pontos em dobro." },
+  { id: "oldschool", ic: "📻", nome: "Old School", cor: "#d6a15e", frase: "Cartas pra quem viveu a época." },
+  { id: "express", ic: "🔥", nome: "Express", cor: "#f97316", frase: "Rápido e sem tabuleiro." },
+  { id: "corrida", ic: "⏱️", nome: "Corrida contra o Tempo", cor: "#22d3ee", frase: "Contra o relógio: quem acerta fica com a carta." },
+  { id: "caos", ic: "🌀", nome: "Modo C.A.O.S.", cor: "#e879f9", frase: "Cada um com a sua carta secreta, lojinha e o C.A.O.S. aprontando." },
+];
+// recado do C.A.O.S. (emoção da frase) → forma do avatar; o resto vem do formaPara do avatar
+const TELA_INICIAL_FORMA_DA_EMO = { desafio: "tentado", carinho: "anjinho", tedio: "sonolento" };
+const telaIni = { av: null, modo: 0, timer: null, pausado: false };
+
+function telaInicialMovimento() {
+  return !(typeof semMovimento === "function" && semMovimento());
+}
+function telaInicialIniciar() {
+  try {
+    const caixa = document.getElementById("splashAvatar");
+    if (caixa && typeof CaosAvatar === "object" && !telaIni.av) {
+      CaosAvatar.configurarAvatar({ menosMovimento: () => !telaInicialMovimento() });
+      telaIni.av = CaosAvatar.criarAvatar(caixa, { tamanho: "grande", forma: "anjinho" });
+      const recado = document.getElementById("splashCaos");
+      if (recado && recado.dataset.emo) telaInicialRecado(recado.dataset.emo);
+    }
+  } catch (e) {}
+  telaInicialModos();
+  telaInicialMesa();
+  const nov = document.getElementById("splashNovosModos");
+  if (nov && !nov._ok) {
+    nov._ok = true;
+    nov.addEventListener("click", () => document.getElementById("btnNovidades")?.click());
+  }
+}
+// chamado a cada recado novo: troca a forma do avatar e pinta o balão com a cor dela; a boca mexe enquanto o balão "fala"
+function telaInicialRecado(emo) {
+  const av = telaIni.av;
+  if (!av) return;
+  let forma = TELA_INICIAL_FORMA_DA_EMO[emo];
+  try {
+    if (!forma) forma = CaosAvatar.formaPara({ rosto: { emo, nome: emo } });
+  } catch (e) {
+    forma = "calmo";
+  }
+  av.mostrar(forma);
+  const cor = ((CaosAvatar.FORMAS || {})[forma] || {}).cor || "#3ef0ff";
+  const heroi = document.getElementById("splashHeroi");
+  if (heroi) heroi.style.setProperty("--av-cor", cor);
+  if (telaInicialMovimento()) {
+    av.falando(true);
+    clearTimeout(telaIni.fala);
+    telaIni.fala = setTimeout(() => av.falando(false), 1600);
+  }
+}
+function telaInicialModos() {
+  const palco = document.getElementById("splashModosPalco"),
+    pontos = document.getElementById("splashModosPontos");
+  if (!palco || !pontos || palco._ok) return;
+  palco._ok = true;
+  palco.innerHTML = TELA_INICIAL_MODOS.map(
+    (m, i) =>
+      `<div class="ini-modo${i ? "" : " on"}" style="--c:${m.cor};" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${TELA_INICIAL_MODOS.length}: ${escapeHtml(m.nome)}"${i ? ' aria-hidden="true"' : ""}><span class="ini-modo-ic" aria-hidden="true">${m.ic}</span><span class="ini-modo-tx"><b>${escapeHtml(m.nome)}</b><span>${escapeHtml(m.frase)}</span></span></div>`,
+  ).join("");
+  pontos.innerHTML = TELA_INICIAL_MODOS.map(
+    (m, i) => `<button type="button" class="ini-ponto" style="--c:${m.cor};" aria-label="Ver ${escapeHtml(m.nome)}" aria-pressed="${i === 0}"></button>`,
+  ).join("");
+  pontos.querySelectorAll(".ini-ponto").forEach((b, i) =>
+    b.addEventListener("click", () => {
+      telaInicialModoIr(i);
+      telaInicialModosAgendar(); // tocar reinicia a contagem
+    }),
+  );
+  // tocar no modo abre o Jogar (a escolha do modo continua na tela de modos)
+  palco.addEventListener("click", () => document.getElementById("goToRulesBtn")?.click());
+  const caixa = document.getElementById("splashModos");
+  caixa.addEventListener("pointerenter", () => (telaIni.pausado = true));
+  caixa.addEventListener("pointerleave", () => (telaIni.pausado = false));
+  caixa.addEventListener("focusin", () => (telaIni.pausado = true));
+  caixa.addEventListener("focusout", () => (telaIni.pausado = false));
+  telaInicialModosAgendar();
+}
+function telaInicialModosAgendar() {
+  clearInterval(telaIni.timer);
+  telaIni.timer = setInterval(() => {
+    const tela = document.getElementById("splashScreen");
+    if (telaIni.pausado || !telaInicialMovimento() || document.hidden || !tela || tela.style.display === "none") return;
+    telaInicialModoIr((telaIni.modo + 1) % TELA_INICIAL_MODOS.length);
+  }, 3500);
+}
+function telaInicialModoIr(i) {
+  telaIni.modo = i;
+  document.querySelectorAll("#splashModosPalco .ini-modo").forEach((el, k) => {
+    el.classList.toggle("on", k === i);
+    if (k === i) el.removeAttribute("aria-hidden");
+    else el.setAttribute("aria-hidden", "true");
+  });
+  document.querySelectorAll("#splashModosPontos .ini-ponto").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+}
+// Sua mesa: maior campeão e sniper da 1ª dica (fichas deste aparelho); some quando ainda não tem partida
+function telaInicialMesa() {
+  const el = document.getElementById("splashMesa");
+  if (!el) return;
+  let fichas = [];
+  try {
+    fichas = Object.values(fichasTodas()).map((f) => fichaLimpa(f));
+  } catch (e) {}
+  const campeao = fichas.filter((f) => f.vitorias > 0).sort((a, b) => b.vitorias - a.vitorias || a.partidas - b.partidas)[0];
+  const sniper = fichas.filter((f) => f.primeiraDica > 0).sort((a, b) => b.primeiraDica - a.primeiraDica)[0];
+  if (!campeao && !sniper) {
+    el.hidden = true;
+    return;
+  }
+  const v = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+  el.innerHTML =
+    (campeao ? `<span>👑 Maior campeão: <b>${escapeHtml(campeao.nome)}</b> (${v(campeao.vitorias, "vitória", "vitórias")})</span>` : "") +
+    (sniper ? `<span>🥇 Sniper: <b>${escapeHtml(sniper.nome)}</b> (${v(sniper.primeiraDica, "acerto", "acertos")} de primeira)</span>` : "");
+  el.hidden = false;
+}
+
+/* --- 2.0 · Tutorial com o C.A.O.S. explicando (pedido do JF, 30/11/2026: "os avatares do C.A.O.S. ajudarem no
+   tutorial") --- cada passo mostra a forma do avatar que combina com o assunto, no lugar do emoji. Passo sem forma
+   (tutorial rápido, passos da vitória) usa o Guia. Sem o avatar (erro ao carregar), volta o emoji de sempre. */
+const TUT_FORMA_DO_TITULO = {
+  "O que é o Perfil?": "guia",
+  "O que vale em cada categoria": "professor",
+  "O caminho até a partida": "guia",
+  "Versus ou Equipe?": "amigao",
+  "Os modos (e as idades)": "gamer",
+  "Seu nick": "curioso",
+  "Avatar e cor": "feliz",
+  "Nível de zoeira": "tentado",
+  "Primeira vez? Modo iniciante": "anjinho",
+  "Idade e tempo extra": "vovo",
+  "Quem começa?": "sortudo",
+  "O Mestre": "professor",
+  "1. Anuncie a categoria": "humorista",
+  "2. A resposta (só pro Mestre)": "detetive",
+  "3. Quem está na vez escolhe um número": "pensando",
+  "4. Um palpite só": "vidente",
+  "Bilhete só pro Mestre": "desconfiado",
+  "5. Instruções especiais": "surpreso",
+  "Ficha de palpite": "vidente",
+  "Pontos e tabuleiro": "treinador",
+  "A Moda da Casa": "confiante",
+  "Última rodada": "medo",
+  "Casa de bônus": "sortudo",
+  Joias: "orgulhoso",
+  "Carta difícil demais?": "decepcionado",
+  "E o Express?": "treinador",
+  "Quem é o C.A.O.S.?": "feliz",
+  "Como calar (ou silenciar) o C.A.O.S.": "sonolento",
+  "O humor dele (e o seu)": "tentado",
+  "Como ler o humor do C.A.O.S.": "pensando",
+  "Ele tem memória": "detetive",
+  "Pausa (e o ADM)": "zen",
+  "Save de Bolso": "lembrete",
+  "Ajustes do aparelho": "pensando",
+  "Fim de jogo": "orgulhoso",
+  "Jogar online: como funciona": "guia",
+  "Abrir uma sala (no aparelho do host)": "professor",
+  "Entrar na sala (no seu dispositivo)": "curioso",
+  "Quem toca o quê": "professor",
+  "Se a conexão cair": "recalculando",
+  "Pronto!": "feliz",
+};
+let tutAvatar = null;
+// devolve true quando desenhou o avatar (aí o emoji não aparece)
+function tutAvatarMostrar(el, passo) {
+  try {
+    if (!el || typeof CaosAvatar !== "object") return false;
+    const forma = (passo && (passo.forma || TUT_FORMA_DO_TITULO[passo.title])) || "guia";
+    if (!tutAvatar || !tutAvatar.el.isConnected || tutAvatar.el !== el) {
+      el.textContent = "";
+      el.classList.add("tut-av");
+      CaosAvatar.configurarAvatar({ menosMovimento: () => !telaInicialMovimento() });
+      tutAvatar = CaosAvatar.criarAvatar(el, { tamanho: "medio", forma });
+    }
+    tutAvatar.mostrar(forma);
+    if (telaInicialMovimento()) {
+      tutAvatar.falando(true);
+      clearTimeout(tutAvatar._fala);
+      tutAvatar._fala = setTimeout(() => tutAvatar && tutAvatar.falando(false), 1400);
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 /* ----------------------------------------------------------------------
  * 5c. O C.A.O.S. SUGERE O TUTORIAL (1.7.6): rede de segurança pra quem nunca jogou.
@@ -42774,6 +43528,8 @@ function caosSplashMostrar(el, i) {
   if (t) t.textContent = txt;
   // 05/11/2026 (pente fino, WCAG 2.5.3): o nome do botão traz a frase que está na tela (quem usa voz fala o que vê)
   el.setAttribute("aria-label", `Recado do C.A.O.S.: ${String(txt || "").replace(/\s+/g, " ").trim()} (toque pra outra frase)`);
+  // 2.0 (pedido do JF, 30/11/2026): na tela inicial nova o avatar muda de forma com o recado e o balão pega a cor dele
+  if (typeof telaInicialRecado === "function") telaInicialRecado(emo);
 }
 function caosSplashTick(el, t) {
   if (!caosSplashAt) caosSplashAt = t;
@@ -88792,12 +89548,14 @@ const PAUSE_TIPS = [
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    data: "29/11/2026",
+    data: "30/11/2026",
     nome: "C.A.O.S. Online",
-    t: "O C.A.O.S. ficou mais esperto: agora ele resolve a teima da mesa e conversa com quem está jogando.",
+    t: "O C.A.O.S. ficou mais esperto e o jogo ganhou cara nova: ele resolve a teima, conversa com a mesa e apresenta a tela inicial.",
     itens: [
       "⚖️ Tirar teima: a pessoa disse Einstein e a carta era Albert Einstein? Toque em Tirar teima, escreva o que foi dito e o C.A.O.S. julga se vale, sem puxar sardinha pra ninguém. Ele só dá a opinião: quem confirma é o Mestre.",
       "💬 Falar com o C.A.O.S.: no meio da partida, escolha quem está falando, escreva o que quiser e ele responde no balão e na voz. Pode tentar arrancar a resposta da carta, mas ele não sabe (e não entrega).",
+      "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
+      "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias.",
       "🤖 Avatar em todos os modos: ligado em Acessibilidade, o C.A.O.S. aparece no canto da tela em qualquer modo, mudando de forma com o humor.",
       "🌐 Jogar online sem selo de teste: o online já é parte do jogo.",
     ],
@@ -90889,6 +91647,8 @@ function iniciar() {
   // 1.9.6: avatar do C.A.O.S. (teste, só no Modo C.A.O.S. com a opção ligada)
   try {
     caosAvatarIniciar();
+    // 2.0 (pedido do JF, 30/11/2026): tela inicial nova (avatar, carrossel dos modos, sua mesa)
+    if (typeof telaInicialIniciar === "function") telaInicialIniciar();
   } catch (e) {}
   // espinha do C.A.O.S.: as 3 leis e o canal de falas (js/07c)
   try {

@@ -3154,7 +3154,9 @@ function renderTutorial() {
   const vitoria = tutorialTipo.indexOf("vitoria:") === 0;
   const s = tutorialLista[tutorialPos],
     last = tutorialPos === tutorialLista.length - 1;
-  document.getElementById("tutIcon").textContent = s.icon;
+  // 2.0 (pedido do JF, 30/11/2026): o C.A.O.S. explica o tutorial (forma do avatar por assunto); sem avatar, o emoji
+  if (!(typeof tutAvatarMostrar === "function" && tutAvatarMostrar(document.getElementById("tutIcon"), s)))
+    document.getElementById("tutIcon").textContent = s.icon;
   document.getElementById("tutTitle").textContent = s.title;
   document.getElementById("tutText").innerHTML = s.text;
   const mock = document.getElementById("tutMock");

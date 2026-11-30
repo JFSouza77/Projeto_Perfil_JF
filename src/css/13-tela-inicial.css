@@ -1,0 +1,532 @@
+/* 2.0 · Tela inicial nova (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara").
+   Regras da skill marca-jf: Jogar continua vermelho e manda na tela; cada cor quer dizer algo (o balão é da cor da
+   forma do avatar, cada modo tem a sua); fundo calmo atrás do texto; movimento só com transform/opacity. */
+
+/* fundo calmo: as palavras flutuando saíram (brigavam com o texto); fica um brilho suave nas cores do C.A.O.S. */
+#splashScreen #floatingWordsContainer {
+  display: none;
+}
+#splashScreen {
+  background:
+    radial-gradient(70% 38% at 18% 20%, #3ef0ff1c, transparent 70%),
+    radial-gradient(60% 34% at 88% 62%, #a855f71c, transparent 70%);
+  gap: 12px;
+  padding: 64px max(16px, env(safe-area-inset-right, 0px)) 22px max(16px, env(safe-area-inset-left, 0px));
+  justify-content: flex-start;
+}
+#splashScreen > * {
+  width: min(100%, 460px);
+}
+#splashScreen > .splash-topo {
+  width: auto;
+}
+
+/* o C.A.O.S. de corpo inteiro + o recado num balão da cor dele */
+.ini-heroi {
+  --av-cor: #9fe8ff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+.ini-avatar {
+  flex: 0 0 118px;
+  width: 118px;
+  height: 112px;
+}
+.ini-avatar svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.splash-caos.ini-balao {
+  margin: 0;
+  position: relative;
+  flex: 1 1 auto;
+  border-radius: 18px 18px 18px 6px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--av-cor);
+  background: color-mix(in srgb, var(--av-cor) 10%, #0a0a18);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--av-cor) 45%, transparent);
+  transition: border-color 0.4s, box-shadow 0.4s, background-color 0.4s;
+}
+/* rabinho do balão apontando pro avatar */
+.splash-caos.ini-balao::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  bottom: 12px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 1.5px solid var(--av-cor);
+  border-bottom: 1.5px solid var(--av-cor);
+  transform: rotate(45deg);
+  border-radius: 0 0 0 4px;
+}
+/* o rostinho de texto saiu: quem faz a cara agora é o avatar */
+.splash-caos.ini-balao .sc-face {
+  display: none;
+}
+.splash-caos.ini-balao .sc-txt {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+/* Jogar: o mesmo vermelho de sempre, maior, com o que tem dentro */
+#splashScreen .splash-go-flutua {
+  display: flex;
+  justify-content: center;
+}
+#splashScreen .btn-start.btn-neo.splash-go {
+  width: 100%;
+  max-width: 460px;
+}
+.splash-go .sg-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.88;
+}
+
+/* Online e Como jogar lado a lado, texto centralizado (pedido do JF) */
+.ini-lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  z-index: 2;
+}
+.ini-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 64px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  border: 1.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  box-shadow: 0 0 12px -3px var(--c);
+  color: #f1f1f7;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.ini-tile-tx {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.1;
+}
+.ini-tile small {
+  font-size: 0.74rem;
+  color: #c9c9da;
+  line-height: 1.2;
+}
+.ini-tile:focus-visible,
+.ini-ponto:focus-visible,
+.ini-nov:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* carrossel dos modos: um de cada vez, com a frase do que ele tem de diferente */
+.ini-modos {
+  z-index: 2;
+  text-align: left;
+}
+.ini-modos-tit {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  margin: 0 0 6px 2px;
+  color: #e4e4f0;
+}
+.ini-modos-palco {
+  position: relative;
+  height: 76px;
+  cursor: pointer;
+}
+.ini-modo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 11%, #0c0c1c);
+  box-shadow: 0 0 14px -4px var(--c);
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.ini-modo.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ini-modo-ic {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.ini-modo-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ini-modo-tx b {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--c);
+  line-height: 1.1;
+}
+.ini-modo-tx span {
+  font-size: 0.86rem;
+  color: #e9e9f3;
+  line-height: 1.25;
+}
+.ini-modos-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 0;
+}
+/* área de toque de 44 px (acessibilidade) com o pontinho no meio */
+.ini-ponto {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ini-ponto::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #ffffff40;
+  transition: width 0.3s, background-color 0.3s;
+}
+.ini-ponto[aria-pressed="true"]::before {
+  width: 18px;
+  background: var(--c);
+}
+
+/* sua mesa */
+.ini-mesa {
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #15152e;
+  border: 1px solid #2a2a48;
+  font-size: 0.82rem;
+  color: #d8d8e6;
+}
+.ini-mesa[hidden] {
+  display: none;
+}
+
+/* novidade numa faixa */
+.ini-nov {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px dashed #3ef0ff;
+  background: transparent;
+  color: #3ef0ff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.ini-nov .eb-selo {
+  font-size: 1rem;
+}
+#splashScreen .splash-settings {
+  margin-top: auto;
+  opacity: 0.8;
+}
+
+/* PC e tablet deitado: a mesma coluna, um pouco maior */
+@media (min-width: 900px) {
+  #splashScreen > * {
+    width: min(100%, 520px);
+  }
+  .ini-avatar {
+    flex-basis: 140px;
+    width: 140px;
+    height: 132px;
+  }
+}
+
+/* modo claro */
+body.claro .splash-caos.ini-balao {
+  background: color-mix(in srgb, var(--av-cor) 14%, #ffffff);
+}
+body.claro .splash-caos.ini-balao .sc-txt,
+body.claro .ini-tile,
+body.claro .ini-modo-tx span,
+body.claro .ini-modos-tit,
+body.claro .ini-mesa {
+  color: #16213e;
+}
+body.claro .ini-tile small {
+  color: #3d4560;
+}
+body.claro .ini-modo {
+  background: color-mix(in srgb, var(--c) 14%, #ffffff);
+}
+body.claro .ini-modo-tx b {
+  color: color-mix(in srgb, var(--c) 55%, #000);
+}
+body.claro .ini-mesa {
+  background: #ffffff;
+  border-color: #d5dbe5;
+}
+body.claro .ini-nov {
+  color: #0e7490;
+  border-color: #0e7490;
+}
+
+/* Menos movimento e Batata: carrossel troca sem deslizar */
+html.acess-calmo .ini-modo,
+body.batata-mode .ini-modo {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ini-modo {
+    transition: none;
+    transform: none;
+  }
+}
+/* título mais perto do C.A.O.S. e do Jogar (a tela nova tem mais coisa e não pode sobrar buraco) */
+#splashScreen .splash-title {
+  margin: 0;
+}
+#splashScreen .splash-tagline {
+  margin: -4px auto 0;
+}
+#splashScreen .splash-subtitle {
+  margin: -6px auto 2px;
+}
+
+/* 2.0 · Tela de carregamento nova (pedido do JF, 30/11/2026: "adorei", mas o avatar sem fundo e animado, igual na
+   Carteira). O jogo ainda não rodou: o avatar é o desenho pronto (gerar_avatar_carregando.js) e tudo mexe só com CSS,
+   usando transform/opacity (skill marca-jf). Troca de forma a cada 1,1 s; pisca, mexe a boca e flutua. */
+.carr-palco {
+  position: relative;
+  width: min(46vw, 200px);
+  height: min(44vw, 190px);
+  animation: carrBoia 3s ease-in-out infinite;
+}
+@keyframes carrBoia {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.carr-av {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: carrTroca 4.4s steps(1) infinite;
+}
+.carr-av svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.carr-av-1 {
+  animation-delay: 0s;
+}
+.carr-av-2 {
+  animation-delay: 1.1s;
+}
+.carr-av-3 {
+  animation-delay: 2.2s;
+}
+.carr-av-4 {
+  animation-delay: 3.3s;
+}
+@keyframes carrTroca {
+  0% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+/* olho piscando e boca falando, sem JS */
+.carr-av .av-olhos {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: carrPisca 2.2s infinite;
+}
+@keyframes carrPisca {
+  0%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.1);
+  }
+}
+.carr-av .av-boca {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: carrFala 0.32s ease-in-out infinite alternate;
+}
+@keyframes carrFala {
+  from {
+    transform: scale(1, 0.55);
+  }
+  to {
+    transform: scale(1.05, 1.15);
+  }
+}
+/* pedacinhos do "caos" girando em volta (CSS, nas cores das joias) */
+.carr-pedacos {
+  position: absolute;
+  inset: -14%;
+  animation: carrGira 9s linear infinite;
+}
+.carr-pedacos i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  border: 2px solid var(--pc, #3ef0ff);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+.carr-pedacos i:nth-child(1) { transform: rotate(0deg) translateX(118px) rotate(20deg); --pc: #3b82f6; }
+.carr-pedacos i:nth-child(2) { transform: rotate(45deg) translateX(104px) rotate(40deg); --pc: #ef4444; }
+.carr-pedacos i:nth-child(3) { transform: rotate(90deg) translateX(112px) rotate(10deg); --pc: #10b981; }
+.carr-pedacos i:nth-child(4) { transform: rotate(135deg) translateX(98px) rotate(60deg); --pc: #a855f7; }
+.carr-pedacos i:nth-child(5) { transform: rotate(180deg) translateX(116px) rotate(30deg); --pc: #3ef0ff; }
+.carr-pedacos i:nth-child(6) { transform: rotate(225deg) translateX(102px) rotate(70deg); --pc: #3b82f6; }
+.carr-pedacos i:nth-child(7) { transform: rotate(270deg) translateX(110px) rotate(15deg); --pc: #ef4444; }
+.carr-pedacos i:nth-child(8) { transform: rotate(315deg) translateX(100px) rotate(50deg); --pc: #10b981; }
+@keyframes carrGira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* as 4 cartas das categorias abrindo em leque */
+.carr-cartas {
+  position: relative;
+  width: 190px;
+  height: 92px;
+  margin-top: 1vh;
+}
+.carr-cartas i {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 56px;
+  height: 80px;
+  margin-left: -28px;
+  border-radius: 9px;
+  border: 2px solid var(--c);
+  background: #10102a;
+  box-shadow: 0 0 12px var(--c);
+  display: grid;
+  place-items: center;
+  font: 800 26px var(--font-display, sans-serif);
+  font-style: normal;
+  color: var(--c);
+  animation: carrLeque 2.4s ease-in-out infinite;
+}
+@keyframes carrLeque {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translateX(var(--x)) rotate(var(--r));
+  }
+}
+/* a frase muda enquanto carrega */
+.carr-frases {
+  position: relative;
+  height: 1.5em;
+  width: min(80vw, 320px);
+  text-align: center;
+}
+.carr-frases span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: carrFrase 7.2s infinite;
+}
+.carr-frases span:nth-child(2) { animation-delay: 1.8s; }
+.carr-frases span:nth-child(3) { animation-delay: 3.6s; }
+.carr-frases span:nth-child(4) { animation-delay: 5.4s; }
+@keyframes carrFrase {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+.carregando .carregando-nome {
+  margin-top: 0.6vh;
+  text-shadow: 0 0 12px #3ef0ffaa, 0 0 26px #3ef0ff55;
+}
+.carregando .carregando-barra i {
+  background: linear-gradient(90deg, #3b82f6, #ef4444, #10b981, #a855f7);
+}
+/* Menos movimento: só a primeira forma, parada; a frase fica a primeira */
+@media (prefers-reduced-motion: reduce) {
+  .carr-palco,
+  .carr-av,
+  .carr-av .av-olhos,
+  .carr-av .av-boca,
+  .carr-pedacos,
+  .carr-cartas i,
+  .carr-frases span {
+    animation: none;
+  }
+  .carr-av-1,
+  .carr-frases span:first-child {
+    opacity: 1;
+  }
+}
+/* 2.0 · tutorial: o avatar do C.A.O.S. no lugar do emoji do passo */
+.tut-icon.tut-av {
+  width: 132px;
+  height: 124px;
+  margin: 0 auto;
+  font-size: 0;
+}
+.tut-icon.tut-av svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

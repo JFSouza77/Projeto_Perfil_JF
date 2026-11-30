@@ -38,6 +38,18 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0 · tela inicial nova, carregamento e tutorial com o avatar (pedido do JF)
+
+- **Tela inicial nova** (`05z2-tela-inicial.js`, `13-tela-inicial.css`): avatar animado sem fundo com o recado num
+  balão da cor da forma; Jogar vermelho (como antes) com "7 modos"; Online e Como jogar lado a lado, centralizados;
+  carrossel dos 7 modos (passa sozinho a cada 3,5 s; com Menos movimento, só pelos pontinhos); "Sua mesa" com o maior
+  campeão e o sniper; novidade numa faixa. As palavras flutuando saíram da tela inicial.
+- **Tela de carregamento**: o jogo ainda não rodou, então o avatar é desenho pronto
+  (`ferramentas/gerar_avatar_carregando.js`, entre os marcadores avatar-carregando do `02-corpo.html`) e pisca, fala e
+  flutua só com CSS. Rodar o gerador de novo se o desenho do avatar mudar.
+- **Tutorial**: `TUT_FORMA_DO_TITULO` dá uma forma por passo (Guia, Professor, Detetive…); sem avatar, volta o emoji.
+- Segura: `teste_tela_inicial` (15 conferências), `auditar_botoes` (pontinhos com 44 px), `build.js --testar`.
+
 ### 29/11/2026 · 1.9.7.1 · Natal mais cedo (pedido do JF: "pode ativar o Natal logo hoje")
 
 - **Natal desde o domingo depois da Black Friday.** A Black Friday ficou na sexta e no sábado; o Natal vale do domingo

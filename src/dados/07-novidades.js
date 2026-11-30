@@ -11,12 +11,14 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    data: "29/11/2026",
+    data: "30/11/2026",
     nome: "C.A.O.S. Online",
-    t: "O C.A.O.S. ficou mais esperto: agora ele resolve a teima da mesa e conversa com quem está jogando.",
+    t: "O C.A.O.S. ficou mais esperto e o jogo ganhou cara nova: ele resolve a teima, conversa com a mesa e apresenta a tela inicial.",
     itens: [
       "⚖️ Tirar teima: a pessoa disse Einstein e a carta era Albert Einstein? Toque em Tirar teima, escreva o que foi dito e o C.A.O.S. julga se vale, sem puxar sardinha pra ninguém. Ele só dá a opinião: quem confirma é o Mestre.",
       "💬 Falar com o C.A.O.S.: no meio da partida, escolha quem está falando, escreva o que quiser e ele responde no balão e na voz. Pode tentar arrancar a resposta da carta, mas ele não sabe (e não entrega).",
+      "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
+      "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias.",
       "🤖 Avatar em todos os modos: ligado em Acessibilidade, o C.A.O.S. aparece no canto da tela em qualquer modo, mudando de forma com o humor.",
       "🌐 Jogar online sem selo de teste: o online já é parte do jogo.",
     ],

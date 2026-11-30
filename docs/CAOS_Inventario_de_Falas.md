@@ -90,17 +90,17 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 2002 | showToastMessage | - |
 | 2323 | showToastMessage | - |
 | 2806 | showToastMessage, getRandomReaction | - |
-| 3323 | showToastMessage | - |
-| 3433 | admFala, getRandomReaction | admHumorMudou |
-| 3455 | admFala | - |
-| 3456 | getRandomReaction | admHumorMudou |
-| 3532 | admFala, getRandomReaction | caosVoltouDaPartida |
-| 3668 | showToastMessage, getRandomReaction | pausaExpirada.continuou |
-| 3679 | showToastMessage, getRandomReaction | pausaExpirada.recomecou |
-| 3830 | showToastMessage | - |
-| 3921 | getRandomReaction | vozCalada |
-| 4125 | getRandomReaction | - |
-| 4126 | showToastMessage | - |
+| 3325 | showToastMessage | - |
+| 3435 | admFala, getRandomReaction | admHumorMudou |
+| 3457 | admFala | - |
+| 3458 | getRandomReaction | admHumorMudou |
+| 3534 | admFala, getRandomReaction | caosVoltouDaPartida |
+| 3670 | showToastMessage, getRandomReaction | pausaExpirada.continuou |
+| 3681 | showToastMessage, getRandomReaction | pausaExpirada.recomecou |
+| 3832 | showToastMessage | - |
+| 3923 | getRandomReaction | vozCalada |
+| 4127 | getRandomReaction | - |
+| 4128 | showToastMessage | - |
 
 ## js/05d-ajuda-do-mestre.js (2)
 
@@ -395,10 +395,10 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 223 | caosFalarDepois, getRandomReaction | implicancia.avisei |
 | 231 | caosFalarDepois, getRandomReaction | implicancia.larguei |
 | 252 | getRandomReaction | silencio |
-| 329 | showToastMessage, getRandomReaction | - |
-| 475 | caosFalarDepois, getRandomReaction | - |
-| 494 | getRandomReaction | iniciante.bilheteMestre |
-| 496 | getRandomReaction | iniciante.ajuda |
+| 331 | showToastMessage, getRandomReaction | - |
+| 477 | caosFalarDepois, getRandomReaction | - |
+| 496 | getRandomReaction | iniciante.bilheteMestre |
+| 498 | getRandomReaction | iniciante.ajuda |
 
 ## js/07-caos/07-momentos-da-partida.js (95)
 
@@ -584,9 +584,9 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 461 | showToastMessage | - |
-| 463 | getRandomReaction | nickRepertorio |
-| 464 | getRandomReaction | nickSugestaoAceita |
-| 508 | getRandomReaction | botaoEncerrar |
-| 770 | showToastMessage | - |
-| 771 | getRandomReaction | inicioInvalido |
+| 463 | showToastMessage | - |
+| 465 | getRandomReaction | nickRepertorio |
+| 466 | getRandomReaction | nickSugestaoAceita |
+| 510 | getRandomReaction | botaoEncerrar |
+| 772 | showToastMessage | - |
+| 773 | getRandomReaction | inicioInvalido |

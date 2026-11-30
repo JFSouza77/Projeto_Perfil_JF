@@ -288,6 +288,8 @@ function caosSplashMostrar(el, i) {
   if (t) t.textContent = txt;
   // 05/11/2026 (pente fino, WCAG 2.5.3): o nome do botão traz a frase que está na tela (quem usa voz fala o que vê)
   el.setAttribute("aria-label", `Recado do C.A.O.S.: ${String(txt || "").replace(/\s+/g, " ").trim()} (toque pra outra frase)`);
+  // 2.0 (pedido do JF, 30/11/2026): na tela inicial nova o avatar muda de forma com o recado e o balão pega a cor dele
+  if (typeof telaInicialRecado === "function") telaInicialRecado(emo);
 }
 function caosSplashTick(el, t) {
   if (!caosSplashAt) caosSplashAt = t;

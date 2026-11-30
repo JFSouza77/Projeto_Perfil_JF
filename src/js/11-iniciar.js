@@ -12,6 +12,8 @@ function iniciar() {
   // 1.9.6: avatar do C.A.O.S. (teste, só no Modo C.A.O.S. com a opção ligada)
   try {
     caosAvatarIniciar();
+    // 2.0 (pedido do JF, 30/11/2026): tela inicial nova (avatar, carrossel dos modos, sua mesa)
+    if (typeof telaInicialIniciar === "function") telaInicialIniciar();
   } catch (e) {}
   // espinha do C.A.O.S.: as 3 leis e o canal de falas (js/07c)
   try {
