@@ -6,13 +6,13 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Chamada | Linhas |
 |---|---|
-| `showToastMessage` | 130 |
+| `showToastMessage` | 132 |
 | `caosFalaAgendar` | 36 |
 | `caosFalarDepois` | 16 |
 | `admFala` | 5 |
 | `getRandomReaction` | 314 |
 | `caosGerarFala` | 18 |
-| **Total de linhas com fala** | **432** |
+| **Total de linhas com fala** | **434** |
 
 ## js/03-regras.js (1)
 
@@ -202,8 +202,15 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 222 | showToastMessage | - |
-| 224 | showToastMessage | - |
+| 235 | showToastMessage | - |
+| 237 | showToastMessage | - |
+
+## js/05z3-curiosidades.js (2)
+
+| Linha | Chamada | Banco ou gerador |
+|---|---|---|
+| 83 | showToastMessage | - |
+| 84 | showToastMessage | - |
 
 ## js/06-voz-som-vibracao.js (3)
 
@@ -584,9 +591,9 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 463 | showToastMessage | - |
-| 465 | getRandomReaction | nickRepertorio |
-| 466 | getRandomReaction | nickSugestaoAceita |
-| 510 | getRandomReaction | botaoEncerrar |
-| 772 | showToastMessage | - |
-| 773 | getRandomReaction | inicioInvalido |
+| 466 | showToastMessage | - |
+| 468 | getRandomReaction | nickRepertorio |
+| 469 | getRandomReaction | nickSugestaoAceita |
+| 513 | getRandomReaction | botaoEncerrar |
+| 775 | showToastMessage | - |
+| 776 | getRandomReaction | inicioInvalido |

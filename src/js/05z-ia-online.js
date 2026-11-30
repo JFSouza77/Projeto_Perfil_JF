@@ -62,6 +62,19 @@ function iaOnlineErroTexto(e) {
   return "Não consegui falar com a minha central agora (internet ou servidor). A mesa decide desta vez.";
 }
 
+/* 2.0.6 (pedido do JF, 30/11/2026): 🧠 Curiosidades. O servidor devolve as que já guardou daquela carta (memória
+   compartilhada por todas as mesas) e, se tiver menos de 10, pede uma nova à IA e guarda. Manda a resposta da carta
+   (a carta já acabou) e as que este aparelho já conhece, pra IA não repetir. Volta uma lista de textos. */
+function iaCuriosidade(carta, ja) {
+  return iaOnlinePedir("/ia/curiosidade", {
+    id: carta.id,
+    cat: carta.category,
+    resposta: carta.answer,
+    tom: CURRENT_MODE === "junior" ? "crianca" : iaOnlineTom(),
+    ja: (ja || []).slice(-10),
+  }).then((j) => (j && Array.isArray(j.curiosidades) ? j.curiosidades : []));
+}
+
 /* ⚖️ Tirar teima: botão nos controles do Mestre (ao lado de Pulou e Absurdo) */
 function iaTeimaBtnHtml() {
   if (!iaOnlinePronta() || !currentCard || !currentCard.answer) return "";

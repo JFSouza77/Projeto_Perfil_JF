@@ -33,10 +33,31 @@ segura**. Sem rodeio: é pra achar rápido.
 | Botão da página das contas ou dos reportes dá `{"erro":"origem"}` | ordem no `atender` (servidor/worker.js): rota com senha tem que vir **antes** do `if (!ok)` da origem; e o JF precisa ter feito o deploy |
 | Esqueceu a senha do ADM | `ADM_CRIADOR_HASH` (01-configuracao); o JF gera o código novo em `ferramentas/codigo_adm.html` e manda só o código |
 | "Rapaz…" em lugar estranho | `caosBordao` (08-hall): filtros de fala curta, pergunta, interjeição e fala que já chama alguém |
+| Teste abrindo a versão velha / online achando que o host é mais velho | `JOGO_BUILD` fora do padrão (a.b.c.d → a·1000 + b·100 + c·10 + d; 2.0.5.2 = 2052, 2.0.6 = 2060): o build tem que sempre subir |
 | Jogo lento / botão demorando a responder só numa temporada | enfeite animando `background-position` (redesenha a tela toda): `11-temporadas.css`, tem que ser `transform` |
 | Voz do C.A.O.S. mais lenta que o normal | alguém de 60+ na mesa: `caosVelVoz` (06-voz) e `mesaTem60` (05d) |
 
 ## Registro (mais novo primeiro)
+
+### 30/11/2026 · 2.0.6 · Curiosidades do C.A.O.S. e Aniversário do Perfil colorido (pedido do JF)
+
+- **Curiosidades:** `05z3-curiosidades.js` ouve as jogadas (`acoesAoMudar`); guarda a carta no virar/sacar e, quando ela
+  acaba (acertou, palpite certo, desistência, carta perdida no Express; descarte não conta), conta. O intervalo é
+  sorteado: Júnior 5 a 10, outros 15 a 20, Express/Corrida 25 a 30; "Poucas" dobra; "Desligadas" não fala (opção nova
+  na Acessibilidade). O aparelho não repete até ouvir todas da carta. Só o host fala; o convidado recebe pela sala.
+- **Banco à mão** (`dados/08-curiosidades.js`): 100 cartas × 5 = 500 (50 animais do Júnior, 25 lugares e 25 coisas
+  "livre"). Fatos conferidos um a um; o Burro da carta é o jumento (não o "burro" mula), então a curiosidade fala do jegue.
+- **Servidor:** `POST /ia/curiosidade` (Durable Object "ia", chave `cu:<id>`): entrega as guardadas pra todas as mesas
+  e, com a chave e menos de 10, cria mais uma (diferente das que já existem). Mesmo teto do mês. Testes com a IA de
+  mentira em `servidor/tests/ia.test.js` (7/7).
+- **Achado:** a curiosidade do começo da partida é cortada pelo "silêncio do sorteio" (certo: não fala por cima do
+  sorteio da ordem).
+- **Achado 2 (build):** a 2.0.5.1 e a 2.0.5.2 ganharam build 2051 e 2052, maiores que o 2006 que eu ia pôr na 2.0.6.
+  As ferramentas de teste (e a rede, que compara o build) achariam a 2.0.6 mais velha. Corrigido pra 2060 (padrão
+  1.9.7.1 = 1971). Daqui pra frente: 2.0.7 = 2070.
+- **Aniversário do Perfil:** traço arco-íris com as cores das categorias (`#av-arcoiris` no SVG, regra em
+  `12-avatar.css` por `data-forma`); o vermelho repetia o da Pessoa.
+- Teste que segura: `ferramentas/teste_curiosidades.js` (20 conferências, com partida de verdade no Júnior).
 
 ### 30/11/2026 · 2.0.5.2 · cartas do Aniversário do Perfil (JF)
 

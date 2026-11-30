@@ -11,6 +11,9 @@ function iniciar() {
   } catch (e) {}
   // 1.9.6: avatar do C.A.O.S. (teste, só no Modo C.A.O.S. com a opção ligada)
   try {
+    curiosIniciar(); // 2.0.6 (pedido do JF): curiosidades do C.A.O.S. entre as cartas
+  } catch (e) {}
+  try {
     caosAvatarIniciar();
     // 2.0 (pedido do JF, 30/11/2026): tela inicial nova (avatar, carrossel dos modos, sua mesa)
     if (typeof telaInicialIniciar === "function") telaInicialIniciar();

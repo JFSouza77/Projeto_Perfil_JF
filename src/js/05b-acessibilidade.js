@@ -15,7 +15,7 @@
 const ACESS_KEY = "perfil5_acessibilidade";
 // Segundos a mais por tipo de relógio quando "Mais tempo" está ligado.
 const ACESS_TEMPO_EXTRA = { pick: 15, response: 30, special: 10, turn: 5 };
-const ACESS_PADRAO = { letra: 0, tempo: false, lerDicas: false, volVoz: 1, volSom: 1, contraste: false, calmo: false, temporadas: true, avatar: true }; // 2.0 (JF, 30/11/2026): avatar ligado pra todo mundo
+const ACESS_PADRAO = { letra: 0, tempo: false, lerDicas: false, volVoz: 1, volSom: 1, contraste: false, calmo: false, temporadas: true, avatar: true, curiosidades: 2 }; // 2.0 (JF, 30/11/2026): avatar ligado pra todo mundo
 let acessCfg = { ...ACESS_PADRAO };
 function acessCarregar() {
   try {
@@ -35,6 +35,7 @@ function acessCarregar() {
     // "desligado" salvo de antes (era o padrão) passa a ver o avatar; só vale o desligado escolhido a partir da 2.0.
     acessCfg.avatar = ok.avatarV2 === true ? ok.avatar === true : true;
     acessCfg.letra = [0, 1, 2].includes(acessCfg.letra) ? acessCfg.letra : 0;
+    acessCfg.curiosidades = [0, 1, 2].includes(acessCfg.curiosidades) ? acessCfg.curiosidades : 2; // 2.0.6
     ["volVoz", "volSom"].forEach((k) => {
       const v = Number(acessCfg[k]);
       acessCfg[k] = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1;
@@ -129,6 +130,12 @@ function acessPainelAbrir() {
       <button type="button" data-tog="calmo"${sel(acessCfg.calmo)}>🐢 Menos movimento <small>nada treme, pula, gira ou desliza. Cores, neon e brilho continuam</small></button>
       <button type="button" data-tog="temporadas"${sel(acessCfg.temporadas)}>🎄 Temporadas <small>o jogo entra no clima das datas (Natal, Halloween, Carnaval...). Desligado, fica sempre o visual normal</small></button>
       <button type="button" data-tog="avatar"${sel(acessCfg.avatar)}>🤖 Avatar do C.A.O.S. <small>ele aparece no canto da tela durante a partida e muda de forma com o humor (toque pra desligar)</small></button>
+      <div class="acess-grupo"><div class="acess-rot">🧠 Curiosidades do C.A.O.S. <small>depois de algumas cartas, ele conta algo legal sobre a carta que acabou</small></div>
+        <div class="acess-seg" role="group" aria-label="Curiosidades do C.A.O.S.">
+          <button type="button" data-curios="2"${sel(acessCfg.curiosidades === 2)}>Normal</button>
+          <button type="button" data-curios="1"${sel(acessCfg.curiosidades === 1)}>Poucas</button>
+          <button type="button" data-curios="0"${sel(acessCfg.curiosidades === 0)}>Desligadas</button>
+        </div></div>
       <div class="acess-grupo"><label class="acess-rot" for="acessVolVoz">🗣️ Volume da voz <b>${Math.round(acessCfg.volVoz * 100)}%</b></label>
         <input id="acessVolVoz" type="range" min="0" max="1" step="0.05" value="${acessCfg.volVoz}"></div>
       <div class="acess-grupo"><label class="acess-rot" for="acessVolSom">🎵 Volume dos sons <b>${Math.round(acessCfg.volSom * 100)}%</b></label>
@@ -141,6 +148,14 @@ function acessPainelAbrir() {
         acessCfg.letra = +b.dataset.letra;
         acessSalvar();
         aplicarAcessibilidade();
+        pintar();
+      }),
+    );
+    // 2.0.6 (pedido do JF): normal, poucas (o dobro de cartas entre uma e outra) ou desligadas
+    box.querySelectorAll("[data-curios]").forEach((b) =>
+      b.addEventListener("click", () => {
+        acessCfg.curiosidades = +b.dataset.curios;
+        acessSalvar();
         pintar();
       }),
     );

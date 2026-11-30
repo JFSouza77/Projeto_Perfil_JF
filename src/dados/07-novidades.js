@@ -11,7 +11,7 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    ate: "2.0.5.2", // a lista junta os ajustes até essa versão
+    ate: "2.0.6", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
     nome: "Cara Nova",
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
@@ -20,6 +20,7 @@ const NOVIDADES = [
       "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias.",
       "🤖 C.A.O.S. na mesa: em qualquer modo ele aparece no canto da tela durante a partida e muda de forma com o humor. Dá pra desligar em Acessibilidade.",
       "🌐 Jogar online sem selo de teste: o online já é parte do jogo.",
+      "🧠 Curiosidades do C.A.O.S.: depois de algumas cartas, ele conta algo legal sobre a carta que acabou. No Júnior aparece mais; nos outros modos, de vez em quando. Dá pra deixar em Poucas ou desligar em Acessibilidade.",
     ],
     qol: [
       "🎅 Formas novas do C.A.O.S.: Papai Noel no Natal, Crupiê embaralhando as cartas, Apresentador chamando o Mestre e Juiz pra resolver a teima.",
