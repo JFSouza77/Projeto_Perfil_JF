@@ -40,7 +40,8 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       CURRENT_MODE = "caos";
       caosAvatarAtualizar();
       const el = document.getElementById("caosAvatarMesa");
-      out.aparece = !!el && !el.hidden && !!el.querySelector("svg") && getComputedStyle(el).pointerEvents === "none";
+      // 2.0.8 (pedido do JF): agora dá pra tocar nele (ele responde); é botão de verdade pro leitor de tela
+      out.aparece = !!el && !el.hidden && !!el.querySelector("svg") && getComputedStyle(el).pointerEvents === "auto" && el.getAttribute("role") === "button" && !!el.getAttribute("aria-label");
       return out;
     }),
   );
@@ -88,6 +89,42 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     await page.locator("#caosAvatarMesa").screenshot({ path: path.join(PRINTS, "avatar_furia.png") });
     await page.screenshot({ path: path.join(PRINTS, "avatar_tela.png") });
   }
+  // 2.0.8 (pedido do JF): tocar no avatar faz ele falar no humor do momento; o balão mostra o AVATAR (sem o rostinho
+  // de texto) e o avatar do canto some enquanto o balão está na tela; os rostos vão trocando dentro da mesma emoção
+  Object.assign(
+    r,
+    await page.evaluate(async () => {
+      const o = {};
+      caosSilenced = false;
+      caosSorteioSilencio = false;
+      caosConsole.atual = "alegria";
+      caosConsole.g.raiva = 0;
+      caosToqueEm = 0;
+      document.getElementById("caosAvatarMesa").click();
+      // antes de falar ele passa um instante "pensando": espera a fala aparecer (até 5 s)
+      const t = document.getElementById("jfToast");
+      const quer = CAOS_TOQUE_FALAS.alegria.map((f) => f.replace("[C.A.O.S.] ", ""));
+      for (let i = 0; i < 50 && !(t && quer.some((f) => t.textContent.includes(f))); i++) await new Promise((ok) => setTimeout(ok, 100));
+      const txt = t ? t.textContent : "";
+      o.toqueFalaNoHumor = CAOS_TOQUE_FALAS.alegria.some((f) => txt.includes(f.replace("[C.A.O.S.] ", "")));
+      o.falasEm0ou5 = Object.values(CAOS_TOQUE_FALAS).every((l) => l.length === 5) && Object.keys(CAOS_TOQUE_FALAS).length * 5 === 55;
+      o.balaoComAvatar = !!t && t.classList.contains("toast-av-on") && !!t.querySelector(".toast-av svg") && getComputedStyle(t, "::before").display === "none";
+      caosAvatarAtualizar();
+      o.cantoSomeComBalao = document.getElementById("caosAvatarMesa").hidden === true;
+      const rosto0 = t.querySelector(".av-boca") && t.querySelector(".av-boca").getAttribute("d");
+      const olho0 = t.querySelector(".av-olhoE") && t.querySelector(".av-olhoE").getAttribute("d");
+      await new Promise((ok) => setTimeout(ok, CAOS_BALAO_ROSTO_MS * 2 + 400));
+      const olho1 = t.querySelector(".av-olhoE") && t.querySelector(".av-olhoE").getAttribute("d");
+      const rosto1 = t.querySelector(".av-boca") && t.querySelector(".av-boca").getAttribute("d");
+      o.rostoVaria = !!olho0 && (olho0 !== olho1 || rosto0 !== rosto1);
+      o.rostosExistem = Object.values(CAOS_ROSTOS_DA_EMO).every((l) => l.length === 3 && l.every((f) => !!CaosAvatar.FORMAS[f]));
+      closeActiveToast();
+      await new Promise((ok) => setTimeout(ok, 400));
+      caosAvatarAtualizar();
+      o.cantoVoltaDepois = document.getElementById("caosAvatarMesa").hidden === false;
+      return o;
+    }),
+  );
   r.desliga = await page.evaluate(() => {
     acessCfg.avatar = false;
     aplicarAcessibilidade();
@@ -98,7 +135,14 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Começa ligado (2.0)", r.padraoLigado],
     ["Ligado, mas fora da partida: não aparece", r.foraDaPartida],
     ["Ligado no Clássico (1.9.8: todos os modos): aparece", r.noClassico],
-    ["Ligado no Modo C.A.O.S.: aparece no canto, sem pegar toque", r.aparece],
+    ["Ligado no Modo C.A.O.S.: aparece no canto e é tocável (2.0.8)", r.aparece],
+    ["Tocar no avatar: ele fala no humor do momento", r.toqueFalaNoHumor],
+    ["Falas do toque: 5 por emoção, 55 no total", r.falasEm0ou5],
+    ["Balão com o avatar no lugar do rostinho de texto", r.balaoComAvatar],
+    ["Com o balão na tela, o avatar do canto some", r.cantoSomeComBalao],
+    ["O rosto do balão varia dentro da mesma emoção", r.rostoVaria],
+    ["Os rostos de cada emoção existem (3 formas cada)", r.rostosExistem],
+    ["Fechou o balão: o avatar do canto volta", r.cantoVoltaDepois],
     ...Object.entries(r.formas).map(([e, v]) => [`Humor ${e}: forma combinada`, v]),
     ["Raiva forte: capeta bravo", r.furia],
     ["Desligar a opção some com ele na hora", r.desliga],

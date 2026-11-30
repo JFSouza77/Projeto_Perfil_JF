@@ -2285,6 +2285,8 @@ body::before {
   box-shadow: 0 0 18px color-mix(in srgb, var(--cg) 45%, transparent);
 }
 .cg-cat {
+  /* 2.0.8 (JF: "minúsculo fica feio"): a categoria em maiúsculas */
+  text-transform: uppercase;
   font: 800 1.9rem var(--font-display, sans-serif);
   color: var(--cg);
   letter-spacing: 0.04em;

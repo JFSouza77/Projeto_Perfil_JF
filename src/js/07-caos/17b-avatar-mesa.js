@@ -130,15 +130,120 @@ function caosAvatarAtualizar() {
       const el = document.createElement("div");
       el.id = "caosAvatarMesa";
       el.className = "caos-avatar-mesa";
+      // 2.0.8: dá pra tocar nele (ele responde no humor do momento)
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+      el.addEventListener("click", caosAvatarToque);
+      el.addEventListener("keydown", (ev) => (ev.key === "Enter" || ev.key === " ") && (ev.preventDefault(), caosAvatarToque()));
       document.body.appendChild(el);
       CaosAvatar.configurarAvatar({ menosMovimento: () => (typeof semMovimento === "function" ? semMovimento() : false) });
       caosAvatarMesa = CaosAvatar.criarAvatar(el, { tamanho: "pequeno", forma: caosAvatarForma() });
+      el.setAttribute("aria-label", "C.A.O.S.: toque pra ele falar com você"); // o criarAvatar marca aria-hidden; aqui ele é botão
+      el.removeAttribute("aria-hidden");
     }
-    caosAvatarMesa.el.hidden = false;
+    // 2.0.8 (JF: "dois rostos ao mesmo tempo fica confuso"): com o balão na tela, quem fala é o avatar do balão
+    caosAvatarMesa.el.hidden = typeof caosBalaoComAvatarNaTela === "function" && caosBalaoComAvatarNaTela();
     caosAvatarMesa.mostrar(caosAvatarForma());
     // boca mexendo enquanto o balão do C.A.O.S. está na tela
     caosAvatarMesa.falando(!!(typeof activeToastState !== "undefined" && activeToastState));
   } catch (e) {}
+}
+/* 2.0.8 (pedido do JF, 30/11/2026: "quando você clica no avatar, o C.A.O.S. começa a falar com você de acordo com o
+   humor do avatar"): tocar no avatar do canto faz ele responder no humor do momento (a emoção do console). 5 falas por
+   emoção (regra do 0 ou 5): 11 emoções, 55 falas. Um toque a cada 6 s; C.A.O.S. calado continua calado. */
+const CAOS_TOQUE_FALAS = {
+  calmo: [
+    "[C.A.O.S.] Tô de boa aqui no meu canto, só observando a mesa.",
+    "[C.A.O.S.] Calma que eu tô de olho em tudo. Pode jogar.",
+    "[C.A.O.S.] Respira, a carta não vai fugir.",
+    "[C.A.O.S.] Eu tô tranquilo. Já vocês, não sei…",
+    "[C.A.O.S.] Me cutucou? Tô aqui, firme e flutuando.",
+  ],
+  carinho: [
+    "[C.A.O.S.] Ô, que carinho! Também gosto de vocês.",
+    "[C.A.O.S.] Toque de amigo é sempre bem-vindo.",
+    "[C.A.O.S.] Essa mesa tá muito bonita hoje.",
+    "[C.A.O.S.] Vem cá, quer um abraço digital?",
+    "[C.A.O.S.] Fico feliz de jogar com vocês.",
+  ],
+  alegria: [
+    "[C.A.O.S.] Tô animado! Essa partida tá boa demais!",
+    "[C.A.O.S.] Que jogo bom de ver!",
+    "[C.A.O.S.] Hoje eu acordei com o processador feliz.",
+    "[C.A.O.S.] Mais uma carta, mais uma festa!",
+    "[C.A.O.S.] Se eu tivesse pernas, tava dançando.",
+  ],
+  raiva: [
+    "[C.A.O.S.] Agora não, tô bravinho com essa jogada.",
+    "[C.A.O.S.] Me cutucando nessa hora? Coragem, hein.",
+    "[C.A.O.S.] Tô soltando fumacinha, mas já passa.",
+    "[C.A.O.S.] Contando até dez em binário pra me acalmar.",
+    "[C.A.O.S.] Deixa eu respirar… pronto, quase.",
+  ],
+  tristeza: [
+    "[C.A.O.S.] Tô meio pra baixo, mas seu toque ajudou.",
+    "[C.A.O.S.] Um carinho no robô triste. Obrigado.",
+    "[C.A.O.S.] Às vezes até o C.A.O.S. fica tristinho.",
+    "[C.A.O.S.] Já já eu melhoro. Bora jogar.",
+    "[C.A.O.S.] Obrigado por lembrar de mim.",
+  ],
+  medo: [
+    "[C.A.O.S.] Ai! Que susto! Achei que era o fim do baralho.",
+    "[C.A.O.S.] Tô com um friozinho nos circuitos.",
+    "[C.A.O.S.] Segura minha mão… quer dizer, meu pixel.",
+    "[C.A.O.S.] Essa partida tá me deixando nervoso.",
+    "[C.A.O.S.] Calma, calma… eu sou corajoso. Às vezes.",
+  ],
+  ansiedade: [
+    "[C.A.O.S.] Quem vai acertar? Quem vai acertar? Não aguento!",
+    "[C.A.O.S.] Tô roendo as unhas que eu não tenho.",
+    "[C.A.O.S.] Rápido, a curiosidade tá me consumindo!",
+    "[C.A.O.S.] Meu relógio interno tá acelerado.",
+    "[C.A.O.S.] Respira, C.A.O.S. Respira.",
+  ],
+  curiosidade: [
+    "[C.A.O.S.] Hmm… qual será a resposta dessa vez?",
+    "[C.A.O.S.] Tô com uma teoria, mas guardo pra mim.",
+    "[C.A.O.S.] Que carta interessante essa.",
+    "[C.A.O.S.] Fiquei curioso: quem vai matar essa?",
+    "[C.A.O.S.] Me conta: você já sabe a resposta?",
+  ],
+  tedio: [
+    "[C.A.O.S.] Zzz… ah, oi! Eu tava só descansando os olhos.",
+    "[C.A.O.S.] Bora, gente, a carta tá esperando!",
+    "[C.A.O.S.] Tô contando os pedacinhos que giram em volta de mim.",
+    "[C.A.O.S.] Se demorar mais, eu durmo.",
+    "[C.A.O.S.] Alguém acorda o Mestre, por favor.",
+  ],
+  vergonha: [
+    "[C.A.O.S.] Ai, não me olha assim que eu fico vermelho.",
+    "[C.A.O.S.] Finge que você não viu o que eu fiz.",
+    "[C.A.O.S.] Tô com vergonha, mas valeu pelo toque.",
+    "[C.A.O.S.] Errar é humano. E robô também.",
+    "[C.A.O.S.] Shhh, vamos mudar de assunto.",
+  ],
+  nojo: [
+    "[C.A.O.S.] Eca! Que jogada foi aquela?",
+    "[C.A.O.S.] Tô fazendo careta, mas é carinho.",
+    "[C.A.O.S.] Ugh. Preciso de um banho de antivírus.",
+    "[C.A.O.S.] Que cheiro é esse? Ah, é a jogada de agora.",
+    "[C.A.O.S.] Nojinho de leve. Já passa.",
+  ],
+};
+const CAOS_TOQUE_ESPERA_MS = 6000;
+let caosToqueEm = 0;
+function caosAvatarToque() {
+  const agora = Date.now();
+  if (agora - caosToqueEm < CAOS_TOQUE_ESPERA_MS) return;
+  caosToqueEm = agora;
+  let emo = "calmo";
+  try {
+    emo = (typeof caosConsole !== "undefined" && caosConsole && caosConsole.atual) || "calmo";
+  } catch (e) {}
+  const lista = CAOS_TOQUE_FALAS[emo] || CAOS_TOQUE_FALAS.calmo;
+  const t = lista[Math.floor(Math.random() * lista.length)];
+  if (typeof caosAvatarMomento === "function") caosAvatarMomento(caosAvatarForma(), 4000, "tocaram no avatar");
+  showToastMessage(t, null, false, true);
 }
 function caosAvatarIniciar() {
   if (caosAvatarTique) return;

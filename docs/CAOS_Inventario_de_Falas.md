@@ -6,13 +6,13 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Chamada | Linhas |
 |---|---|
-| `showToastMessage` | 138 |
+| `showToastMessage` | 139 |
 | `caosFalaAgendar` | 36 |
 | `caosFalarDepois` | 16 |
 | `admFala` | 5 |
 | `getRandomReaction` | 314 |
 | `caosGerarFala` | 18 |
-| **Total de linhas com fala** | **440** |
+| **Total de linhas com fala** | **441** |
 
 ## js/03-regras.js (1)
 
@@ -185,7 +185,7 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 236 | showToastMessage | - |
 | 254 | showToastMessage | - |
 | 257 | showToastMessage | - |
-| 502 | showToastMessage | - |
+| 507 | showToastMessage | - |
 
 ## js/05y-temporadas.js (10)
 
@@ -400,7 +400,7 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 761 | caosFalarDepois, getRandomReaction | duploPadrao |
+| 764 | caosFalarDepois, getRandomReaction | duploPadrao |
 
 ## js/07-caos/06-humanizacao.js (11)
 
@@ -591,6 +591,12 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 |---|---|---|
 | 110 | getRandomReaction | - |
 | 202 | getRandomReaction | guia |
+
+## js/07-caos/17b-avatar-mesa.js (1)
+
+| Linha | Chamada | Banco ou gerador |
+|---|---|---|
+| 246 | showToastMessage | - |
 
 ## js/08-salvamento.js (1)
 

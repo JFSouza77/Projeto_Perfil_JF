@@ -424,7 +424,9 @@ const FORMAS = Object.freeze({
     olhoE:{ d:'M148 206 Q 161 188, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 188, 252 206', cheio:false },
     sob:'', boca:'M168 238 Q 200 274, 232 238 Z', extra:'' },
   noel:      { nome:'🎅 Papai Noel', quando:'temporada de Natal', cor:'#ef4444', modo:'festa', grupo:'temporada',
-    acc:['touca','bigodao','bochechas','cachecol'], corpo:'translateY(-4px)', anim:'ri',
+    // 2.0.8 (JF, 30/11/2026: "achei meio feinho, o gorro dele é preto, não tem tanto branco além do bigode"): gorro
+    // vermelho de verdade com a barra e o pompom brancos, e barba branca embaixo do bigode
+    acc:['gorroNoel','barbaNoel','bigodao','bochechas'], corpo:'translateY(-4px)', anim:'ri',
     olhoE:{ d:'M150 206 Q 161 194, 172 206', cheio:false }, olhoD:{ d:'M228 206 Q 239 194, 250 206', cheio:false },
     sob:'', boca:'M182 246 Q 200 260, 218 246', extra:'' },
   // 2.0.3 (pedido do JF, 30/11/2026: "formas de temporada"): Campeão e Torcedor fecham as 5 da casa Perfil, e as 9 abaixo
@@ -534,7 +536,7 @@ const ANIM_ACC = Object.freeze({
   furadeira:'vaivem', mochila:'sobe', livro:'balanca', oculos3d:'sobe', pipoca:'balanca', notebook:'pulsa', chapeuPalha:'balanca', cesta:'balanca', boia:'balanca', // 2.3.4.4
   bombaGas:'balanca', orelhasPet:'balanca', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'balanca', colher:'vaivem', // 17/11
   chapeuGuia:'balanca', bandeira:'balanca', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
-  baralho:'balanca', cartasPerfil:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
+  baralho:'balanca', cartasPerfil:'balanca', gorroNoel:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
   orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
   medidor:'balanca', evolucao:'sobe', capelo:'balanca', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
 });
@@ -820,6 +822,15 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g>
 <path class="av-rota neon" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" d="M56 360 C 110 320, 160 380, 214 346 S 312 318, 344 344"/>
 <path class="neon" fill="#0f1320" stroke-width="3" stroke-linejoin="round" d="M344 344 V 312 L 368 320 L 344 328"/>
+</g>
+<!-- 2.0.8 (pedido do JF, 30/11/2026): Papai Noel com gorro vermelho, barra e pompom brancos, e barba branca -->
+<g class="acc" data-acc="gorroNoel">
+<path fill="color-mix(in srgb, #ef4444 72%, #0f1320)" stroke="#ef4444" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M132 140 Q 146 74, 212 66 Q 272 64, 306 128 L 290 140 Q 266 102, 230 102 Q 180 104, 152 136 Z"/>
+<path fill="#f8fafc" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M116 134 Q 200 112, 288 128 Q 294 140, 290 152 Q 200 136, 114 158 Q 110 146, 116 134 Z"/>
+<circle cx="306" cy="132" r="14" fill="#f8fafc" stroke="#f8fafc" stroke-width="2" filter="url(#av-brilho)"/>
+</g>
+<g class="acc" data-acc="barbaNoel">
+<path fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M140 236 Q 136 286, 168 302 Q 184 312, 200 306 Q 216 312, 232 302 Q 264 286, 260 236 Q 246 262, 226 266 Q 200 272, 174 266 Q 154 262, 140 236 Z"/>
 </g>
 <g class="acc" data-acc="touca">
 <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M142 144 Q 160 98, 214 96 Q 262 98, 300 150 Q 270 128, 246 128 Q 210 126, 176 146 Z"/>
@@ -1260,6 +1271,16 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     if (q('balE')) { q('balE').textContent = a.atual === 'juiz' ? 'VALE' : 'AGORA'; q('balD').textContent = a.atual === 'juiz' ? 'NÃO VALE' : 'ESPERAR'; }
     if (imediato || parar()) desenharRosto(f);
     else { q('rosto').classList.add('troca'); setTimeout(() => { desenharRosto(f); q('rosto').classList.remove('troca'); }, 150); }
+  };
+  // 2.0.8 (pedido do JF, 30/11/2026: "vários rostinhos diferentes para a mesma emoção"): troca só o ROSTO (olhos,
+  // sobrancelha e boca) pelo de outra forma, mantendo corpo, cor e acessórios. O balão usa pra variar a cara enquanto fala.
+  a.rosto = nome => {
+    const f = FORMAS[nome];
+    if (!f || !q('olhoE')) return;
+    const base = FORMAS[a.atual] || FORMAS.calmo;
+    if (parar()) return desenharRosto({ ...base, ...f, cor: base.cor });
+    q('rosto').classList.add('troca');
+    setTimeout(() => { desenharRosto({ ...base, olhoE: f.olhoE, olhoD: f.olhoD, sob: f.sob, boca: f.boca, gira: f.gira, bocaTreme: f.bocaTreme, extra: base.extra, cor: base.cor }); q('rosto').classList.remove('troca'); }, 150);
   };
   a.falando = sim => { for (const b of [q('boca'), q('bigodeVivo')]) b?.classList.toggle('falando', !!sim && !parar()); };
   // 2.1.7 (JF, 17/11: "seria muito legal se a boca dele mexesse quando a voz estivesse ligada"): com a voz natural, a
