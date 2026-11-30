@@ -12567,21 +12567,30 @@ html[data-temporada="mulher"] .splash-temporada {
   outline-offset: 2px;
 }
 
-/* carrossel dos modos: um de cada vez, com a frase do que ele tem de diferente */
+/* carrossel dos modos: uma moldura só (na cor do modo da vez), com "Modos" centralizado dentro (pedido do JF) */
 .ini-modos {
+  --c: #34d399;
   z-index: 2;
-  text-align: left;
+  border-radius: 18px;
+  border: 1.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 9%, #0c0c1c);
+  box-shadow: 0 0 14px -4px var(--c);
+  padding: 8px 12px 0;
+  transition: border-color 0.45s, box-shadow 0.45s, background-color 0.45s;
 }
 .ini-modos-tit {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1rem;
-  margin: 0 0 6px 2px;
-  color: #e4e4f0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #c9c9da;
+  margin: 0 0 2px;
 }
 .ini-modos-palco {
   position: relative;
-  height: 76px;
+  height: 58px;
   cursor: pointer;
 }
 .ini-modo {
@@ -12589,12 +12598,9 @@ html[data-temporada="mulher"] .splash-temporada {
   inset: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: 16px;
-  border: 1.5px solid var(--c);
-  background: color-mix(in srgb, var(--c) 11%, #0c0c1c);
-  box-shadow: 0 0 14px -4px var(--c);
+  padding: 0 4px;
   opacity: 0;
   transform: translateX(24px);
   transition: opacity 0.45s ease, transform 0.45s ease;
@@ -12613,6 +12619,7 @@ html[data-temporada="mulher"] .splash-temporada {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  text-align: left;
 }
 .ini-modo-tx b {
   font-family: var(--font-display);
@@ -12660,7 +12667,7 @@ html[data-temporada="mulher"] .splash-temporada {
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
   gap: 4px 14px;
   padding: 8px 12px;
   border-radius: 14px;
@@ -12681,18 +12688,44 @@ html[data-temporada="mulher"] .splash-temporada {
   justify-content: center;
   gap: 6px;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 6px 14px;
   border-radius: 999px;
   border: 1.5px dashed #3ef0ff;
   background: transparent;
   color: #3ef0ff;
   font: inherit;
-  font-weight: 800;
-  font-size: 0.88rem;
+  font-weight: 700;
+  font-size: 0.82rem;
   cursor: pointer;
 }
 .ini-nov .eb-selo {
-  font-size: 1rem;
+  font-size: 0.95rem;
+}
+/* botões do topo com traço ciano (como na proposta que o JF preferiu): ✦ novidades e ⋮ ajustes */
+#splashScreen .splash-ico {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #3ef0ffaa;
+  background: #0b0b16b3;
+  color: #3ef0ff;
+  box-shadow: 0 0 10px #3ef0ff33;
+  font-size: 1.05rem;
+}
+#splashScreen .splash-ico-menu {
+  font-size: 1.35rem;
+}
+#splashScreen .splash-ico[aria-expanded="true"] {
+  background: #3ef0ff22;
+}
+body.claro #splashScreen .splash-ico {
+  color: #0e7490;
+  border-color: #0e7490;
+  background: #ffffffcc;
+}
+/* selo da temporada embaixo do título */
+#splashScreen .splash-temporada {
+  width: auto;
+  margin: -6px auto 0;
 }
 #splashScreen .splash-settings {
   margin-top: auto;
@@ -12725,8 +12758,11 @@ body.claro .ini-mesa {
 body.claro .ini-tile small {
   color: #3d4560;
 }
-body.claro .ini-modo {
-  background: color-mix(in srgb, var(--c) 14%, #ffffff);
+body.claro .ini-modos {
+  background: color-mix(in srgb, var(--c) 12%, #ffffff);
+}
+body.claro .ini-modos-tit {
+  color: #3d4560;
 }
 body.claro .ini-modo-tx b {
   color: color-mix(in srgb, var(--c) 55%, #000);
@@ -12891,18 +12927,110 @@ body.batata-mode .ini-modo {
   font: 800 26px var(--font-display, sans-serif);
   font-style: normal;
   color: var(--c);
-  animation: carrLeque 2.4s ease-in-out infinite;
 }
-@keyframes carrLeque {
-  0%,
-  100% {
-    transform: none;
-  }
-  40%,
-  60% {
-    transform: translateX(var(--x)) rotate(var(--r));
-  }
+/* 2.0 (pedido do JF, 30/11/2026: "fosse uma animação de baralho mesmo"): as cartas abrem em leque, fecham num
+   montinho, sobem e descem embaralhando e abrem de novo noutra ordem (A P L C → P L C A → C P A L). Keyframes gerados
+   (uma por carta) e só com transform/opacity. Ciclo de 9 s. */
+@keyframes carrBaralhoA {
+  0.0% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 0; }
+  4.0% { transform: translate(-12.0px, -22px) rotate(-4.0deg); z-index: 0; }
+  8.0% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 3; }
+  12.0% { transform: translate(12.0px, 11.0px) rotate(4.0deg); z-index: 3; }
+  15.0% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 0; }
+  20.0% { transform: translate(-66px, 0px) rotate(-14deg); z-index: 0; }
+  28.0% { transform: translate(-66px, 0px) rotate(-14deg); z-index: 0; }
+  33.3% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 0; }
+  37.3% { transform: translate(12.0px, 10px) rotate(4.0deg); z-index: 0; }
+  41.3% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 3; }
+  45.3% { transform: translate(-12.0px, -5.0px) rotate(-4.0deg); z-index: 3; }
+  48.3% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 0; }
+  53.3% { transform: translate(66px, 0px) rotate(14deg); z-index: 3; }
+  61.3% { transform: translate(66px, 0px) rotate(14deg); z-index: 3; }
+  66.7% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 0; }
+  70.7% { transform: translate(-12.0px, -22px) rotate(-4.0deg); z-index: 0; }
+  74.7% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 3; }
+  78.7% { transform: translate(12.0px, 11.0px) rotate(4.0deg); z-index: 3; }
+  81.7% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 0; }
+  86.7% { transform: translate(22px, 0px) rotate(5deg); z-index: 2; }
+  94.7% { transform: translate(22px, 0px) rotate(5deg); z-index: 2; }
+  100.0% { transform: translate(0.0px, 0px) rotate(0deg); z-index: 0; }
 }
+.carr-cartas i:nth-child(1) { animation: carrBaralhoA 9s ease-in-out infinite; }
+@keyframes carrBaralhoP {
+  0.0% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 1; }
+  4.0% { transform: translate(13.5px, 10px) rotate(4.0deg); z-index: 1; }
+  8.0% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 2; }
+  12.0% { transform: translate(-10.5px, -5.0px) rotate(-4.0deg); z-index: 2; }
+  15.0% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 1; }
+  20.0% { transform: translate(-22px, 0px) rotate(-5deg); z-index: 1; }
+  28.0% { transform: translate(-22px, 0px) rotate(-5deg); z-index: 1; }
+  33.3% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 1; }
+  37.3% { transform: translate(-10.5px, -22px) rotate(-4.0deg); z-index: 1; }
+  41.3% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 2; }
+  45.3% { transform: translate(13.5px, 11.0px) rotate(4.0deg); z-index: 2; }
+  48.3% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 1; }
+  53.3% { transform: translate(-66px, 0px) rotate(-14deg); z-index: 0; }
+  61.3% { transform: translate(-66px, 0px) rotate(-14deg); z-index: 0; }
+  66.7% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 1; }
+  70.7% { transform: translate(13.5px, 10px) rotate(4.0deg); z-index: 1; }
+  74.7% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 2; }
+  78.7% { transform: translate(-10.5px, -5.0px) rotate(-4.0deg); z-index: 2; }
+  81.7% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 1; }
+  86.7% { transform: translate(-22px, 0px) rotate(-5deg); z-index: 1; }
+  94.7% { transform: translate(-22px, 0px) rotate(-5deg); z-index: 1; }
+  100.0% { transform: translate(1.5px, 0px) rotate(0deg); z-index: 1; }
+}
+.carr-cartas i:nth-child(2) { animation: carrBaralhoP 9s ease-in-out infinite; }
+@keyframes carrBaralhoL {
+  0.0% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 2; }
+  4.0% { transform: translate(-9.0px, -22px) rotate(-4.0deg); z-index: 2; }
+  8.0% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 1; }
+  12.0% { transform: translate(15.0px, 11.0px) rotate(4.0deg); z-index: 1; }
+  15.0% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 2; }
+  20.0% { transform: translate(22px, 0px) rotate(5deg); z-index: 2; }
+  28.0% { transform: translate(22px, 0px) rotate(5deg); z-index: 2; }
+  33.3% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 2; }
+  37.3% { transform: translate(15.0px, 10px) rotate(4.0deg); z-index: 2; }
+  41.3% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 1; }
+  45.3% { transform: translate(-9.0px, -5.0px) rotate(-4.0deg); z-index: 1; }
+  48.3% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 2; }
+  53.3% { transform: translate(-22px, 0px) rotate(-5deg); z-index: 1; }
+  61.3% { transform: translate(-22px, 0px) rotate(-5deg); z-index: 1; }
+  66.7% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 2; }
+  70.7% { transform: translate(-9.0px, -22px) rotate(-4.0deg); z-index: 2; }
+  74.7% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 1; }
+  78.7% { transform: translate(15.0px, 11.0px) rotate(4.0deg); z-index: 1; }
+  81.7% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 2; }
+  86.7% { transform: translate(66px, 0px) rotate(14deg); z-index: 3; }
+  94.7% { transform: translate(66px, 0px) rotate(14deg); z-index: 3; }
+  100.0% { transform: translate(3.0px, 0px) rotate(0deg); z-index: 2; }
+}
+.carr-cartas i:nth-child(3) { animation: carrBaralhoL 9s ease-in-out infinite; }
+@keyframes carrBaralhoC {
+  0.0% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 3; }
+  4.0% { transform: translate(16.5px, 10px) rotate(4.0deg); z-index: 3; }
+  8.0% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 0; }
+  12.0% { transform: translate(-7.5px, -5.0px) rotate(-4.0deg); z-index: 0; }
+  15.0% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 3; }
+  20.0% { transform: translate(66px, 0px) rotate(14deg); z-index: 3; }
+  28.0% { transform: translate(66px, 0px) rotate(14deg); z-index: 3; }
+  33.3% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 3; }
+  37.3% { transform: translate(-7.5px, -22px) rotate(-4.0deg); z-index: 3; }
+  41.3% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 0; }
+  45.3% { transform: translate(16.5px, 11.0px) rotate(4.0deg); z-index: 0; }
+  48.3% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 3; }
+  53.3% { transform: translate(22px, 0px) rotate(5deg); z-index: 2; }
+  61.3% { transform: translate(22px, 0px) rotate(5deg); z-index: 2; }
+  66.7% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 3; }
+  70.7% { transform: translate(16.5px, 10px) rotate(4.0deg); z-index: 3; }
+  74.7% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 0; }
+  78.7% { transform: translate(-7.5px, -5.0px) rotate(-4.0deg); z-index: 0; }
+  81.7% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 3; }
+  86.7% { transform: translate(-66px, 0px) rotate(-14deg); z-index: 0; }
+  94.7% { transform: translate(-66px, 0px) rotate(-14deg); z-index: 0; }
+  100.0% { transform: translate(4.5px, 0px) rotate(0deg); z-index: 3; }
+}
+.carr-cartas i:nth-child(4) { animation: carrBaralhoC 9s ease-in-out infinite; }
 /* a frase muda enquanto carrega */
 .carr-frases {
   position: relative;
@@ -12992,7 +13120,7 @@ body.batata-mode .ini-modo {
   
   <section class="splash-screen" id="splashScreen">
     <div class="splash-topo">
-      <button id="btnNovidades" class="splash-ico" type="button" title="O que mudou nas últimas versões" aria-label="Novidades">🆕</button>
+      <button id="btnNovidades" class="splash-ico" type="button" title="O que mudou nas últimas versões" aria-label="Novidades">✦</button>
       <button id="btnMenuSplash" class="splash-ico splash-ico-menu" type="button" title="Ajustes" aria-label="Ajustes" aria-expanded="false" aria-controls="splashMenu">⋮</button>
       <div id="splashMenu" class="splash-menu" hidden>
         <div class="splash-menu-tit">Ajustes</div>
@@ -13041,13 +13169,14 @@ body.batata-mode .ini-modo {
       <button type="button" class="ini-tile" id="splashEmBreve" style="--c:#22d3ee;"><span class="ini-tile-tx">🌐 Jogar online</span><small>Entrar com o código</small></button>
       <button type="button" class="ini-tile" id="btnTutorial" style="--c:#34d399;"><span class="ini-tile-tx">🎓 Como jogar</span><small>O C.A.O.S. explica</small></button>
     </div>
+    <!-- 2.0 (JF): a palavra "Modos" fica dentro do carrossel, centralizada; a moldura pega a cor do modo da vez -->
     <div class="ini-modos" id="splashModos" role="region" aria-roledescription="carrossel" aria-label="Modos de jogo">
       <div class="ini-modos-tit">Modos</div>
       <div class="ini-modos-palco" id="splashModosPalco" aria-live="off"></div>
       <div class="ini-modos-pontos" id="splashModosPontos" role="group" aria-label="Escolher modo"></div>
     </div>
     <div class="ini-mesa" id="splashMesa" hidden></div>
-    <button type="button" class="ini-nov" id="splashNovosModos"><span class="eb-selo">🆕</span> Beta 2.0 · C.A.O.S. com IA online <span aria-hidden="true">›</span></button>
+    <button type="button" class="ini-nov" id="splashNovosModos"><span class="eb-selo" aria-hidden="true">✦</span> Beta 2.0 · C.A.O.S. com IA online <span aria-hidden="true">›</span></button>
     <div class="splash-settings">
       <div id="storageStatus" style="margin-top:8px; font-size:0.68rem;"></div>
       <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0 · C.A.O.S. Online<br>C.A.O.S. 6.0.0 · Atualizada em 30/11/2026</div>
@@ -23111,7 +23240,10 @@ function temporadaAplicar() {
       selo = document.createElement("div");
       selo.id = "splashTemporada";
       selo.className = "splash-temporada";
-      log.parentNode.insertBefore(selo, log);
+      // 2.0 (pedido do JF, 30/11/2026): o selo fica logo embaixo do "Perfil JF" (antes ia lá pro rodapé)
+      const tit = document.querySelector("#splashScreen .splash-title");
+      if (tit) tit.after(selo);
+      else log.parentNode.insertBefore(selo, log);
     }
     if (selo) {
       selo.textContent = t ? t.emoji + " " + t.selo : "";
@@ -24127,6 +24259,7 @@ function telaInicialModos() {
   pontos.innerHTML = TELA_INICIAL_MODOS.map(
     (m, i) => `<button type="button" class="ini-ponto" style="--c:${m.cor};" aria-label="Ver ${escapeHtml(m.nome)}" aria-pressed="${i === 0}"></button>`,
   ).join("");
+  document.getElementById("splashModos").style.setProperty("--c", TELA_INICIAL_MODOS[0].cor);
   pontos.querySelectorAll(".ini-ponto").forEach((b, i) =>
     b.addEventListener("click", () => {
       telaInicialModoIr(i);
@@ -24152,6 +24285,7 @@ function telaInicialModosAgendar() {
 }
 function telaInicialModoIr(i) {
   telaIni.modo = i;
+  document.getElementById("splashModos")?.style.setProperty("--c", TELA_INICIAL_MODOS[i].cor);
   document.querySelectorAll("#splashModosPalco .ini-modo").forEach((el, k) => {
     el.classList.toggle("on", k === i);
     if (k === i) el.removeAttribute("aria-hidden");
@@ -24159,25 +24293,29 @@ function telaInicialModoIr(i) {
   });
   document.querySelectorAll("#splashModosPontos .ini-ponto").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
 }
-// Sua mesa: maior campeão e sniper da 1ª dica (fichas deste aparelho); some quando ainda não tem partida
+// Sua mesa (como na proposta que o JF aprovou): o último campeão e quando foi; sem partida ainda, some.
+// Vem da última partida guardada (MEM_ULTIMA_KEY); se a última não teve campeão único, usa o maior campeão das fichas.
 function telaInicialMesa() {
   const el = document.getElementById("splashMesa");
   if (!el) return;
-  let fichas = [];
+  let u = null,
+    fichas = [];
   try {
+    u = memLer(MEM_ULTIMA_KEY, null);
     fichas = Object.values(fichasTodas()).map((f) => fichaLimpa(f));
   } catch (e) {}
-  const campeao = fichas.filter((f) => f.vitorias > 0).sort((a, b) => b.vitorias - a.vitorias || a.partidas - b.partidas)[0];
-  const sniper = fichas.filter((f) => f.primeiraDica > 0).sort((a, b) => b.primeiraDica - a.primeiraDica)[0];
-  if (!campeao && !sniper) {
-    el.hidden = true;
-    return;
+  const quando = (t) => {
+    const d = Math.floor((Date.now() - t) / 864e5);
+    return d <= 0 ? "hoje" : d === 1 ? "ontem" : d < 30 ? `há ${d} dias` : "faz tempo";
+  };
+  let html = "";
+  if (u && u.vencedor) html = `<span>🏆 Último campeão: <b>${escapeHtml(u.vencedor)}</b></span><span>${escapeHtml(quando(memNum(u.data, Date.now())))}</span>`;
+  else {
+    const c = fichas.filter((f) => f.vitorias > 0).sort((a, b) => b.vitorias - a.vitorias || a.partidas - b.partidas)[0];
+    if (c) html = `<span>🏆 Maior campeão: <b>${escapeHtml(c.nome)}</b></span><span>${c.vitorias} ${c.vitorias === 1 ? "vitória" : "vitórias"}</span>`;
   }
-  const v = (n, s, p) => `${n} ${n === 1 ? s : p}`;
-  el.innerHTML =
-    (campeao ? `<span>👑 Maior campeão: <b>${escapeHtml(campeao.nome)}</b> (${v(campeao.vitorias, "vitória", "vitórias")})</span>` : "") +
-    (sniper ? `<span>🥇 Sniper: <b>${escapeHtml(sniper.nome)}</b> (${v(sniper.primeiraDica, "acerto", "acertos")} de primeira)</span>` : "");
-  el.hidden = false;
+  el.innerHTML = html;
+  el.hidden = !html;
 }
 
 /* --- 2.0 · Tutorial com o C.A.O.S. explicando (pedido do JF, 30/11/2026: "os avatares do C.A.O.S. ajudarem no

@@ -133,7 +133,10 @@ function temporadaAplicar() {
       selo = document.createElement("div");
       selo.id = "splashTemporada";
       selo.className = "splash-temporada";
-      log.parentNode.insertBefore(selo, log);
+      // 2.0 (pedido do JF, 30/11/2026): o selo fica logo embaixo do "Perfil JF" (antes ia lá pro rodapé)
+      const tit = document.querySelector("#splashScreen .splash-title");
+      if (tit) tit.after(selo);
+      else log.parentNode.insertBefore(selo, log);
     }
     if (selo) {
       selo.textContent = t ? t.emoji + " " + t.selo : "";

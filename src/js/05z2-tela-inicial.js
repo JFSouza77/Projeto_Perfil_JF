@@ -72,6 +72,7 @@ function telaInicialModos() {
   pontos.innerHTML = TELA_INICIAL_MODOS.map(
     (m, i) => `<button type="button" class="ini-ponto" style="--c:${m.cor};" aria-label="Ver ${escapeHtml(m.nome)}" aria-pressed="${i === 0}"></button>`,
   ).join("");
+  document.getElementById("splashModos").style.setProperty("--c", TELA_INICIAL_MODOS[0].cor);
   pontos.querySelectorAll(".ini-ponto").forEach((b, i) =>
     b.addEventListener("click", () => {
       telaInicialModoIr(i);
@@ -97,6 +98,7 @@ function telaInicialModosAgendar() {
 }
 function telaInicialModoIr(i) {
   telaIni.modo = i;
+  document.getElementById("splashModos")?.style.setProperty("--c", TELA_INICIAL_MODOS[i].cor);
   document.querySelectorAll("#splashModosPalco .ini-modo").forEach((el, k) => {
     el.classList.toggle("on", k === i);
     if (k === i) el.removeAttribute("aria-hidden");
@@ -104,25 +106,29 @@ function telaInicialModoIr(i) {
   });
   document.querySelectorAll("#splashModosPontos .ini-ponto").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
 }
-// Sua mesa: maior campeão e sniper da 1ª dica (fichas deste aparelho); some quando ainda não tem partida
+// Sua mesa (como na proposta que o JF aprovou): o último campeão e quando foi; sem partida ainda, some.
+// Vem da última partida guardada (MEM_ULTIMA_KEY); se a última não teve campeão único, usa o maior campeão das fichas.
 function telaInicialMesa() {
   const el = document.getElementById("splashMesa");
   if (!el) return;
-  let fichas = [];
+  let u = null,
+    fichas = [];
   try {
+    u = memLer(MEM_ULTIMA_KEY, null);
     fichas = Object.values(fichasTodas()).map((f) => fichaLimpa(f));
   } catch (e) {}
-  const campeao = fichas.filter((f) => f.vitorias > 0).sort((a, b) => b.vitorias - a.vitorias || a.partidas - b.partidas)[0];
-  const sniper = fichas.filter((f) => f.primeiraDica > 0).sort((a, b) => b.primeiraDica - a.primeiraDica)[0];
-  if (!campeao && !sniper) {
-    el.hidden = true;
-    return;
+  const quando = (t) => {
+    const d = Math.floor((Date.now() - t) / 864e5);
+    return d <= 0 ? "hoje" : d === 1 ? "ontem" : d < 30 ? `há ${d} dias` : "faz tempo";
+  };
+  let html = "";
+  if (u && u.vencedor) html = `<span>🏆 Último campeão: <b>${escapeHtml(u.vencedor)}</b></span><span>${escapeHtml(quando(memNum(u.data, Date.now())))}</span>`;
+  else {
+    const c = fichas.filter((f) => f.vitorias > 0).sort((a, b) => b.vitorias - a.vitorias || a.partidas - b.partidas)[0];
+    if (c) html = `<span>🏆 Maior campeão: <b>${escapeHtml(c.nome)}</b></span><span>${c.vitorias} ${c.vitorias === 1 ? "vitória" : "vitórias"}</span>`;
   }
-  const v = (n, s, p) => `${n} ${n === 1 ? s : p}`;
-  el.innerHTML =
-    (campeao ? `<span>👑 Maior campeão: <b>${escapeHtml(campeao.nome)}</b> (${v(campeao.vitorias, "vitória", "vitórias")})</span>` : "") +
-    (sniper ? `<span>🥇 Sniper: <b>${escapeHtml(sniper.nome)}</b> (${v(sniper.primeiraDica, "acerto", "acertos")} de primeira)</span>` : "");
-  el.hidden = false;
+  el.innerHTML = html;
+  el.hidden = !html;
 }
 
 /* --- 2.0 · Tutorial com o C.A.O.S. explicando (pedido do JF, 30/11/2026: "os avatares do C.A.O.S. ajudarem no
