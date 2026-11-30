@@ -23,11 +23,17 @@ const TEMPORADAS = [
   { id: "namorados", nome: "Dia dos Namorados", selo: "Edição Dia dos Namorados", emoji: "💘", prio: 2, vale: (d, m) => m === 6 && d === 12 },
   { id: "junina", nome: "Festa Junina", selo: "Edição Junina", emoji: "🌽", prio: 0, vale: (d, m) => m === 6 },
   { id: "pais", nome: "Dia dos Pais", selo: "Edição Dia dos Pais", emoji: "👔", prio: 2, vale: (d, m, a, t) => temporadaMesmoDia(t, temporadaDomingo(a, 7, 2)) },
+  // 2.0.5 (pedido do JF, 30/11/2026: "só algumas datas realmente pontuais, realmente legais de se lembrar"): Povos
+  // Indígenas, Orgulho Nerd e Professores fecham 20 temporadas (regra do 0 ou 5). A Consciência Negra fica fora daqui de
+  // propósito: não é festa, é só um broche discreto no C.A.O.S. (temporadaFormaDiscreta, 05z2).
+  { id: "indigenas", nome: "Dia dos Povos Indígenas", selo: "Edição Dia dos Povos Indígenas", emoji: "🪶", prio: 2, vale: (d, m) => m === 4 && d === 19 },
+  { id: "nerd", nome: "Dia do Orgulho Nerd", selo: "Edição Orgulho Nerd", emoji: "🤓", prio: 2, vale: (d, m) => m === 5 && d === 25 },
   { id: "folclore", nome: "Folclore", selo: "Edição do Folclore", emoji: "🌳", prio: 2, vale: (d, m) => m === 8 && d === 22 },
   { id: "independencia", nome: "Independência", selo: "Edição da Independência", emoji: "🇧🇷", prio: 2, vale: (d, m) => m === 9 && d === 7 },
   // 06/11/2026 (JF): o jogo ganhou a cara de hoje em 6/9/2026 e o C.A.O.S. nasceu em 20/9/2026 (docs/Historia_do_Perfil.md)
   { id: "aniversarioJogo", nome: "Aniversário do Perfil JF", selo: "Edição de aniversário do jogo", emoji: "🎉", prio: 2, vale: (d, m) => m === 9 && d === 6 },
   { id: "aniversarioCaos", nome: "Aniversário do C.A.O.S.", selo: "Edição de aniversário do C.A.O.S.", emoji: "🤖", prio: 2, vale: (d, m) => m === 9 && d === 20 },
+  { id: "professores", nome: "Dia dos Professores", selo: "Edição Dia dos Professores", emoji: "🍎", prio: 2, vale: (d, m) => m === 10 && d === 15 }, // 2.0.5
   { id: "criancas", nome: "Dia das Crianças", selo: "Edição Dia das Crianças", emoji: "🧸", prio: 1, vale: (d, m) => m === 10 && d >= 6 && d <= 12 },
   { id: "halloween", nome: "Halloween", selo: "Edição Halloween", emoji: "🎃", prio: 1, vale: (d, m) => m === 10 && d >= 20 },
   // 1.9.7.1 (pedido do JF, 29/11/2026: "pode ativar o Natal logo hoje"): a Black Friday fica na sexta e no sábado, e o
@@ -665,6 +671,10 @@ const TEMPORADA_PRESENTE_DATAS = [
   { id: "pais", ini: (a) => temporadaDomingo(a, 7, 2), dias: 1, antes: 0, depois: 0 },
   { id: "folclore", ini: (a) => new Date(a, 7, 22, 12), dias: 1, antes: 0, depois: 0 },
   { id: "independencia", ini: (a) => new Date(a, 8, 7, 12), dias: 1, antes: 0, depois: 0 },
+  // 2.0.5 (pedido do JF, 30/11/2026): datas pontuais, só "no dia"
+  { id: "indigenas", ini: (a) => new Date(a, 3, 19, 12), dias: 1, antes: 0, depois: 0 },
+  { id: "nerd", ini: (a) => new Date(a, 4, 25, 12), dias: 1, antes: 0, depois: 0 },
+  { id: "professores", ini: (a) => new Date(a, 9, 15, 12), dias: 1, antes: 0, depois: 0 },
 ];
 function temporadaMais(d, n) {
   const x = new Date(d.getTime());

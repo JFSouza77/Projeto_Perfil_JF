@@ -71,7 +71,7 @@ A partir de outubro já havia regra de versões, então as datas saem do registr
 | 29/11 | 1.9.7 · O Ano Todo em Festa | Carnaval, Dia da Mulher, aniversário do criador e idade 60+. O Natal passa a começar depois da Black Friday (1.9.7.1). |
 | **30/11** | **2.0 · Cara Nova** | 🤖 **O C.A.O.S. ganha corpo no Perfil**: tela inicial nova, carregamento com baralho, tutorial e mesa com o avatar. O online sai do selo de teste. O cérebro online (juiz da teima e conversa) fica pronto no servidor. |
 | 30/11 | 2.0.1 e 2.0.2 | Formas nascidas no Perfil (Juiz, Crupiê, Apresentador, Papai Noel) e o avatar mudando com o momento da partida. |
-| 30/11 | 2.0.3 e 2.0.4 | Roupa de cada data pro C.A.O.S.: 15 formas de temporada (Papai Noel, Coelhinho, Caipira, Abóbora...); 85 formas no total. |
+| 30/11 | 2.0.3 a 2.0.5 | Roupa de cada data pro C.A.O.S.: 20 formas de temporada (Papai Noel, Coelhinho, Cocar, Nerd Orgulhoso...); 90 formas. Entram o Dia dos Povos Indígenas, o Orgulho Nerd e o Dia dos Professores (20 temporadas). Na Consciência Negra, só um broche discreto. |
 
 ## Como foi feito
 

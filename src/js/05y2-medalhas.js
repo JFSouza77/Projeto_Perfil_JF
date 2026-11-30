@@ -19,6 +19,9 @@ const MEDALHA_CORES = {
   mulher: ["#6d28d9", "#c084fc", "#fde68a"], // 26/11/2026: roxo, lavanda e ouro
   junina: ["#b45309", "#dc2626", "#fbbf24"],
   independencia: ["#16a34a", "#facc15", "#2563eb"],
+  indigenas: ["#15803d", "#dc2626", "#facc15"], // 2.0.5: verde da mata, urucum e as penas
+  nerd: ["#4338ca", "#22d3ee", "#facc15"], // 2.0.5
+  professores: ["#166534", "#dc2626", "#fde68a"], // 2.0.5: lousa, maçã e giz
   _: ["#4f46e5", "#a855f7", "#facc15"],
 };
 function medalhaChave(t, data) {

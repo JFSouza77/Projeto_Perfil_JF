@@ -38,6 +38,16 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.5 · datas pontuais (pedido do JF)
+
+- Temporadas novas (20 no total, fechou a conta do 0 ou 5 que esperava o JF escolher): Dia dos Povos Indígenas (19/4),
+  Dia do Orgulho Nerd (25/5), Dia dos Professores (15/10), cada uma com 5 falas de presente no dia e cores de medalha.
+- Formas (5): Cocar, Nerd Orgulhoso, Dia do Professor, Aniversário do Perfil (antes usava o Aniversariante) e
+  Consciência Negra = Anjinho + broche Sankofa. A Consciência Negra NÃO é temporada: `temporadaFormaDiscreta` (05z2)
+  devolve a forma só no 20/11. 20 de temporada, 90 no total. Acessórios: `cocar`, `maca`, `oculosNerd`, `dado`, `sankofa`.
+- O cocar no lugar original cortava o topo da tela; subiu 16 (`translate(0 -16)`).
+- Núcleo 2.0.6. Teste que segura: `teste_temporadas.js` (20 temporadas, datas novas, 20/11 sem temporada).
+
 ### 30/11/2026 · 2.0.4 · lote extra de temporada (JF: "Prossiga")
 
 - As datas do calendário que ainda usavam as formas de sempre ganharam roupa: Coelhinho (Páscoa), Contador de Causos

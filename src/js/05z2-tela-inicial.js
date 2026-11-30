@@ -39,7 +39,7 @@ const TEMPORADA_FORMA = {
   natal: "noel",
   anoNovo: "anoNovo",
   aniversario: "aniversario",
-  aniversarioJogo: "aniversario",
+  aniversarioJogo: "aniversarioJogo", // 2.0.5: o aniversário do Perfil ganhou forma própria
   aniversarioCaos: "aniversarioCaos", // 2.0.4 (pedido do JF, 30/11/2026): o aniversário do C.A.O.S. ganhou forma própria
   carnaval: "carnaval",
   mulher: "maes",
@@ -54,14 +54,25 @@ const TEMPORADA_FORMA = {
   folclore: "folclore",
   independencia: "independencia",
   blackfriday: "blackfriday",
+  // 2.0.5 (pedido do JF, 30/11/2026: datas pontuais): as 3 datas novas e o aniversário do Perfil com forma própria
+  indigenas: "indigenas",
+  professores: "professores",
+  nerd: "nerd",
 };
 function temporadaForma() {
   try {
     const t = typeof temporadaAtual === "function" ? temporadaAtual() : null;
-    return (t && TEMPORADA_FORMA[t.id]) || null;
+    return (t && TEMPORADA_FORMA[t.id]) || temporadaFormaDiscreta() || null;
   } catch (e) {
     return null;
   }
+}
+// 2.0.5 (pedido do JF, 30/11/2026): o Dia da Consciência Negra (20/11) não vira temporada (sem festa, sem "Edição").
+// JF: "evitar polêmicas e deixar normal, só dando alguma característica... nada escrachado". O C.A.O.S. fica igual,
+// só com o broche Sankofa (forma "consciencia" = Anjinho + broche).
+function temporadaFormaDiscreta(data) {
+  const d = data instanceof Date ? data : new Date();
+  return d.getMonth() === 10 && d.getDate() === 20 ? "consciencia" : null;
 }
 function telaInicialNatal() {
   return temporadaForma() === "noel";

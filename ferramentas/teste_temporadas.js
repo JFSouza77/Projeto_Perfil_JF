@@ -52,6 +52,10 @@ const { acharMestre, abrirNavegador } = require("./_navegador");
       [2027, 8, 8, "pais"],
       [2027, 8, 22, "folclore"],
       [2027, 9, 7, "independencia"],
+      [2027, 4, 19, "indigenas"], // 2.0.5 (pedido do JF): datas pontuais
+      [2027, 5, 25, "nerd"],
+      [2027, 10, 15, "professores"],
+      [2027, 11, 20, null], // Consciência Negra: não é temporada (só o broche no C.A.O.S.)
       [2027, 9, 6, "aniversarioJogo"], // 06/11/2026: aniversário do jogo e do C.A.O.S. (pedido do JF)
       [2027, 9, 20, "aniversarioCaos"],
       [2027, 9, 21, null],
@@ -64,7 +68,8 @@ const { acharMestre, abrirNavegador } = require("./_navegador");
     out.erradas = casos.filter(([a, m, d, e]) => id(a, m, d) !== e).map(([a, m, d, e]) => `${d}/${m}/${a}: ${id(a, m, d)} (esperado ${e})`);
     out.datasCertas = out.erradas.length === 0;
     // 06/11/2026: 17 com os aniversários do jogo e do C.A.O.S.; pela regra do 0 ou 5, faltam 3 datas pra fechar 20 (o JF escolhe)
-    out.temporadasSemRepetir = TEMPORADAS.length === 17 && new Set(TEMPORADAS.map((t) => t.id)).size === 17;
+    // 2.0.5 (JF, 30/11/2026): Povos Indígenas, Orgulho Nerd e Professores fecham as 20
+    out.temporadasSemRepetir = TEMPORADAS.length === 20 && new Set(TEMPORADAS.map((t) => t.id)).size === 20;
     // todas aparecem em todo ano de 2026 a 2040
     const faltou = [];
     for (let a = 2026; a <= 2040; a++) {
@@ -737,7 +742,7 @@ const { acharMestre, abrirNavegador } = require("./_navegador");
           [2027, 3, 22, "pascoa:adiantado"], [2027, 4, 1, "pascoa:atrasado"], [2027, 5, 9, "maes:nodia"],
           [2027, 6, 10, "namorados:adiantado"], [2027, 6, 12, "namorados:nodia"], [2027, 6, 14, "namorados:atrasado"],
           [2027, 6, 20, "junina:nodia"], [2027, 8, 8, "pais:nodia"], [2027, 8, 22, "folclore:nodia"],
-          [2027, 9, 7, "independencia:nodia"], [2027, 7, 15, "-"], [2027, 4, 20, "-"],
+          [2027, 9, 7, "independencia:nodia"], [2027, 4, 19, "indigenas:nodia"], [2027, 5, 25, "nerd:nodia"], [2027, 10, 15, "professores:nodia"], [2027, 7, 15, "-"], [2027, 4, 20, "-"],
         ];
         r.presenteCalendarioErradas = casos.filter(([a, mes, d, e]) => m(a, mes, d) !== e).map(([a, mes, d, e]) => `${d}/${mes}/${a}: ${m(a, mes, d)} (esperado ${e})`);
         const D = REACTIVE_VOICE.temporada.presenteData;
