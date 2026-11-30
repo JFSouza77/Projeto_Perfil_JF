@@ -11,7 +11,7 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    ate: "2.0.3", // a lista junta os ajustes até essa versão
+    ate: "2.0.4", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
     nome: "Cara Nova",
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
@@ -25,7 +25,7 @@ const NOVIDADES = [
       "🎅 Formas novas do C.A.O.S.: Papai Noel no Natal, Crupiê embaralhando as cartas, Apresentador chamando o Mestre e Juiz pra resolver a teima.",
       "🕵️ C.A.O.S. que reage: na mesa ele veste a roupa do momento (Detetive na carta de Pessoa, Turista na de Lugar, Sem reação no chute absurdo) e não fica sempre com a mesma cara.",
       "🏆 Memória do aparelho: a tela inicial mostra quem foi o último campeão neste aparelho.",
-      "🎃 C.A.O.S. de temporada: em cada data ele veste a roupa dela (Papai Noel, Ano Novo, Folião, Caipira, Abóbora, Apaixonado e mais).",
+      "🎃 C.A.O.S. de temporada: em cada data ele veste a roupa dela (Papai Noel, Ano Novo, Folião, Coelhinho, Caipira, Abóbora e mais).",
     ],
   },
   {

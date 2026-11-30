@@ -38,6 +38,16 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.4 · lote extra de temporada (JF: "Prossiga")
+
+- As datas do calendário que ainda usavam as formas de sempre ganharam roupa: Coelhinho (Páscoa), Contador de Causos
+  (Folclore), Patriota (Independência), Caçador de Ofertas (Black Friday); e o aniversário do C.A.O.S. (20/9) ganhou o
+  Dia do C.A.O.S. (antes usava o Aniversariante). 15 de temporada, 85 no total (0 ou 5).
+- Acessórios novos (5): `orelhasCoelho`, `ovo`, `bandeiraBR`, `etiqueta`, `bolo`. `meialua` não serve como lua: é
+  pálpebra (fica parecendo óculos); por isso o Contador ficou só com o livro.
+- O build parou com "Cannot find module 'acorn'" depois do reinício do contêiner: faltava `npm install` na raiz.
+- Núcleo 2.0.5. Teste que segura: `teste_avatar.js` (forma da temporada) e o print `docs/prints/formas_temporada_2_0_4.png`.
+
 ### 30/11/2026 · 2.0.3 · formas de temporada (pedido do JF)
 
 - 10 formas de temporada (grupo `temporada`): Papai Noel, Ano Novo, Aniversariante, Folião, Florzinha (Mães e Mulher),

@@ -72,6 +72,7 @@ const EMO_DA_FORMA = Object.freeze({
   estudante: 'pensando', cinefilo: 'festa', ti: 'analista', feirante: 'calmo', salvavidas: 'carinho', // 2.3.4.4
   juiz: 'julgando', crupie: 'festa', apresentador: 'festa', noel: 'carinho', // 2.0 (Perfil, 30/11/2026)
   campeao: 'orgulho', torcedor: 'festa', anoNovo: 'festa', aniversario: 'festa', carnaval: 'festa', maes: 'carinho', namorados: 'carinho', junina: 'festa', pais: 'carinho', criancas: 'festa', halloween: 'deboche', // 2.0.3 (Perfil)
+  pascoa: 'festa', folclore: 'pensando', independencia: 'festa', blackfriday: 'deboche', aniversarioCaos: 'festa', // 2.0.4 (Perfil, 30/11)
 });
 
 // 2.1.3.2 (JF, 16/11: "os rostinhos não acompanham os avatares; avatar pensador com rostinho tímido não dá"):
@@ -127,6 +128,7 @@ const KAOMOJI_DA_FORMA = Object.freeze({
   estudante: ['(•_•)📚', '(•ᴗ•)✏️'], cinefilo: ['(•‿•)🍿', '(⌐■‿■)🎬'], ti: ['[•_•]💻', '[•ᴗ•]⌨️'], feirante: ['(•‿•)🧺', '(•ᴗ•)🍅'], salvavidas: ['(•_•)🛟', '(•ᴗ•)🛟 ✓'], // 2.3.4.4
   juiz: ['(￣ー￣)⚖️', '(•_•)⚖️'], crupie: ['(•‿•)🃏', '(•ᴗ<)🃏'], apresentador: ['(•▽•)🎙️', '(＾▽＾)🎙️'], noel: ['(ᵔᴥᵔ)🎅', '(＾ᴥ＾)🎄'], // 2.0 (Perfil)
   campeao: ['(•̀ᴗ•́)🏆', '(＾▽＾)👑'], torcedor: ['(＾▽＾)📣', '(•̀ᴗ•́)و'], anoNovo: ['(＾▽＾)🥂', '(•ᴗ•)🎆'], aniversario: ['(＾▽＾)🎂', '(•ᴗ•)🎉'], carnaval: ['(＾▽＾)🎭', '(•ᴗ•)🎊'], maes: ['(ᵔᴗᵔ)💐', '(•‿•)🌷'], namorados: ['(♥‿♥)', '(♥ᴗ♥)💘'], junina: ['(＾▽＾)🌽', '(•ᴗ•)🔥'], pais: ['(•‿•)👔', '(ᵔᴗᵔ)☕'], criancas: ['(＾▽＾)🎈', '(•ᴗ•)🍭'], halloween: ['(▼▽▼)🎃', '(◣_◢)👻'], // 2.0.3 (Perfil)
+  pascoa: ['(＾ᴥ＾)🐣', '(•ᴗ•)🥚'], folclore: ['(¬‿¬)🌙', '(•_•)📜'], independencia: ['(＾▽＾)🇧🇷', '(•̀ᴗ•́)و'], blackfriday: ['($▽$)🏷️', '(◕‿◕)🛍️'], aniversarioCaos: ['(＾▽＾)🤖', '(•ᴗ•)🎂'], // 2.0.4 (Perfil)
   vovo: ['(ᵔ_ᵔ)', '(ᵔᴗᵔ) ~'],
 });
 
@@ -424,7 +426,7 @@ const FORMAS = Object.freeze({
     olhoE:{ d:'M150 206 Q 161 194, 172 206', cheio:false }, olhoD:{ d:'M228 206 Q 239 194, 250 206', cheio:false },
     sob:'', boca:'M182 246 Q 200 260, 218 246', extra:'' },
   // 2.0.3 (pedido do JF, 30/11/2026: "formas de temporada"): Campeão e Torcedor fecham as 5 da casa Perfil, e as 9 abaixo
-  // completam as 10 de temporada com o Papai Noel; o Torcedor também é da casa (regra do 0 ou 5: 64 + 5 + 10 + 1 = 80 formas). Wally avisado.
+  // completam as 10 de temporada com o Papai Noel; o Torcedor também é da casa (regra do 0 ou 5: 64 + 5 + 10 + 1 = 80 formas; 85 com o lote da 2.0.4). Wally avisado.
   campeao:   { nome:'🏆 Campeão', quando:'quem venceu, Hall da Fama', cor:'#fbbf24', modo:'anel', grupo:'casaPerfil',
     acc:['coroa','brilhoOlho','bochechas'], corpo:'translateY(-10px) scale(1.05)', anim:'pulo',
     olhoE:{ d:'M148 208 Q 161 188, 174 208', cheio:false }, olhoD:{ d:'M226 208 Q 239 188, 252 208', cheio:false },
@@ -469,6 +471,29 @@ const FORMAS = Object.freeze({
     acc:['chapeuBruxa'], corpo:'rotate(-3deg)',
     olhoE:{ d:'M150 212 L 161 192 L 172 212 Z', cheio:true }, olhoD:{ d:'M228 212 L 239 192 L 250 212 Z', cheio:true },
     sob:'', boca:'M170 244 L 180 256 L 190 244 L 200 256 L 210 244 L 220 256 L 230 244', extra:'' },
+  // 2.0.4 (pedido do JF, 30/11/2026: "Prossiga" no lote extra): as datas do calendário que ainda usavam as formas de sempre
+  // (Páscoa, Folclore, Independência, Black Friday) ganham roupa, e o aniversário do C.A.O.S. ganha a dele. Lote de 5
+  // (regra do 0 ou 5): 15 de temporada, 85 formas no total. Wally avisado pelo correio.
+  pascoa:    { nome:'🐣 Coelhinho', quando:'Páscoa', cor:'#f9a8d4', modo:'festa', grupo:'temporada',
+    acc:['orelhasCoelho','ovo','bochechas'], corpo:'translateY(-8px) rotate(-3deg)', anim:'pulo',
+    olhoE:{ d:'M148 206 Q 161 190, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 190, 252 206', cheio:false },
+    sob:'', boca:'M184 242 Q 192 252, 200 242 Q 208 252, 216 242', extra:'' },
+  folclore:  { nome:'🌙 Contador de Causos', quando:'Dia do Folclore', cor:'#34d399', modo:'calmo', grupo:'temporada',
+    acc:['livro','brilhoOlho'], corpo:'rotate(3deg)',
+    olhoE:{ d:'M150 204 Q 161 210, 172 204', cheio:false }, olhoD:{ d:'M228 200 Q 239 190, 250 200', cheio:false },
+    sob:'M226 182 L 252 176', boca:'M180 246 Q 204 256, 224 238', extra:'' },
+  independencia:{ nome:'🇧🇷 Patriota', quando:'Independência (7 de setembro)', cor:'#22c55e', modo:'festa', grupo:'temporada',
+    acc:['bandeiraBR','brilhoOlho'], corpo:'translateY(-8px) rotate(-4deg)', anim:'pulo',
+    olhoE:{ d:'M148 206 Q 161 188, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 188, 252 206', cheio:false },
+    sob:'', boca:'M166 238 Q 200 274, 234 238 Z', extra:'' },
+  blackfriday:{ nome:'🏷️ Caçador de Ofertas', quando:'Black Friday', cor:'#e2e8f0', modo:'agitado', grupo:'temporada',
+    acc:['etiqueta','sacolas'], corpo:'translateY(-6px) rotate(4deg)', anim:'pulo',
+    olhoE:{ d:'M150 204 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0', cheio:true }, olhoD:{ d:'M228 204 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0', cheio:true },
+    sob:'M148 180 L 174 186 M226 186 L 252 180', boca:'M172 238 Q 200 272, 228 238 Z', extra:'' },
+  aniversarioCaos:{ nome:'🤖 Dia do C.A.O.S.', quando:'aniversário do C.A.O.S. (20 de setembro)', cor:'#3ef0ff', modo:'festa', grupo:'temporada',
+    acc:['chapeu','bolo','brilhoOlho'], corpo:'translateY(-10px) scale(1.04)', anim:'pulo',
+    olhoE:{ d:'M148 208 Q 161 186, 174 208', cheio:false }, olhoD:{ d:'M226 208 Q 239 186, 252 208', cheio:false },
+    sob:'', boca:'M166 236 Q 200 276, 234 236 Z', extra:'' },
 });
 
 const ANIM_CORPO = ['nega', 'ri', 'levita', 'cambaleia', 'varre', 'respira', 'balanca', 'encolhe', 'trocaOlho', 'apitando', 'pulo'];
@@ -482,6 +507,7 @@ const ANIM_ACC = Object.freeze({
   furadeira:'vaivem', mochila:'sobe', livro:'balanca', oculos3d:'sobe', pipoca:'balanca', notebook:'pulsa', chapeuPalha:'balanca', cesta:'balanca', boia:'balanca', // 2.3.4.4
   bombaGas:'balanca', orelhasPet:'balanca', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'balanca', colher:'vaivem', // 17/11
   chapeuGuia:'balanca', bandeira:'balanca', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
+  orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
   medidor:'balanca', evolucao:'sobe', capelo:'balanca', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
 });
 
@@ -918,6 +944,34 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g>
 <circle cx="264" cy="121" r="6" fill="#fde68a" stroke="#fde68a" stroke-width="2"/>
 </g>
+<!-- 2.0.4 (Perfil, pedido do JF em 30/11/2026: lote extra de temporada): orelhas de coelho, ovo, bandeira do Brasil, etiqueta e bolo -->
+<g class="acc" data-acc="orelhasCoelho">
+<path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M160 142 Q 138 72, 158 42 Q 184 58, 184 140 Z"/>
+<path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M216 140 Q 220 60, 248 46 Q 264 80, 240 144 Z"/>
+<path fill="#f9a8d4" opacity=".55" d="M166 132 Q 152 84, 160 60 Q 174 76, 176 132 Z M226 132 Q 230 80, 246 64 Q 254 90, 236 134 Z"/>
+</g>
+<g class="acc" data-acc="ovo"><g class="av-ovo">
+<ellipse class="neon" cx="324" cy="282" rx="22" ry="28" fill="color-mix(in srgb, var(--cor) 25%, #0f1320)" stroke-width="4"/>
+<path class="neon" fill="none" stroke-width="3" stroke-linejoin="round" d="M304 276 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 M304 292 h40"/>
+</g></g>
+<g class="acc" data-acc="bandeiraBR"><g class="av-bandeira">
+<path class="neon" fill="none" stroke-width="5" stroke-linecap="round" d="M80 336 L 80 118"/>
+<path fill="#16a34a" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" d="M82 116 h50 v38 h-50 z"/>
+<path fill="#facc15" d="M107 120 L 128 135 L 107 150 L 86 135 Z"/>
+<circle cx="107" cy="135" r="7" fill="#2563eb"/>
+<circle class="neon" cx="80" cy="114" r="5" fill="var(--cor)" stroke-width="2"/>
+</g></g>
+<g class="acc" data-acc="etiqueta">
+<path class="neon" fill="color-mix(in srgb, var(--cor) 14%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M276 88 h56 v42 h-56 l -16 -21 z"/>
+<circle class="neon" cx="272" cy="109" r="4" fill="none" stroke-width="2"/>
+<text x="306" y="118" text-anchor="middle" font-size="24" font-weight="900" fill="var(--cor)">%</text>
+</g>
+<g class="acc" data-acc="bolo"><g class="av-bolo">
+<path class="neon" fill="color-mix(in srgb, #f472b6 25%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M54 298 h72 v36 h-72 z"/>
+<path class="neon" fill="none" stroke-width="3" d="M54 308 q 9 8 18 0 q 9 8 18 0 q 9 8 18 0 q 9 8 18 0"/>
+<path class="neon" fill="none" stroke-width="4" stroke-linecap="round" d="M90 296 v-20"/>
+<ellipse cx="90" cy="266" rx="5" ry="8" fill="#fde68a" filter="url(#av-brilho)"/>
+</g></g>
 <g class="acc" data-acc="cesta"><g class="av-cesta">
 <path class="neon" fill="none" stroke-width="4" d="M302 262 q 24 -40 48 0"/>
 <path class="neon" fill="color-mix(in srgb, var(--cor) 20%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M294 262 h64 l -8 44 h-48 z"/>
