@@ -8,24 +8,28 @@
  *
  * A chave fica só no Cloudflare (npx wrangler secret put ANTHROPIC_API_KEY), nunca no código nem no jogo.
  * Sem a chave, o jogo continua igual: o C.A.O.S. fala com as falas dele de sempre e a mesa decide a teima.
- * Modelo: IA_MODELO (padrão claude-opus-5-5), com a reserva do servidor se o modelo recusar (igual à Carteira).
+ * Modelo: juiz em IA_MODELO (padrão claude-opus-5-5), conversa em IA_MODELO_CONVERSA (padrão claude-sonnet-5-5), com a reserva do servidor se o modelo recusar (igual à Carteira).
  */
 import Anthropic from "@anthropic-ai/sdk";
 
 export const IA_MODELO_PADRAO = "claude-opus-5-5";
+// 2.0 (JF, 30/11/2026: o Perfil vai ter uma chave de US$ 5 só dele): a conversa usa um modelo mais barato (Sonnet, metade
+// do preço), o juiz continua no Opus (acerta mais e é chamado pouco). Troca: IA_MODELO_CONVERSA no Cloudflare.
+export const IA_MODELO_CONVERSA_PADRAO = "claude-sonnet-5-5";
 
 export function iaLigada(env) {
   return !!env.ANTHROPIC_API_KEY;
 }
-function modelo(env) {
-  return String(env.IA_MODELO || IA_MODELO_PADRAO).replace(/[^a-z0-9.-]/gi, "");
+function modelo(env, conversa) {
+  const m = conversa ? env.IA_MODELO_CONVERSA || IA_MODELO_CONVERSA_PADRAO : env.IA_MODELO || IA_MODELO_PADRAO;
+  return String(m).replace(/[^a-z0-9.-]/gi, "");
 }
 function cliente(env) {
   return new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 }
 // Reserva do servidor quando o modelo recusa (só nos modelos que aceitam), como na Carteira
-function extras(env) {
-  return /^claude-(opus-5|fable-5|sonnet-5-5)/.test(modelo(env)) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {};
+function extras(env, conversa) {
+  return /^claude-(opus-5|fable-5|sonnet-5-5)/.test(modelo(env, conversa)) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {};
 }
 function textoDa(r) {
   if (!r || r.stop_reason === "refusal") return "";
@@ -130,7 +134,7 @@ export function conversaEntrada(d) {
 
 export async function iaConversa(env, e) {
   const r = await cliente(env).beta.messages.create({
-    model: modelo(env),
+    model: modelo(env, true),
     max_tokens: 2000,
     output_config: { effort: "low" },
     system: SISTEMA_CONVERSA,
@@ -140,7 +144,7 @@ export async function iaConversa(env, e) {
         content: `Tom da mesa: ${TONS[e.tom]}${e.modo ? `\nModo de jogo: ${e.modo}.` : ""}${e.momento ? `\nMomento da partida: ${e.momento}.` : ""}${e.emocao ? `\nComo você está agora: ${e.emocao} (deixe aparecer de leve, sem dizer o nome da emoção).` : ""}\n\nO jogador disse: <mensagem>${e.mensagem}</mensagem>`,
       },
     ],
-    ...extras(env),
+    ...extras(env, true),
   });
   const t = limpa(textoDa(r), 400);
   return t ? { texto: t } : null;

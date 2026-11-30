@@ -63,6 +63,7 @@ test("conversa: não leva resposta de carta nem nome, e segue o tom", async () =
   const txt = JSON.stringify(pedidos[0].corpo);
   assert.ok(!txt.includes("SEGREDO") && !txt.includes("Fulano"));
   assert.match(pedidos[0].corpo.messages[0].content, /Tom leve/);
+  assert.equal(pedidos[0].corpo.model, "claude-sonnet-5-5"); // 2.0: a conversa usa o modelo mais barato
   assert.equal(ia.conversaEntrada({ mensagem: "oi", tom: "qualquer" }).tom, "normal");
 });
 

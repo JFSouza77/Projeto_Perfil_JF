@@ -27,7 +27,7 @@
  *   POST /ia/juiz          → { resposta, palpite, categoria } → { vale, motivo } (tirar teima; a mesa confirma)
  *   POST /ia/conversa      → { mensagem, tom, emocao, modo, momento } → { texto } (brincar com o C.A.O.S.; sem a
  *                            resposta da carta e sem nomes; ele escreve {nome} e o jogo troca pelo nick)
- *                            Ritmo por endereço e teto de pedidos por mês (IA_TETO_MES, padrão 3000).
+ *                            Ritmo por endereço e teto de pedidos por mês (IA_TETO_MES, padrão 500: cabe numa chave de US$ 5, JF 30/11).
  *   POST /conta/existe     → { nick } → { existe, semPin } (11/2026 · cadastro opcional do jogador: nick + PIN)
  *   POST /conta/criar      → { nick, pin } → { token, ficha } (o PIN fica só embaralhado, PBKDF2 com sal)
  *   POST /conta/entrar     → { nick, pin } → { token, ficha } (5 PINs errados seguidos = 15 min bloqueado)
@@ -429,7 +429,7 @@ export class Sinal {
   }
   /* --- 1.9.8 · IA online do C.A.O.S. (instância "ia") ---
      Pedido do JF (29/11/2026): o C.A.O.S. julga a teima e conversa com a mesa usando a IA da Anthropic.
-     Ritmo por endereço (em memória) e teto de pedidos por mês (IA_TETO_MES, padrão 3000) pra conta não
+     Ritmo por endereço (em memória) e teto de pedidos por mês (IA_TETO_MES, padrão 500: cabe numa chave de US$ 5, JF 30/11) pra conta não
      disparar. A teima igual (mesma resposta e mesmo palpite) sai guardada: o juiz não muda de ideia. */
   async pensar(tipo, corpo, ip) {
     let d;
@@ -455,7 +455,7 @@ export class Sinal {
     const ri = (this.ritmoIa.get(k) || []).filter((x) => agora - x < 3600e3);
     if (ri.length >= lim) return json({ erro: "calma" }, 429);
     const mes = new Date().toISOString().slice(0, 7);
-    const teto = Number(this.env.IA_TETO_MES) > 0 ? Number(this.env.IA_TETO_MES) : 3000;
+    const teto = Number(this.env.IA_TETO_MES) > 0 ? Number(this.env.IA_TETO_MES) : 500;
     const gasto = (await st.get("ia:" + mes)) || 0;
     if (gasto >= teto) return json({ erro: "teto" }, 429);
     ri.push(agora);

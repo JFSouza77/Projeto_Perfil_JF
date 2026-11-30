@@ -84,8 +84,10 @@ de sempre.
 2. No Cloudflare, em **Workers & Pages → perfil-jf-sala → Settings → Variables and Secrets → Add**: tipo **Secret**,
    nome `ANTHROPIC_API_KEY`, valor = a chave. Toque em **Deploy**.
    (Pelo terminal, na pasta `servidor`: `npx wrangler secret put ANTHROPIC_API_KEY` e cole a chave quando pedir.)
-3. Opcional: `IA_TETO_MES` (padrão 3000 pedidos por mês, somando juiz e conversa) e `IA_MODELO` (padrão
-   `claude-opus-5-5`).
+3. Opcional: `IA_TETO_MES` (padrão 500 pedidos por mês, somando juiz e conversa: cabe numa chave de US$ 5),
+   `IA_MODELO` (juiz, padrão `claude-opus-5-5`) e `IA_MODELO_CONVERSA` (conversa, padrão `claude-sonnet-5-5`).
+   Conta de padeiro (30/11/2026): o juiz no Opus sai perto de 1 centavo de dólar por teima; a conversa no Sonnet, perto
+   de meio centavo. Dica: no console.anthropic.com dá pra pôr um limite de gasto na chave (Limits), pra nunca passar.
 4. Conferir: `https://perfil-jf-sala.SEU-NOME.workers.dev/ia/estado` deve mostrar `{"ligada":true}`.
 A chave nunca vai pro jogo nem pro GitHub: só o servidor conhece. O C.A.O.S. nunca recebe a resposta da carta na
 conversa (não tem como entregar o jogo) nem o nome de ninguém.
