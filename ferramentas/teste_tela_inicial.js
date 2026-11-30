@@ -71,6 +71,23 @@ const ARQ = acharMestre(process.argv[2]);
     const el = document.getElementById("tutIcon");
     return !!el.querySelector("svg") && !!el.dataset.forma;
   });
+  // 2.0.2 (JF: "o avatar tem que variar e reagir"): momentos da partida vestem a forma certa; o calmo gira
+  Object.assign(out, await p.evaluate(() => {
+    const o = {};
+    caosAvatarOuvirJogada({ a: "errou", d: ["absurdo"] });
+    o.momentoAbsurdo = caosAvatarForma() === "chocado" && /absurdo/.test(caosAvatarPorque());
+    const cc = currentCard;
+    currentCard = { category: "LUGAR" };
+    caosAvatarOuvirJogada({ a: "virarCarta", d: [] });
+    o.momentoCartaDeLugar = caosAvatarForma() === "turista";
+    currentCard = cc;
+    o.calmoVaria = CAOS_AVATAR_CALMOS.length >= 5 && new Set(CAOS_AVATAR_CALMOS).size === CAOS_AVATAR_CALMOS.length;
+    o.mesaDestaque = (() => {
+      const m = document.getElementById("splashMesa");
+      return !m || m.hidden || /Neste aparelho/.test(m.textContent);
+    })();
+    return o;
+  }));
   out.erros = erros.slice(0, 3);
   await b.close();
   const falhas = Object.entries(out).filter(([, v]) => v === false);

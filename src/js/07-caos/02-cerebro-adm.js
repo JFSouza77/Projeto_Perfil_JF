@@ -373,7 +373,7 @@ function caosInspectorEstado() {
       <div class="ci-kv"><span>🎬 Ações da partida</span><b class="ci-mono">${(() => { const a = acoesResumo(); return "revisão " + a.revisao + " · " + a.total + " no registro" + (a.ultimas.length ? "<br>" + a.ultimas.map(escapeHtml).join("<br>") : ""); })()}</b></div>
       <div class="ci-kv"><span>🧯 Erros da página (só neste aparelho)</span><b class="ci-mono">${caosErrosPaginaResumo()}</b></div>
       <div class="ci-kv"><span>🔇 Silenciado nesta carta</span><b class="ci-mono">${caosMudoCarta ? "SIM (por " + escapeHtml(caosMudoPor || "?") + ") · dá pra religar na Pausa" : "não"}</b></div>
-      <div class="ci-kv"><span>Versão</span><b class="ci-mono">Beta 2.0.1 · C.A.O.S. 6.0.1</b></div>
+      <div class="ci-kv"><span>Versão</span><b class="ci-mono">Beta 2.0.2 · C.A.O.S. 6.0.2</b></div>
       <div class="ci-kv"><span>⚠️ Avisos dos dados</span><b class="ci-mono">${avisosDados.length ? avisosDados.map(escapeHtml).join("<br>") : "nenhum"}</b></div></div>`;
   wrap.appendChild(grid);
   const sEst = ciSecao("⚡ Estados dinâmicos do cérebro");
@@ -966,10 +966,24 @@ function caosInspectorConsole() {
     wrap.innerHTML = `<div class="ci-section"><div class="ci-section-title">🎚️ Console de emoções <span class="ci-section-extra">${C.on ? "LIGADO (manda no rosto)" : "desligado (modelo 2.3)"}</span></div>
       <div class="ci-card"><div class="ci-kv"><span>Emoção que manda</span><b class="ci-mono ci-red">${escapeHtml(C.atual.toUpperCase())}</b></div>
       <div class="ci-kv"><span>Rosto da última fala</span><b class="ci-mono">${escapeHtml(C.mostra)}</b></div>
+      ${(() => {
+        // 2.0.2 (pedido do JF, 30/11/2026: "o cérebro também tem que entender os avatares, não só os rostinhos"):
+        // a forma do avatar da mesa agora, o nome dela e o porquê (momento da partida, emoção ou calmo que gira)
+        try {
+          const f = typeof caosAvatarForma === "function" ? caosAvatarForma() : "";
+          const F = (CaosAvatar.FORMAS || {})[f] || {};
+          return `<div class="ci-kv"><span>Avatar na mesa</span><b class="ci-mono" style="color:${F.cor || "#fff"}">${escapeHtml(F.nome || f || "—")}</b></div><div class="ci-kv"><span>Por quê</span><b class="ci-mono">${escapeHtml(typeof caosAvatarPorque === "function" ? caosAvatarPorque() : "—")}</b></div>`;
+        } catch (e) {
+          return "";
+        }
+      })()}
       <div class="ci-kv"><span>Falas nessa emoção</span><b class="ci-mono">${C.dwell}</b></div>
       <div class="ci-kv"><span>Mistura</span><b class="ci-mono">${escapeHtml(C.mist || "—")}</b></div>
       <div class="ci-note">Limiar ${F.limiar} · sai abaixo de ${F.saida} · troca com margem ${F.margem} · mínimo ${F.dwell} falas. Tensão, calor e paciência só modulam.</div></div>
       <div class="ci-card">${barras}</div>
+      <div class="ci-card"><div class="ci-section-title">🤖 Avatar: o que ele veste em cada momento</div><div class="ci-note">${escapeHtml(
+        "Carta: Pessoa = Detetive, Lugar = Turista, Coisa = Pesquisador, Ano = Vovô, Animal = Pet Lover. Absurdo = Sem reação. Acerto na 1ª ou 2ª dica = Surpreso; depois = Festeiro. Palpite = Vidente. Descarte = Distraído. Desistiu = Decepcionado. Tempo acabou = Lembrete. Bônus = Sortudo. Emoção forte = a forma da emoção. Calmo = gira a cada 25 s (Anjinho, Curioso, Pensador, Parceiro, Detetive, Calmo). Natal: o Anjinho vira Papai Noel. Teima = Juiz.",
+      )}</div></div>
       <div class="ci-card"><div class="ci-section-title">📜 Últimos gatilhos</div><div class="ci-note ci-mono">${C.log.slice(-12).reverse().map(escapeHtml).join("<br>") || "—"}</div></div></div>`;
     const b = document.createElement("button");
     b.type = "button";

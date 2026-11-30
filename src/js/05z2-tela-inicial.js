@@ -16,7 +16,18 @@ const TELA_INICIAL_MODOS = [
   { id: "caos", ic: "🌀", nome: "Modo C.A.O.S.", cor: "#e879f9", frase: "Cada um com a sua carta secreta, lojinha e o C.A.O.S. aprontando." },
 ];
 // recado do C.A.O.S. (emoção da frase) → forma do avatar; o resto vem do formaPara do avatar
-const TELA_INICIAL_FORMA_DA_EMO = { desafio: "tentado", carinho: "anjinho", tedio: "sonolento" };
+// 2.0.2 (JF, 30/11/2026: "nem sempre tem que ser um anjinho, tem que variar"): cada emoção tem um punhado de formas
+// e o recado sorteia uma; assim a tela inicial não abre sempre com a mesma cara.
+const TELA_INICIAL_FORMA_DA_EMO = {
+  carinho: ["anjinho", "parceiro", "feliz", "amigao", "calmo"],
+  desafio: ["tentado", "treinador", "confiante"],
+  espiando: ["detetive", "desconfiado", "curioso"],
+  orgulho: ["orgulhoso", "confiante", "apresentador"],
+  festa: ["feliz", "apresentador", "gamer"],
+  julgando: ["desconfiado", "professor"],
+  ombros: ["pensando", "distraido"],
+  tedio: ["sonolento"],
+};
 const telaIni = { av: null, modo: 0, timer: null, pausado: false };
 
 function telaInicialMovimento() {
@@ -52,7 +63,8 @@ function telaInicialIniciar() {
 function telaInicialRecado(emo) {
   const av = telaIni.av;
   if (!av) return;
-  let forma = TELA_INICIAL_FORMA_DA_EMO[emo];
+  const opcoes = TELA_INICIAL_FORMA_DA_EMO[emo];
+  let forma = opcoes ? opcoes[Math.floor(Math.random() * opcoes.length)] : null;
   try {
     if (!forma) forma = CaosAvatar.formaPara({ rosto: { emo, nome: emo } });
   } catch (e) {
@@ -77,7 +89,7 @@ function telaInicialModos() {
   palco._ok = true;
   palco.innerHTML = TELA_INICIAL_MODOS.map(
     (m, i) =>
-      `<div class="ini-modo${i ? "" : " on"}" style="--c:${m.cor};" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${TELA_INICIAL_MODOS.length}: ${escapeHtml(m.nome)}"${i ? ' aria-hidden="true"' : ""}><span class="ini-modo-ic" aria-hidden="true">${m.ic}</span><span class="ini-modo-tx"><b>${escapeHtml(m.nome)}</b><span>${escapeHtml(m.frase)}</span></span></div>`,
+      `<div class="ini-modo${i ? "" : " on"}" style="--c:${m.cor};" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${TELA_INICIAL_MODOS.length}: ${escapeHtml(m.nome)}"${i ? ' aria-hidden="true"' : ""}><span class="ini-modo-ic" aria-hidden="true">${m.ic}</span><span class="ini-modo-tx"><b data-ic="${m.ic}">${escapeHtml(m.nome)}</b><span>${escapeHtml(m.frase)}</span></span></div>`,
   ).join("");
   pontos.innerHTML = TELA_INICIAL_MODOS.map(
     (m, i) => `<button type="button" class="ini-ponto" style="--c:${m.cor};" aria-label="Ver ${escapeHtml(m.nome)}" aria-pressed="${i === 0}"></button>`,
@@ -132,10 +144,14 @@ function telaInicialMesa() {
     return d <= 0 ? "hoje" : d === 1 ? "ontem" : d < 30 ? `há ${d} dias` : "faz tempo";
   };
   let html = "";
-  if (u && u.vencedor) html = `<span>🏆 Último campeão: <b>${escapeHtml(u.vencedor)}</b></span><span>${escapeHtml(quando(memNum(u.data, Date.now())))}</span>`;
+  // 2.0.2 (JF, 30/11/2026: "mais evidente, pra mostrar que o jogo tem memória do dispositivo"): cartão dourado com o
+  // nome grande e a frase dizendo que é deste aparelho
+  const cartao = (tit, nome, det) =>
+    `<span class="ini-mesa-tit">${tit}</span><b class="ini-mesa-nome">${escapeHtml(nome)}</b><span class="ini-mesa-det">${det}</span>`;
+  if (u && u.vencedor) html = cartao("🏆 Neste aparelho, o último campeão foi", u.vencedor, `${escapeHtml(quando(memNum(u.data, Date.now())))} · o C.A.O.S. não esquece`);
   else {
     const c = fichas.filter((f) => f.vitorias > 0).sort((a, b) => b.vitorias - a.vitorias || a.partidas - b.partidas)[0];
-    if (c) html = `<span>🏆 Maior campeão: <b>${escapeHtml(c.nome)}</b></span><span>${c.vitorias} ${c.vitorias === 1 ? "vitória" : "vitórias"}</span>`;
+    if (c) html = cartao("🏆 Neste aparelho, quem mais venceu foi", c.nome, `${c.vitorias} ${c.vitorias === 1 ? "vitória" : "vitórias"} · o C.A.O.S. não esquece`);
   }
   el.innerHTML = html;
   el.hidden = !html;

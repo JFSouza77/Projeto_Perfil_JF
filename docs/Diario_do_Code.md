@@ -38,6 +38,18 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.2 · avatar mais presente (pedido do JF)
+
+- **Mesa:** `17b-avatar-mesa.js` ouve as jogadas (`acoesAoMudar`) e veste a forma do momento por alguns segundos
+  (carta por categoria, absurdo, acerto de primeira, palpite, descarte, desistência, tempo, bônus); calmo e carinho
+  giram entre `CAOS_AVATAR_CALMOS` a cada 25 s; Natal troca Anjinho por Papai Noel. `caosAvatarPorque()` pro Cérebro.
+- **Tela inicial:** cada emoção do recado sorteia entre algumas formas (não abre sempre no Anjinho); carrossel com
+  nome e frase centralizados; "Neste aparelho, o último campeão foi" num cartão dourado com o nome grande.
+- **Cérebro (Console):** mostra a forma do avatar, o porquê e o mapa de momentos.
+- **Núcleo 2.0.3:** vida com 29 e 30/11; `avatar.principal`, `avatar.variar`, `avatar.momentos`. Wally avisado.
+- Obs.: `auditar_botoes` deu "COM PROBLEMA" 1 vez em 4 rodadas (as outras 3 ok, sem repetir). Suspeita: o carrossel
+  pego no meio da troca (texto ainda clareando). Se voltar, pausar o carrossel durante a auditoria.
+
 ### 30/11/2026 · 2.0.1 · formas novas do avatar (ok do JF: "pode fazer todas")
 
 - Juiz, Crupiê, Apresentador e Papai Noel em `FORMAS` (17-avatar.js, grupo "perfil"), com emoção e rostinho; núcleo
