@@ -38,6 +38,11 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.5.2 · cartas do Aniversário do Perfil (JF)
+
+- O JF preferiu, no Aniversário do Perfil, as mesmas cartas da tela de carregamento (A, P, L, C nas cores das
+  categorias). Acessório novo `cartasPerfil`; o Crupiê continua com o `baralho` de naipes.
+
 ### 30/11/2026 · 2.0.5.1 · cartas pareciam cartões de crédito (JF viu no Aniversário do Perfil)
 
 - Causa: o acessório `cartoes` é da Carteira (cartões deitados, com tarja) e foi reusado nas formas do Perfil.

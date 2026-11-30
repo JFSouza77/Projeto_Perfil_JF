@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.0.5.1** · Beta 2.0.5.1 · Cara Nova (30/11/2026). Núcleo 2.0.6.
+**Versão atual no Perfil:** C.A.O.S. **6.0.5.2** · Beta 2.0.5.2 · Cara Nova (30/11/2026). Núcleo 2.0.6.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
@@ -12,6 +12,7 @@ Como ler a coluna **Porte**:
 
 | Versão | Data | O que mudou | Porte |
 |---|---|---|---|
+| 6.0.5.2 | 30/11 | Acessório `cartasPerfil` (as 4 cartas A, P, L, C da tela de carregamento) no Aniversário do Perfil | 🔶 É do Perfil |
 | 6.0.5.1 | 30/11 | Acessório `baralho` (cartas de jogo em pé, com naipe) no Crupiê e no Aniversário do Perfil; antes usavam o `cartoes` da Carteira | ✅ Se a Carteira usar essas formas |
 | 6.0.5 | 30/11 | Datas pontuais: Cocar (Povos Indígenas), Nerd Orgulhoso, Dia do Professor, Aniversário do Perfil; Consciência Negra só com broche Sankofa (sem fantasia); 90 formas | ✅ Formas; a regra da Consciência Negra vale nas duas casas |
 | 6.0.4 | 30/11 | Mais 5 de temporada: Coelhinho (Páscoa), Contador de Causos (Folclore), Patriota (Independência), Caçador de Ofertas (Black Friday), Dia do C.A.O.S. (aniversário dele); acessórios: orelhas de coelho, ovo, bandeira do Brasil, etiqueta, bolo; 85 formas | ✅ Formas e acessórios |
