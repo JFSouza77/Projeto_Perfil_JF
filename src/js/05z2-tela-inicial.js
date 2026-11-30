@@ -40,7 +40,7 @@ const TEMPORADA_FORMA = {
   anoNovo: "anoNovo",
   aniversario: "aniversario",
   aniversarioJogo: "aniversario",
-  aniversarioCaos: "aniversario",
+  aniversarioCaos: "aniversarioCaos", // 2.0.4 (pedido do JF, 30/11/2026): o aniversário do C.A.O.S. ganhou forma própria
   carnaval: "carnaval",
   mulher: "maes",
   maes: "maes",
@@ -49,6 +49,11 @@ const TEMPORADA_FORMA = {
   pais: "pais",
   criancas: "criancas",
   halloween: "halloween",
+  // 2.0.4 (pedido do JF, 30/11/2026: lote extra de temporada): datas do calendário que estavam sem roupa
+  pascoa: "pascoa",
+  folclore: "folclore",
+  independencia: "independencia",
+  blackfriday: "blackfriday",
 };
 function temporadaForma() {
   try {
