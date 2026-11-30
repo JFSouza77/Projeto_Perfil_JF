@@ -1,5 +1,19 @@
 # Pendências da semana
 
+## Para a quinta, 3/12 (pedido do JF em 30/11/2026: "deixar o Perfil muito mais bonito, muito mais completo")
+
+Proposta mandada ao JF (página "C.A.O.S. no Perfil"). Começar quando ele disser o que vai:
+- **Tela de carregamento nova:** o avatar do C.A.O.S. flutuando (desenho pronto no HTML, porque o JS ainda não rodou),
+  as 4 cartas das categorias abrindo em leque, barra com as cores das joias, frase que muda ("Embaralhando 1000
+  cartas…", "Acordando o C.A.O.S.…") e o enfeite da temporada. Continua saindo em ~0,9 s e se esconde sozinha em 15 s.
+- **Tutorial com o avatar:** cada passo de `TUTORIAL_STEPS` ganha um campo `forma` (Guia, Professor, Detetive,
+  Vidente…) no lugar do emoji, com o emoji de reserva quando o avatar não carrega.
+- **Formas do avatar no jogo:** as 65 formas já estão no Perfil (iguais às da Carteira). 34 fazem sentido aqui
+  (categoria da carta, Absurdo, palpite, pausa, intervalo, sorteio, campeão…); 21 são de dinheiro e ficam só na Carteira.
+- **4 formas novas só do Perfil:** Juiz (tirar teima), Crupiê (carregamento e sorteio), Apresentador (abre e fecha a
+  partida) e Papai Noel (temporada). Regra do núcleo: entram no núcleo do C.A.O.S. e vão pro Wally pelo correio no mesmo dia.
+- **Chave de IA do Perfil (US$ 5):** o PR #237 já foi ajustado (juiz no Opus, conversa no Sonnet, teto de 500 pedidos por mês).
+
 ## Correio da pausa (até 3/12): pra ver no fim de semana 26 a 28/11 ou em dezembro
 
 - [ ] **Wally (27/11): C.A.O.S. único, etapa 1** (`2026-11-27_janela_de_sexta.md`): ele topou começar pela voz (um
