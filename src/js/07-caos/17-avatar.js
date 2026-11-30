@@ -70,6 +70,7 @@ const EMO_DA_FORMA = Object.freeze({
   frentista: 'calmo', petlover: 'carinho', corretor: 'orgulho', turista: 'festa', chef: 'festa',
   farmaceutico: 'carinho', faztudo: 'pensando', sacoleiro: 'preocupado', sortudo: 'festa', trabalhador: 'orgulho', // 2.3.4.3
   estudante: 'pensando', cinefilo: 'festa', ti: 'analista', feirante: 'calmo', salvavidas: 'carinho', // 2.3.4.4
+  juiz: 'julgando', crupie: 'festa', apresentador: 'festa', noel: 'carinho', // 2.0 (Perfil, 30/11/2026)
 });
 
 // 2.1.3.2 (JF, 16/11: "os rostinhos não acompanham os avatares; avatar pensador com rostinho tímido não dá"):
@@ -123,6 +124,7 @@ const KAOMOJI_DA_FORMA = Object.freeze({
   farmaceutico: ['(•‿•)💊', '(•ᴗ•)✚'], faztudo: ['(•_•)🔧', '(•ᴗ•)🪛'], sacoleiro: ['(°o°)🛍️', '(•_•)🛍️🛍️'],
   sortudo: ['(•‿•)🍀', '(☆ᴗ☆)🍀'], trabalhador: ['(•_•)💼', '(•ᴗ•)💼 ✓'], // 2.3.4.3
   estudante: ['(•_•)📚', '(•ᴗ•)✏️'], cinefilo: ['(•‿•)🍿', '(⌐■‿■)🎬'], ti: ['[•_•]💻', '[•ᴗ•]⌨️'], feirante: ['(•‿•)🧺', '(•ᴗ•)🍅'], salvavidas: ['(•_•)🛟', '(•ᴗ•)🛟 ✓'], // 2.3.4.4
+  juiz: ['(￣ー￣)⚖️', '(•_•)⚖️'], crupie: ['(•‿•)🃏', '(•ᴗ<)🃏'], apresentador: ['(•▽•)🎙️', '(＾▽＾)🎙️'], noel: ['(ᵔᴥᵔ)🎅', '(＾ᴥ＾)🎄'], // 2.0 (Perfil)
   vovo: ['(ᵔ_ᵔ)', '(ᵔᴗᵔ) ~'],
 });
 
@@ -402,6 +404,23 @@ const FORMAS = Object.freeze({
     acc:['bengala','sobrancelhoes','bigodao','oculos'], corpo:'translateY(8px) rotate(-3deg)', anim:'balanca',
     olhoE:{ d:'M150 204 Q 161 196, 172 204', cheio:false }, olhoD:{ d:'M230 204 Q 241 196, 252 204', cheio:false },
     sob:'', boca:'', extra:'' },
+  // 2.0 (pedido do JF, 30/11/2026: "pode fazer todas"): as 4 formas do Perfil. Núcleo único: avisadas ao Wally no mesmo dia.
+  juiz:      { nome:'⚖️ Juiz', quando:'tirar teima: julga se a resposta vale', cor:'#f59e0b', modo:'lento', grupo:'perfil',
+    acc:['balanca','terno','oculos'], corpo:'translateY(-2px)',
+    olhoE:{ d:'M156 194 h16 v14 h-16 z', cheio:true }, olhoD:{ d:'M236 194 h16 v14 h-16 z', cheio:true },
+    sob:'M148 182 L 176 182 M224 182 L 252 182', boca:'M184 250 L 216 250', extra:'' },
+  crupie:    { nome:'🃏 Crupiê', quando:'embaralhando: carregamento e sorteio de quem começa', cor:'#10b981', modo:'anel', grupo:'perfil',
+    acc:['viseira','terno','cartoes'], corpo:'rotate(-3deg)',
+    olhoE:{ d:'M150 204 Q 161 194, 172 204', cheio:false }, olhoD:{ d:'M230 196 h18 v16 h-18 z', cheio:true },
+    sob:'M226 182 L 252 176', boca:'M178 246 Q 202 258, 226 242', extra:'' },
+  apresentador:{ nome:'🎙️ Apresentador', quando:'abre e fecha a partida, chama o Mestre', cor:'#e879f9', modo:'festa', grupo:'perfil',
+    acc:['microfone','terno','brilhoOlho'], corpo:'translateY(-8px) rotate(4deg)', anim:'pulo',
+    olhoE:{ d:'M148 206 Q 161 188, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 188, 252 206', cheio:false },
+    sob:'', boca:'M168 238 Q 200 274, 232 238 Z', extra:'' },
+  noel:      { nome:'🎅 Papai Noel', quando:'temporada de Natal', cor:'#ef4444', modo:'festa', grupo:'perfil',
+    acc:['touca','bigodao','bochechas','cachecol'], corpo:'translateY(-4px)', anim:'ri',
+    olhoE:{ d:'M150 206 Q 161 194, 172 206', cheio:false }, olhoD:{ d:'M228 206 Q 239 194, 250 206', cheio:false },
+    sob:'', boca:'M182 246 Q 200 260, 218 246', extra:'' },
 });
 
 const ANIM_CORPO = ['nega', 'ri', 'levita', 'cambaleia', 'varre', 'respira', 'balanca', 'encolhe', 'trocaOlho', 'apitando', 'pulo'];
@@ -876,10 +895,10 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <path class="av-trave neon" fill="none" stroke-width="4" stroke-linecap="round" d="M146 78 H 254"/>
 <g class="av-pratoE"><path class="neon" fill="none" stroke-width="2" d="M0 0 l -12 26 M0 0 l 12 26"/>
 <path class="neon" fill="#0f1320" stroke-width="3" d="M-18 26 h36 q -2 12 -18 12 q -16 0 -18 -12 z"/>
-<text x="0" y="20" text-anchor="middle" font-size="9" font-weight="900" fill="var(--cor)">AGORA</text></g>
+<text x="0" y="20" text-anchor="middle" font-size="9" font-weight="900" fill="var(--cor)" class="av-balE">AGORA</text></g>
 <g class="av-pratoD"><path class="neon" fill="none" stroke-width="2" d="M0 0 l -12 26 M0 0 l 12 26"/>
 <path class="neon" fill="#0f1320" stroke-width="3" d="M-18 26 h36 q -2 12 -18 12 q -16 0 -18 -12 z"/>
-<text x="0" y="20" text-anchor="middle" font-size="9" font-weight="900" fill="var(--cor)">ESPERAR</text></g>
+<text x="0" y="20" text-anchor="middle" font-size="9" font-weight="900" fill="var(--cor)" class="av-balD">ESPERAR</text></g>
 <g class="av-moedasBal"></g>
 <circle class="neon" cx="200" cy="76" r="5" fill="var(--cor)" stroke-width="1"/>
 </g>
@@ -1043,6 +1062,10 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     corpo.style.transform = f.corpo;
     corpo.classList.toggle('treme', !!f.treme);
     for (const x of ANIM_CORPO) corpo.classList.toggle(x, f.anim === x);
+    // 2.0 (Perfil): os pratos da balança só eram postos pelo laço de animação; parado (Menos movimento) ficavam sem prato
+    if (f.acc.includes('balanca')) balanca(a, 0, q, true);
+    // o Juiz pesa "VALE" e "NÃO VALE"; o Simulador (Carteira) continua com "AGORA" e "ESPERAR"
+    if (q('balE')) { q('balE').textContent = a.atual === 'juiz' ? 'VALE' : 'AGORA'; q('balD').textContent = a.atual === 'juiz' ? 'NÃO VALE' : 'ESPERAR'; }
     if (imediato || parar()) desenharRosto(f);
     else { q('rosto').classList.add('troca'); setTimeout(() => { desenharRosto(f); q('rosto').classList.remove('troca'); }, 150); }
   };
@@ -1126,7 +1149,8 @@ function quadro(agora) {
         e.setAttribute('transform', `translate(${200 + Math.cos(ang) * 62} ${112 + Math.sin(ang) * 14}) scale(${0.8 + (Math.sin(ang) + 1) * 0.25})`);
       });
     }
-    if (a.atual === 'simulador') balanca(a, agora, q);
+    // 2.0 (Perfil, 30/11/2026): o Juiz também balança a trave, mas sem moedas (ele julga, não compara preço)
+    if (a.atual === 'simulador' || a.atual === 'juiz') balanca(a, agora, q, a.atual === 'juiz');
     const faisca = q('faisca');
     if (faisca) faisca.style.opacity = Math.random() < (modo === 'agitado' ? 0.5 : 0.15) ? 1 : 0.2;
   }
@@ -1134,14 +1158,14 @@ function quadro(agora) {
 }
 
 // balança do Simulador: a trave sobe e desce e a moeda cai no prato mais baixo
-function balanca(a, agora, q) {
+function balanca(a, agora, q, semMoeda) {
   const ang = Math.sin(agora / 900) * 0.16;
   const dx = 54 * Math.cos(ang), dy = 54 * Math.sin(ang);
   q('trave').setAttribute('transform', `rotate(${(ang * 180 / Math.PI).toFixed(2)} 200 78)`);
   const pE = { x: 200 - dx, y: 78 - dy }, pD = { x: 200 + dx, y: 78 + dy };
   q('pratoE').setAttribute('transform', `translate(${pE.x} ${pE.y})`);
   q('pratoD').setAttribute('transform', `translate(${pD.x} ${pD.y})`);
-  if (agora > a.proximaMoeda) {
+  if (!semMoeda && agora > a.proximaMoeda) {
     a.proximaMoeda = agora + 700 + Math.random() * 500;
     const c = document.createElementNS(NS, 'circle');
     c.setAttribute('r', '5.5'); c.setAttribute('fill', '#ffd400'); c.setAttribute('stroke', '#b8860b'); c.setAttribute('stroke-width', '1');

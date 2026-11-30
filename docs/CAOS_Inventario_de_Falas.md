@@ -202,8 +202,8 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 211 | showToastMessage | - |
-| 213 | showToastMessage | - |
+| 222 | showToastMessage | - |
+| 224 | showToastMessage | - |
 
 ## js/06-voz-som-vibracao.js (3)
 

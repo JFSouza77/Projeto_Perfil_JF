@@ -38,6 +38,15 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 30/11/2026 · 2.0.1 · formas novas do avatar (ok do JF: "pode fazer todas")
+
+- Juiz, Crupiê, Apresentador e Papai Noel em `FORMAS` (17-avatar.js, grupo "perfil"), com emoção e rostinho; núcleo
+  2.0.2 (`avatar.formasDoPerfil`). Mandadas ao Wally pelo correio no mesmo dia (regra de ouro do núcleo).
+- Balança: o Juiz balança a trave sem moedas e pesa "VALE / NÃO VALE"; os pratos agora são postos já no `mostrar`
+  (antes, com Menos movimento, a balança ficava sem pratos, também no Simulador da Carteira).
+- Onde aparecem: Crupiê abre o carregamento e o "Quem começa?" do tutorial; Apresentador em "O Mestre" e "Anuncie a
+  categoria"; Papai Noel no lugar do Anjinho no Natal (tela inicial e mesa); Juiz na janela da teima.
+
 ### 30/11/2026 · 2.0 sai (ok do JF: "pode soltar a 2.0")
 
 - Sai antes da chave da IA (o JF põe no fim de semana): faixa "Cara nova", nome da versão "Cara Nova" e os itens da IA
