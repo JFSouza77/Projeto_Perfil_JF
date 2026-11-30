@@ -12,6 +12,10 @@ Proposta mandada ao JF (página "C.A.O.S. no Perfil"). Começar quando ele disse
   (categoria da carta, Absurdo, palpite, pausa, intervalo, sorteio, campeão…); 21 são de dinheiro e ficam só na Carteira.
 - **4 formas novas só do Perfil:** Juiz (tirar teima), Crupiê (carregamento e sorteio), Apresentador (abre e fecha a
   partida) e Papai Noel (temporada). Regra do núcleo: entram no núcleo do C.A.O.S. e vão pro Wally pelo correio no mesmo dia.
+- **Tela inicial nova (JF, 30/11: "já deu, precisa de uma nova cara", sem reinventar a roda):** avatar do C.A.O.S.
+  no topo com a saudação num balão; Jogar sozinho como ação principal ("1000 cartas · 7 modos"); Online e Como jogar
+  lado a lado; fileira dos 7 modos (tocar abre a partida no modo); "Sua mesa" (último campeão, partidas); fundo calmo
+  sem as palavras flutuando atrás do texto; novidade numa faixa e versão no rodapé. Seguir a skill `marca-jf`.
 - **Chave de IA do Perfil (US$ 5):** o PR #237 já foi ajustado (juiz no Opus, conversa no Sonnet, teto de 500 pedidos por mês).
 
 ## Correio da pausa (até 3/12): pra ver no fim de semana 26 a 28/11 ou em dezembro
