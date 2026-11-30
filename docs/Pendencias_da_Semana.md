@@ -10,6 +10,10 @@ planejado; nada foi feito no jogo.
 - **Perfil às Cegas:** o C.A.O.S. é o mestre, ninguém sabe a resposta; os jogadores leem as dicas, chutam digitando e
   ele julga (com tolerância a erro de digitação e sobrenome). Funciona sem IA; com IA, o Juiz entra no "Contestar".
 - **Dia dos Povos Indígenas:** o JF não tem preferência de nome; fica o oficial.
+- **Feito na 2.0.6:** Curiosidades (sem IA + servidor pronto). **Falta:** mais lotes do banco (Pessoa, Ano e o resto),
+  botão "isso tá errado?" no balão, Perfil às Cegas (só online).
+- **Pergunta aberta:** o JF disse que o Modo C.A.O.S. e "outro modo que não lembro" também só funcionam bem online.
+  Confirmar antes de tirar algum modo da sala local (hoje o Modo C.A.O.S. funciona nos dois).
 
 ## Para a quinta, 3/12 (pedido do JF em 30/11/2026: "deixar o Perfil muito mais bonito, muito mais completo")
 

@@ -516,7 +516,8 @@ const FORMAS = Object.freeze({
     acc:['asas','aureola','bochechas','sankofa'], corpo:'translateY(-6px)',
     olhoE:{ d:'M148 206 Q 161 196, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 196, 252 206', cheio:false },
     sob:'', boca:'M184 244 Q 200 256, 216 244', extra:'' },
-  aniversarioJogo:{ nome:'🃏 Aniversário do Perfil', quando:'aniversário do Perfil JF (6 de setembro)', cor:'#e94560', modo:'festa', grupo:'temporada',
+  aniversarioJogo:{ nome:'🃏 Aniversário do Perfil', quando:'aniversário do Perfil JF (6 de setembro)', cor:'#fde68a', // 2.0.6: colorido (traço arco-íris no CSS); o vermelho repetia a cor da Pessoa (JF)
+    modo:'festa', grupo:'temporada',
     acc:['chapeu','cartasPerfil','brilhoOlho'], corpo:'translateY(-10px) scale(1.04)', anim:'pulo',
     olhoE:{ d:'M148 208 Q 161 186, 174 208', cheio:false }, olhoD:{ d:'M226 208 Q 239 186, 252 208', cheio:false },
     sob:'', boca:'M166 236 Q 200 276, 234 236 Z', extra:'' },
@@ -1180,7 +1181,12 @@ function garantirFiltro() {
   const s = document.createElementNS(NS, 'svg');
   s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.setAttribute('aria-hidden', 'true');
   s.style.position = 'absolute';
-  s.innerHTML = '<defs><filter id="av-brilho" filterUnits="userSpaceOnUse" x="-60" y="-60" width="520" height="520"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  s.innerHTML = '<defs><filter id="av-brilho" filterUnits="userSpaceOnUse" x="-60" y="-60" width="520" height="520"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    // 2.0.6 (pedido do JF, 30/11/2026: "deixar ele colorido, já que o Perfil é bem colorido"): arco-íris com as cores das
+    // categorias (Ano, Coisa, Pessoa, Animal, Lugar), usado no traço do Aniversário do Perfil (12-avatar.css)
+    + '<linearGradient id="av-arcoiris" gradientUnits="userSpaceOnUse" x1="110" y1="90" x2="300" y2="290">'
+    + '<stop offset="0" stop-color="#3b82f6"/><stop offset=".25" stop-color="#a855f7"/><stop offset=".5" stop-color="#ef4444"/>'
+    + '<stop offset=".75" stop-color="#f59e0b"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>';
   document.body.appendChild(s);
 }
 

@@ -71,3 +71,26 @@ test("sem chave: a IA fica desligada", () => {
   assert.equal(ia.iaLigada({}), false);
   assert.equal(ia.iaLigada(env), true);
 });
+
+// 2.0.6 (pedido do JF, 30/11/2026): curiosidades
+test("curiosidade: pede JSON tem/texto no modelo da conversa e manda as que já existem", async () => {
+  pedidos = [];
+  proxima = { content: [{ type: "text", text: '{"tem":true,"texto":"O leão pode dormir até 20 horas por dia."}' }] };
+  const e = ia.curiosidadeEntrada({ id: "ANIMAL-0014", cat: "ANIMAL", resposta: "Leão", tom: "crianca", ja: ["O rugido do leão pode ser ouvido de longe."] });
+  const r = await ia.iaCuriosidade(env, e);
+  assert.deepEqual(r, { texto: "O leão pode dormir até 20 horas por dia." });
+  const c = pedidos[0].corpo;
+  assert.equal(c.model, "claude-sonnet-5-5");
+  assert.deepEqual(c.output_config.format.schema.required, ["tem", "texto"]);
+  assert.match(c.messages[0].content, /<resposta>Leão<\/resposta>/);
+  assert.match(c.messages[0].content, /Tom: de criança/);
+  assert.match(c.messages[0].content, /O rugido do leão pode ser ouvido de longe\./);
+});
+
+test("curiosidade: sem certeza (tem=false) volta vazio; id estranho é recusado", async () => {
+  proxima = { content: [{ type: "text", text: '{"tem":false,"texto":""}' }] };
+  const r = await ia.iaCuriosidade(env, ia.curiosidadeEntrada({ id: "COISA-0001", cat: "COISA", resposta: "Smartphone" }));
+  assert.deepEqual(r, { texto: "" });
+  assert.equal(ia.curiosidadeEntrada({ id: "../x", resposta: "a" }), null);
+  assert.equal(ia.curiosidadeEntrada({ id: "COISA-0001", resposta: "" }), null);
+});

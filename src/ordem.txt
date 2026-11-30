@@ -26,6 +26,7 @@ js/05y-temporadas.js
 js/05y2-medalhas.js
 js/05z-ia-online.js
 js/05z2-tela-inicial.js
+js/05z3-curiosidades.js
 js/05c-sugestao-tutorial.js
 js/05d-ajuda-do-mestre.js
 js/05e-tutorial-vitoria.js
@@ -97,6 +98,7 @@ dados/04-lexico-e-emocoes.js
 dados/05-apelidos-e-comentarios.js
 dados/06-tutorial-e-dicas.js
 dados/07-novidades.js
+dados/08-curiosidades.js
 dados/08-geradores/00-abertura.js
 dados/08-geradores/01-jfChegou.js
 dados/08-geradores/02-jfInicio.js

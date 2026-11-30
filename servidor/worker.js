@@ -25,6 +25,8 @@
  *                            (as falas se repetem muito) e há um teto de letras por mês (VOZ_TETO_MES).
  *   GET  /ia/estado        → { ligada } (1.9.8: a IA online do C.A.O.S. está configurada? segredo ANTHROPIC_API_KEY)
  *   POST /ia/juiz          → { resposta, palpite, categoria } → { vale, motivo } (tirar teima; a mesa confirma)
+ *   POST /ia/curiosidade   → { id, cat, resposta, tom, ja } → { curiosidades: [...] } (2.0.6: as guardadas da carta,
+ *                            pra todas as mesas; com a chave e menos de 10 guardadas, a IA cria mais uma e guarda)
  *   POST /ia/conversa      → { mensagem, tom, emocao, modo, momento } → { texto } (brincar com o C.A.O.S.; sem a
  *                            resposta da carta e sem nomes; ele escreve {nome} e o jogo troca pelo nick)
  *                            Ritmo por endereço e teto de pedidos por mês (IA_TETO_MES, padrão 500: cabe numa chave de US$ 5, JF 30/11).
@@ -42,7 +44,7 @@
  * Como publicar: servidor/LEIA-ME.md.
  */
 // 1.9.8 (pedido do JF, 29/11/2026): IA online do C.A.O.S. (juiz da teima e conversa), igual à Carteira
-import { iaLigada, iaJuiz, iaConversa, juizEntrada, conversaEntrada } from "./ia.js";
+import { iaLigada, iaJuiz, iaConversa, juizEntrada, conversaEntrada, iaCuriosidade, curiosidadeEntrada } from "./ia.js";
 const CHAVE = "perfiljf";
 const PREFIXO_SALA = "perfiljf-sala-";
 const MORTO_MS = 20000; // sem batida (o PeerJS bate a cada 5 s) por 20 s = aparelho sumiu
@@ -312,6 +314,13 @@ async function atender(req, env) {
       const r = await doFetch(ia(), new Request("https://ia" + p, { method: "POST", body: corpo, headers: { "CF-Connecting-IP": req.headers.get("CF-Connecting-IP") || "" } }));
       return json(await r.json(), r.status, h);
     }
+    // 2.0.6 (pedido do JF, 30/11/2026): curiosidades. Sem a chave, ainda entrega as que já estão guardadas.
+    if (p === "/ia/curiosidade" && req.method === "POST") {
+      const corpo = await lerCorpoLimitado(req, 6000);
+      if (corpo === null) return json({ erro: "grande" }, 413, h);
+      const r = await doFetch(ia(), new Request("https://ia/ia/curiosidade", { method: "POST", body: corpo, headers: { "CF-Connecting-IP": req.headers.get("CF-Connecting-IP") || "" } }));
+      return json(await r.json(), r.status, h);
+    }
     if (p === "/ponte" && req.method === "GET") {
       try {
         return json(await ponte(env), 200, h);
@@ -352,6 +361,7 @@ export class Sinal {
     if (url.pathname === "/reportes/img") return this.imagemReporte(url);
     if (url.pathname === "/voz") return this.falar(await req.text(), ip);
     if (url.pathname === "/ia/juiz" || url.pathname === "/ia/conversa") return this.pensar(url.pathname.slice(4), await req.text(), ip);
+    if (url.pathname === "/ia/curiosidade") return this.curiosidade(await req.text(), ip);
     if (url.pathname.startsWith("/conta/")) return this.conta(url.pathname.slice(7), await req.text(), ip);
     if (url.pathname === "/contas") return this.paginaContas(url);
     if (url.pathname.startsWith("/contas/")) return this.adminContas(url.pathname.slice(8), req);
@@ -426,6 +436,48 @@ export class Sinal {
       return mp3(dados, "nova:" + v.id);
     }
     return json({ erro: "azure", status: ultimo }, 502);
+  }
+  /* --- 2.0.6 · Curiosidades (instância "ia"; pedido do JF, 30/11/2026) ---
+     "cu:<id da carta>" guarda até 10 curiosidades criadas pela IA, pra sempre, e todas as mesas recebem as mesmas
+     (cada uma é paga uma vez só). Com a chave e menos de 10 guardadas, cria mais uma (diferente das que já existem,
+     inclusive as escritas à mão que o aparelho mandou em "ja"). Usa o mesmo ritmo por endereço e o mesmo teto do mês. */
+  async curiosidade(corpo, ip) {
+    let d;
+    try {
+      d = JSON.parse(corpo);
+    } catch (e) {
+      return json({ erro: "json" }, 400);
+    }
+    const e = curiosidadeEntrada(d);
+    if (!e) return json({ erro: "vazio" }, 400);
+    const st = this.ctx.storage;
+    const chave = "cu:" + e.id;
+    const guardadas = (await st.get(chave)) || [];
+    if (guardadas.length >= 10 || !iaLigada(this.env)) return json({ curiosidades: guardadas });
+    const agora = Date.now();
+    this.ritmoIa = this.ritmoIa || new Map();
+    const k = "curiosidade:" + ip;
+    const ri = (this.ritmoIa.get(k) || []).filter((x) => agora - x < 3600e3);
+    if (ri.length >= 30) return json({ curiosidades: guardadas });
+    const mes = new Date().toISOString().slice(0, 7);
+    const teto = Number(this.env.IA_TETO_MES) > 0 ? Number(this.env.IA_TETO_MES) : 500;
+    const gasto = (await st.get("ia:" + mes)) || 0;
+    if (gasto >= teto) return json({ curiosidades: guardadas });
+    ri.push(agora);
+    this.ritmoIa.set(k, ri);
+    let r = null;
+    try {
+      r = await iaCuriosidade(this.env, { ...e, ja: e.ja.concat(guardadas) });
+    } catch (err) {
+      console.error("erro na IA:", "curiosidade", err && err.status, err && err.message);
+      return json({ curiosidades: guardadas });
+    }
+    await st.put("ia:" + mes, gasto + 1);
+    if (r && r.texto && !guardadas.includes(r.texto)) {
+      guardadas.push(r.texto);
+      await st.put(chave, guardadas.slice(-10));
+    }
+    return json({ curiosidades: guardadas });
   }
   /* --- 1.9.8 · IA online do C.A.O.S. (instância "ia") ---
      Pedido do JF (29/11/2026): o C.A.O.S. julga a teima e conversa com a mesa usando a IA da Anthropic.
