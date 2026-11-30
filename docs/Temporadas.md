@@ -4,7 +4,7 @@ Pedido do JF em 30/10/2026. O jogo olha a data do aparelho e entra no clima da �
 cartas da temporada valendo o dobro. Tudo é feito aos poucos, no branch `temporadas`. **Nada é publicado sem o JF ver
 e autorizar.** Quando tudo estiver pronto, o Code avisa e mostra o que fez.
 
-## As 15 temporadas
+## As temporadas (20 desde a 2.0.5)
 
 | # | Temporada | Quando (janela) | Clima |
 |---|---|---|---|
@@ -23,12 +23,19 @@ e autorizar.** Quando tudo estiver pronto, o Code avisa e mostra o que fez.
 | 13 | Halloween | 20/10 a 31/10 | abóboras, morcegos, teia; "olha a bruxa" |
 | 14 | Black Friday | a sexta e o fim de semana (data móvel) | etiquetas de "desconto"; o C.A.O.S. zoando a "promoção" |
 | 15 | Natal | 1/12 a 30/12 | neve leve, luzinhas, gorro no C.A.O.S. |
+| 16 | Aniversário do Perfil JF | 6/9 | festa do jogo (entrou em 06/11) |
+| 17 | Aniversário do C.A.O.S. | 20/9 | festa dele (entrou em 06/11) |
+| 18 | Dia dos Povos Indígenas | 19/4 | cocar no C.A.O.S., com respeito e fatos (2.0.5) |
+| 19 | Dia do Orgulho Nerd | 25/5 | óculos de nerd e dado de 20 lados (2.0.5) |
+| 20 | Dia dos Professores | 15/10 | maçã e óculos; lembrar de quem ensinou (2.0.5) |
 
 - **Se duas datas caírem juntas,** vale a de um dia só (ex.: o Dia dos Namorados ganha da Festa Junina no dia 12/6).
 - **Datas móveis** são calculadas pelo próprio jogo. Pra conferir: em 2027, o Carnaval cai na terça 9/2 e a Páscoa em 28/3;
   o Dia das Mães em 9/5, o Dia dos Pais em 8/8 e a Black Friday em 26/11.
-- **Pra conversar com o JF depois:** outras datas (Consciência Negra, Dia do Professor, Dia do Gamer…). A lista acima é a
-  base e pode crescer.
+- **Consciência Negra (20/11):** decisão do JF (30/11/2026): não é temporada, não tem festa nem "Edição". O C.A.O.S.
+  fica igual (Anjinho), só com um broche Sankofa discreto. Nunca mudar a cor dele pra isso.
+- **Chega de datas (JF, 30/11/2026):** "só algumas datas realmente pontuais, realmente legais de se lembrar". Dia do
+  Trabalhador, do profissional da saúde e afins ficam de fora.
 
 ## Regras
 

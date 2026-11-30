@@ -4644,6 +4644,34 @@ const REACTIVE_VOICE = {
           (name) => `[C.A.O.S.] Feriado nacional e presente pra ${name}. Dia bom.`,
         ],
       },
+      // 2.0.5 (pedido do JF, 30/11/2026): datas pontuais. Povos Indígenas e Professores com respeito, sem piada pesada.
+      indigenas: {
+          nodia: [
+          (name) => `[C.A.O.S.] Hoje é Dia dos Povos Indígenas, ${name}. Presente pra você e respeito a quem cuida desta terra há milhares de anos.`,
+          (name) => `[C.A.O.S.] ${name}, pipoca, capivara e jabuticaba são palavras que vêm do tupi. Presente do Dia dos Povos Indígenas.`,
+          (name) => `[C.A.O.S.] O Brasil tem mais de 300 povos indígenas e mais de 270 línguas. ${name} ganhou um presente pra comemorar.`,
+          (name) => `[C.A.O.S.] ${name}, presente do 19 de abril. O cocar hoje é homenagem, não fantasia.`,
+          (name) => `[C.A.O.S.] Presente pra ${name} no Dia dos Povos Indígenas. Rede, mandioca e açaí mandam lembranças.`,
+        ],
+      },
+      nerd: {
+          nodia: [
+          (name) => `[C.A.O.S.] Feliz Dia do Orgulho Nerd, ${name}! Rolei o d20 pro seu presente: acerto crítico.`,
+          (name) => `[C.A.O.S.] ${name}, hoje é 25 de maio, dia de ser nerd sem vergonha. Toma o presente.`,
+          (name) => `[C.A.O.S.] Dia do Orgulho Nerd: ${name} ganhou presente e +10 de sabedoria.`,
+          (name) => `[C.A.O.S.] ${name}, quem joga Perfil é nerd de carteirinha. Presente merecido!`,
+          (name) => `[C.A.O.S.] Presente pra ${name} no Dia do Orgulho Nerd. Salvei o jogo antes de entregar.`,
+        ],
+      },
+      professores: {
+          nodia: [
+          (name) => `[C.A.O.S.] Hoje é Dia dos Professores, ${name}. Presente pra você e um obrigado a quem te ensinou a ler essas dicas.`,
+          (name) => `[C.A.O.S.] ${name}, 15 de outubro: lembra daquele professor que marcou? Manda um oi pra ele. E toma o presente.`,
+          (name) => `[C.A.O.S.] Dia dos Professores: ${name} ganhou presente. Se você é professor, parabéns em dobro!`,
+          (name) => `[C.A.O.S.] ${name}, metade do que eu sei veio de algum professor. A outra metade eu inventei. Presente!`,
+          (name) => `[C.A.O.S.] Presente do Dia dos Professores pra ${name}. Sem prova surpresa, prometo.`,
+        ],
+      },
     },
     // Fora do Natal (JF, 04/11): quando o C.A.O.S. dá um presente, às vezes faz piada com a data
     presenteForaDeEpoca: {
