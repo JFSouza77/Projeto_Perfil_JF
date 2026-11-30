@@ -1,12 +1,20 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **5.6.1** · Beta 1.9.5.1 · Nick Protegido (12/11/2026).
+**Versão atual no Perfil:** C.A.O.S. **6.0.2** · Beta 2.0.2 · Cara Nova (30/11/2026). Núcleo 2.0.3.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
 - ✅ **Serve pra Carteira**: vale a pena copiar (adaptando o tom de assistente).
 - 🔶 **Serve com adaptação**: a ideia vale, mas o evento é outro.
 - ⛔ **Só do Perfil**: é coisa do jogo (mesa, carta, celular da sala).
+
+## Mudanças da série 6 (Beta 2.0, Cara Nova)
+
+| Versão | Data | O que mudou | Porte |
+|---|---|---|---|
+| 6.0.2 | 30/11 | Avatar da mesa muda com o momento da partida (carta, absurdo, acerto de primeira, palpite...) e o calmo gira entre formas; o Cérebro mostra a forma e o porquê; núcleo 2.0.3 (vida e avatar na frente dos rostinhos) | 🔶 A ideia do momento vale; os momentos são do jogo |
+| 6.0.1 | 30/11 | 4 formas nascidas no Perfil (Juiz, Crupiê, Apresentador, Papai Noel); balança com pratos mesmo parada | ✅ Formas e o conserto da balança |
+| 6.0.0 | 29-30/11 | Avatar no Perfil pra todo mundo (tela inicial, carregamento, tutorial, mesa); IA online pronta no servidor (juiz e conversa) | 🔶 A Carteira já tem os dois |
 
 ## Mudanças da série 5
 

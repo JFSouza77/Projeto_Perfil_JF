@@ -68,6 +68,9 @@ A partir de outubro já havia regra de versões, então as datas saem do registr
 | 4/11 | 1.9.3 · Edição de Natal | Primeira temporada no ar. |
 | 5/11 | 1.9.4 | Emoções calibradas, sugestões dos jogadores, medalhas da temporada. |
 | 6/11 | 1.9.5 · Nick Protegido | O C.A.O.S. reconhece as pessoas pelo cadastro (PIN), não pelo nome. |
+| 29/11 | 1.9.7 · O Ano Todo em Festa | Carnaval, Dia da Mulher, aniversário do criador e idade 60+. O Natal passa a começar depois da Black Friday (1.9.7.1). |
+| **30/11** | **2.0 · Cara Nova** | 🤖 **O C.A.O.S. ganha corpo no Perfil**: tela inicial nova, carregamento com baralho, tutorial e mesa com o avatar. O online sai do selo de teste. O cérebro online (juiz da teima e conversa) fica pronto no servidor. |
+| 30/11 | 2.0.1 e 2.0.2 | Formas nascidas no Perfil (Juiz, Crupiê, Apresentador, Papai Noel) e o avatar mudando com o momento da partida. |
 
 ## Como foi feito
 

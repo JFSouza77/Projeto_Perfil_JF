@@ -34,10 +34,76 @@ function caosAvatarNaHora() {
   const noCelular = typeof rede !== "undefined" && rede && rede.papel === "convidado";
   return noCelular || !!(tela && tela.style.display !== "none");
 }
-// 2.0 (formas novas do Perfil, ok do JF em 30/11/2026): no Natal, o Anjinho da mesa vira o Papai Noel
-function caosAvatarForma() {
-  const f = caosAvatarFormaBase();
+/* 2.0.2 (pedido do JF, 30/11/2026: "nem sempre tem que ser um anjinho, tem que variar"; "os avatares vão começar a ser
+   mais presentes do que os rostinhos"): o avatar da mesa agora segue 3 camadas, da mais forte pra mais fraca:
+   1. MOMENTO da partida (por alguns segundos): a carta virou (Pessoa = Detetive, Lugar = Turista, Coisa = Pesquisador,
+      Ano = Vovô, Animal = Pet Lover), chute Absurdo (Sem reação), acerto logo de cara (Surpreso), palpite (Vidente),
+      descarte (Distraído), desistência (Decepcionado), tempo acabou (Lembrete), casa de bônus (Sortudo);
+   2. a EMOÇÃO forte do console (raiva, tristeza, medo...);
+   3. calmo ou carinho: em vez de sempre o Anjinho, gira entre formas tranquilas a cada 25 s.
+   No Natal, o Anjinho vira o Papai Noel. O Cérebro (Console) mostra a forma e o porquê. */
+const CAOS_AVATAR_CALMOS = ["anjinho", "curioso", "pensando", "parceiro", "detetive", "calmo"];
+const CAOS_AVATAR_DA_CATEGORIA = { PESSOA: "detetive", LUGAR: "turista", COISA: "pesquisador", ANO: "vovo", ANIMAL: "petlover" };
+let caosAvatarMom = { forma: null, ate: 0, porque: "" };
+function caosAvatarMomento(forma, ms, porque) {
+  caosAvatarMom = { forma, ate: Date.now() + (ms || 4000), porque: porque || forma };
+  caosAvatarAtualizar();
+}
+// lê as jogadas (a mesma porta de ações do jogo) e escolhe o momento
+function caosAvatarOuvirJogada(e) {
+  if (!e || !e.a) return;
+  const d = Array.isArray(e.d) ? e.d : [];
+  const reais = typeof revealedOrder !== "undefined" ? revealedOrder.filter((r) => r.item && r.item.type === "clue").length : 9;
+  switch (e.a) {
+    case "virarCarta":
+    case "sacarCarta": {
+      const cat = typeof currentCard !== "undefined" && currentCard ? currentCard.category : "";
+      if (CAOS_AVATAR_DA_CATEGORIA[cat]) caosAvatarMomento(CAOS_AVATAR_DA_CATEGORIA[cat], 6000, "carta de " + cat.toLowerCase());
+      break;
+    }
+    case "errou":
+      if (d.includes("absurdo")) caosAvatarMomento("chocado", 4500, "chute absurdo");
+      else if (d.includes("pular")) caosAvatarMomento("pensando", 3000, "pulou");
+      else caosAvatarMomento("desconfiado", 3000, "errou");
+      break;
+    case "acertou":
+    case "palpiteAcertou":
+    case "acertouNaVez":
+      caosAvatarMomento(reais <= 2 ? "surpreso" : "feliz", 4000, reais <= 2 ? "acerto logo de cara" : "acerto");
+      break;
+    case "palpitarAgora":
+      caosAvatarMomento("vidente", 4000, "palpite");
+      break;
+    case "descartarCarta":
+      caosAvatarMomento("distraido", 3500, "carta descartada");
+      break;
+    case "desistirCarta":
+      caosAvatarMomento("decepcionado", 4000, "desistiram da carta");
+      break;
+    case "tempoAcabou":
+      caosAvatarMomento("lembrete", 3500, "tempo acabou");
+      break;
+    case "bonusAdversario":
+    case "bonusMestre":
+      caosAvatarMomento("sortudo", 4000, "casa de bônus");
+      break;
+  }
+}
+function caosAvatarNatal(f) {
   return f === "anjinho" && typeof telaInicialNatal === "function" && telaInicialNatal() ? "noel" : f;
+}
+function caosAvatarForma() {
+  if (caosAvatarMom.forma && Date.now() < caosAvatarMom.ate) return caosAvatarNatal(caosAvatarMom.forma);
+  let f = caosAvatarFormaBase();
+  // calmo/carinho: gira entre formas tranquilas (a mesma por 25 s, pra não ficar trocando à toa)
+  if (f === "anjinho") f = CAOS_AVATAR_CALMOS[Math.floor(Date.now() / 25000) % CAOS_AVATAR_CALMOS.length];
+  return caosAvatarNatal(f);
+}
+// pro Cérebro: a forma de agora e o motivo
+function caosAvatarPorque() {
+  if (caosAvatarMom.forma && Date.now() < caosAvatarMom.ate) return "momento: " + caosAvatarMom.porque;
+  const base = caosAvatarFormaBase();
+  return base === "anjinho" ? "calmo (gira a cada 25 s)" : "emoção do console";
 }
 function caosAvatarFormaBase() {
   try {
@@ -74,5 +140,6 @@ function caosAvatarAtualizar() {
 }
 function caosAvatarIniciar() {
   if (caosAvatarTique) return;
+  if (typeof acoesAoMudar === "function") acoesAoMudar(caosAvatarOuvirJogada); // 2.0.2: momentos da partida
   caosAvatarTique = setInterval(caosAvatarAtualizar, 700);
 }
