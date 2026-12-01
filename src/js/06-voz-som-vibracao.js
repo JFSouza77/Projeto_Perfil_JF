@@ -98,7 +98,7 @@ function caosSpeechText(msg, pausa) {
     .replace(CAOS_FEM_RE, (m, a, n, b) => a + caosNumFem(+n) + b)
     .replace(/⟦[^⟧]*⟧/g, "")
     .replace(/\[C\.A\.O\.S\.\]/g, "")
-    .replace(/C\.A\.O\.S\./g, "Caos")
+    .replace(/C\.\s?A\.\s?O\.\s?S\.?/g, "Caos") // 2.0.9.4 (JF): sem o ponto final ou com espaço também vira "Caos"
     .replace(/\b[Oo]\(A\)\s*/g, "")
     .replace(/\((a|as|o|os)\)/gi, "")
     .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u25C6]/gu, "")

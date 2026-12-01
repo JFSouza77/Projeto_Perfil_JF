@@ -180,6 +180,8 @@ function cgIniciar() {
     ouro: false,
     duelo: null,
     feed: [],
+    coroasDe: {}, // 2.0.9.4: as categorias de cada coroa ganha (cor e formato da coroa)
+    ciclo: [], // 2.0.9.4: categorias já sorteadas nesta volta das 5
   };
   // score = coroas (o placar e a tela final contam coroas; o desempate final é por fichas, em rankValue)
   players.forEach((p) => {
@@ -191,11 +193,45 @@ function cgIniciar() {
   cgNovaCarta();
   cgTique = cgTique || setInterval(cgTicar, 250);
 }
+// 2.0.9.4 (pedido do JF: "todas as categorias, ano, coisa, lugar, pessoa e animal; dá mais diversidade e mais
+// dificuldade pra fechar as 3 coroas"): o sorteio roda pelas 5 categorias; nenhuma se repete até todas aparecerem
 function cgSortearCarta() {
   const pool = (allCards || []).filter((c) => !cg.usadas.includes(c.id) && c.clues.filter((x) => x.type === "clue").length >= 8);
-  const c = pool[Math.floor(Math.random() * pool.length)] || (allCards || [])[0];
-  if (c) cg.usadas.push(c.id);
+  const cats = [...new Set(pool.map((c) => c.category))];
+  cg.ciclo = Array.isArray(cg.ciclo) ? cg.ciclo : [];
+  let livres = cats.filter((k) => !cg.ciclo.includes(k));
+  if (!livres.length) {
+    cg.ciclo = [];
+    livres = cats;
+  }
+  const cat = livres[Math.floor(Math.random() * livres.length)];
+  const daCat = pool.filter((c) => c.category === cat);
+  const c = daCat[Math.floor(Math.random() * daCat.length)] || pool[Math.floor(Math.random() * pool.length)] || (allCards || [])[0];
+  if (c) {
+    cg.usadas.push(c.id);
+    if (!cg.ciclo.includes(c.category)) cg.ciclo.push(c.category);
+  }
   return c;
+}
+// 2.0.9.4 (pedido do JF: "cada coroa poderia ter sua cor e formato, igual as joias"): a coroa leva a cor da joia da
+// categoria e um formato próprio (Ano redonda, Pessoa de pontas, Lugar de castelo, Coisa diadema, Animal de orelhas)
+const CG_COROA_FORMA = {
+  ANO: { nome: "Coroa do Tempo", d: "M2 15 L4 5 L9 10 L12 3 L15 10 L20 5 L22 15 Z", bolas: [[4, 5], [12, 3], [20, 5]] },
+  PESSOA: { nome: "Coroa Real", d: "M2 15 L3 4 L7 10 L9.5 3 L12 9 L14.5 3 L17 10 L21 4 L22 15 Z", bolas: [] },
+  LUGAR: { nome: "Coroa Castelo", d: "M2 15 V5 H6 V8 H9 V5 H15 V8 H18 V5 H22 V15 Z", bolas: [] },
+  COISA: { nome: "Diadema", d: "M2 15 Q12 1 22 15 Z", bolas: [], gema: true },
+  ANIMAL: { nome: "Coroa Selvagem", d: "M2 15 L5 6 Q7 2 9 8 L12 4 L15 8 Q17 2 19 6 L22 15 Z", bolas: [] },
+};
+function cgCoroaSvg(cat, tam) {
+  const f = CG_COROA_FORMA[cat] || CG_COROA_FORMA.PESSOA,
+    cor = (GEM_INFO[cat] || {}).color || "#fbbf24",
+    t = tam || 18;
+  const bolas = f.bolas.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff8"/>`).join("");
+  const gema = f.gema ? `<path d="M12 7 L14 10 L12 13 L10 10 Z" fill="#fff9"/>` : "";
+  return `<svg class="cg-coroa" viewBox="0 0 24 18" width="${t}" height="${Math.round(t * 0.75)}" role="img" aria-label="${f.nome} (${escapeHtml((GEM_INFO[cat] || {}).name || cat)})"><title>${f.nome}</title><path d="${f.d}" fill="${cor}" stroke="#ffffffcc" stroke-width="1" stroke-linejoin="round"/>${bolas}${gema}<rect x="2" y="14" width="20" height="3" rx="1" fill="${cor}" stroke="#ffffffcc" stroke-width="0.8"/></svg>`;
+}
+function cgCoroasHtml(cats) {
+  return cats && cats.length ? `<span class="cg-coroas">${cats.map((k) => cgCoroaSvg(k, 22)).join("")}</span>` : `<span class="cg-sem-coroa">👑 0</span>`;
 }
 // os que estão no topo das coroas (pro duelo)
 function cgLideres() {
@@ -299,6 +335,7 @@ function cgAcertou(id, porContestacao) {
   const fichas = cgPontos(cg.abertas.length) * (cg.ouro ? 2 : 1);
   const p = jogadorPorId(id);
   if (p) p.score = (p.score || 0) + 1;
+  (cg.coroasDe[id] = cg.coroasDe[id] || []).push(cg.carta.cat); // 2.0.9.4: a coroa é da categoria da carta
   cgFichasMudar(id, fichas);
   if (cg.duelo) cg.duelo.vencedor = id;
   cg.contesta = null;
@@ -520,7 +557,7 @@ function cgRetrato() {
     ultimo: cg.ultimo,
     contesta: cg.contesta ? { quem: cg.contesta.quem, txt: cg.contesta.txt, juiz: !!cg.contesta.juiz, votaram: cg.contesta.votos ? Object.keys(cg.contesta.votos) : null } : null,
     revelou: cg.fase === "revela" || cg.fase === "fim" ? cg.revelou : null, // a resposta só sai quando a carta acaba
-    placar: cg.ordem.map((id) => ({ id, pts: (jogadorPorId(id) || {}).score || 0 })), // pts = coroas
+    placar: cg.ordem.map((id) => ({ id, pts: (jogadorPorId(id) || {}).score || 0, cats: (cg.coroasDe && cg.coroasDe[id]) || [] })), // pts = coroas; cats = categoria de cada uma (2.0.9.4)
     // 2.0.9.3: fichas que um acerto vale agora (dobro na Carta de Ouro), a meta, o duelo e o mural
     pontosAgora: c ? cgPontos(cg.abertas.length + (cg.fase === "escolher" ? 1 : 0)) * (cg.ouro ? 2 : 1) : 0,
     meta: CG_COROAS_VENCE,
@@ -598,7 +635,7 @@ function cgTelaHtml(r, eu, opcoes, priv) {
   const placar = G.placar
     .slice()
     .sort((a, b) => b.pts - a.pts)
-    .map((p) => `<li class="${[p.id === G.vez ? "cg-davez" : "", duelistas.includes(p.id) ? "cg-duelista" : ""].join(" ").trim()}">${nome(p.id)} <b>👑 ${p.pts}</b></li>`)
+    .map((p) => `<li class="${[p.id === G.vez ? "cg-davez" : "", duelistas.includes(p.id) ? "cg-duelista" : ""].join(" ").trim()}">${nome(p.id)} <b>${cgCoroasHtml(p.cats)}</b></li>`)
     .join("");
   const ehLoja = (o) => o.a === "cgComprar" || o.a === "cgUsar";
   const btn = (o, i) => `<button type="button" data-op="${i}" class="${o.a === "cgDica" ? "cg-num" : "rede-btn" + (o.c === "ok" ? " rede-ok" : o.c === "nao" ? " rede-nao" : "")}">${escapeHtml(o.t)}</button>`;
@@ -632,7 +669,7 @@ function cgTelaHtml(r, eu, opcoes, priv) {
   return `<div class="cg-tela${G.ouro ? " cg-ouro" : ""}${G.duelo ? " cg-em-duelo" : ""}" style="--cg:${cor}">
     <div class="cg-topo">${topo}${G.ouro ? ` <span class="cg-selo-ouro">✨ Carta de Ouro</span>` : ""}</div>
     <div class="cg-meta">👑 Primeiro a ${G.meta || 3} coroas vence</div>
-    <div class="cg-carta"><div class="cg-cat">É ${escapeHtml(G.label || G.cat || "")}</div><div class="cg-sub">Ninguém sabe a resposta. Só o C.A.O.S.</div></div>
+    <div class="cg-carta"><div class="cg-cat">É ${escapeHtml(G.label || G.cat || "")}</div><div class="cg-sub">Ninguém sabe a resposta. Só o C.A.O.S.</div>${G.cat && CG_COROA_FORMA[G.cat] ? `<div class="cg-em-jogo">Em jogo: ${cgCoroaSvg(G.cat, 24)} ${CG_COROA_FORMA[G.cat].nome}</div>` : ""}</div>
     ${barra}${centro}${ult}
     ${meu}
     ${dicas ? `<ol class="cg-dicas">${dicas}</ol>` : ""}
@@ -726,6 +763,8 @@ function cgRetomar(s) {
   cg.efeito = cg.efeito || {};
   cg.quase = cg.quase || {};
   cg.feed = cg.feed || [];
+  cg.coroasDe = cg.coroasDe || {}; // 2.0.9.4: partida salva antes das coroas coloridas
+  cg.ciclo = cg.ciclo || [];
   if (cg.duelo === undefined) cg.duelo = null;
   // prazos: recomeçam a contar a partir de agora
   if (cg.fase !== "fim") {
@@ -744,7 +783,7 @@ function cgRegrasHtml() {
   const li = [
     "🙈 <b>Perfil às Cegas:</b> só online, um dispositivo por pessoa, cada um por si. <b>Ninguém sabe a resposta, só o C.A.O.S.</b> A carta é a mesma pra todo mundo e só aparece a categoria.",
     `🔢 <b>Na sua vez:</b> escolha o número da dica (${CG_ESCOLHER_MS / 1e3} s). Ela abre na tela de todos e <b>você lê em voz alta</b>. Depois: 🎯 <b>Chutar</b> (digite) ou ⏭️ <b>Passar</b>. O C.A.O.S. julga (aceita erro de digitação e sobrenome); achou injusto, 🙋 <b>Contestar</b>.`,
-    `👑 <b>Acertou = 1 coroa.</b> Vence quem chegar a <b>${CG_COROAS_VENCE} coroas</b> primeiro. Limite de ${CG_CARTAS} cartas: aí vence quem tiver mais coroas, e empate no topo vai pro ⚔️ <b>duelo</b> (só os empatados jogam; até ${CG_DUELO_MAX} cartas; depois, mais fichas).`,
+    `👑 <b>Acertou = 1 coroa</b>, com a cor e o formato da categoria da carta (as cartas rodam por Ano, Pessoa, Lugar, Coisa e Animal). Vence quem chegar a <b>${CG_COROAS_VENCE} coroas</b> primeiro. Limite de ${CG_CARTAS} cartas: aí vence quem tiver mais coroas, e empate no topo vai pro ⚔️ <b>duelo</b> (só os empatados jogam; até ${CG_DUELO_MAX} cartas; depois, mais fichas).`,
     `🪙 <b>Fichas:</b> começa com ${CG_FICHAS_INICIO}. Acertou com até 2 dicas, 10 fichas (1 a menos por dica, mínimo 1); "quase" dá 1; toda carta que acaba dá 1 pra todos. A ${CG_OURO.join("ª e a ")}ª carta são ✨ <b>Cartas de Ouro</b>: fichas em dobro.`,
     `🛒 <b>Lojinha:</b> ${Object.values(CG_LOJA).map((it) => `${it.ic} ${it.nome} (${it.preco}🪙)`).join(", ")}. O que você compra e o que os itens mostram é só seu.`,
   ];

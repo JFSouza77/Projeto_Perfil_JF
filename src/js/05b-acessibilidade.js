@@ -93,7 +93,8 @@ function acessLerDica(num, item) {
   try {
     const especial = item.type === "special";
     const txt = (especial ? "Instrução especial. " : "Dica " + num + ". ") + String(item.text || "");
-    const u = new SpeechSynthesisUtterance(txt);
+    // 2.0.9.4 (pedido do JF): a dica que cita o C.A.O.S. era soletrada; a voz lê "Caos"
+    const u = new SpeechSynthesisUtterance(txt.replace(/C\.\s?A\.\s?O\.\s?S\.?/g, "Caos"));
     u.lang = "pt-BR";
     const v = typeof caosPickVoice === "function" ? caosPickVoice() : null;
     if (v) u.voice = v;

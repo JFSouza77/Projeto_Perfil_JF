@@ -157,6 +157,9 @@
 .caos-avatar-mesa { position: fixed; left: 8px; bottom: 76px; width: 92px; z-index: 40; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; } /* 2.0.8: tocável (ele fala) */
 .caos-avatar-mesa[hidden] { display: none; }
 @media (min-width: 900px) { .caos-avatar-mesa { width: 128px; left: 16px; bottom: 24px; } }
+/* 2.0.9.4 (achado na foto do Às Cegas): no celular o avatar fixo cobria o fim da tela (o placar). Uma folga no fim
+   deixa rolar o último item até ele sair de baixo do avatar */
+@media (max-width: 899px) { body:has(.caos-avatar-mesa:not([hidden])) #gameScreen { padding-bottom: 180px; } }
 
 /* 2.0.8/2.0.9 (pedido do JF, 30/11/2026, com print da tela inicial: "melhor seria se os balões fossem assim"): o
    avatar fica FORA, à esquerda, e a fala vai num balão de verdade com o rabinho apontando pra ele, como na tela

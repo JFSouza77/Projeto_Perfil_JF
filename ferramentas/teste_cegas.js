@@ -170,6 +170,25 @@ const ARQ = acharMestre(process.argv[2]);
     previa.getChannelData(0).forEach((x) => (pico = Math.max(pico, Math.abs(x))));
     document.getElementById("gameScreen").style.display = gsDisp;
     o.musicaDaLojinha = tocouAberta && andou && parouFechada && semSom && pico > 0.01 && pico < 1;
+    // 2.0.9.4 (pedido do JF): as 5 categorias rodam (5 cartas seguidas = 5 categorias diferentes) e cada coroa
+    // guarda a categoria, com cor e formato próprios
+    novaPartida();
+    const cats5 = [cg.carta.cat];
+    for (let i = 0; i < 4; i++) {
+      cgNovaCarta();
+      cats5.push(cg.carta.cat);
+    }
+    o.cincoCategoriasRodam = new Set(cats5).size === 5;
+    const vc = vez(),
+      catC = cg.carta.cat;
+    cgAcertou(vc);
+    const lin = cgRetrato().placar.find((x) => x.id === vc);
+    o.coroaGuardaCategoria = JSON.stringify(cg.coroasDe[vc]) === JSON.stringify([catC]) && JSON.stringify(lin.cats) === JSON.stringify([catC]);
+    const svgs = Object.keys(GEM_INFO).map((k) => cgCoroaSvg(k));
+    o.coroaTemCorEFormato =
+      Object.keys(GEM_INFO).every((k, i) => svgs[i].includes(GEM_INFO[k].color) && svgs[i].includes("<svg")) &&
+      new Set(Object.values(CG_COROA_FORMA).map((f) => f.d)).size === 5 &&
+      cgCoroasHtml([catC]).includes("cg-coroa") && cgCoroasHtml([]).includes("👑 0");
     // 17) a Corrida é só online: sem sala, não começa (a chave volta tudo como era)
     const salaOrig = salaOnlineAberta;
     salaOnlineAberta = () => false;

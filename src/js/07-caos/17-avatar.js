@@ -1353,8 +1353,13 @@ function garantirFiltro() {
 
 // 2.0.9.2 (regra do JF, 01/12/2026: a boca acompanha a fala, milimetricamente): os trechos da fala, como a voz diz.
 // Devolve [[ms falando, ms de respiração depois], ...]. Teto de 9 s no total (fala longa fica proporcional).
+// 2.0.9.4 (pedido do JF): "não precisa falar C-A-O-S, pode ler como caos mesmo, não trava a fala". Os pontos do nome
+// viravam 4 pausas da boca no meio da frase; a boca e a voz leem "Caos"
+function nomeFalado(t) {
+  return String(t || '').replace(/^\s*\[C\.A\.O\.S\.\]\s*/, '').replace(/C\.\s?A\.\s?O\.\s?S\.?/g, 'Caos');
+}
 function linhaDaFala(texto) {
-  const t = String(texto || '').replace(/^\s*\[C\.A\.O\.S\.\]\s*/, '').replace(/\s+/g, ' ').trim();
+  const t = nomeFalado(texto).replace(/\s+/g, ' ').trim();
   const pedacos = t.match(/[^,;:.!?…]+[,;:.!?…]*/g) || [];
   let trechos = pedacos.map(p => {
     const letras = p.replace(/[^\p{L}\p{N}]/gu, '').length;
@@ -1390,7 +1395,7 @@ function visemaDaLetra(ch) {
 function visemasDe(texto) {
   const seq = [];
   const por = (v, w) => { const u = seq[seq.length - 1]; if (u && u.v === v) u.w += w; else seq.push({ v, w }); };
-  for (const ch of String(texto || '').replace(/^\s*\[C\.A\.O\.S\.\]\s*/, '')) {
+  for (const ch of nomeFalado(texto)) {
     if (/[.!?…]/.test(ch)) por('_', 5);
     else if (/[,;:]/.test(ch)) por('_', 3);
     else if (/\s/.test(ch)) por('_', 0.35);

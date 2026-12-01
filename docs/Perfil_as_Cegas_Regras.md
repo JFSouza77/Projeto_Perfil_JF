@@ -17,7 +17,11 @@ fecha tudo. O código é `src/js/05q2-as-cegas.js`.
 Pensamos em tempo, pontos, coroas e tabuleiro. Ficou **coroa**, porque é o que o modo tem de mais claro: cada carta
 tem um dono (quem acertou).
 
-- **Acertou a carta = 1 👑 coroa.**
+- **Acertou a carta = 1 👑 coroa.** A coroa tem a cor e o formato da categoria da carta (2.0.9.4, pedido do JF:
+  "igual as joias"): Ano = Coroa do Tempo (azul, pontas redondas), Pessoa = Coroa Real (vermelha, 5 pontas), Lugar =
+  Coroa Castelo (verde, ameias), Coisa = Diadema (roxo, com gema), Animal = Coroa Selvagem (laranja, orelhas).
+- **Todas as categorias:** o sorteio roda pelas 5 (Ano, Pessoa, Lugar, Coisa, Animal); nenhuma se repete até todas
+  aparecerem. A carta mostra a coroa que está em jogo.
 - **Vence quem chegar a 3 coroas primeiro.** A partida acaba na hora (depois de mostrar a resposta).
 - **Limite de 10 cartas.** Se ninguém chegar a 3, vence quem tiver mais coroas.
 - **Empate em coroas no fim:** ⚔️ **Duelo** (abaixo).
