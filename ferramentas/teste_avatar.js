@@ -364,17 +364,49 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       carregarModoDepois(() => rodou++);
       o.semCarregamentoRodaNaHora = rodou === 2;
       // 2.0.9.5 (pedido do JF): balão de grito espetado, de sussurro tracejado, o resto normal
-      // 2.0.9.5 (ajuste, JF: "menos quadrado"): o contorno é desenhado (oval), espetado no grito e tracejado no sussurro
+      // 2.0.9.6 (JF: "tamanhos que façam sentido; pílula, oval, sussurro e grito"): só o grito é desenhado
       const desenho = () => decodeURIComponent(toast.style.getPropertyValue("--bal-img"));
       toast.classList.add("toast-av-on");
       caosToastEmo(toast, "raiva", null);
-      o.balaoGrito = toast.classList.contains("bal-grito") && toast.classList.contains("bal-svg") && /<path/.test(desenho()) && !/dasharray/.test(desenho());
+      o.balaoGrito = toast.classList.contains("bal-grito") && toast.classList.contains("bal-svg") && /<path/.test(desenho());
       caosToastEmo(toast, "calmo", null);
-      o.balaoSussurro = toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito") && /dasharray/.test(desenho());
-      o.balaoOval = getComputedStyle(toast, "::before").borderTopStyle === "none" && /background|url/.test(getComputedStyle(toast, "::before").backgroundImage);
+      o.balaoSussurro = toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-svg") && getComputedStyle(toast, "::before").borderTopStyle === "dashed";
+      caosToastEmo(toast, "surpresa", null);
+      o.balaoOval = toast.classList.contains("bal-oval") && !toast.classList.contains("bal-svg") && parseFloat(getComputedStyle(toast, "::before").borderTopLeftRadius) >= 40;
+      caosToastEmo(toast, "desafio", null);
+      o.balaoPilula = !toast.classList.contains("bal-oval") && !toast.classList.contains("bal-grito") && !toast.classList.contains("bal-sussurro") && parseFloat(getComputedStyle(toast, "::before").borderTopLeftRadius) === 26;
       caosToastEmo(toast, "pensando", null);
       o.balaoNormal = !toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito");
       caosToastEmo(toast, null);
+      // tamanhos (celular): avatar 88 px, botões de 34 px dentro do balão, texto dentro do balão, nos 3 lados
+      closeActiveToast();
+      showToastMessage("[C.A.O.S.] Uma fala de teste com tamanho normal, pra conferir o balão.", null, false, true);
+      await espera(900);
+      const tela = document.getElementById("jfToast");
+      const dentro = (r, q) => r.left >= q.left - 1 && r.right <= q.right + 1 && r.top >= q.top - 1 && r.bottom <= q.bottom + 1;
+      const caixaDoBalao = () => {
+        const t = tela.getBoundingClientRect(),
+          cs = getComputedStyle(tela, "::before");
+        const l = t.left + tela.clientLeft + parseFloat(cs.left), tp = t.top + tela.clientTop + parseFloat(cs.top); // o ::before mede a partir de dentro da borda
+        return { left: l, top: tp, right: l + parseFloat(cs.width), bottom: tp + parseFloat(cs.height) };
+      };
+      let tamanhosOk = true;
+      for (const lado of ["", "av-dir", "av-cima"]) {
+        tela.classList.remove("av-dir", "av-cima");
+        if (lado) tela.classList.add(lado);
+        await espera(500); // o balão anima a troca de lado (0,35 s)
+        const q = caixaDoBalao();
+        const av = tela.querySelector(".toast-av").getBoundingClientRect();
+        const bts = [...tela.querySelectorAll(".toast-skip, .toast-mute")].map((x) => x.getBoundingClientRect());
+        const tx = tela.querySelector(".toast-txt").getBoundingClientRect();
+        const ok = Math.abs(av.width - 88) <= 3 && bts.length > 0 && bts.every((r) => dentro(r, q) && Math.abs(r.height - 34) <= 2) && dentro(tx, q) && tela.getBoundingClientRect().width <= window.innerWidth;
+        if (!ok) {
+          tamanhosOk = false;
+          o.diagTamanho = (o.diagTamanho || "") + ` [${lado || "esq"}] av=${av.width} bts=${bts.map((r) => [r.left, r.top, r.right, r.bottom, r.height].map(Math.round).join(",")).join("|")} tx=${[tx.left, tx.top, tx.right, tx.bottom].map(Math.round).join(",")} balao=${[q.left, q.top, q.right, q.bottom].map(Math.round).join(",")} largura=${Math.round(tela.getBoundingClientRect().width)}/${window.innerWidth}`;
+        }
+      }
+      o.balaoTamanhosPadrao = tamanhosOk;
+      closeActiveToast();
       o.pensamentosEm0ou5 = CAOS_PENSAMENTOS.length % 5 === 0 && CAOS_PENSA_DESCULPA.length === 5 && CAOS_PENSA_PARO.length === 5;
       // pensar em voz alta: nuvem com avatar, sem voz (boca parada), o avatar do canto some
       closeActiveToast();
@@ -479,7 +511,9 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Balão de grito espetado (raiva, festa)", r.balaoGrito],
     ["Balão de sussurro tracejado (calmo, carinho)", r.balaoSussurro],
     ["Outras emoções: balão de sempre", r.balaoNormal],
-    ["Balão oval desenhado (não mais retângulo)", r.balaoOval],
+    ["Balão oval (pensando, surpresa…)", r.balaoOval],
+    ["Balão pílula (o de sempre)", r.balaoPilula],
+    ["Balão: avatar 88 px, botões de 34 px e texto dentro, nos 3 lados", r.balaoTamanhosPadrao],
     ["Pensamentos e desculpas: 0 ou 5", r.pensamentosEm0ou5],
     ["Pensar alto: nuvem com o avatar", r.pensaAparece],
     ["Pensar alto: sem voz, boca parada", r.pensaSemBoca],
@@ -493,6 +527,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
   ];
   linhas.forEach(([n, v]) => console.log(`${v ? "ok    " : "FALHOU"}  ${n}`));
   if (r.diagBalao) console.log("DIAG balão: " + r.diagBalao);
+  if (r.diagTamanho) console.log("DIAG tamanho: " + r.diagTamanho);
   if (erros.length) console.log("Erros na página: " + erros.slice(0, 3).join(" | "));
   const tudo = linhas.every((x) => x[1]) && !erros.length;
   if (!tudo) console.log("Error: teste do avatar falhou");
