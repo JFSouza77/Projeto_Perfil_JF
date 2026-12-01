@@ -64,6 +64,9 @@ const ACOES = {
   cgPassar: { fn: "cgPassar", pode: (id) => cgPodeDecidir(id) },
   cgContestar: { fn: "cgContestar", pode: (id) => cgPodeContestar(id) },
   cgVotar: { fn: "cgVotar", pode: (id, sim) => cgPodeVotar(id, sim) },
+  // 2.0.9.3: a lojinha do Às Cegas (comprar e usar; a rede confere que é a própria pessoa em cgPodeComandar)
+  cgComprar: { fn: "cgComprar", pode: (id, item) => cgPodeComprar(id, item) },
+  cgUsar: { fn: "cgUsar", pode: (id, item) => cgPodeUsar(id, item) },
   mcVeredito: { fn: "mcVeredito", pode: (ok) => mcPodeVeredito() && typeof ok === "boolean" },
   mcDesfib: { fn: "mcUsarDesfib", pode: (id) => mcAtivo() && mc.fase === "desfibOferta" && !!mc.desfib && !!mc.desfib.oferta && mc.desfib.oferta.includes(id) },
   mcBatataPassar: { fn: "mcBatataPassar", pode: (id) => mcPodeBatata(id) },

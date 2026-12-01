@@ -39,7 +39,7 @@ function caosWelcomePlayer(p) {
   } else if (!conhecido && prevNickMs >= 9e4 && typeof p.nickMs === "number" && p.nickMs < 3e4 && R() < 0.8)
     bank = REACTIVE_VOICE.nickDemora.evoluiu;
   else if (!p.nickEmprestado && p._fichaAntes && R() < (conhecido ? 0.6 : 0.85) && (troca = caosTrocouMemoria(p)))
-    return showToastMessage(troca);
+    return showToastMessage(caosComPrefixo(troca));
   else if (isAnneName(name) && p.avatar === "👸") {
     const g = caosGerarFala("anneChegou", p);
     if (g) return showToastMessage(g);
@@ -96,7 +96,12 @@ function caosWelcomePlayer(p) {
     } else bank = B.novo;
   }
   const msg = getRandomReaction(bank, ...args);
-  if (msg) showToastMessage(msg);
+  if (msg) showToastMessage(caosComPrefixo(msg));
+}
+// 2.0.9.3 (print do JF): as falas da memória (troca de emoji ou humor, recorde, tempo médio) são funções escritas
+// sem o "[C.A.O.S.]" e saíam como aviso amarelo comum, sem avatar. Quem cumprimenta é sempre o C.A.O.S.
+function caosComPrefixo(t) {
+  return typeof t === "string" && t && t.indexOf("[C.A.O.S.]") === -1 ? CAOS_PREFIXO + t : t;
 }
 function caosSeenNicks() {
   try {

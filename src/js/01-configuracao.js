@@ -14,7 +14,7 @@
 // 1.7.10 (pedido do Klaus pra Release 1.0) · BUILD: inteiro que só cresce a cada versão publicada (nunca volta).
 // É ele que diz qual versão é mais nova (rede e ferramentas, versao.js). O nome que aparece pra quem joga
 // ("Beta 1.7.10", "Release 1.0", no <title>) é só texto: pode até "voltar" de 1.7.x pra 1.0 sem confundir nada.
-const JOGO_BUILD = 2092; // 2.0.9.2 (2.0.9.1 era 2091; 2.0.9 era 2090): segue o padrão 1.9.7.1 = 1971 (a.b.c.d → a·1000 + b·100 + c·10 + d); tem que ser maior que o da 2.0.5.2 (2052)
+const JOGO_BUILD = 2093; // 2.0.9.3 (2.0.9.2 era 2092): segue o padrão 1.9.7.1 = 1971 (a.b.c.d → a·1000 + b·100 + c·10 + d); tem que ser maior que o da 2.0.5.2 (2052)
 
 /* ======================================================================
  * 1. CONFIGURAÇÃO (CONSTANTES DE REGRA, LIMITES, TEMPOS E CHAVES DE SALVAMENTO)
@@ -403,6 +403,10 @@ const ULTIMA_RODADA = true;
 const PALPITE_MODES_OK = ["classico", "junior", "oldschool", "corrida"];
 // 1.7.10.6 · Corrida contra o Tempo (regras do JF em docs/Modos_1.7.10.6.md): relógio geral de 30 min (+10 s por
 // carta acertada), carta de 3:00, 25 s pra escolher a dica e 25 s pra responder (1.7.10.6.1), intervalo de 15 s congelado.
+// 2.0.9.3 (JF, 01/12/2026: "acho que seria legal a Corrida ser online, dá mais motivo pra galera jogar com os amigos
+// online"): a Corrida pede a sala online aberta. Chave única: false volta a Corrida no aparelho único da mesa. É "let"
+// pros testes da mecânica da Corrida poderem jogar sem montar sala.
+let CORRIDA_SO_ONLINE = true;
 const CORRIDA_TEMPO_MS = 30 * 60e3; // regra do JF: 30 min é o tempo padrão da Corrida e não entra no balanceamento (1.7.10.9.1 desfez os 20 min)
 const CORRIDA_BONUS_MS = 10e3;
 const CORRIDA_CARTA_MS = 180e3; // 1.7.10.6.1 (JF: "ridiculamente rápido"): 3:00 (era 2:30), pra caber a vez mais longa

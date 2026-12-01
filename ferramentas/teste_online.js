@@ -132,6 +132,8 @@ async function montar(host, cen) {
     if (pa) pa.style.display = "block";
     // 1.7.10.6: o Modo C.A.O.S. só começa com a sala aberta e todo mundo dentro (o teste começa depois)
     if (cen.modo === "caos" || cen.modo === "cegas") return redeAbrirSala("internet"); // 2.0.7: Às Cegas também
+    // 2.0.9.3 (pedido do JF): a Corrida virou só online; a sala abre antes, senão o jogo recusa começar
+    const salaCorrida = cen.modo === "corrida" ? await redeAbrirSala("internet") : null;
     beginGameplay();
     // 1.7.10.6: a Corrida começa com o relógio curto (senão a partida do teste dura 30 min)
     if (cen.modo === "corrida") {
@@ -140,7 +142,7 @@ async function montar(host, cen) {
     }
     await new Promise((r) => setTimeout(r, 300));
     if (activeToastState) closeActiveToast();
-    return redeAbrirSala("internet");
+    return salaCorrida || redeAbrirSala("internet");
   }, cen);
 }
 // Um celular entra, escolhe o nome e o host aceita.
@@ -463,6 +465,17 @@ const PASSO_CG = ([ehHost, certa]) => {
       manda("cgContestar", id);
       return "cgContestar";
     }
+    // 2.0.9.3: os robôs também usam e compram na lojinha
+    if (tem("cgUsar").length && Math.random() < 0.5) {
+      const o = tem("cgUsar")[Math.floor(Math.random() * tem("cgUsar").length)];
+      manda(o.a, ...o.d);
+      return "cgUsar";
+    }
+    if (tem("cgComprar").length && Math.random() < 0.15) {
+      const o = tem("cgComprar")[Math.floor(Math.random() * tem("cgComprar").length)];
+      manda(o.a, ...o.d);
+      return "cgComprar";
+    }
     if (tem("cgDica").length) {
       const l = tem("cgDica");
       const o = l[Math.floor(Math.random() * l.length)];
@@ -508,6 +521,7 @@ async function partidaAsCegas(b, sv) {
       fotos = 0;
     const vistos = new Set();
     const veredictos = new Set();
+    let vazou = 0, viuSegredo = 0; // 2.0.9.3: a resposta nunca chega no celular antes do fim da carta
     while (Date.now() - t0 < 360000) {
       if (await host.evaluate(() => gameEnded).catch(() => false)) break;
       const certa = await host.evaluate(() => (cg && cg.carta ? cg.carta.resp : null)).catch(() => null);
@@ -515,6 +529,13 @@ async function partidaAsCegas(b, sv) {
       for (const g of [c1.g, c2.g]) vistos.add(await g.evaluate(PASSO_CG, [false, certa]).catch(() => "erro"));
       const v = await host.evaluate(() => cg && cg.ultimo && cg.ultimo.v).catch(() => null);
       if (v) veredictos.add(v);
+      if (certa) {
+        for (const g of [c1.g, c2.g]) {
+          const t = await g.evaluate(() => { const G = rede.retrato && rede.retrato.cg; return G && !["revela", "fim"].includes(G.fase) ? JSON.stringify(G) + JSON.stringify((rede.painel && rede.painel.extra) || {}) : ""; }).catch(() => "");
+          if (t && t.includes(JSON.stringify(certa))) vazou++;
+          if (/"regua":\{|"letra":"|"secretas":\[\{/.test(t)) viuSegredo++;
+        }
+      }
       if (SHOTS && fotos < 3 && (await c1.g.evaluate(() => rede.retrato && rede.retrato.cg && rede.retrato.cg.fase).catch(() => "")) === ["decidir", "votacao", "revela"][fotos]) {
         await c1.g.screenshot({ path: SHOTS + "/cg_" + fotos + ".png", fullPage: true });
         fotos++;
@@ -530,7 +551,10 @@ async function partidaAsCegas(b, sv) {
     const placar = await host.evaluate(() => JSON.stringify(players.map((p) => [p.id, p.score])));
     conf(`[${rot}] O placar dos dispositivos bate com o do host`, await c1.g.evaluate((pl) => JSON.stringify((rede.retrato.jogadores || []).map((p) => [p.id, p.pontos])) === pl, placar));
     conf(`[${rot}] Teve dica, chute e acerto pela rede`, vistos.has("cgDica") && vistos.has("cgChutar|cgPassar") && veredictos.has("certo"));
-    conf(`[${rot}] Alguém pontuou`, await host.evaluate(() => players.some((p) => p.score > 0)));
+    conf(`[${rot}] Alguém ganhou coroa`, await host.evaluate(() => players.some((p) => p.score > 0)));
+    conf(`[${rot}] Lojinha pela rede: compraram e usaram itens`, vistos.has("cgComprar") && vistos.has("cgUsar"));
+    conf(`[${rot}] A resposta nunca chegou nos celulares antes do fim da carta (${vazou} vazamentos)`, vazou === 0);
+    conf(`[${rot}] O que o item mostra chegou no celular de quem usou`, viuSegredo > 0);
   } finally {
     await m.fechar();
   }

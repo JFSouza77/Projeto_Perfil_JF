@@ -32,7 +32,11 @@ function caosAvatarNaHora() {
   if (typeof gameEnded !== "undefined" && gameEnded) return false;
   const tela = document.getElementById("gameScreen");
   const noCelular = typeof rede !== "undefined" && rede && rede.papel === "convidado";
-  return noCelular || !!(tela && tela.style.display !== "none");
+  if (noCelular) return true;
+  // 2.0.9.3 (prints do JF): no cadastro ele ficava por cima da Idade e do "Sortear quem começa". Só aparece com a
+  // partida rolando (no cadastro, quem fala é o balão)
+  if (typeof starterChosen !== "undefined" && !starterChosen) return false;
+  return !!(tela && tela.style.display !== "none");
 }
 /* 2.0.2 (pedido do JF, 30/11/2026: "nem sempre tem que ser um anjinho, tem que variar"; "os avatares vão começar a ser
    mais presentes do que os rostinhos"): o avatar da mesa agora segue 3 camadas, da mais forte pra mais fraca:

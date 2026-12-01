@@ -382,7 +382,9 @@ function teamScore(id) {
 function rankValue(holder, teamId) {
   const w = winCond();
   if (w === "corrida") return teamId ? corridaRankEquipe(teamId) : corridaRank(holder); // pontos (Tempo) ou cartas; no Tempo, empate desempata por cartas
-  if (w === "express" || w === "caos" || w === "cegas") return holder.score || 0; // Modo C.A.O.S.: score = cartas capturadas; Às Cegas: pontos
+  // 2.0.9.3 · Às Cegas: score = coroas; empate em coroas desempata pelas fichas (o duelo vem antes, na partida)
+  if (w === "cegas") return (holder.score || 0) + (typeof cg !== "undefined" && cg && cg.fichas ? Math.min(999, cg.fichas[holder.id] || 0) / 1000 : 0);
+  if (w === "express" || w === "caos") return holder.score || 0; // Modo C.A.O.S.: score = cartas capturadas
   if (w === "pontos") return teamId ? teamScore(teamId) : holder.score || 0;
   if (w === "joias") return gemTotal(holder);
   return holder.position || 0;
@@ -411,7 +413,8 @@ function winCondRuleTextBase(goal) {
   const g = goal || WINNING_SCORE || 200,
     w = winCond();
   if (w === "caos") return "Vence quem tiver <b>mais cartas</b> quando os 10 minutos acabarem.";
-  if (w === "cegas") return `Vence quem tiver <b>mais pontos</b> depois de ${CG_CARTAS} cartas.`;
+  // 2.0.9.3 (pedido do JF: definir como se vence o Às Cegas)
+  if (w === "cegas") return `Vence quem chegar a <b>${CG_COROAS_VENCE} coroas</b> primeiro (acertou a carta = 1 👑). Depois de ${CG_CARTAS} cartas, vence quem tiver mais coroas; empate no topo vai pro <b>duelo</b>.`;
   if (w === "corrida")
     return `Vence quem tiver <b>mais cartas</b> quando o relógio geral (${CORRIDA_TEMPO_MS / 60e3} min, +${CORRIDA_BONUS_MS / 1e3} s por carta acertada) zerar. Empate: <b>desempate relâmpago</b>.`;
   if (w === "joias")

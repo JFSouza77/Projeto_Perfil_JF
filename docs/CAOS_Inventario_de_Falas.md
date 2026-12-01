@@ -6,19 +6,19 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Chamada | Linhas |
 |---|---|
-| `showToastMessage` | 145 |
+| `showToastMessage` | 146 |
 | `caosFalaAgendar` | 39 |
 | `caosFalarDepois` | 16 |
 | `admFala` | 5 |
 | `getRandomReaction` | 317 |
 | `caosGerarFala` | 18 |
-| **Total de linhas com fala** | **450** |
+| **Total de linhas com fala** | **451** |
 
 ## js/03-regras.js (1)
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 593 | showToastMessage | - |
+| 596 | showToastMessage | - |
 
 ## js/04-turno-e-rodada.js (47)
 
@@ -63,14 +63,14 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 2202 | showToastMessage, getRandomReaction | sorteioMestreJf |
 | 2237 | showToastMessage | - |
 | 2238 | getRandomReaction | - |
-| 2377 | caosFalaAgendar, getRandomReaction | desistiuBonus |
-| 2390 | caosFalaAgendar, getRandomReaction | desistiu |
-| 2489 | getRandomReaction | caosCofrinhoUso |
-| 2501 | showToastMessage, getRandomReaction | mercyPontos |
-| 2505 | showToastMessage, getRandomReaction | mercyBonus |
-| 2536 | showToastMessage | - |
-| 2671 | admFala, getRandomReaction | admSaida |
-| 2672 | admFala, getRandomReaction | caosCofrinho |
+| 2378 | caosFalaAgendar, getRandomReaction | desistiuBonus |
+| 2391 | caosFalaAgendar, getRandomReaction | desistiu |
+| 2490 | getRandomReaction | caosCofrinhoUso |
+| 2502 | showToastMessage, getRandomReaction | mercyPontos |
+| 2506 | showToastMessage, getRandomReaction | mercyBonus |
+| 2537 | showToastMessage | - |
+| 2672 | admFala, getRandomReaction | admSaida |
+| 2673 | admFala, getRandomReaction | caosCofrinho |
 
 ## js/05-tela.js (25)
 
@@ -89,18 +89,18 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 2002 | getRandomReaction | nickDemora |
 | 2003 | showToastMessage | - |
 | 2324 | showToastMessage | - |
-| 2813 | showToastMessage, getRandomReaction | - |
-| 3334 | showToastMessage | - |
-| 3444 | admFala, getRandomReaction | admHumorMudou |
-| 3466 | admFala | - |
-| 3467 | getRandomReaction | admHumorMudou |
-| 3543 | admFala, getRandomReaction | caosVoltouDaPartida |
-| 3679 | showToastMessage, getRandomReaction | pausaExpirada.continuou |
-| 3690 | showToastMessage, getRandomReaction | pausaExpirada.recomecou |
-| 3841 | showToastMessage | - |
-| 3932 | getRandomReaction | vozCalada |
-| 4136 | getRandomReaction | - |
-| 4137 | showToastMessage | - |
+| 2820 | showToastMessage, getRandomReaction | - |
+| 3341 | showToastMessage | - |
+| 3451 | admFala, getRandomReaction | admHumorMudou |
+| 3473 | admFala | - |
+| 3474 | getRandomReaction | admHumorMudou |
+| 3550 | admFala, getRandomReaction | caosVoltouDaPartida |
+| 3686 | showToastMessage, getRandomReaction | pausaExpirada.continuou |
+| 3697 | showToastMessage, getRandomReaction | pausaExpirada.recomecou |
+| 3848 | showToastMessage | - |
+| 3939 | getRandomReaction | vozCalada |
+| 4143 | getRandomReaction | - |
+| 4144 | showToastMessage | - |
 
 ## js/05d-ajuda-do-mestre.js (2)
 
@@ -113,8 +113,8 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 682 | showToastMessage | - |
-| 692 | getRandomReaction | - |
+| 685 | showToastMessage | - |
+| 695 | getRandomReaction | - |
 
 ## js/05i-tabuleiro.js (8)
 
@@ -124,10 +124,10 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 621 | caosFalaAgendar | - |
 | 681 | getRandomReaction | - |
 | 682 | caosFalaAgendar | - |
-| 690 | getRandomReaction | - |
-| 691 | caosFalaAgendar | - |
-| 693 | getRandomReaction | - |
-| 694 | caosFalaAgendar | - |
+| 691 | getRandomReaction | - |
+| 692 | caosFalaAgendar | - |
+| 694 | getRandomReaction | - |
+| 695 | caosFalaAgendar | - |
 
 ## js/05k-rede.js (9)
 
@@ -136,22 +136,23 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 90 | showToastMessage | - |
 | 890 | caosGerarFala | gerador hostCaiu |
 | 891 | showToastMessage | - |
-| 2043 | showToastMessage | - |
-| 2184 | showToastMessage | - |
-| 2232 | showToastMessage | - |
+| 2044 | showToastMessage | - |
+| 2185 | showToastMessage | - |
 | 2233 | showToastMessage | - |
-| 2612 | getRandomReaction | vozCalada |
-| 3534 | showToastMessage | - |
+| 2234 | showToastMessage | - |
+| 2613 | getRandomReaction | vozCalada |
+| 3535 | showToastMessage | - |
 
-## js/05o-corrida.js (5)
+## js/05o-corrida.js (6)
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 205 | getRandomReaction | - |
-| 206 | caosFalaAgendar | - |
-| 219 | getRandomReaction | - |
-| 220 | caosFalaAgendar | - |
-| 380 | getRandomReaction | - |
+| 80 | showToastMessage | - |
+| 216 | getRandomReaction | - |
+| 217 | caosFalaAgendar | - |
+| 230 | getRandomReaction | - |
+| 231 | caosFalaAgendar | - |
+| 391 | getRandomReaction | - |
 
 ## js/05p-corrida-eventos.js (11)
 
@@ -180,13 +181,13 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 83 | showToastMessage | - |
-| 217 | showToastMessage | - |
-| 226 | showToastMessage | - |
-| 242 | showToastMessage | - |
-| 260 | showToastMessage | - |
-| 263 | showToastMessage | - |
-| 513 | showToastMessage | - |
+| 145 | showToastMessage | - |
+| 334 | showToastMessage | - |
+| 343 | showToastMessage | - |
+| 359 | showToastMessage | - |
+| 377 | showToastMessage | - |
+| 380 | showToastMessage | - |
+| 759 | showToastMessage | - |
 
 ## js/05y-temporadas.js (10)
 
@@ -256,48 +257,48 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 579 | getRandomReaction | familia.zoeiraLeve |
 | 581 | getRandomReaction | familia.apoio |
 | 775 | showToastMessage | - |
-| 914 | showToastMessage, getRandomReaction | iniciante.cortado |
-| 933 | getRandomReaction | - |
-| 934 | getRandomReaction | - |
-| 935 | getRandomReaction | - |
-| 936 | getRandomReaction | - |
-| 938 | showToastMessage | - |
-| 946 | getRandomReaction | caosCortado.vinganca |
-| 1042 | getRandomReaction | estadoDoJogo.jogoArrastado |
-| 1044 | getRandomReaction | estadoDoJogo.liderIsolado |
-| 1046 | getRandomReaction | estadoDoJogo.lanternaReagindo |
-| 1054 | getRandomReaction | estadoDoJogo.torcidaLanterna |
-| 1057 | getRandomReaction | estadoDoJogo.jogoAcirrado |
-| 1061 | getRandomReaction | metadeDaCarta.geral |
-| 1067 | getRandomReaction | metadeDaCarta.ataqueLider |
-| 1070 | getRandomReaction | metadeDaCarta.ataqueLanterna |
-| 1072 | getRandomReaction | metadeDaCarta.geral |
-| 1089 | showToastMessage, getRandomReaction | agonia15Dicas |
-| 1096 | showToastMessage | - |
-| 1110 | getRandomReaction | - |
-| 1117 | showToastMessage | - |
-| 1136 | showToastMessage, getRandomReaction | caosCansado |
-| 1139 | showToastMessage, getRandomReaction | caosExausto |
-| 1147 | showToastMessage, getRandomReaction | caosSaiuDaPartida |
-| 1164 | showToastMessage, getRandomReaction | caosSaiuTemporario |
-| 1179 | showToastMessage, getRandomReaction | - |
-| 1276 | getRandomReaction | familias |
-| 1295 | getRandomReaction | - |
-| 1300 | getRandomReaction | - |
-| 1306 | getRandomReaction | - |
-| 1308 | getRandomReaction | - |
-| 1310 | getRandomReaction | - |
-| 1311 | getRandomReaction | - |
-| 1313 | getRandomReaction | - |
+| 923 | showToastMessage, getRandomReaction | iniciante.cortado |
+| 942 | getRandomReaction | - |
+| 943 | getRandomReaction | - |
+| 944 | getRandomReaction | - |
+| 945 | getRandomReaction | - |
+| 947 | showToastMessage | - |
+| 955 | getRandomReaction | caosCortado.vinganca |
+| 1051 | getRandomReaction | estadoDoJogo.jogoArrastado |
+| 1053 | getRandomReaction | estadoDoJogo.liderIsolado |
+| 1055 | getRandomReaction | estadoDoJogo.lanternaReagindo |
+| 1063 | getRandomReaction | estadoDoJogo.torcidaLanterna |
+| 1066 | getRandomReaction | estadoDoJogo.jogoAcirrado |
+| 1070 | getRandomReaction | metadeDaCarta.geral |
+| 1076 | getRandomReaction | metadeDaCarta.ataqueLider |
+| 1079 | getRandomReaction | metadeDaCarta.ataqueLanterna |
+| 1081 | getRandomReaction | metadeDaCarta.geral |
+| 1098 | showToastMessage, getRandomReaction | agonia15Dicas |
+| 1105 | showToastMessage | - |
+| 1119 | getRandomReaction | - |
+| 1126 | showToastMessage | - |
+| 1145 | showToastMessage, getRandomReaction | caosCansado |
+| 1148 | showToastMessage, getRandomReaction | caosExausto |
+| 1156 | showToastMessage, getRandomReaction | caosSaiuDaPartida |
+| 1173 | showToastMessage, getRandomReaction | caosSaiuTemporario |
+| 1188 | showToastMessage, getRandomReaction | - |
+| 1285 | getRandomReaction | familias |
+| 1304 | getRandomReaction | - |
+| 1309 | getRandomReaction | - |
 | 1315 | getRandomReaction | - |
+| 1317 | getRandomReaction | - |
 | 1319 | getRandomReaction | - |
 | 1320 | getRandomReaction | - |
-| 1321 | getRandomReaction | - |
-| 1338 | getRandomReaction | erroEscalada |
-| 1340 | getRandomReaction | - |
-| 1341 | getRandomReaction | erroSarcasmo |
-| 1363 | getRandomReaction | - |
-| 1366 | showToastMessage | - |
+| 1322 | getRandomReaction | - |
+| 1324 | getRandomReaction | - |
+| 1328 | getRandomReaction | - |
+| 1329 | getRandomReaction | - |
+| 1330 | getRandomReaction | - |
+| 1347 | getRandomReaction | erroEscalada |
+| 1349 | getRandomReaction | - |
+| 1350 | getRandomReaction | erroSarcasmo |
+| 1372 | getRandomReaction | - |
+| 1375 | showToastMessage | - |
 
 ## js/07-caos/02-cerebro-adm.js (5)
 
@@ -434,90 +435,90 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 73 | showToastMessage | - |
 | 98 | getRandomReaction | - |
 | 99 | showToastMessage | - |
-| 119 | getRandomReaction, caosGerarFala | jfInicio, gerador jfInicio |
-| 126 | getRandomReaction | nickNumerado |
-| 133 | getRandomReaction | corRgb |
-| 134 | getRandomReaction | corEscolhida |
-| 140 | caosGerarFala | gerador inicioJogadores |
-| 141 | getRandomReaction | inicioJogadores |
-| 146 | getRandomReaction, caosGerarFala | inicioMestre, gerador inicioMestre |
-| 150 | getRandomReaction, caosGerarFala | inicioPrimeiro, gerador inicioPrimeiro |
-| 160 | getRandomReaction | - |
-| 161 | getRandomReaction | - |
-| 168 | caosGerarFala | gerador inicioModo |
-| 169 | getRandomReaction | inicioModo |
-| 201 | getRandomReaction | - |
-| 202 | getRandomReaction | - |
-| 238 | showToastMessage | - |
-| 242 | showToastMessage, getRandomReaction | cartaIA |
-| 253 | getRandomReaction | - |
-| 255 | getRandomReaction | acido |
-| 266 | getRandomReaction | acido |
-| 272 | showToastMessage, getRandomReaction | apresentacaoInicial |
-| 278 | showToastMessage, getRandomReaction | lembreteNome |
-| 285 | showToastMessage, getRandomReaction | marco100 |
-| 287 | showToastMessage, getRandomReaction | marco77 |
-| 289 | showToastMessage, getRandomReaction | marco67 |
-| 291 | showToastMessage, getRandomReaction | marcosExatos |
-| 312 | showToastMessage, getRandomReaction | bolaCristalAnuncio |
-| 334 | getRandomReaction | previsaoCartaComResposta |
-| 335 | getRandomReaction | previsaoCartaSoCategoria |
-| 346 | showToastMessage | - |
-| 383 | caosGerarFala | gerador pensamento |
-| 395 | getRandomReaction | meta |
-| 396 | getRandomReaction | espontaneo |
-| 422 | getRandomReaction | - |
-| 424 | showToastMessage | - |
-| 447 | getRandomReaction | - |
-| 448 | showToastMessage | - |
-| 456 | showToastMessage | - |
-| 457 | getRandomReaction | oldSchool.nostalgia |
-| 464 | showToastMessage | - |
-| 490 | getRandomReaction | aviao |
-| 520 | getRandomReaction | bolaCristalAcerto |
-| 521 | getRandomReaction | bolaCristalErro |
-| 528 | getRandomReaction | previsaoCartaAcertou |
-| 529 | getRandomReaction | previsaoCartaPassouPerto |
-| 542 | getRandomReaction | surpresaAcertoDificil |
-| 565 | getRandomReaction | acertoVirada |
-| 567 | getRandomReaction | acertoRecuperacao |
-| 569 | getRandomReaction | acertoAposErro |
-| 571 | getRandomReaction | acertoComResposta |
-| 577 | getRandomReaction | acertoUmaDica |
-| 583 | getRandomReaction | acertoRidiculamenteRapido |
-| 588 | getRandomReaction | acertoCategoriaRapido |
-| 597 | getRandomReaction | acertoRidiculamenteRapido |
-| 598 | getRandomReaction | tempoPessoalRapido |
-| 600 | getRandomReaction | - |
-| 610 | getRandomReaction | acertoPorDicas |
-| 613 | getRandomReaction | sequenciaAcertos |
-| 616 | getRandomReaction | jogadorLento |
-| 622 | getRandomReaction | carinho |
-| 625 | getRandomReaction, caosGerarFala | jfAcerto, gerador jfAcerto |
-| 635 | getRandomReaction | cantada |
-| 638 | getRandomReaction | nivelZero.acerto |
-| 643 | getRandomReaction | reacaoCurta |
-| 661 | showToastMessage | - |
-| 668 | getRandomReaction | especialEscolhaJogador |
-| 670 | showToastMessage | - |
-| 677 | getRandomReaction | - |
-| 679 | showToastMessage | - |
-| 685 | getRandomReaction | especialAvancou |
-| 686 | getRandomReaction | especialVoltou |
-| 687 | showToastMessage | - |
-| 699 | getRandomReaction | especialPalpite |
-| 700 | getRandomReaction | especialPercaVez |
-| 701 | showToastMessage | - |
-| 705 | getRandomReaction | especialExpressSkip |
-| 706 | getRandomReaction | especialExpressReverse |
-| 707 | getRandomReaction | especialExpressBlock |
-| 708 | getRandomReaction | especialExpressSteal |
-| 723 | showToastMessage | - |
-| 764 | getRandomReaction | - |
-| 765 | getRandomReaction | iniciante.fimDasDicas |
-| 775 | showToastMessage | - |
-| 780 | showToastMessage, getRandomReaction | iniciante.acerto |
-| 810 | showToastMessage, getRandomReaction | iniciante.formatura |
+| 124 | getRandomReaction, caosGerarFala | jfInicio, gerador jfInicio |
+| 131 | getRandomReaction | nickNumerado |
+| 138 | getRandomReaction | corRgb |
+| 139 | getRandomReaction | corEscolhida |
+| 145 | caosGerarFala | gerador inicioJogadores |
+| 146 | getRandomReaction | inicioJogadores |
+| 151 | getRandomReaction, caosGerarFala | inicioMestre, gerador inicioMestre |
+| 155 | getRandomReaction, caosGerarFala | inicioPrimeiro, gerador inicioPrimeiro |
+| 165 | getRandomReaction | - |
+| 166 | getRandomReaction | - |
+| 173 | caosGerarFala | gerador inicioModo |
+| 174 | getRandomReaction | inicioModo |
+| 206 | getRandomReaction | - |
+| 207 | getRandomReaction | - |
+| 243 | showToastMessage | - |
+| 247 | showToastMessage, getRandomReaction | cartaIA |
+| 258 | getRandomReaction | - |
+| 260 | getRandomReaction | acido |
+| 271 | getRandomReaction | acido |
+| 277 | showToastMessage, getRandomReaction | apresentacaoInicial |
+| 283 | showToastMessage, getRandomReaction | lembreteNome |
+| 290 | showToastMessage, getRandomReaction | marco100 |
+| 292 | showToastMessage, getRandomReaction | marco77 |
+| 294 | showToastMessage, getRandomReaction | marco67 |
+| 296 | showToastMessage, getRandomReaction | marcosExatos |
+| 317 | showToastMessage, getRandomReaction | bolaCristalAnuncio |
+| 339 | getRandomReaction | previsaoCartaComResposta |
+| 340 | getRandomReaction | previsaoCartaSoCategoria |
+| 351 | showToastMessage | - |
+| 388 | caosGerarFala | gerador pensamento |
+| 400 | getRandomReaction | meta |
+| 401 | getRandomReaction | espontaneo |
+| 427 | getRandomReaction | - |
+| 429 | showToastMessage | - |
+| 452 | getRandomReaction | - |
+| 453 | showToastMessage | - |
+| 461 | showToastMessage | - |
+| 462 | getRandomReaction | oldSchool.nostalgia |
+| 469 | showToastMessage | - |
+| 495 | getRandomReaction | aviao |
+| 525 | getRandomReaction | bolaCristalAcerto |
+| 526 | getRandomReaction | bolaCristalErro |
+| 533 | getRandomReaction | previsaoCartaAcertou |
+| 534 | getRandomReaction | previsaoCartaPassouPerto |
+| 547 | getRandomReaction | surpresaAcertoDificil |
+| 570 | getRandomReaction | acertoVirada |
+| 572 | getRandomReaction | acertoRecuperacao |
+| 574 | getRandomReaction | acertoAposErro |
+| 576 | getRandomReaction | acertoComResposta |
+| 582 | getRandomReaction | acertoUmaDica |
+| 588 | getRandomReaction | acertoRidiculamenteRapido |
+| 593 | getRandomReaction | acertoCategoriaRapido |
+| 602 | getRandomReaction | acertoRidiculamenteRapido |
+| 603 | getRandomReaction | tempoPessoalRapido |
+| 605 | getRandomReaction | - |
+| 615 | getRandomReaction | acertoPorDicas |
+| 618 | getRandomReaction | sequenciaAcertos |
+| 621 | getRandomReaction | jogadorLento |
+| 627 | getRandomReaction | carinho |
+| 630 | getRandomReaction, caosGerarFala | jfAcerto, gerador jfAcerto |
+| 640 | getRandomReaction | cantada |
+| 643 | getRandomReaction | nivelZero.acerto |
+| 648 | getRandomReaction | reacaoCurta |
+| 666 | showToastMessage | - |
+| 673 | getRandomReaction | especialEscolhaJogador |
+| 675 | showToastMessage | - |
+| 682 | getRandomReaction | - |
+| 684 | showToastMessage | - |
+| 690 | getRandomReaction | especialAvancou |
+| 691 | getRandomReaction | especialVoltou |
+| 692 | showToastMessage | - |
+| 704 | getRandomReaction | especialPalpite |
+| 705 | getRandomReaction | especialPercaVez |
+| 706 | showToastMessage | - |
+| 710 | getRandomReaction | especialExpressSkip |
+| 711 | getRandomReaction | especialExpressReverse |
+| 712 | getRandomReaction | especialExpressBlock |
+| 713 | getRandomReaction | especialExpressSteal |
+| 728 | showToastMessage | - |
+| 769 | getRandomReaction | - |
+| 770 | getRandomReaction | iniciante.fimDasDicas |
+| 780 | showToastMessage | - |
+| 785 | showToastMessage, getRandomReaction | iniciante.acerto |
+| 815 | showToastMessage, getRandomReaction | iniciante.formatura |
 
 ## js/07-caos/08-hall-janelas-e-pausa.js (10)
 
@@ -600,9 +601,9 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 292 | showToastMessage | - |
-| 299 | showToastMessage | - |
-| 305 | showToastMessage | - |
+| 296 | showToastMessage | - |
+| 303 | showToastMessage | - |
+| 309 | showToastMessage | - |
 
 ## js/07-caos/18-reativo.js (3)
 

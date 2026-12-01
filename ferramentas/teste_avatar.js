@@ -34,6 +34,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       const el0 = document.getElementById("caosAvatarMesa");
       out.foraDaPartida = !el0 || el0.hidden;
       document.getElementById("gameScreen").style.display = "flex";
+      starterChosen = true; // 2.0.9.3 (prints do JF): no cadastro (antes do sorteio) ele não aparece
       caosAvatarAtualizar();
       const elC = document.getElementById("caosAvatarMesa");
       out.noClassico = !!elC && !elC.hidden;
@@ -215,6 +216,36 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       return o;
     }),
   );
+  // 2.0.9.3 (prints do JF): o avatar do canto some no cadastro; o "[C.A.O.S.]" some do balão com avatar;
+  // as falas da memória (troca de emoji) saem como fala do C.A.O.S., não como aviso comum
+  Object.assign(
+    r,
+    await page.evaluate(() => {
+      const o = {};
+      const antes = starterChosen,
+        tela = document.getElementById("gameScreen"),
+        disp = tela.style.display;
+      tela.style.display = "block";
+      starterChosen = false;
+      o.cadastroSemCanto = caosAvatarNaHora() === false;
+      starterChosen = true;
+      o.partidaComCanto = caosAvatarNaHora() === true;
+      starterChosen = antes;
+      tela.style.display = disp;
+      const t = document.createElement("div");
+      t.className = "jf-toast-overlay toast-av-on";
+      document.body.appendChild(t);
+      caosToastTexto(t, "[C.A.O.S.] Teste do prefixo.");
+      const pf = t.querySelector(".toast-pref");
+      o.prefixoSomeComAvatar = !!pf && getComputedStyle(pf).display === "none" && t.querySelector(".toast-txt").textContent.indexOf("[C.A.O.S.]") === 0;
+      t.classList.remove("toast-av-on");
+      o.prefixoVoltaSemAvatar = getComputedStyle(pf).display !== "none";
+      t.remove();
+      const fala = REACTIVE_VOICE.memoria.trocouEmoji.paraConfiante[1]("Ana", "👸", "👑");
+      o.memoriaViraFalaDoCaos = fala.indexOf("[C.A.O.S.]") === -1 && caosComPrefixo(fala).indexOf("[C.A.O.S.] ") === 0 && caosComPrefixo(caosComPrefixo(fala)) === caosComPrefixo(fala);
+      return o;
+    }),
+  );
   r.desliga = await page.evaluate(() => {
     acessCfg.avatar = false;
     aplicarAcessibilidade();
@@ -251,6 +282,11 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["No Júnior ele reclama mas não marca ninguém", r.juniorNaoMarca],
     ...Object.entries(r.formas).map(([e, v]) => [`Humor ${e}: forma combinada`, v]),
     ["Raiva forte: capeta bravo", r.furia],
+    ["Cadastro: o avatar do canto não aparece (2.0.9.3)", r.cadastroSemCanto],
+    ["Partida rolando: o avatar do canto aparece", r.partidaComCanto],
+    ["Balão com avatar esconde o [C.A.O.S.] (texto segue inteiro)", r.prefixoSomeComAvatar],
+    ["Balão sem avatar mostra o [C.A.O.S.]", r.prefixoVoltaSemAvatar],
+    ["Troca de emoji vira fala do C.A.O.S.", r.memoriaViraFalaDoCaos],
     ["Desligar a opção some com ele na hora", r.desliga],
   ];
   linhas.forEach(([n, v]) => console.log(`${v ? "ok    " : "FALHOU"}  ${n}`));

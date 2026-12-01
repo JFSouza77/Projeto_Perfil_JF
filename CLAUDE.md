@@ -11,6 +11,8 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
   estiver em segundo plano e focar só naquilo; publicar e só depois voltar pros testes e pendências.
 - **Beta 2.0 (JF, 29/11/2026):** a IA online do C.A.O.S. (tirar teima, conversa) virou a Beta 2.0 ("arquitetura grande
   bastante"). O Rework Update (lista abaixo) passa a ser a próxima versão grande depois dela.
+- **Nome da 2.0 (JF, 01/12/2026):** toda a 2.0 (todos os 2.0.x) é o **Brand New Day Update** ("update de um novo
+  dia"). Aparece na tela de abertura e nas novidades. O JF deixou aberto a sugerir outro nome.
 - **Cartas de Ano (JF, 29/11/2026):** quando o JF mandar, entram de modo discreto, sem anúncio nas novidades e sem
   alarde (nem versão de correção por causa delas). Não são prioridade.
 - **Próximas versões (26/10/2026):** 1.9 = T2 viva (a tela do celular com dicas, C.A.O.S. mexendo com quem espera);

@@ -663,6 +663,10 @@ body.fx-urgente:after {
   color: #10101a;
   white-space: nowrap;
 }
+/* 2.0.9.3 (print do JF): com o avatar no balão, o "[C.A.O.S.]" sobra; o desenho e a etiqueta já dizem quem fala */
+.toast-av-on .toast-pref {
+  display: none;
+}
 .jf-toast-overlay .toast-txt {
   flex: 1 1 auto;
   min-width: 0;

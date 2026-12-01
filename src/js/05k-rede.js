@@ -1384,7 +1384,7 @@ function redeFalaProxima() {
   if (E) el.dataset.emo = f.emo; // C.A.O.S. 4.4.3: o balão do convidado mexe conforme a emoção (CSS)
   el.innerHTML =
     `<div class="rede-fala-topo"><span class="rede-fala-rosto">${escapeHtml(face || "🤖")}</span>${rotulo ? `<span class="rede-fala-rotulo">${escapeHtml(rotulo)}</span>` : ""}</div>` +
-    `<div class="rede-fala-txt">[C.A.O.S.] ${escapeHtml(f.texto)}</div>`;
+    `<div class="rede-fala-txt"><span class="toast-pref">[C.A.O.S.] </span>${escapeHtml(f.texto)}</div>`; // 2.0.9.3 (print do JF): com avatar, o prefixo some (CSS)
   // 2.0.9 (pedido do JF): no celular também fala o avatar, num balão com rabinho (o rostinho de texto sai)
   if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(el, E ? f.emo : null);
   // 1.7.10.3 (relato do JF: a voz só saía no host): o celular fala tudo o que mostra, se a voz dele estiver ligada
@@ -1939,7 +1939,8 @@ function redeHostPublicar(forcar) {
     if (!redeOnline(a)) return;
     const opcoes = redeOpcoes(jid);
     // 1.7.10.6 · Modo C.A.O.S.: o que é só desse jogador (a carta dele, PC, itens…) vai junto, só pra ele
-    const extra = CURRENT_MODE === "caos" && typeof mcPrivado === "function" ? mcPrivado(jid) : null;
+    // 2.0.9.3 · Perfil às Cegas: fichas, itens e o que os itens mostraram, também só pra ele
+    const extra = CURRENT_MODE === "caos" && typeof mcPrivado === "function" ? mcPrivado(jid) : CURRENT_MODE === "cegas" && typeof cgPrivado === "function" ? cgPrivado(jid) : null;
     const aviso = typeof avisoParaJogador === "function" ? avisoParaJogador(jid) : null;
     const chave = JSON.stringify([opcoes, extra, aviso && aviso.id]) + "|" + partidaRevisao;
     if (!forcar && rede.paineis[jid] === chave) return;

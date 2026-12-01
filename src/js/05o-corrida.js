@@ -69,6 +69,17 @@ function corridaZerar() {
   corridaAvisos = {};
   corridaEventosZerar();
 }
+// 2.0.9.3 (pedido do JF): a Corrida é só online. Sem sala aberta, avisa e volta pro cadastro (como o Às Cegas)
+function corridaPodeComecar() {
+  if (!CORRIDA_SO_ONLINE) return true;
+  if (typeof salaOnlineAberta === "function" && salaOnlineAberta()) return true;
+  const ors = document.getElementById("orderRevealSection"),
+    pp = document.getElementById("playerPanel");
+  if (ors) ors.style.display = "none";
+  if (pp) pp.style.display = "block";
+  showToastMessage("⏱️ A Corrida contra o Tempo é só online: abra a sala (🌐) e chame a galera, cada um no seu dispositivo.", null, true);
+  return false;
+}
 function corridaIniciar() {
   if (!corridaAtiva()) return;
   corridaLojaPreparar();
