@@ -426,14 +426,19 @@ html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
 /* 2.0.9.5 (pedido do JF: "eufórico ou brigando, o balão fica espetadinho, como balão de grito; calmo ou sussurrando,
    fica pontilhado, tracejado, como se falasse em voz baixa"). A moldura espetada é um desenho na cor da forma
    (--grito-img, feito no 17d-pensar-alto.js) que se repete pelas bordas; o brilho vem do filtro. */
+/* os espetos ficam pra fora do balão (margem negativa), pra não apertar o texto */
 .jf-toast-overlay.caos-emo.toast-av-on.bal-grito::before {
-  border: 9px solid transparent;
-  border-image: var(--grito-img) 8 fill round;
+  margin: -9px;
+  height: calc(100% + 18px);
+  border: 22px solid transparent;
+  border-image: var(--grito-img) 16 fill round;
   background: none;
   border-radius: 0;
   box-shadow: none;
   filter: drop-shadow(0 0 calc(3px + 8px * var(--emo-k, 0.4)) var(--emo-cor));
 }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-grito.av-cima::before { height: calc(100% - 110px + 18px); }
+@media (min-width: 900px) { .jf-toast-overlay.caos-emo.toast-av-on.bal-grito.av-cima::before { height: calc(100% - 134px + 18px); } }
 .jf-toast-overlay.caos-emo.toast-av-on.bal-grito .toast-txt { font-weight: 800; letter-spacing: 0.01em; }
 .jf-toast-overlay.toast-av-on.bal-grito.show .toast-txt { animation: avBalaoGrito 0.42s 0.16s ease-out both; }
 @keyframes avBalaoGrito { 0% { opacity: 0; transform: scale(0.9); } 40% { opacity: 1; transform: scale(1.04) rotate(-1deg); } 70% { transform: scale(0.99) rotate(0.6deg); } 100% { transform: none; } }
@@ -469,35 +474,20 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 @keyframes cpEntra { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } to { opacity: 1; transform: translateX(-50%); } }
 @keyframes cpSai { to { opacity: 0; transform: translateX(-50%) translateY(-6px); } }
 .caos-pensa .cp-av { position: absolute; left: 0; top: 50%; width: 100px; margin-top: -50px; filter: drop-shadow(0 0 4px var(--cor)); }
+/* 2.0.9.5 (JF: "pensamento é 💭"): nuvem com gomos redondos em toda a volta (moldura --nuvem-img, na cor da forma) */
 .caos-pensa .cp-nuvem {
   position: relative;
   flex: 1;
   pointer-events: auto;
   cursor: pointer;
-  padding: 12px 46px 12px 18px;
-  border: 2px solid var(--cor);
-  border-radius: 34px;
-  background: var(--fundo);
+  padding: 4px 40px 4px 8px;
+  border: 22px solid transparent;
+  border-image: var(--nuvem-img) 16 fill round;
   color: #eef;
-  box-shadow: 0 8px 26px #0008, 0 0 12px -2px var(--cor);
+  filter: drop-shadow(0 6px 14px #0009) drop-shadow(0 0 6px var(--cor));
   font-size: 0.98rem;
   line-height: 1.35;
 }
-/* os "gomos" da nuvem por cima da borda */
-.caos-pensa .cp-nuvem::before,
-.caos-pensa .cp-nuvem::after {
-  content: "";
-  position: absolute;
-  top: -12px;
-  width: 34px;
-  height: 22px;
-  border: 2px solid var(--cor);
-  border-bottom: none;
-  border-radius: 34px 34px 0 0;
-  background: var(--fundo);
-}
-.caos-pensa .cp-nuvem::before { left: 22%; }
-.caos-pensa .cp-nuvem::after { left: 52%; width: 44px; top: -15px; height: 25px; }
 .caos-pensa .cp-rotulo { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor); margin-bottom: 2px; }
 .caos-pensa .cp-txt { font-style: italic; }
 .caos-pensa .cp-pula {

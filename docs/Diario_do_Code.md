@@ -67,6 +67,10 @@ segura**. Sem rodeio: é pra achar rápido.
 - **Jeito do balão (pedido do JF):** espetado no grito (raiva, fúria, festa), tracejado no sussurro (calmo, carinho,
   alívio, recompondo, vergonha). A moldura espetada é um svg na cor da forma repetido pela borda (`border-image`,
   `caosBalaoJeito` em `17d-pensar-alto.js`). Teste: `teste_avatar` (balaoGrito, balaoSussurro).
+- **Ajuste no mesmo dia (JF: "pensamento é 💭, grito é 🗯️; o sussurro tá certinho"; "pensando não é dormindo, ele só
+  está distraído"):** a moldura do grito passou a ter espetos desiguais e maiores, pra fora do balão (margem negativa,
+  sem apertar o texto); a nuvem do pensamento ganhou gomos redondos em toda a volta (`CAOS_MOLDURA_NUVEM`, na cor da
+  forma). O Sonolento saiu do pensamento: agora é Distraído (2 em 4), Pensador ou Curioso.
 - **Pensar em voz alta (pedido do JF):** nuvem com o avatar, sem voz e com a boca parada, no aparelho de cada um, com a
   partida rolando e nada na frente; 1º depois de ~2 min, depois a cada 3 a 5 min (mais espaçado a cada pulo). Pular faz
   ele pedir desculpa com calma ("tava pensando aqui"); no 3º pulo da partida ele avisa e para. Nunca mexe na raiva.

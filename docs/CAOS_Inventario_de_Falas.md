@@ -609,7 +609,7 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 188 | showToastMessage | - |
+| 203 | showToastMessage | - |
 
 ## js/07-caos/18-reativo.js (3)
 

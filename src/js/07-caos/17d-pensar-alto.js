@@ -13,12 +13,24 @@
  *  · não pulou: a nuvem some sozinha (8 s) e ninguém leva bronca. Nunca mexe com a raiva dele. */
 const CAOS_BALAO_GRITO = new Set(["raiva", "furia", "festa"]);
 const CAOS_BALAO_SUSSURRO = new Set(["calmo", "carinho", "alivio", "recompondo", "vergonha"]);
-// a moldura espetada é um desenho (svg) na cor da forma: os dentes se repetem pelas bordas (border-image)
-function caosBalaoGritoImg(cor, bg) {
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">` +
-    `<path d="M1 1 L8 7 L12 1 L16 7 L23 1 L17 8 L23 12 L17 16 L23 23 L16 17 L12 23 L8 17 L1 23 L7 16 L1 12 L7 8 Z" fill="${bg}" stroke="${cor}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+// a moldura é um desenho (svg) na cor da forma, repetido pelas bordas (border-image): cada pedaço de 16 tem os seus
+// detalhes, e os cantos têm os maiores
+// 2.0.9.5 (JF: "grito é 🗯️"): espetos desiguais (uns maiores, outros menores), como o balão de raiva dos quadrinhos;
+// antes eram dentinhos iguais, parecia serrote
+function caosBalaoMolduraImg(d, cor, bg) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><path d="${d}" fill="${bg}" stroke="${cor}" stroke-width="2" stroke-linejoin="round"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+const CAOS_MOLDURA_GRITO =
+  "M16 13 L20 5 L23 12 L28 1 L32 13 L46 2 L35 16 L43 21 L36 24 L47 28 L35 32 L45 46 L32 35 L27 44 L24 36 L19 46 L16 35 L2 45 L13 32 L4 27 L12 24 L1 19 L13 16 L3 2 Z";
+// 2.0.9.5 (JF: "pensamento é 💭"): a nuvem, com gomos redondos em toda a volta
+const CAOS_MOLDURA_NUVEM =
+  "M16 12 A8 8 0 0 1 32 12 A6 6 0 1 1 36 16 A8 8 0 0 1 36 32 A6 6 0 1 1 32 36 A8 8 0 0 1 16 36 A6 6 0 1 1 12 32 A8 8 0 0 1 12 16 A6 6 0 1 1 16 12 Z";
+function caosBalaoGritoImg(cor, bg) {
+  return caosBalaoMolduraImg(CAOS_MOLDURA_GRITO, cor, bg);
+}
+function caosBalaoNuvemImg(cor, bg) {
+  return caosBalaoMolduraImg(CAOS_MOLDURA_NUVEM, cor, bg);
 }
 function caosBalaoJeito(toast, emo, forma) {
   try {
@@ -70,7 +82,9 @@ const CAOS_PENSA_PARO = [
   "Recado recebido! Os pensamentos ficam pra depois.",
   "Desculpa pelas viagens. Agora fico quietinho pensando só no jogo.",
 ];
-const CAOS_PENSA_FORMAS = ["pensando", "distraido", "sonolento", "curioso"];
+// 2.0.9.5 (JF: "pensando não é dormindo: ele só está distraído, pensando em coisas além do jogo"): sem o Sonolento; o
+// Distraído (a tangente do TDAH) vem mais vezes
+const CAOS_PENSA_FORMAS = ["distraido", "distraido", "pensando", "curioso"];
 const CAOS_PENSA_MS = 8000;
 const CAOS_PENSA_PRIMEIRO = [100e3, 150e3];
 const CAOS_PENSA_ENTRE = [180e3, 300e3];
@@ -130,8 +144,9 @@ function caosPensarAlto(texto) {
     el.setAttribute("aria-live", "polite");
     if (F) {
       el.style.setProperty("--cor", F.cor);
-      const bg = typeof caosBalaoCorFundo === "function" ? caosBalaoCorFundo(F.cor) : null;
-      if (bg) el.style.setProperty("--fundo", bg);
+      const bg = (typeof caosBalaoCorFundo === "function" && caosBalaoCorFundo(F.cor)) || "rgba(14,22,40,0.96)";
+      el.style.setProperty("--fundo", bg);
+      el.style.setProperty("--nuvem-img", caosBalaoNuvemImg(F.cor, bg)); // 2.0.9.5: a nuvem 💭 na cor da forma
     }
     el.innerHTML =
       `<div class="cp-av" aria-hidden="true"></div>` +
