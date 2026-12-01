@@ -575,6 +575,7 @@ function caosToastEmo(toast, emo, bank) {
     toast.removeAttribute("data-face");
     toast.style.removeProperty("--emo-cor");
     toast.style.removeProperty("--emo-bg");
+    if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, null); // 2.0.9.5: sem emoção, balão de sempre
     if (typeof caosBalaoAvatarTirar === "function") caosBalaoAvatarTirar(toast); // 2.0.8
     return;
   }
@@ -598,6 +599,8 @@ function caosToastEmo(toast, emo, bank) {
   if (typeof CaosAvatar === "object" && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", K.cor);
   else toast.style.setProperty("--emo-cor", K.cor);
   toast.style.setProperty("--emo-bg", K.bg);
+  // 2.0.9.5 (pedido do JF): balão espetado no grito (raiva, festa), tracejado no sussurro (calmo, carinho)
+  if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, emo);
   // 2.0.8 (pedido do JF): o avatar entra no lugar do rostinho de texto (17c-avatar-balao.js)
   if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(toast, emo);
 }

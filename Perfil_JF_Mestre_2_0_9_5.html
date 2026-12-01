@@ -7,7 +7,7 @@
 
   HISTÓRICO (uma linha por versão). Numeração: 1.7.N.M; depois do .9 sobe o número do meio. Log com no máximo 7 itens
   por versão; o 3º número só sobe com o OK do JF; o 2º, com a série fechada + 7 coisas grandes: docs/Regras_dos_Logs.md.
-  2.0.9.5 · 01/12/2026 · Ajustes dos prints do JF: o varal de luzinhas virou o teto da tela (fica parado em cima de tudo); a roleta da Moda da Casa espera a tela de carregamento acabar; o avatar do canto ficou maior, dá pra arrastar (o lugar fica salvo no aparelho) e escorrega pra fora de botão e texto; o avatar do balão cresceu, às vezes fica à direita ou em cima do balão, e a cor do balão é a cor do avatar; o Treinador perdeu a chama da Carteira; Online e Como jogar foram pro começo do Jogar. C.A.O.S. 6.1.4.
+  2.0.9.5 · 01/12/2026 · Ajustes dos prints do JF: o varal de luzinhas virou o teto da tela (fica parado em cima de tudo); a roleta da Moda da Casa espera a tela de carregamento acabar; o avatar do canto ficou maior, dá pra arrastar (o lugar fica salvo no aparelho) e escorrega pra fora de botão e texto; o avatar do balão cresceu, às vezes fica à direita ou em cima do balão, e a cor do balão é a cor do avatar; o Treinador perdeu a chama da Carteira; no carregamento do Júnior o A é amarelo (Animal), não azul (Ano); Online e Como jogar foram pro começo do Jogar; balão espetado no grito e tracejado no sussurro; o C.A.O.S. às vezes pensa alto numa nuvem sem voz (pular faz ele pedir desculpa; no 3º pulo ele para); o arrasto do avatar tem limite (nada de sumir na barra de notificações ou embaixo da linha do aparelho). C.A.O.S. 6.1.4.
   2.0.9.4 · 01/12/2026 · Brand New Game (nome da 2.0, pedido do JF). Voz e boca leem "Caos" (sem soletrar nem pausar nos pontos). Às Cegas: as cartas rodam pelas 5 categorias e cada coroa tem a cor e o formato da categoria. Abertura mais lenta; cortina "Voltando pra partida…" no fim dos intervalos (também no celular). Música nova dos intervalos (caixinha), sons de transição e de coroa. Tela inicial com voz. Avatares (tecido é tecido, sólido é sólido): venda de pano mais larga que cai com desnível, espia e pisca; cachecol de tecido; chapéus assentam na cabeça; gravata em pêndulo; bandeira tremulando; lupa que aumenta o olho. C.A.O.S. 6.1.3.
   2.0.9.3 · 01/12/2026 · Perfil às Cegas com regras completas (pedido do JF): acertou = 1 coroa, primeiro a 3 vence (limite de 10 cartas; empate no topo vai pro duelo só entre os empatados; depois, fichas); fichas como moeda; 5ª e 10ª são Cartas de Ouro (fichas em dobro); lojinha com 5 itens (Relógio Extra, Régua, Dica Secreta, Segunda Chance, Primeira Letra), o que o item mostra vai só pra quem usou. Corrida contra o Tempo só online (chave CORRIDA_SO_ONLINE). Musiquinha de elevador nas lojinhas (pedido do JF: bossa gerada no próprio jogo, bem baixinha, só com a lojinha na tela, segue o 🔊 Som e abaixa quando o C.A.O.S. fala). Regras em docs/Perfil_as_Cegas_Regras.md. C.A.O.S. 6.1.2. Build 2093.
   2.0.9.2 · 01/12/2026 · Formas novas do C.A.O.S. (pedido do JF): Capeta do Hardcore, VAR (contestou a resposta: chama o VAR!), Vendado (Às Cegas), Cronometrista (Corrida) e Relâmpago (Express); cartão vermelho pro chute absurdo e pro "não vale"; calmo na mesa, ele fica com a cara do modo. 95 formas. Regra do C.A.O.S. vivo: a boca acompanha toda a fala (abre e fecha pelo tamanho do texto), o olho pisca e todo acessório se mexe (o Vendado espia); sincronia milimétrica com a voz (o som manda: pedaço, palavra, volume; sem voz, respira na vírgula e no ponto; a virada de emoção troca o rosto na hora); boca que fala (formato de cada som); 5 formas de humor (Todo Prosa, Apavorado, Ansioso, Entediado, Estressado); C.A.O.S. reativo (toque pelo humor, ajustes, dedo nervoso, reclamação com a galera, piada). C.A.O.S. 6.1.1. Build 2092.
@@ -13043,6 +13043,106 @@ html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
 @keyframes cjfEntra { from { opacity:0; transform:translateY(-6px) scale(.97); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce) { .caos-janela-fala { animation:none; } }
 .pc-piada { width:100%; margin:4px 0 8px; }
+
+/* 2.0.9.5 (pedido do JF: "eufórico ou brigando, o balão fica espetadinho, como balão de grito; calmo ou sussurrando,
+   fica pontilhado, tracejado, como se falasse em voz baixa"). A moldura espetada é um desenho na cor da forma
+   (--grito-img, feito no 17d-pensar-alto.js) que se repete pelas bordas; o brilho vem do filtro. */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-grito::before {
+  border: 9px solid transparent;
+  border-image: var(--grito-img) 8 fill round;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0 calc(3px + 8px * var(--emo-k, 0.4)) var(--emo-cor));
+}
+.jf-toast-overlay.caos-emo.toast-av-on.bal-grito .toast-txt { font-weight: 800; letter-spacing: 0.01em; }
+.jf-toast-overlay.toast-av-on.bal-grito.show .toast-txt { animation: avBalaoGrito 0.42s 0.16s ease-out both; }
+@keyframes avBalaoGrito { 0% { opacity: 0; transform: scale(0.9); } 40% { opacity: 1; transform: scale(1.04) rotate(-1deg); } 70% { transform: scale(0.99) rotate(0.6deg); } 100% { transform: none; } }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro::before {
+  border-style: dashed;
+  box-shadow: 0 8px 30px #0009, 0 0 6px color-mix(in srgb, var(--emo-cor) 45%, transparent);
+}
+.jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro .toast-txt { font-style: italic; opacity: 0.94; }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro::after { border-left-style: dashed; border-bottom-style: dashed; }
+html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation: none !important; }
+
+/* 2.0.9.5 · Pensando em voz alta (pedido do JF): nuvem de pensamento com o avatar, sem voz. Fica no alto, como o balão,
+   um pouco abaixo dele na pilha (uma fala de verdade passa na frente). As bolinhas ligam o avatar à nuvem. */
+.caos-pensa {
+  --cor: #3ef0ff;
+  --fundo: rgba(14, 22, 40, 0.96);
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 24px);
+  transform: translateX(-50%);
+  width: min(92vw, 540px);
+  min-height: 104px;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  padding-left: 120px;
+  box-sizing: border-box;
+  pointer-events: none;
+  animation: cpEntra 0.45s ease-out both;
+}
+.caos-pensa.saindo { animation: cpSai 0.3s ease-in both; }
+.caos-pensa.parado, .caos-pensa.parado.saindo { animation: none; }
+@keyframes cpEntra { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes cpSai { to { opacity: 0; transform: translateX(-50%) translateY(-6px); } }
+.caos-pensa .cp-av { position: absolute; left: 0; top: 50%; width: 100px; margin-top: -50px; filter: drop-shadow(0 0 4px var(--cor)); }
+.caos-pensa .cp-nuvem {
+  position: relative;
+  flex: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 12px 46px 12px 18px;
+  border: 2px solid var(--cor);
+  border-radius: 34px;
+  background: var(--fundo);
+  color: #eef;
+  box-shadow: 0 8px 26px #0008, 0 0 12px -2px var(--cor);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+/* os "gomos" da nuvem por cima da borda */
+.caos-pensa .cp-nuvem::before,
+.caos-pensa .cp-nuvem::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 34px;
+  height: 22px;
+  border: 2px solid var(--cor);
+  border-bottom: none;
+  border-radius: 34px 34px 0 0;
+  background: var(--fundo);
+}
+.caos-pensa .cp-nuvem::before { left: 22%; }
+.caos-pensa .cp-nuvem::after { left: 52%; width: 44px; top: -15px; height: 25px; }
+.caos-pensa .cp-rotulo { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor); margin-bottom: 2px; }
+.caos-pensa .cp-txt { font-style: italic; }
+.caos-pensa .cp-pula {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #ffffff33;
+  background: #ffffff14;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.caos-pensa .cp-bolha { position: absolute; border-radius: 50%; border: 2px solid var(--cor); background: var(--fundo); }
+.caos-pensa .cp-b1 { left: 98px; top: 58%; width: 9px; height: 9px; }
+.caos-pensa .cp-b2 { left: 107px; top: 44%; width: 13px; height: 13px; }
+@media (min-width: 900px) {
+  .caos-pensa { padding-left: 144px; min-height: 128px; }
+  .caos-pensa .cp-av { width: 124px; margin-top: -62px; }
+  .caos-pensa .cp-b1 { left: 122px; }
+  .caos-pensa .cp-b2 { left: 131px; }
+}
 /* 2.0 · Tela inicial nova (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara").
    Regras da skill marca-jf: Jogar continua vermelho e manda na tela; cada cor quer dizer algo (o balão é da cor da
    forma do avatar, cada modo tem a sua); fundo calmo atrás do texto; movimento só com transform/opacity. */
@@ -25880,9 +25980,12 @@ function carregarModoMostrar(modo) {
     el.setAttribute("aria-live", "polite");
     const frase = m.frases[Math.floor(Math.random() * m.frases.length)];
     // as mesmas 4 cartas da abertura (A, P, L, C), embaralhando
+    // 2.0.9.5 (pedido do JF: "no Júnior não tem ano, o Júnior é animal; em vez do A azul de ano, o A amarelo de
+    // animal"): o A pega a cor da categoria que existe no modo
+    const corA = m.id === "junior" ? GEM_INFO.ANIMAL.color : "#3b82f6";
     el.innerHTML =
       `<div class="carr-modo-av" aria-hidden="true"></div>` +
-      `<div class="carr-cartas" aria-hidden="true"><i style="--c:#3b82f6;--x:-66px;--r:-14deg">A</i><i style="--c:#ef4444;--x:-22px;--r:-5deg">P</i><i style="--c:#10b981;--x:22px;--r:5deg">L</i><i style="--c:#a855f7;--x:66px;--r:14deg">C</i></div>` +
+      `<div class="carr-cartas" aria-hidden="true"><i style="--c:${corA};--x:-66px;--r:-14deg">A</i><i style="--c:#ef4444;--x:-22px;--r:-5deg">P</i><i style="--c:#10b981;--x:22px;--r:5deg">L</i><i style="--c:#a855f7;--x:66px;--r:14deg">C</i></div>` +
       `<div class="carr-modo-nome"><span aria-hidden="true">${m.ic}</span> ${escapeHtml(m.nome)}</div>` +
       `<div class="carr-modo-frase">${escapeHtml(frase)}</div>` +
       `<div class="carr-modo-barra" aria-hidden="true"><i></i></div>` +
@@ -45945,6 +46048,7 @@ function caosToastEmo(toast, emo, bank) {
     toast.removeAttribute("data-face");
     toast.style.removeProperty("--emo-cor");
     toast.style.removeProperty("--emo-bg");
+    if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, null); // 2.0.9.5: sem emoção, balão de sempre
     if (typeof caosBalaoAvatarTirar === "function") caosBalaoAvatarTirar(toast); // 2.0.8
     return;
   }
@@ -45968,6 +46072,8 @@ function caosToastEmo(toast, emo, bank) {
   if (typeof CaosAvatar === "object" && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", K.cor);
   else toast.style.setProperty("--emo-cor", K.cor);
   toast.style.setProperty("--emo-bg", K.bg);
+  // 2.0.9.5 (pedido do JF): balão espetado no grito (raiva, festa), tracejado no sussurro (calmo, carinho)
+  if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, emo);
   // 2.0.8 (pedido do JF): o avatar entra no lugar do rostinho de texto (17c-avatar-balao.js)
   if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(toast, emo);
 }
@@ -53141,6 +53247,7 @@ function caosAvatarLugarIniciar(el) {
   el.addEventListener("pointerdown", caosAvatarArrastoComeca);
   window.addEventListener("scroll", caosAvatarLugarAjustarLogo, { passive: true });
   window.addEventListener("resize", caosAvatarLugarAjustarLogo, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", caosAvatarLugarAjustarLogo, { passive: true }); // a barra do navegador some e volta
 }
 let caosAvatarLugarRaf = 0;
 function caosAvatarLugarAjustarLogo() {
@@ -53151,13 +53258,38 @@ function caosAvatarLugarAjustarLogo() {
   });
 }
 const CAOS_AVATAR_MARGEM = 8;
+// 2.0.9.5 (pedido do JF: "um limite até onde a gente pode arrastar, pra não sumir na barra de notificações nem ficar
+// muito abaixo da linha do aparelho"; ideia do Oli na Carteira: uma faixa segura entre o cabeçalho e a barra de baixo):
+// o topo fica abaixo do entalhe/relógio do celular e do varal; o fundo, acima da barra do navegador e da linha de
+// gesto. As bordas seguras vêm do próprio aparelho (env(safe-area-inset-*)), medidas uma vez.
+let caosAvatarBordas = null;
+function caosAvatarBordasSeguras() {
+  if (caosAvatarBordas) return caosAvatarBordas;
+  try {
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+    document.body.appendChild(d);
+    const cs = getComputedStyle(d);
+    caosAvatarBordas = { topo: parseFloat(cs.paddingTop) || 0, fundo: parseFloat(cs.paddingBottom) || 0 };
+    d.remove();
+  } catch (e) {
+    caosAvatarBordas = { topo: 0, fundo: 0 };
+  }
+  return caosAvatarBordas;
+}
+const CAOS_AVATAR_TOPO_MIN = 56; // relógio, bateria e o varal de luzinhas
+const CAOS_AVATAR_FUNDO_MIN = 24; // linha de gesto / barra do navegador
 function caosAvatarLugarCaixa(el) {
   const w = el.offsetWidth || 116;
   const h = el.offsetHeight || w;
+  const vv = window.visualViewport;
   const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const topo = 24; // abaixo do varal de luzinhas da temporada
-  return { w, h, xMax: Math.max(CAOS_AVATAR_MARGEM, vw - w - CAOS_AVATAR_MARGEM), yMin: topo, yMax: Math.max(topo, vh - h - CAOS_AVATAR_MARGEM) };
+  // a parte da tela que dá pra ver de verdade (no iPhone a barra do Safari cobre o fim da janela)
+  const vh = vv ? Math.min(window.innerHeight, vv.height + vv.offsetTop) : window.innerHeight;
+  const b = caosAvatarBordasSeguras();
+  const topo = Math.max(CAOS_AVATAR_TOPO_MIN, b.topo + 30);
+  const fundo = vh - Math.max(CAOS_AVATAR_FUNDO_MIN, b.fundo + 12);
+  return { w, h, xMax: Math.max(CAOS_AVATAR_MARGEM, vw - w - CAOS_AVATAR_MARGEM), yMin: topo, yMax: Math.max(topo, fundo - h) };
 }
 // o que ele não pode cobrir: tudo que se toca e os textos da partida que estão na tela agora
 const CAOS_AVATAR_EVITA = "button, a[href], input, select, textarea, summary, [role=button], [onclick], .player-chip, h1, h2, h3, p, label";
@@ -53470,6 +53602,8 @@ function caosBalaoComAvatarNaTela() {
   try {
     const t = document.querySelector(".jf-toast-overlay.toast-av-on.show");
     if (t && typeof activeToastState !== "undefined" && activeToastState) return true;
+    // 2.0.9.5: pensando em voz alta (a nuvem tem o avatar dele): o do canto também some
+    if (document.getElementById("caosPensa")) return true;
     // no celular do convidado, o balão é o #redeFala (embaixo, bem onde fica o avatar do canto)
     return !!document.querySelector("#redeFala.toast-av-on");
   } catch (e) {
@@ -53526,6 +53660,7 @@ function caosBalaoHumor(toast, emo, forma) {
   const k = caosBalaoCores(emo, forma) || E; // 2.0.9.5: a cor é a da forma que está na tela
   if (CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", k.cor, 380);
   toast.style.setProperty("--emo-bg", k.bg);
+  if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, emo, forma); // 2.0.9.5: a bronca vira grito
 }
 function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
   const txt = toast.querySelector(".toast-txt");
@@ -53564,6 +53699,7 @@ function caosBalaoVoltar(toast, prefixo) {
   const E = caosBalaoCores(toast._avEmo, toast._avForma); // 2.0.9.5: volta pra cor da forma da fala
   if (E && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", E.cor, 380);
   if (toast._cutBg) toast.style.setProperty("--emo-bg", toast._cutBg);
+  if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, toast._avEmo, toast._avForma); // 2.0.9.5: volta o jeito da fala
   if (toast._av && toast._avForma) toast._av.mostrar(toast._avForma);
 }
 function caosBalaoCutucar(ev) {
@@ -53603,6 +53739,198 @@ function caosBalaoCutucar(ev) {
     );
   } catch (e) {}
 }
+/* --- 2.0.9.5 · Jeito do balão e "pensar em voz alta" (pedido do JF, 01/12/2026) ---
+ * Jeito do balão: "se ele tá eufórico, brigando com alguém, o balão fica espetadinho, como um balão de grito; se ele
+ * tá calmo, ou sussurrando algo pra alguém, o balão fica pontilhado, tracejado, como se falasse em voz baixa."
+ *  · grito (espetado): raiva, fúria e festa (eufórico) — e a bronca de quando cutucam demais;
+ *  · sussurro (tracejado): calmo, carinho, alívio, recompondo e vergonha;
+ *  · o resto continua no balão de sempre. A cor segue a regra: a cor do avatar que fala.
+ * Pensar em voz alta: "ele vai chegar falando alguma coisa, só que sem voz: um balãozinho de pensamento (nuvenzinha),
+ * com o avatarzinho dele; a boquinha não mexe. Dá pra pular. Ele não fica bravo: 'ah, desculpa, tava pensando aqui'.
+ * À medida que você vai pulando, ele entende que está incomodando e para. É o TDAH batendo: ele se distraiu."
+ *  · só no aparelho de cada um (host ou celular), com a partida rolando, sem fala nem janela na frente;
+ *  · o 1º pensamento vem depois de uns 2 minutos; os outros, de 3 a 5 minutos (mais espaçado a cada pulo);
+ *  · pulou: some e ele pede desculpa (com voz, calmo); no 3º pulo da partida ele avisa que vai parar e para;
+ *  · não pulou: a nuvem some sozinha (8 s) e ninguém leva bronca. Nunca mexe com a raiva dele. */
+const CAOS_BALAO_GRITO = new Set(["raiva", "furia", "festa"]);
+const CAOS_BALAO_SUSSURRO = new Set(["calmo", "carinho", "alivio", "recompondo", "vergonha"]);
+// a moldura espetada é um desenho (svg) na cor da forma: os dentes se repetem pelas bordas (border-image)
+function caosBalaoGritoImg(cor, bg) {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">` +
+    `<path d="M1 1 L8 7 L12 1 L16 7 L23 1 L17 8 L23 12 L17 16 L23 23 L16 17 L12 23 L8 17 L1 23 L7 16 L1 12 L7 8 Z" fill="${bg}" stroke="${cor}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+function caosBalaoJeito(toast, emo, forma) {
+  try {
+    if (!toast) return;
+    const grito = !!emo && CAOS_BALAO_GRITO.has(emo);
+    const sussurro = !!emo && !grito && CAOS_BALAO_SUSSURRO.has(emo);
+    toast.classList.toggle("bal-grito", grito);
+    toast.classList.toggle("bal-sussurro", sussurro);
+    if (grito) {
+      const k = (typeof caosBalaoCores === "function" && caosBalaoCores(emo, forma)) || null;
+      if (k) toast.style.setProperty("--grito-img", caosBalaoGritoImg(k.cor, k.bg));
+    }
+  } catch (e) {}
+}
+
+const CAOS_PENSAMENTOS = [
+  "Será que as cartas sonham com as respostas?",
+  "Se eu tivesse um gato, ele ia se chamar Byte.",
+  "Quantas dicas alguém precisaria pra me descobrir?",
+  "Por que a gente diz \"virar a carta\" se ela nem fica tonta?",
+  "Se eu piscar bem rápido, será que vira desenho animado?",
+  "Será que o Mestre já sabe a resposta? Claro que sabe. Ou não?",
+  "Fico pensando se o dado tem um lado preferido.",
+  "Quando ninguém tá olhando, eu conto as casas do tabuleiro.",
+  "Um dia eu ainda aprendo a assobiar.",
+  "Se eu fosse uma carta, eu seria… Lugar. Não, Coisa. Talvez Ano.",
+  "Será que existe um Perfil só de robôs? Eu ia ganhar fácil.",
+  "Lembrete mental: parar de fazer lembretes mentais.",
+  "Tô com a musiquinha da lojinha na cabeça.",
+  "Se nuvem tivesse perfil: \"sou branca, fofa e às vezes choro\".",
+  "E se a resposta for sempre Papai Noel? Não, né.",
+  "Gosto quando todo mundo ri junto. Mesmo que seja de mim.",
+  "Preciso de férias. Num pen drive, numa praia bem bonita.",
+  "Será que o Wi-Fi sente saudade quando a gente desliga?",
+  "Pensando aqui no que eu ia pensar…",
+  "Se eu tivesse pernas, eu ia andar em cima do tabuleiro.",
+];
+const CAOS_PENSA_DESCULPA = [
+  "Ah, ô, desculpa aí! Tava pensando aqui. Voltei!",
+  "Opa, desculpa! Me perdi nos pensamentos. Bora jogar.",
+  "Ah, sim, claro! Desculpa, eu viajei aqui.",
+  "Foi mal, tava brisando. Perdão! Voltando pro jogo.",
+  "Desculpa, desculpa! Deixa eu voltar pro que eu tava fazendo.",
+];
+const CAOS_PENSA_PARO = [
+  "Entendi: tô atrapalhando. Vou pensar baixinho daqui pra frente.",
+  "Tá bom, tá bom. Guardo meus pensamentos pra mim nesta partida.",
+  "Pode deixar, sem mais viagens. Foco total no jogo agora.",
+  "Recado recebido! Os pensamentos ficam pra depois.",
+  "Desculpa pelas viagens. Agora fico quietinho pensando só no jogo.",
+];
+const CAOS_PENSA_FORMAS = ["pensando", "distraido", "sonolento", "curioso"];
+const CAOS_PENSA_MS = 8000;
+const CAOS_PENSA_PRIMEIRO = [100e3, 150e3];
+const CAOS_PENSA_ENTRE = [180e3, 300e3];
+const CAOS_PENSA_PULOS_PARA = 3;
+const caosPensa = { partida: null, prox: 0, pulos: 0, parou: false, el: null, av: null, ate: 0, saco: [] };
+function caosPensaSortear(a) {
+  return a[0] + Math.random() * (a[1] - a[0]);
+}
+function caosPensaPode() {
+  if (typeof caosAvatarNaHora !== "function" || !caosAvatarNaHora()) return false;
+  if (document.hidden) return false;
+  if (typeof activeToastState !== "undefined" && activeToastState) return false;
+  if (typeof caosMudoCarta !== "undefined" && caosMudoCarta) return false;
+  if (document.getElementById("carrModo") || document.getElementById("voltaIntervalo")) return false;
+  if (document.querySelector(".caos-modal-ov, #tutorialOverlay, .casa-sorteio-ov")) return false;
+  if (typeof caosJanelaImportanteAberta === "function" && caosJanelaImportanteAberta()) return false;
+  return true;
+}
+function caosPensaTique() {
+  try {
+    const agora = Date.now();
+    // partida nova: zera a conta (cada partida ele tenta de novo, do zero)
+    const id = typeof caosPartidaInicioAt !== "undefined" ? caosPartidaInicioAt : null;
+    if (id !== caosPensa.partida) {
+      caosPensa.partida = id;
+      caosPensa.pulos = 0;
+      caosPensa.parou = false;
+      caosPensa.prox = agora + caosPensaSortear(CAOS_PENSA_PRIMEIRO);
+    }
+    if (caosPensa.el) {
+      // chegou uma fala de verdade (ou uma janela): o pensamento sai de fininho, sem contar como pulo
+      if (agora > caosPensa.ate || !caosAvatarNaHora() || (typeof activeToastState !== "undefined" && activeToastState) || document.querySelector(".caos-modal-ov")) caosPensaFechar();
+      return;
+    }
+    if (!id || caosPensa.parou || agora < caosPensa.prox) return;
+    if (!caosPensaPode()) {
+      caosPensa.prox = agora + 20e3; // tenta de novo daqui a pouco
+      return;
+    }
+    caosPensarAlto();
+  } catch (e) {}
+}
+function caosPensaFrase() {
+  if (!caosPensa.saco.length) caosPensa.saco = CAOS_PENSAMENTOS.map((t, i) => i).sort(() => Math.random() - 0.5);
+  return CAOS_PENSAMENTOS[caosPensa.saco.pop()];
+}
+function caosPensarAlto(texto) {
+  try {
+    caosPensaFechar(true);
+    const t = texto || caosPensaFrase();
+    let forma = CAOS_PENSA_FORMAS[Math.floor(Math.random() * CAOS_PENSA_FORMAS.length)];
+    const F = CaosAvatar.FORMAS[forma];
+    const el = document.createElement("div");
+    el.id = "caosPensa";
+    el.className = "caos-pensa" + (typeof semMovimento === "function" && semMovimento() ? " parado" : "");
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    if (F) {
+      el.style.setProperty("--cor", F.cor);
+      const bg = typeof caosBalaoCorFundo === "function" ? caosBalaoCorFundo(F.cor) : null;
+      if (bg) el.style.setProperty("--fundo", bg);
+    }
+    el.innerHTML =
+      `<div class="cp-av" aria-hidden="true"></div>` +
+      `<i class="cp-bolha cp-b1" aria-hidden="true"></i><i class="cp-bolha cp-b2" aria-hidden="true"></i>` +
+      `<div class="cp-nuvem"><span class="cp-rotulo" aria-hidden="true">pensando alto</span><span class="cp-txt">💭 ${escapeHtml(t)}</span>` +
+      `<button type="button" class="cp-pula" aria-label="Pular o pensamento do C.A.O.S.">⏭️</button></div>`;
+    document.body.appendChild(el);
+    caosPensa.el = el;
+    caosPensa.ate = Date.now() + CAOS_PENSA_MS;
+    try {
+      caosPensa.av = CaosAvatar.criarAvatar(el.querySelector(".cp-av"), { tamanho: "pequeno", forma: typeof caosAvatarNatal === "function" ? caosAvatarNatal(forma) : forma });
+      if (caosPensa.av && caosPensa.av.falando) caosPensa.av.falando(false); // pensamento não tem voz: a boca fica quieta
+    } catch (e) {}
+    el.querySelector(".cp-pula").addEventListener("click", caosPensaPular);
+    el.querySelector(".cp-nuvem").addEventListener("click", caosPensaPular);
+    if (typeof caosLog === "function") caosLog("pensa", "pensou alto: " + t);
+    if (typeof caosAvatarAtualizar === "function") caosAvatarAtualizar(); // o do canto some (um rosto só de cada vez)
+    caosPensa.prox = Date.now() + caosPensaSortear(CAOS_PENSA_ENTRE) * (1 + caosPensa.pulos);
+  } catch (e) {}
+}
+function caosPensaFechar(agora) {
+  const el = caosPensa.el,
+    av = caosPensa.av;
+  caosPensa.el = null;
+  caosPensa.av = null;
+  if (!el) return;
+  const tirar = () => {
+    try {
+      if (av && av.destruir) av.destruir();
+    } catch (e) {}
+    el.remove();
+    if (typeof caosAvatarAtualizar === "function") caosAvatarAtualizar();
+  };
+  if (agora || el.classList.contains("parado")) return tirar();
+  el.classList.add("saindo");
+  setTimeout(tirar, 320);
+}
+// pulou o pensamento: ele "acorda" e pede desculpa, sem bronca; no 3º pulo da partida ele para de pensar alto
+function caosPensaPular(ev) {
+  if (ev) {
+    ev.stopPropagation();
+    ev.preventDefault();
+  }
+  if (!caosPensa.el) return;
+  caosPensaFechar();
+  caosPensa.pulos++;
+  const parar = caosPensa.pulos >= CAOS_PENSA_PULOS_PARA;
+  if (parar) caosPensa.parou = true;
+  const lista = parar ? CAOS_PENSA_PARO : CAOS_PENSA_DESCULPA;
+  const fala = lista[Math.floor(Math.random() * lista.length)];
+  if (typeof caosAvatarMomento === "function") caosAvatarMomento("envergonhado", 4000, "pularam o pensamento");
+  setTimeout(() => {
+    try {
+      showToastMessage("[C.A.O.S.] " + fala, null, false, true);
+    } catch (e) {}
+  }, 380);
+}
+setInterval(caosPensaTique, 1000);
 /* --- 2.0.9.2 · O C.A.O.S. reativo (pedido do JF, 01/12/2026) ---
  * "A ideia aqui é ser o C.A.O.S. reativo. Ele não é mais só um mero observador: está reagindo a tudo que acontece, tudo
  * que você está mexendo. E o humor vai escalando: se você repetir as coisas que ele já te chamou a atenção, ele vai se
@@ -94547,7 +94875,7 @@ const NOVIDADES = [
     ],
     qol: [
       "🎅 Formas novas do C.A.O.S.: Papai Noel no Natal, Crupiê embaralhando as cartas, Apresentador chamando o Mestre, Juiz pra resolver a teima, VAR quando alguém contesta a resposta, e uma cara pra cada modo (Capeta no Hardcore, Relâmpago no Express, Cronometrista na Corrida e Vendado no Às Cegas).",
-      "🕵️ C.A.O.S. que reage: na mesa ele veste a roupa do momento (Detetive na carta de Pessoa, Turista na de Lugar, Cartão vermelho no chute absurdo). Agora ele fala pelo avatar no balão, mexendo a boca junto com a fala, no lugar dos rostinhos, e responde quando você toca nele, conforme o humor (orgulhoso, ele desconfia; entediado, se estressa). Ele também fala com quem mexe nos ajustes, briga com o dedo nervoso fora da vez, conta piada no Peça ao C.A.O.S. e reclama com a galera de quem cala ele toda hora.",
+      "🕵️ C.A.O.S. que reage: na mesa ele veste a roupa do momento (Detetive na carta de Pessoa, Turista na de Lugar, Cartão vermelho no chute absurdo). Agora ele fala pelo avatar no balão, mexendo a boca junto com a fala, no lugar dos rostinhos, e responde quando você toca nele, conforme o humor (orgulhoso, ele desconfia; entediado, se estressa). Ele também fala com quem mexe nos ajustes, briga com o dedo nervoso fora da vez, conta piada no Peça ao C.A.O.S. e reclama com a galera de quem cala ele toda hora. O balão tem o jeito da fala: espetado quando ele grita, tracejado quando sussurra, e às vezes ele pensa alto numa nuvenzinha, sem voz (dá pra pular: ele pede desculpa e, se você pular muito, para).",
       "🏆 Memória do aparelho: a tela inicial mostra quem foi o último campeão neste aparelho.",
       "🎃 C.A.O.S. de temporada: em cada data ele veste a roupa dela (Papai Noel, Ano Novo, Folião, Coelhinho, Caipira, Abóbora e mais).",
       "📅 Datas novas: Dia dos Povos Indígenas (19/4), Dia do Orgulho Nerd (25/5) e Dia dos Professores (15/10), cada uma com a roupa do C.A.O.S. e presente no dia.",

@@ -349,6 +349,7 @@ function caosAvatarLugarIniciar(el) {
   el.addEventListener("pointerdown", caosAvatarArrastoComeca);
   window.addEventListener("scroll", caosAvatarLugarAjustarLogo, { passive: true });
   window.addEventListener("resize", caosAvatarLugarAjustarLogo, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", caosAvatarLugarAjustarLogo, { passive: true }); // a barra do navegador some e volta
 }
 let caosAvatarLugarRaf = 0;
 function caosAvatarLugarAjustarLogo() {
@@ -359,13 +360,38 @@ function caosAvatarLugarAjustarLogo() {
   });
 }
 const CAOS_AVATAR_MARGEM = 8;
+// 2.0.9.5 (pedido do JF: "um limite até onde a gente pode arrastar, pra não sumir na barra de notificações nem ficar
+// muito abaixo da linha do aparelho"; ideia do Oli na Carteira: uma faixa segura entre o cabeçalho e a barra de baixo):
+// o topo fica abaixo do entalhe/relógio do celular e do varal; o fundo, acima da barra do navegador e da linha de
+// gesto. As bordas seguras vêm do próprio aparelho (env(safe-area-inset-*)), medidas uma vez.
+let caosAvatarBordas = null;
+function caosAvatarBordasSeguras() {
+  if (caosAvatarBordas) return caosAvatarBordas;
+  try {
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+    document.body.appendChild(d);
+    const cs = getComputedStyle(d);
+    caosAvatarBordas = { topo: parseFloat(cs.paddingTop) || 0, fundo: parseFloat(cs.paddingBottom) || 0 };
+    d.remove();
+  } catch (e) {
+    caosAvatarBordas = { topo: 0, fundo: 0 };
+  }
+  return caosAvatarBordas;
+}
+const CAOS_AVATAR_TOPO_MIN = 56; // relógio, bateria e o varal de luzinhas
+const CAOS_AVATAR_FUNDO_MIN = 24; // linha de gesto / barra do navegador
 function caosAvatarLugarCaixa(el) {
   const w = el.offsetWidth || 116;
   const h = el.offsetHeight || w;
+  const vv = window.visualViewport;
   const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const topo = 24; // abaixo do varal de luzinhas da temporada
-  return { w, h, xMax: Math.max(CAOS_AVATAR_MARGEM, vw - w - CAOS_AVATAR_MARGEM), yMin: topo, yMax: Math.max(topo, vh - h - CAOS_AVATAR_MARGEM) };
+  // a parte da tela que dá pra ver de verdade (no iPhone a barra do Safari cobre o fim da janela)
+  const vh = vv ? Math.min(window.innerHeight, vv.height + vv.offsetTop) : window.innerHeight;
+  const b = caosAvatarBordasSeguras();
+  const topo = Math.max(CAOS_AVATAR_TOPO_MIN, b.topo + 30);
+  const fundo = vh - Math.max(CAOS_AVATAR_FUNDO_MIN, b.fundo + 12);
+  return { w, h, xMax: Math.max(CAOS_AVATAR_MARGEM, vw - w - CAOS_AVATAR_MARGEM), yMin: topo, yMax: Math.max(topo, fundo - h) };
 }
 // o que ele não pode cobrir: tudo que se toca e os textos da partida que estão na tela agora
 const CAOS_AVATAR_EVITA = "button, a[href], input, select, textarea, summary, [role=button], [onclick], .player-chip, h1, h2, h3, p, label";

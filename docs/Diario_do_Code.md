@@ -64,6 +64,16 @@ segura**. Sem rodeio: é pra achar rápido.
   ficou só com a faixa e o apito.
 - **Tela inicial com muita informação.** Online e Como jogar saíram da tela inicial e ficam no começo do Jogar (tela
   "Versus ou Equipe?"). Testes `teste_tela_inicial` e `auditar_botoes` atualizados.
+- **Jeito do balão (pedido do JF):** espetado no grito (raiva, fúria, festa), tracejado no sussurro (calmo, carinho,
+  alívio, recompondo, vergonha). A moldura espetada é um svg na cor da forma repetido pela borda (`border-image`,
+  `caosBalaoJeito` em `17d-pensar-alto.js`). Teste: `teste_avatar` (balaoGrito, balaoSussurro).
+- **Pensar em voz alta (pedido do JF):** nuvem com o avatar, sem voz e com a boca parada, no aparelho de cada um, com a
+  partida rolando e nada na frente; 1º depois de ~2 min, depois a cada 3 a 5 min (mais espaçado a cada pulo). Pular faz
+  ele pedir desculpa com calma ("tava pensando aqui"); no 3º pulo da partida ele avisa e para. Nunca mexe na raiva.
+  Teste: `teste_avatar` (pensa*, pulouPedeDesculpa, terceiroPuloPara, pensaNaoIrrita).
+- **Limite do arrasto (pedido do JF, ideia do Oli na Carteira):** o avatar fica entre o topo seguro (abaixo do
+  relógio/entalhe e do varal, mín. 56 px) e o fundo seguro (acima da barra do navegador e da linha de gesto, pelo
+  `visualViewport` e `env(safe-area-inset-*)`). Teste: `teste_avatar` (arrastoComLimite).
 - **Carregamento do Júnior com o A azul de Ano** (o Júnior não tem Ano). O A agora é amarelo, de Animal, no Júnior.
   Teste: `teste_tela_inicial` (juniorAAmarelo).
 - **Achado no print do tutorial do Júnior:** o texto dizia "Animal" e o desenho das joias mostrava "Ano". O desenho

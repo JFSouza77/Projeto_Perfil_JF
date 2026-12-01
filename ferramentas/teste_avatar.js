@@ -363,6 +363,46 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       o.sorteioDepoisDoCarregamento = rodou === 1;
       carregarModoDepois(() => rodou++);
       o.semCarregamentoRodaNaHora = rodou === 2;
+      // 2.0.9.5 (pedido do JF): balão de grito espetado, de sussurro tracejado, o resto normal
+      caosToastEmo(toast, "raiva", null);
+      o.balaoGrito = toast.classList.contains("bal-grito") && /svg/.test(toast.style.getPropertyValue("--grito-img")) && getComputedStyle(toast, "::before").borderImageSource !== "none";
+      caosToastEmo(toast, "calmo", null);
+      o.balaoSussurro = toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito") && getComputedStyle(toast, "::before").borderTopStyle === "dashed";
+      caosToastEmo(toast, "pensando", null);
+      o.balaoNormal = !toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito");
+      caosToastEmo(toast, null);
+      o.pensamentosEm0ou5 = CAOS_PENSAMENTOS.length % 5 === 0 && CAOS_PENSA_DESCULPA.length === 5 && CAOS_PENSA_PARO.length === 5;
+      // pensar em voz alta: nuvem com avatar, sem voz (boca parada), o avatar do canto some
+      closeActiveToast();
+      caosPensarAlto("Teste de pensamento.");
+      const nuvem = document.getElementById("caosPensa");
+      o.pensaAparece = !!nuvem && !!nuvem.querySelector(".cp-av svg") && /Teste de pensamento/.test(nuvem.textContent);
+      o.pensaSemBoca = !nuvem.querySelector(".av-boca.falando");
+      caosAvatarAtualizar();
+      o.pensaEscondeOCanto = document.getElementById("caosAvatarMesa").hidden === true;
+      // pulou: ele pede desculpa (sem raiva); no 3º pulo da partida para
+      const raiva0 = (caosConsole && caosConsole.g && caosConsole.g.raiva) || 0;
+      caosPensa.pulos = 0;
+      caosPensa.parou = false;
+      nuvem.querySelector(".cp-pula").click();
+      await espera(700);
+      const fala1 = (activeToastState && activeToastState.msg) || "";
+      o.pulouPedeDesculpa = !document.getElementById("caosPensa") && CAOS_PENSA_DESCULPA.some((d) => fala1.indexOf(d) !== -1);
+      closeActiveToast();
+      caosPensarAlto("Segundo.");
+      document.querySelector("#caosPensa .cp-pula").click();
+      await espera(500);
+      closeActiveToast();
+      caosPensarAlto("Terceiro.");
+      document.querySelector("#caosPensa .cp-pula").click();
+      await espera(700);
+      const fala3 = (activeToastState && activeToastState.msg) || "";
+      o.terceiroPuloPara = caosPensa.parou === true && CAOS_PENSA_PARO.some((d) => fala3.indexOf(d) !== -1);
+      o.pensaNaoIrrita = ((caosConsole && caosConsole.g && caosConsole.g.raiva) || 0) <= raiva0;
+      closeActiveToast();
+      // limite do arrasto: nunca acima da barra de notificações nem abaixo da linha do aparelho
+      const cx = caosAvatarLugarCaixa(el);
+      o.arrastoComLimite = cx.yMin >= 56 && cx.yMax + cx.h <= window.innerHeight - 24;
       // o varal de luzinhas é o teto: fixo, por cima da partida, sem pegar toque
       document.documentElement.dataset.temporada = "natal";
       temporadaAplicar();
@@ -430,6 +470,17 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Sorteio roda quando a tela sai", r.sorteioDepoisDoCarregamento],
     ["Sem tela de carregamento, roda na hora", r.semCarregamentoRodaNaHora],
     ["Varal de luzinhas fixo no teto, sem pegar toque", r.varalNoTeto],
+    ["Balão de grito espetado (raiva, festa)", r.balaoGrito],
+    ["Balão de sussurro tracejado (calmo, carinho)", r.balaoSussurro],
+    ["Outras emoções: balão de sempre", r.balaoNormal],
+    ["Pensamentos e desculpas: 0 ou 5", r.pensamentosEm0ou5],
+    ["Pensar alto: nuvem com o avatar", r.pensaAparece],
+    ["Pensar alto: sem voz, boca parada", r.pensaSemBoca],
+    ["Pensar alto: o avatar do canto some", r.pensaEscondeOCanto],
+    ["Pulou o pensamento: ele pede desculpa", r.pulouPedeDesculpa],
+    ["3º pulo: ele avisa e para de pensar alto", r.terceiroPuloPara],
+    ["Pular o pensamento não deixa ele bravo", r.pensaNaoIrrita],
+    ["Arrasto com limite (topo e fundo da tela)", r.arrastoComLimite],
     ["Desligar a opção some com ele na hora", r.desliga],
   ];
   linhas.forEach(([n, v]) => console.log(`${v ? "ok    " : "FALHOU"}  ${n}`));
