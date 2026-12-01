@@ -109,6 +109,15 @@ const ARQ = acharMestre(process.argv[2]);
       if (parados.length) console.log("acessórios parados: " + parados.map((g) => g.dataset.acc).join(", "));
       return !parados.length;
     })();
+    // 2.0.9.2 (pedido do JF: "o C.A.O.S. reativo, o humor escalando quando você repete"): a escada sobe e desce
+    delete caosReacoes.teste;
+    const n1 = caosReagir("teste"), n2 = caosReagir("teste"), n3 = caosReagir("teste");
+    caosReacoes.teste.ult -= 130e3; // 2 min e pouco sem repetir: desce 2 degraus
+    o.escadaSobeEDesce = n1 === 1 && n2 === 2 && n3 === 3 && caosReagir("teste") === 2;
+    o.reativoFalasEm0ou5 = [CAOS_CONFIG_FALAS, CAOS_DEDO_FALAS].every((g) => g.every((d) => d.falas.length === 5)) && CAOS_RECLAMA_GALERA.length === 5 && CAOS_PIADAS.length % 5 === 0 && CAOS_PIADA_RABO.length === 5;
+    caosPiadaSaco = [];
+    const piadas = new Set(Array.from({ length: CAOS_PIADAS.length }, () => caosPiada().replace(/^😂 /, "").split(/ (…|Ba dum|Tá, essa|Pode rir|Essa eu)/)[0]));
+    o.piadaSemRepetir = piadas.size === CAOS_PIADAS.length;
     o.carrModoFrases0ou5 = Object.values(CARREGAR_MODO).reduce((n, m) => n + m.frases.length, 0) % 5 === 0;
     carregarModoMostrar("hardcore");
     const el = document.getElementById("carrModo");
@@ -165,14 +174,27 @@ const ARQ = acharMestre(process.argv[2]);
     const fechaPausa = !r.classList.contains("fala") && respiraVoz && reabre;
     sinal("inicio");
     sinal("nivel", { n: 0.5 });
-    const pelaVoz = r.classList.contains("fala") && r.classList.contains("voz");
+    const pelaVoz = r.classList.contains("fala") && av._volume > 0.5;
     sinal("nivel", { n: 0.01 });
     await espera(20);
     sinal("nivel", { n: 0.01 });
     await espera(110);
     sinal("nivel", { n: 0.01 });
-    const silencioFecha = !r.classList.contains("fala");
+    const silencioFecha = av._volume === 0; // silêncio: a abertura vai a zero (os formatos seguem o tempo do áudio)
     sinal("fim");
+    // 2.0.9.2 (JF: "falar é a boca sincronizada com as palavras"): cada som tem o seu formato de boca, na ordem
+    const vs = CaosAvatar.visemasDe("Oi, mamãe!");
+    o.visemasNaOrdem = !!vs && vs.seq.map((x) => x.v).join("") === "oi_mamae";
+    av.falando(false);
+    av._boca(true, "mmmm aaaa", 800); // primeiro lábios fechados (M), depois bem aberta (A)
+    await espera(120);
+    const ebf = d.querySelector(".av-bocaFala");
+    const altura = () => { const p = (ebf.style.scale || "1").split(" "); return parseFloat(p[1] ?? p[0]); }; // "1 1" vira "1"
+    const yM = altura();
+    await espera(520);
+    const yA = altura();
+    o.bocaFazOsSons = yM < 0.2 && yA > 0.8;
+    av.falando(false);
     o.bocaSegueAVoz = esperaSom && abre && fechaPausa && pelaVoz && silencioFecha && !r.classList.contains("fala");
     d.remove();
     return o;

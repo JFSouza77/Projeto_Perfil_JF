@@ -909,8 +909,12 @@ function iniciar() {
     if (!bt || !menu) return;
     let engolir = 0;
     const abrir = (sim) => {
+      const abriu = sim && menu.hidden;
       menu.hidden = !sim;
       bt.setAttribute("aria-expanded", sim ? "true" : "false");
+      // 2.0.9.2 (pedido do JF: "começou a mexer no menu de configurações, ele fala direto com você"): no balão da tela
+      // inicial, e escalando se a pessoa voltar toda hora
+      if (abriu && typeof caosReagirConfig === "function") caosReagirConfig();
     };
     bt.addEventListener("click", () => abrir(menu.hidden));
     // botões que abrem janela (acessibilidade, memória) fecham o menu antes, pro 1º toque na janela valer

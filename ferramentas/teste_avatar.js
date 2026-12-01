@@ -51,10 +51,12 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     alegria: "feliz",
     raiva: "tentado",
     tristeza: "triste",
-    medo: "alerta",
-    ansiedade: "alerta",
+    // 2.0.9.2 (pedido do JF, 01/12/2026: cada humor com a sua cara): medo e ansiedade não dividem mais a Sirene, e o
+    // tédio não é mais o Sonolento
+    medo: "apavorado",
+    ansiedade: "ansioso",
     curiosidade: "pensando",
-    tedio: "sonolento",
+    tedio: "entediado",
     vergonha: "envergonhado",
     nojo: "nojinho",
   };
@@ -143,14 +145,32 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       await new Promise((ok) => setTimeout(ok, 400));
       caosAvatarAtualizar();
       o.cantoVoltaDepois = document.getElementById("caosAvatarMesa").hidden === false;
-      // 3 toques seguidos no avatar do canto irritam (raiva no cérebro e reclamação)
-      caosToqueEm = 0;
-      caosToques = [];
+      // 2.0.9.2 (JF): a escada do toque pelo humor. Alegre: o 2º toque já desconfia; do 4º em diante, irritado
+      const tocar = async (quer) => {
+        caosToqueEm = 0;
+        document.getElementById("caosAvatarMesa").click();
+        for (let i = 0; i < 50 && !quer.some((f) => t.textContent.includes(f.replace("[C.A.O.S.] ", ""))); i++) await new Promise((ok) => setTimeout(ok, 100));
+        const ok = quer.some((f) => t.textContent.includes(f.replace("[C.A.O.S.] ", "")));
+        closeActiveToast();
+        await new Promise((ok2) => setTimeout(ok2, 150));
+        return ok;
+      };
+      delete caosReacoes.toque;
+      caosConsole.atual = "alegria";
       const raivaAntes = (caosConsole.g && caosConsole.g.raiva) || 0;
-      for (let i = 0; i < 3; i++) document.getElementById("caosAvatarMesa").click();
-      for (let i = 0; i < 50 && !CAOS_TOQUE_IRRITADO.some((f) => t.textContent.includes(f.replace("[C.A.O.S.] ", ""))); i++) await new Promise((ok) => setTimeout(ok, 100));
-      o.tresToquesIrritam = CAOS_TOQUE_IRRITADO.some((f) => t.textContent.includes(f.replace("[C.A.O.S.] ", ""))) && ((caosConsole.g && caosConsole.g.raiva) || 0) > raivaAntes;
-      closeActiveToast();
+      const t1 = await tocar(CAOS_TOQUE_FALAS.alegria);
+      caosConsole.atual = "alegria";
+      const t2 = await tocar(CAOS_TOQUE_ESCADA.bem[0].falas) && caosAvatarMom.forma === "desconfiado";
+      caosConsole.atual = "alegria";
+      const t3 = await tocar(CAOS_TOQUE_ESCADA.bem[1].falas);
+      const t4 = await tocar(CAOS_TOQUE_IRRITADO);
+      o.toqueEscadaAlegre = t1 && t2 && t3 && t4 && ((caosConsole.g && caosConsole.g.raiva) || 0) > raivaAntes;
+      // no tédio, o 3º toque já é o Estressado
+      delete caosReacoes.toque;
+      for (const quer of [CAOS_TOQUE_FALAS.tedio, CAOS_TOQUE_ESCADA.tedio[0].falas]) { caosConsole.atual = "tedio"; await tocar(quer); }
+      caosConsole.atual = "tedio";
+      o.toqueTedioEstressa = (await tocar(CAOS_TOQUE_ESCADA.tedio[1].falas)) && caosAvatarMom.forma === "estressado";
+      o.escadaFalasEm5 = Object.values(CAOS_TOQUE_ESCADA).every((g) => g.every((d) => d.falas.length === 5));
       // a cor troca pelo círculo das cores: do azul pro vermelho passa pelo roxo
       const el = document.createElement("div");
       el.style.setProperty("--cor", "#3b82f6");
@@ -220,7 +240,9 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["4º toque: ele esquece e fica furioso", r.quartoToqueEsquece],
     ["Lembra e termina a fala", r.lembraETerminaAFala],
     ["Falas da cutucada: 5 em cada", r.cutucadaFalasEm5],
-    ["3 toques seguidos no canto irritam (raiva no cérebro)", r.tresToquesIrritam],
+    ["Toque no alegre: desconfia no 2º, irrita no 4º", r.toqueEscadaAlegre],
+    ["Toque no tédio: estressa no 3º", r.toqueTedioEstressa],
+    ["Escada do toque: 5 falas em cada degrau", r.escadaFalasEm5],
     ["Cor do azul pro vermelho passa pelo roxo", r.corPassaPeloRoxo],
     ["Cor chega na cor final", r.corChegaNoVermelho],
     ["Uma tabela só liga cérebro, emoção e avatar", r.tabelaUnica],

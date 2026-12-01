@@ -75,6 +75,7 @@ const EMO_DA_FORMA = Object.freeze({
   pascoa: 'festa', folclore: 'pensando', independencia: 'festa', blackfriday: 'deboche', aniversarioCaos: 'festa', // 2.0.4 (Perfil, 30/11)
   indigenas: 'calmo', professores: 'carinho', nerd: 'festa', consciencia: 'calmo', aniversarioJogo: 'festa', // 2.0.5 (Perfil, 30/11)
   hardcore: 'deboche', varJuiz: 'julgando', vendado: 'deboche', cronometrista: 'pensando', relampago: 'festa', // 2.0.9.2 (Perfil, 01/12)
+  todoProsa: 'orgulho', apavorado: 'medo', ansioso: 'preocupado', entediado: 'ombros', estressado: 'raiva', // 2.0.9.2 (humores)
 });
 
 // 2.1.3.2 (JF, 16/11: "os rostinhos não acompanham os avatares; avatar pensador com rostinho tímido não dá"):
@@ -133,6 +134,7 @@ const KAOMOJI_DA_FORMA = Object.freeze({
   pascoa: ['(＾ᴥ＾)🐣', '(•ᴗ•)🥚'], folclore: ['(¬‿¬)🌙', '(•_•)📜'], independencia: ['(＾▽＾)🇧🇷', '(•̀ᴗ•́)و'], blackfriday: ['($▽$)🏷️', '(◕‿◕)🛍️'], aniversarioCaos: ['(＾▽＾)🤖', '(•ᴗ•)🎂'], // 2.0.4 (Perfil)
   indigenas: ['(ᵔᴗᵔ)🪶', '(•‿•)🌿'], professores: ['(ᵔᴗᵔ)🍎', '(•‿•)📚'], nerd: ['(⌐■_■)🎲', '(＾▽＾)🤓'], consciencia: ['(◕‿◕)', '(•ᴗ•)'], aniversarioJogo: ['(＾▽＾)🃏', '(•ᴗ•)🎉'], // 2.0.5 (Perfil)
   hardcore: ['(▼皿▼)🔥', '(¬‿¬)😈'], varJuiz: ['(¬_•)📺', '(•_•)📺 ?'], vendado: ['(━‿━)🙈', '(━ᴗ━)'], cronometrista: ['(•_•)⏱️', '(•̀ᴗ•́)⏱️'], relampago: ['(•̀ᴗ•́)⚡', '(＞▽＜)⚡'], // 2.0.9.2 (Perfil)
+  todoProsa: ['(￣▽￣)✨', '(¬‿¬)👑'], apavorado: ['(⊙_⊙;)', '(°□°;)'], ansioso: ['(•_•;)💭', '(°ー°;)'], entediado: ['(－_－)', '(￣ー￣)…'], estressado: ['(╬ಠ益ಠ)', '(ಠ_ಠ)💢'], // 2.0.9.2 (humores)
   vovo: ['(ᵔ_ᵔ)', '(ᵔᴗᵔ) ~'],
 });
 
@@ -548,6 +550,29 @@ const FORMAS = Object.freeze({
     acc:['raio','vento'], corpo:'rotate(6deg) translateX(6px)',
     olhoE:{ d:'M150 198 h22 v14 h-22 z', cheio:true }, olhoD:{ d:'M228 198 h22 v14 h-22 z', cheio:true },
     sob:'M146 190 L 176 184 M224 184 L 254 190', boca:'M172 242 Q 202 264, 230 240', extra:'' },
+  // 2.0.9.2 (pedido do JF, 01/12/2026: "ele precisa de avatares que correspondam aos demais humores, como o orgulho, o
+  // medo, a ansiedade, o tédio"): medo e ansiedade usavam a mesma Sirene e o tédio usava o Sonolento. Cada humor ganha
+  // a sua cara, na cor da emoção (a mesma do balão), e o Estressado é pra quando mexem demais com ele.
+  todoProsa: { nome:'🦚 Todo Prosa', quando:'orgulho: se achando, nariz empinado', cor:'#fbbf24', modo:'anel', grupo:'humores',
+    acc:['topete','brilhoOlho'], corpo:'translateY(-8px) rotate(-7deg) scale(1.03)',
+    olhoE:{ d:'M148 204 Q 161 196, 174 204', cheio:false }, olhoD:{ d:'M226 204 Q 239 196, 252 204', cheio:false },
+    sob:'M146 186 Q 160 178, 174 184 M226 184 Q 240 178, 254 186', boca:'M178 246 Q 206 258, 230 238', extra:'' },
+  apavorado: { nome:'😱 Apavorado', quando:'medo: assustado de verdade', cor:'#a855f7', modo:'medo', grupo:'humores',
+    acc:['arrepio','suor','pupilas'], corpo:'translateY(6px) scale(.96)', treme:true,
+    olhoE:{ d:'M146 186 h30 v32 h-30 z', cheio:false }, olhoD:{ d:'M224 186 h30 v32 h-30 z', cheio:false },
+    sob:'M146 174 L 172 166 M228 166 L 254 174', boca:'M186 246 Q 200 234, 214 246 Q 216 272, 200 272 Q 184 272, 186 246 Z', bocaTreme:true, extra:'' },
+  ansioso:   { nome:'😬 Ansioso', quando:'ansiedade: a cabeça a mil', cor:'#eab308', modo:'agitado', grupo:'humores',
+    acc:['pensamentos','suor'], corpo:'rotate(3deg)',
+    olhoE:{ d:'M150 196 h22 v18 h-22 z', cheio:true }, olhoD:{ d:'M228 196 h22 v18 h-22 z', cheio:true },
+    sob:'M146 186 L 174 180 M226 180 L 254 186', boca:'M176 244 h48 v14 h-48 Z M188 244 v14 M200 244 v14 M212 244 v14', extra:'' },
+  entediado: { nome:'😑 Entediado', quando:'tédio: nada acontece', cor:'#94a3b8', modo:'lento', grupo:'humores',
+    acc:['mosca'], corpo:'translateY(10px) rotate(-8deg)',
+    olhoE:{ d:'M150 206 h22 v6 h-22 z', cheio:true }, olhoD:{ d:'M228 206 h22 v6 h-22 z', cheio:true },
+    sob:'M148 200 h26 M226 200 h26', boca:'M182 256 Q 200 250, 218 256', extra:'' },
+  estressado:{ nome:'😤 Estressado', quando:'estressou: mexeram demais com ele', cor:'#f43f5e', modo:'agitado', grupo:'humores',
+    acc:['veia','fumaca'], corpo:'scale(1.04)', treme:true,
+    olhoE:{ d:'M148 194 L 174 202 V 214 H 148 Z', cheio:true }, olhoD:{ d:'M252 194 L 226 202 V 214 H 252 Z', cheio:true },
+    sob:'', boca:'M172 252 l 9 -7 l 9 7 l 9 -7 l 9 7 l 9 -7 l 9 7', extra:'' },
 });
 
 const ANIM_CORPO = ['nega', 'ri', 'levita', 'cambaleia', 'varre', 'respira', 'balanca', 'encolhe', 'trocaOlho', 'apitando', 'pulo'];
@@ -562,7 +587,7 @@ const ANIM_ACC = Object.freeze({
   bombaGas:'balanca', orelhasPet:'balanca', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'balanca', colher:'vaivem', // 17/11
   chapeuGuia:'balanca', bandeira:'balanca', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
   baralho:'balanca', cartasPerfil:'balanca', gorroNoel:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
-  telaVar:'balanca', cronometro:'vaivem', raio:'pulsa', // 2.0.9.2 (Perfil)
+  telaVar:'balanca', cronometro:'vaivem', raio:'pulsa', topete:'balanca', // 2.0.9.2 (Perfil)
   // 2.0.9.2 (regra do JF, 01/12/2026: "o C.A.O.S. vivo, tudo se mexendo"): os acessórios que ainda ficavam parados
   rabo:'balanca', chifres:'sobe', cachecol:'balanca', bone:'sobe', barbaNoel:'bigode', chapeuBruxa:'balanca', mascara:'sobe', flor:'balanca',
   orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
@@ -1149,7 +1174,7 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g></g>
 <path class="av-sobrancelhas neon" fill="none" stroke-width="4" stroke-linecap="round"/>
 <path class="av-boca neon" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse class="av-bocaFala neon" cx="200" cy="250" rx="16" ry="10" fill="#0f1320" stroke-width="4"/>
+<g class="av-bocaFala"><ellipse class="av-bocaFalaE neon" cx="200" cy="250" rx="16" ry="10" fill="#0f1320" stroke-width="4"/><ellipse class="av-bocaLingua" cx="200" cy="255" rx="9" ry="4" fill="var(--cor)" opacity=".45"/></g>
 <text class="av-extra" x="200" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="var(--cor)" filter="url(#av-brilho)"></text>
 </g>
 <g class="acc" data-acc="oculosEscuros">
@@ -1193,6 +1218,27 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g><g class="av-chama" style="animation-delay:.35s">
 <path fill="#ff5a1f" stroke="#ffb020" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M128 322 C 112 304, 124 290, 122 274 C 138 284, 146 300, 142 322 Z"/>
 </g></g>
+<!-- 2.0.9.2 (Perfil, pedido do JF): acessórios dos humores (Todo Prosa, Apavorado, Ansioso, Entediado, Estressado) -->
+<g class="acc" data-acc="topete">
+<path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M146 144 C 150 104, 214 84, 262 112 C 240 110, 220 116, 210 134 C 196 120, 170 124, 146 144 Z"/>
+<path class="brilhinho" fill="#fff" d="M236 100 l 2 5 l 5 2 l -5 2 l -2 5 l -2 -5 l -5 -2 l 5 -2 z"/>
+</g>
+<g class="acc" data-acc="arrepio">
+<path class="av-arrepio neon" fill="none" stroke-width="4" stroke-linecap="round" d="M148 134 l -8 -24 M174 128 l -3 -26 M200 126 v -28 M226 128 l 3 -26 M252 134 l 8 -24"/>
+</g>
+<g class="acc" data-acc="pensamentos">
+<circle class="neon" cx="270" cy="120" r="5" fill="none" stroke-width="3"/>
+<circle class="neon" cx="290" cy="100" r="8" fill="none" stroke-width="3"/>
+<path class="av-rabisco neon" fill="none" stroke-width="3" stroke-linecap="round" d="M316 76 c 14 -10, 30 4, 18 16 c -12 12, -30 -2, -16 -14 c 10 -8, 22 2, 12 10"/>
+</g>
+<g class="acc" data-acc="mosca"><g class="av-moscaVoa"><g class="av-mosca">
+<circle cx="0" cy="0" r="6" fill="var(--cor)"/>
+<ellipse class="av-asaMosca" cx="-6" cy="-8" rx="7" ry="4" fill="none" stroke="var(--cor)" stroke-width="2"/>
+<ellipse class="av-asaMosca" cx="6" cy="-8" rx="7" ry="4" fill="none" stroke="var(--cor)" stroke-width="2"/>
+</g></g></g>
+<g class="acc" data-acc="veia">
+<path class="av-veia" fill="none" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round" filter="url(#av-brilho)" d="M240 150 q 8 -6 4 -16 M256 146 q -10 -4 -14 4 M228 140 q 10 2 12 10 M248 128 q 2 10 -6 14"/>
+</g>
 <g class="acc" data-acc="lupa"><g class="av-lupa">
 <circle class="neon" cx="241" cy="202" r="24" fill="color-mix(in srgb, var(--cor) 12%, transparent)" stroke-width="5"/>
 <path class="neon" fill="none" stroke-width="7" stroke-linecap="round" d="M258 220 L 284 250"/>
@@ -1315,12 +1361,54 @@ function linhaDaFala(texto) {
     if (!letras) return null;
     const fim = p.trim().slice(-1);
     const pausa = /[.!?…]/.test(fim) ? 460 : /[;:]/.test(fim) ? 320 : fim === ',' ? 230 : 120;
-    return [Math.max(220, letras * 58), pausa];
+    return [Math.max(220, letras * 58), pausa, p];
   }).filter(Boolean);
   if (!trechos.length) return []; // sem letra nenhuma ("💭 ···"): não tem o que falar
   const total = trechos.reduce((n, [f, p]) => n + f + p, 0);
-  if (total > 9000) trechos = trechos.map(([f, p]) => [Math.round(f * 9000 / total), Math.round(p * 9000 / total)]);
+  if (total > 9000) trechos = trechos.map(([f, p, x]) => [Math.round(f * 9000 / total), Math.round(p * 9000 / total), x]);
   return trechos;
+}
+// 2.0.9.2 (JF, 01/12/2026: "não basta a boca abrir e fechar, isso não é falar; a boca tem que estar sincronizada com
+// as palavras, como se estivesse realmente falando"): cada som vira um formato de boca (visema), na ordem das letras.
+// [largura, abertura] da boca de fala: A bem aberta, E aberta e larga, I esticada, O redonda, U biquinho, M/B/P lábios
+// fechados, F/V quase fechada, S/Z/X dentes, L/N/D/T meio aberta, R, as outras consoantes; "_" é boca fechada (espaço
+// curto entre palavras, respiração na vírgula, pausa maior no ponto).
+const VISEMA = { a: [1, 1], e: [1.15, 0.62], i: [1.25, 0.3], o: [0.72, 0.95], u: [0.55, 0.6], m: [1.02, 0.07], f: [1.05, 0.22],
+  s: [1.12, 0.26], l: [0.95, 0.52], r: [0.9, 0.46], c: [0.88, 0.42], _: [0.92, 0.08] };
+function visemaDaLetra(ch) {
+  const c = ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if ('aeiou'.includes(c)) return c;
+  if ('mbp'.includes(c)) return 'm';
+  if ('fv'.includes(c)) return 'f';
+  if ('szxç'.includes(c) || ch === 'ç') return 's';
+  if ('lndt'.includes(c)) return 'l';
+  if (c === 'r') return 'r';
+  if (/[a-z0-9]/.test(c)) return 'c';
+  return null;
+}
+// texto → [{v: visema, w: peso}] (vogal pesa mais que consoante; vírgula e ponto viram boca fechada mais longa)
+function visemasDe(texto) {
+  const seq = [];
+  const por = (v, w) => { const u = seq[seq.length - 1]; if (u && u.v === v) u.w += w; else seq.push({ v, w }); };
+  for (const ch of String(texto || '').replace(/^\s*\[C\.A\.O\.S\.\]\s*/, '')) {
+    if (/[.!?…]/.test(ch)) por('_', 5);
+    else if (/[,;:]/.test(ch)) por('_', 3);
+    else if (/\s/.test(ch)) por('_', 0.35);
+    else { const v = visemaDaLetra(ch); if (v) por(v, 'aeiou'.includes(v) ? 1.3 : 0.8); }
+  }
+  while (seq.length && seq[0].v === '_') seq.shift();
+  while (seq.length && seq[seq.length - 1].v === '_') seq.pop();
+  const total = seq.reduce((n, x) => n + x.w, 0);
+  return total ? { seq, total } : null;
+}
+// o formato da boca agora: tempo desde o começo / duração → visema da vez
+function visemaAgora(vis, agora) {
+  if (!vis || !vis.seq) return null;
+  const alvo = Math.max(0, Math.min(1, (agora - vis.t0) / vis.dur)) * vis.seq.total;
+  if (agora - vis.t0 >= vis.dur) return '_';
+  let n = 0;
+  for (const x of vis.seq.seq) { n += x.w; if (alvo < n) return x.v; }
+  return '_';
 }
 // quem está seguindo a voz agora (o avatar que mostra a fala que está sendo dita)
 const vozOuvintes = new Set();
@@ -1356,11 +1444,11 @@ if (typeof window !== 'undefined') window.addEventListener('caos-voz', ev => {
   for (const a of [...vozOuvintes]) {
     if (!a.el.isConnected) { vozLargar(a); continue; }
     const v = a._voz;
-    if (d.fase === 'inicio') { v.soou = true; clearTimeout(a._vozEspera); if (!v.nivel) a._boca(true); }
+    if (d.fase === 'inicio') { v.soou = true; clearTimeout(a._vozEspera); a._boca(true, d.texto != null ? d.texto : a._falaTexto, d.dur); }
     else if (d.fase === 'palavra') {
       // voz do aparelho: cada palavra reabre a boca; palavra com vírgula fecha logo depois dela (respiração)
       clearTimeout(a._vozRespira);
-      if (!v.nivel) a._boca(true);
+      a._boca(true, d.palavra, d.dur); // a boca diz ESTA palavra, no tempo dela
       if (d.fecharEm) a._vozRespira = setTimeout(() => a._voz && a._boca(false), d.fecharEm);
     }
     else if (d.fase === 'pausa') { clearTimeout(a._vozRespira); a._boca(false); }
@@ -1374,9 +1462,11 @@ if (typeof window !== 'undefined') window.addEventListener('caos-voz', ev => {
       v.soou = true;
       // voz natural: o volume manda. Silêncio por 90 ms (fim de frase, respiração) fecha a boca; o som volta, abre.
       v.nivel = true;
-      if (d.n > 0.07) { v.silencioDesde = 0; a.nivel(Math.min(1, d.n * 1.6)); }
+      // voz natural: o volume abre a boca na medida do som; silêncio por 90 ms (respiração) fecha só a abertura,
+      // e os formatos seguem andando no tempo do áudio
+      if (d.n > 0.07) { v.silencioDesde = 0; a._volume = Math.min(1, d.n * 1.6); }
       else if (!v.silencioDesde) v.silencioDesde = d.t;
-      else if (d.t - v.silencioDesde > 90) a._boca(false);
+      else if (d.t - v.silencioDesde > 90) a._volume = 0;
     }
   }
 });
@@ -1475,18 +1565,26 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
       const bb = b.getBBox();
       if (bb && bb.width > 2) { cx = bb.x + bb.width / 2; cy = bb.y + bb.height / 2; w = bb.width; }
     } catch (err) {}
-    const rx = Math.max(12, Math.min(24, w * 0.4));
-    e.setAttribute('cx', cx.toFixed(1)); e.setAttribute('cy', cy.toFixed(1));
-    e.setAttribute('rx', rx.toFixed(1)); e.setAttribute('ry', (rx * 0.78).toFixed(1));
+    // 2.0.9.2: boca de fala do tamanho de uma boca de verdade no rosto, com a língua no fundo (aparece quando abre bem)
+    const rx = Math.max(14, Math.min(30, w * 0.5)), ry = rx * 0.85;
+    const oval = e.querySelector('.av-bocaFalaE'), lingua = e.querySelector('.av-bocaLingua');
+    oval.setAttribute('cx', cx.toFixed(1)); oval.setAttribute('cy', cy.toFixed(1));
+    oval.setAttribute('rx', rx.toFixed(1)); oval.setAttribute('ry', ry.toFixed(1));
+    lingua.setAttribute('cx', cx.toFixed(1)); lingua.setAttribute('cy', (cy + ry * 0.5).toFixed(1));
+    lingua.setAttribute('rx', (rx * 0.55).toFixed(1)); lingua.setAttribute('ry', (ry * 0.32).toFixed(1));
   };
   a._bocaPos = bocaFalaPosicionar;
   // a boca aberta agora? (só a boca; quem decide QUANDO é a fala abaixo)
-  const boca = sim => {
+  // boca(sim, texto, ms): abre falando ESTE texto em ms (os formatos de boca seguem as letras); sem texto, mexe solta
+  const boca = (sim, texto, ms) => {
     const fala = !!sim && !parar();
     if (fala && !q('rosto')?.classList.contains('fala')) bocaFalaPosicionar();
     q('rosto')?.classList.toggle('fala', fala);
     q('bigodeVivo')?.classList.toggle('falando', fala);
-    if (!fala) { q('rosto')?.classList.remove('voz'); const e = q('bocaFala'); if (e) e.style.scale = ''; }
+    const seq = fala && texto != null ? visemasDe(texto) : null;
+    a._vis = seq ? { seq, t0: performance.now(), dur: Math.max(120, ms || seq.total * 70) } : null;
+    q('rosto')?.classList.toggle('fala-livre', fala && !seq);
+    if (!fala) { a._volume = null; const e = q('bocaFala'); if (e) e.style.scale = ''; }
   };
   const pararLinha = () => { (a._linha || []).forEach(clearTimeout); a._linha = []; clearTimeout(a._falaAte); a._falaAte = null; };
   // falando(true/false) de fora: liga ou desliga na hora (e larga a voz que estava seguindo)
@@ -1503,8 +1601,8 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     pararLinha();
     const trechos = typeof t === 'number' ? [[t, 0]] : linhaDaFala(t);
     let em = 0;
-    trechos.forEach(([fala, pausa], k) => {
-      a._linha.push(setTimeout(() => boca(true), em));
+    trechos.forEach(([fala, pausa, texto], k) => {
+      a._linha.push(setTimeout(() => boca(true, texto, fala), em));
       em += fala;
       a._linha.push(setTimeout(() => boca(false), em));
       if (k < trechos.length - 1) em += pausa;
@@ -1524,12 +1622,9 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
   a._pararLinha = pararLinha;
   // 2.1.7 (JF, 17/11) / 2.0.9.2: com a voz natural, a boca abre na medida do volume do som (0 a 1); null fecha
   a.nivel = x => {
-    const r = q('rosto'), e = q('bocaFala');
-    if (!r || !e) return;
     if (x == null || parar()) return boca(false);
-    if (!r.classList.contains('fala')) bocaFalaPosicionar();
-    r.classList.add('fala', 'voz');
-    e.style.scale = `${(1 + x * 0.12).toFixed(3)} ${(0.15 + x * 0.95).toFixed(3)}`;
+    a._volume = x; // a abertura do formato da vez acompanha o volume do som (o laço do avatar aplica)
+    if (!q('rosto')?.classList.contains('fala')) boca(true, a._falaTexto, 2500);
   };
   a.destruir = () => { vivos.delete(a); vozLargar(a); pararLinha(); el.innerHTML = ''; };
   a.mostrar(forma, { imediato: true });
@@ -1577,6 +1672,15 @@ function quadro(agora) {
     });
     if (quieto) continue;
     const q = n => a.el.querySelector(`.av-${n}`);
+    // 2.0.9.2: a boca de fala no formato do som da vez (e, com a voz natural, aberta na medida do volume)
+    if (a._vis) {
+      const vz = visemaAgora(a._vis, agora);
+      const [lx, ly] = VISEMA[vz] || VISEMA._;
+      const vol = a._volume == null ? 1 : Math.max(0.12, Math.min(1, a._volume));
+      const e = q('bocaFala');
+      const sc = `${lx.toFixed(2)} ${(vz === '_' || vz === 'm' ? ly : ly * vol).toFixed(2)}`;
+      if (e && e.style.scale !== sc) e.style.scale = sc;
+    }
     // piscar e olhar em volta (com a sobrancelha acompanhando)
     if (agora > a.piscaEm) {
       a.piscaEm = agora + 2500 + Math.random() * 2500;
@@ -1631,5 +1735,5 @@ function balanca(a, agora, q, semMoeda) {
   }
 }
 
-  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor, linhaDaFala }; // 2.0.9.2: linhaDaFala (os trechos da fala, pro teste)
+  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor, linhaDaFala, visemasDe }; // 2.0.9.2: os trechos e os sons da fala (pro teste)
 })();

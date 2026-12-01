@@ -65,6 +65,10 @@ Regra: antes de pôr uma cor nova, diga o que ela significa. Se não significa n
   Com a voz, quem manda é o som (evento `caos-voz`: pedido, inicio, palavra, pausa, nivel, fim; a voz natural mede o
   volume a cada quadro). Sem voz, a fala sai em trechos com respiração na vírgula e no ponto. "💭 ···" é boca fechada.
   Se a emoção vira no meio da fala, o rosto troca suave na hora da virada e a boca segue de onde estava.
+- **Boca que fala (JF, 01/12/2026):** abrir e fechar não é falar. Cada som tem o seu formato (visemas: A aberta,
+  O redonda, I esticada, U biquinho, M/B/P fechada…), na ordem das letras e no tempo da fala.
+- **C.A.O.S. reativo (JF, 01/12/2026):** ele reage a tudo o que a pessoa mexe, e o humor escala quando ela repete o
+  que ele já chamou a atenção (`caosReagir`, em `07-caos/18-reativo.js`). Cada humor tem a sua cara.
 - Jeito: caótico leal, implicante do bem, nunca humilha; com criança na mesa, nada de zoeira pesada.
 
 ## Movimento

@@ -114,6 +114,7 @@ function acessPainelAbrir() {
   const box = document.createElement("div");
   box.className = "acess-box";
   ov.appendChild(box);
+  let caosFala = null; // 2.0.9.2: a faixinha do C.A.O.S. falando com quem abriu (sobrevive ao redesenho)
   const pintar = () => {
     const sel = (on) => (on ? ' aria-pressed="true" class="acess-op on"' : ' aria-pressed="false" class="acess-op"');
     box.innerHTML = `<div class="acess-tit">♿ Acessibilidade</div>
@@ -191,6 +192,12 @@ function acessPainelAbrir() {
   });
   pintar();
   document.body.appendChild(ov);
+  // 2.0.9.2 (pedido do JF): ele fala com quem está mexendo nos ajustes, dentro da própria janela
+  if (typeof caosReagirConfig === "function") {
+    caosReagirConfig(box);
+    caosFala = box.querySelector(".caos-janela-fala");
+    if (caosFala) new MutationObserver(() => caosFala && !box.contains(caosFala) && box.prepend(caosFala)).observe(box, { childList: true });
+  }
 }
 
 /* --- Toque duplo (1.7.7, revisão GPT/Google) ---

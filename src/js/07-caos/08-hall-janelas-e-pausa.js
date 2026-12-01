@@ -719,9 +719,14 @@ function pedirCaosAbrir() {
   };
   // no online, cada convidado pede no próprio dispositivo; aqui ficam os jogadores deste dispositivo
   const daqui = players.filter((p) => !(typeof rede !== "undefined" && rede && rede.papel === "host") || redeNoHost(p.id));
-  ov.innerHTML = `<div class="caos-modal pc-modal" role="dialog" aria-modal="true" aria-labelledby="pcTit"><h3 id="pcTit">🙋 Peça ao C.A.O.S.</h3><p class="pc-sub">É só pra você: ele muda o jeito de falar com quem pediu. Não muda regra, placar, nem fura o mudo.</p><ul class="pc-lista">${daqui.map(linha).join("")}</ul><button type="button" class="btn-sec" id="pcFechar">Fechar</button></div>`;
+  ov.innerHTML = `<div class="caos-modal pc-modal" role="dialog" aria-modal="true" aria-labelledby="pcTit"><h3 id="pcTit">🙋 Peça ao C.A.O.S.</h3><button type="button" class="btn-sec pc-piada" id="pcPiada">😂 Me conta uma piada</button><p class="pc-sub">É só pra você: ele muda o jeito de falar com quem pediu. Não muda regra, placar, nem fura o mudo.</p><ul class="pc-lista">${daqui.map(linha).join("")}</ul><button type="button" class="btn-sec" id="pcFechar">Fechar</button></div>`;
   document.body.appendChild(ov);
   ov.querySelector("#pcFechar").addEventListener("click", () => ov.remove());
+  // 2.0.9.2 (pedido do JF: "enquanto espera a vez, pode pedir pra ele contar uma piada; não garanto que vai ser boa")
+  ov.querySelector("#pcPiada").addEventListener("click", () => {
+    ov.remove();
+    if (typeof caosContarPiada === "function") caosContarPiada();
+  });
   ov.querySelectorAll(".pc-op").forEach((b) =>
     b.addEventListener("click", () => {
       const v = b.dataset.valor === "" ? null : b.dataset.campo === "fala" ? +b.dataset.valor : b.dataset.valor;
@@ -739,9 +744,14 @@ function pedirCaosConvidado() {
   ov.id = "pedirCaosOv";
   ov.className = "caos-modal-ov";
   const b = (campo, valor, txt) => `<button type="button" class="pc-op${pc[campo] === valor ? " on" : ""}" data-campo="${campo}" data-valor="${valor === null ? "" : valor}">${txt}</button>`;
-  ov.innerHTML = `<div class="caos-modal pc-modal" role="dialog" aria-modal="true" aria-labelledby="pcTit"><h3 id="pcTit">🙋 Peça ao C.A.O.S.</h3><p class="pc-sub">Só pra você: ele muda o jeito de falar com você. Não muda regra, placar, nem fura o mudo.</p><div class="pc-ops">${b("fala", -1, "🤫 Fale menos comigo")}${b("fala", 0, "Normal")}${b("fala", 1, "🗣️ Fale mais")}</div><div class="pc-ops">${b("humor", "leve", "🌸 Mais leve")}${b("humor", null, "Normal")}${b("humor", "acido", "🌶️ Mais ácido")}</div><button type="button" class="btn-sec" id="pcFechar" style="margin-top:10px">Fechar</button></div>`;
+  ov.innerHTML = `<div class="caos-modal pc-modal" role="dialog" aria-modal="true" aria-labelledby="pcTit"><h3 id="pcTit">🙋 Peça ao C.A.O.S.</h3><button type="button" class="btn-sec pc-piada" id="pcPiada">😂 Me conta uma piada</button><p class="pc-sub">Só pra você: ele muda o jeito de falar com você. Não muda regra, placar, nem fura o mudo.</p><div class="pc-ops">${b("fala", -1, "🤫 Fale menos comigo")}${b("fala", 0, "Normal")}${b("fala", 1, "🗣️ Fale mais")}</div><div class="pc-ops">${b("humor", "leve", "🌸 Mais leve")}${b("humor", null, "Normal")}${b("humor", "acido", "🌶️ Mais ácido")}</div><button type="button" class="btn-sec" id="pcFechar" style="margin-top:10px">Fechar</button></div>`;
   document.body.appendChild(ov);
   ov.querySelector("#pcFechar").addEventListener("click", () => ov.remove());
+  // 2.0.9.2: a piada sai no balão deste celular, só pra quem pediu
+  ov.querySelector("#pcPiada").addEventListener("click", () => {
+    ov.remove();
+    if (typeof caosContarPiadaConvidado === "function") caosContarPiadaConvidado();
+  });
   ov.querySelectorAll(".pc-op").forEach((x) =>
     x.addEventListener("click", () => {
       const v = x.dataset.valor === "" ? null : x.dataset.campo === "fala" ? +x.dataset.valor : x.dataset.valor;

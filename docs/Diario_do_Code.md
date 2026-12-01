@@ -39,6 +39,21 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.2 (continuação) · boca que fala, humores com cara própria e o C.A.O.S. reativo
+
+- **Pedido do JF:** "não basta a boca abrir e fechar, isso não é falar"; avatares pro orgulho, medo, ansiedade e
+  tédio; reagir ao toque conforme o humor; reclamar com a galera de quem cala ele (curta, sem pular, depois quieto);
+  piada a pedido; falar com quem mexe nos ajustes; dedo nervoso fora da vez; humor escalando quando repete.
+- **Achados:** medo e ansiedade usavam a mesma Sirene; o tédio usava o Sonolento; o toque só tinha 2 degraus; as
+  falas comuns esperam a janela fechar (`caosJanelaImportanteAberta`), então nos ajustes ele precisa de um caminho
+  próprio (balão da tela inicial ou faixinha dentro da janela).
+- **Mudou:** visemas na boca de fala (`VISEMA`, `visemasDe`, aplicados no laço do avatar; a voz manda texto e duração
+  de cada pedaço e palavra); 5 formas de humor (grupo `humores`, 100 formas); `07-caos/18-reativo.js` (escada
+  `caosReagir`, toque por humor, ajustes, dedo nervoso, reclamação com a galera, piadas); `caosPularFala` respeita a
+  fala de direito; `showToastMessage` respeita o "quieto depois de reclamar".
+- **Teste que segura:** `teste_tela_inicial` (formatos da boca na ordem e no tempo, escada sobe e desce, falas em
+  0/5, piada sem repetir) e `teste_avatar` (escada do toque no alegre e no tédio, humores com a forma nova).
+
 ### 01/12/2026 · 2.0.9.2 · Capeta do Hardcore, VAR e uma cara pra cada modo (pedido do JF)
 
 - **O que o JF viu:** no Hardcore, a tela de carregamento usava o Cartão vermelho, "que não faz sentido pro Hardcore;

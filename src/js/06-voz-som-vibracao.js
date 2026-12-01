@@ -235,11 +235,13 @@ function caosFalarAparelho(partes, jeitos, onEnd, onPedaco, corteV, voice) {
       if (ev.name && ev.name !== "word") return;
       const w = (String(chunk).slice(ev.charIndex || 0).match(/^\S+/) || [""])[0];
       const letras = w.replace(/[^\p{L}\p{N}]/gu, "").length;
-      caosVozSinal("palavra", /[,;:]$/.test(w) ? { fecharEm: Math.max(120, (letras * 65) / (u.rate || 1)) } : {});
+      const dur = Math.max(120, (letras * 65) / (u.rate || 1)); // quanto a voz leva pra dizer a palavra
+      caosVozSinal("palavra", Object.assign({ palavra: w, dur }, /[,;:]$/.test(w) ? { fecharEm: dur } : {}));
     };
     // 2.0.9.2: começou o som do pedaço = a boca abre; acabou = a boca fecha (a respiração entre as frases)
     u.onstart = () => {
-      caosVozSinal("inicio", { pedaco: pi });
+      // o texto do pedaço e o tempo estimado (as palavras, abaixo, acertam o passo)
+      caosVozSinal("inicio", { pedaco: pi, texto: chunk, dur: (String(chunk).replace(/[^\p{L}\p{N}]/gu, "").length * 65) / (u.rate || 1) + 400 });
       if (corteV >= 0 && typeof onPedaco === "function")
         try {
           onPedaco(pi, corteV);
@@ -411,7 +413,8 @@ function caosFalarNuvem(partes, jeitos, onEnd, onPedaco, corteV) {
           try {
             onPedaco(i, corteV);
           } catch (e) {}
-        caosVozSinal("inicio", { pedaco: i });
+        // voz natural: a duração do áudio é exata, então os formatos da boca andam no tempo do som
+        caosVozSinal("inicio", { pedaco: i, texto: partes[i], dur: audio.duration * 1000 });
         f.start();
         vozNuvemMedir(f);
       })

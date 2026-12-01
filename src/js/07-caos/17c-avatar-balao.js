@@ -28,11 +28,11 @@ const CAOS_EMO_DO_CONSOLE = {
 };
 const CAOS_ROSTOS_DA_EMO = {
   calmo: ["anjinho", "calmo", "zen"],
-  orgulho: ["orgulhoso", "confiante", "campeao"],
-  raiva: ["tentado", "bronca", "perturbado"],
+  orgulho: ["todoProsa", "orgulhoso", "confiante"], // 2.0.9.2: cada humor com a sua cara (pedido do JF)
+  raiva: ["tentado", "estressado", "bronca"],
   furia: ["perturbado", "vermelho", "bronca"],
   deboche: ["tentado", "humorista", "desconfiado"],
-  tedio: ["sonolento", "distraido", "zen"],
+  tedio: ["entediado", "sonolento", "distraido"],
   carinho: ["anjinho", "parceiro", "amigao"],
   desafio: ["treinador", "confiante", "tentado"],
   pensando: ["pensando", "curioso", "pesquisador"],
@@ -44,9 +44,9 @@ const CAOS_ROSTOS_DA_EMO = {
   espiando: ["detetive", "desconfiado", "curioso"],
   recompondo: ["envergonhado", "calmo", "zen"],
   ombros: ["pensando", "distraido", "curioso"],
-  medo: ["alerta", "medo", "preocupado"],
+  medo: ["apavorado", "medo", "alerta"],
   nojo: ["nojinho", "desconfiado", "chocado"],
-  ansiedade: ["alerta", "preocupado", "medo"],
+  ansiedade: ["ansioso", "preocupado", "alerta"],
   vergonha: ["envergonhado", "triste", "calmo"],
   alivio: ["anjinho", "calmo", "zen"],
   inveja: ["desconfiado", "tentado", "nojinho"],

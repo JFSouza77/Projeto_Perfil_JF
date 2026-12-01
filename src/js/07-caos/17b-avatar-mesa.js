@@ -262,11 +262,8 @@ const CAOS_TOQUE_FALAS = {
     "[C.A.O.S.] Nojinho de leve. Já passa.",
   ],
 };
-const CAOS_TOQUE_ESPERA_MS = 6000;
-// 2.0.9 (JF: "se ele tá feliz e do nada se estressou porque você perturbou demais clicando nele"): 3 toques em 12 s
-// irritam (raiva no cérebro, o avatar muda de cara e de cor, suave) e ele reclama, mesmo dentro da espera
-const CAOS_TOQUE_IRRITA = 3;
-const CAOS_TOQUE_JANELA_MS = 12e3;
+// 2.0.9 (JF: "se ele tá feliz e do nada se estressou porque você perturbou demais clicando nele"); 2.0.9.2: a escada
+// do humor (18-reativo.js) fica no meio; do 4º toque seguido em diante ele irrita (raiva no cérebro, Estressado)
 const CAOS_TOQUE_IRRITADO = [
   "[C.A.O.S.] Ei! Para de me cutucar, que eu fico bravo!",
   "[C.A.O.S.] Tá achando que eu sou botão de elevador?",
@@ -275,25 +272,33 @@ const CAOS_TOQUE_IRRITADO = [
   "[C.A.O.S.] Assim não dá! Me deixa flutuar em paz!",
 ];
 let caosToqueEm = 0;
-let caosToques = [];
 function caosAvatarToque() {
   const agora = Date.now();
   if (typeof caosCutucouRegistrar === "function") caosCutucouRegistrar(caosQuemCutucou(), 0.3); // 2.0.9: ele marca quem cutuca
-  caosToques = caosToques.filter((t) => agora - t < CAOS_TOQUE_JANELA_MS).concat(agora);
-  if (caosToques.length >= CAOS_TOQUE_IRRITA) {
-    caosToques = [];
-    caosToqueEm = agora;
-    if (typeof caosSentir === "function") caosSentir("raiva", 4, "cutucaram o avatar");
-    if (typeof caosAvatarMomento === "function") caosAvatarMomento("bronca", 4500, "cutucaram demais");
-    showToastMessage(CAOS_TOQUE_IRRITADO[Math.floor(Math.random() * CAOS_TOQUE_IRRITADO.length)], null, false, true);
-    return;
-  }
-  if (agora - caosToqueEm < CAOS_TOQUE_ESPERA_MS) return;
+  // 2.0.9.2 (pedido do JF, 01/12/2026: "se quando ele está orgulhoso você começa a clicar nele, ele aos poucos vai
+  // ficar suspeito; no tédio, ele começa a se estressar"): cada toque sobe um degrau da escada do humor de agora
+  // (18-reativo.js). 1º toque: a fala do humor; 2º e 3º: a reação daquele humor; do 4º em diante: irritado. A escada
+  // desce sozinha (45 s sem tocar = um degrau a menos). Toque em cima de toque (menos de 1,8 s) não fala de novo.
+  if (agora - caosToqueEm < 1800) return;
   caosToqueEm = agora;
+  const nivel = typeof caosReagir === "function" ? caosReagir("toque", 45e3) : 1;
   let emo = "calmo";
   try {
     emo = (typeof caosConsole !== "undefined" && caosConsole && caosConsole.atual) || "calmo";
   } catch (e) {}
+  if (nivel >= 4) {
+    if (typeof caosSentir === "function") caosSentir("raiva", 4, "cutucaram o avatar");
+    if (typeof caosAvatarMomento === "function") caosAvatarMomento("estressado", 5000, "cutucaram demais");
+    showToastMessage(CAOS_TOQUE_IRRITADO[Math.floor(Math.random() * CAOS_TOQUE_IRRITADO.length)], null, false, true);
+    return;
+  }
+  const d = nivel >= 2 && typeof caosToqueDegrau === "function" ? caosToqueDegrau(emo, nivel) : null;
+  if (d) {
+    if (typeof caosSentir === "function") caosSentir(d.sente[0], d.sente[1], "cutucaram o avatar");
+    if (typeof caosAvatarMomento === "function") caosAvatarMomento(d.forma, 5000, `cutucaram (${nivel}º toque)`);
+    showToastMessage(d.fala, null, false, true);
+    return;
+  }
   const lista = CAOS_TOQUE_FALAS[emo] || CAOS_TOQUE_FALAS.calmo;
   const t = lista[Math.floor(Math.random() * lista.length)];
   if (typeof caosAvatarMomento === "function") caosAvatarMomento(caosAvatarForma(), 4000, "tocaram no avatar");
