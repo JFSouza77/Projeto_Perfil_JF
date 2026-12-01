@@ -132,6 +132,18 @@ const ARQ = acharMestre(process.argv[2]);
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     await espera(500);
     o.carrModoToqueFecha = !document.getElementById("carrModo");
+    // 2.0.9.4 (pedido do JF): a volta do intervalo tem cortina suave (não pega toque, some sozinha, não entra no fim)
+    const geAntes = gameEnded;
+    gameEnded = false;
+    voltaIntervaloMostrar("corrida");
+    const vi = document.getElementById("voltaIntervalo");
+    o.voltaIntervaloAparece = !!vi && getComputedStyle(vi).pointerEvents === "none" && !!vi.querySelector(".volta-av svg") && VOLTA_FRASES.length % 5 === 0;
+    await espera(VOLTA_INTERVALO_MS + 700);
+    o.voltaIntervaloSome = !document.getElementById("voltaIntervalo");
+    gameEnded = true;
+    voltaIntervaloMostrar("classico");
+    o.voltaNaoEntraNoFim = !document.getElementById("voltaIntervalo");
+    gameEnded = geAntes;
     // 2.0.9.2 (regra do JF: "a boca acompanha toda a fala"): falando, a boca de fala abre (até na boca reta do VAR) e
     // fecha quando a fala acaba
     const d = document.createElement("div");

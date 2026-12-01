@@ -85,3 +85,51 @@ function carregarModoFechar(agora) {
   el.classList.add("saindo");
   setTimeout(tirar, 380);
 }
+
+/* --- 2.0.9.4 · Volta do intervalo (pedido do JF, 01/12/2026) ---
+ * "Quando a partida for iniciar depois do intervalo, poderia ter uma telinha de carregamento mais tranquilinha. Só
+ * pra não fazer um corte seco, como sempre foi." Uma cortina leve (fundo escurecido, o C.A.O.S. pequeno na forma do
+ * modo e "Voltando pra partida…") que entra e sai sozinha em ~1,6 s. Não pega o toque (a partida já está rolando por
+ * baixo), não aparece no fim da partida, e no "Menos movimento" é só um esmaecer curto. */
+const VOLTA_INTERVALO_MS = 1600;
+const VOLTA_FRASES = ["Voltando pra partida…", "Intervalo acabou. Bora!", "Todo mundo de volta na mesa…", "Respira. Lá vamos nós de novo.", "Próxima carta chegando…"];
+let voltaIntervalo = { el: null, av: null, timer: null };
+function voltaIntervaloMostrar(modo) {
+  try {
+    if (!document.body || (typeof gameEnded !== "undefined" && gameEnded)) return;
+    voltaIntervaloTirar();
+    const m = carregarModoInfo(modo || (typeof CURRENT_MODE !== "undefined" ? CURRENT_MODE : "classico"));
+    const parado = typeof semMovimento === "function" && semMovimento();
+    const frase = VOLTA_FRASES[Math.floor(Math.random() * VOLTA_FRASES.length)];
+    const el = document.createElement("div");
+    el.id = "voltaIntervalo";
+    el.className = "volta-intervalo" + (parado ? " parado" : "");
+    if (m) el.style.setProperty("--mc", m.cor);
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    el.innerHTML = `<div class="volta-caixa"><div class="volta-av" aria-hidden="true"></div><div class="volta-frase">${escapeHtml(frase)}</div><div class="volta-pontos" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+    document.body.appendChild(el);
+    voltaIntervalo.el = el;
+    try {
+      voltaIntervalo.av = CaosAvatar.criarAvatar(el.querySelector(".volta-av"), { tamanho: "medio", forma: (m && m.forma) || "calmo" });
+      if (voltaIntervalo.av.falarPor) setTimeout(() => voltaIntervalo.av && voltaIntervalo.av.falarPor(frase), 200);
+    } catch (e) {}
+    if (typeof somTransicao === "function") somTransicao();
+    voltaIntervalo.timer = setTimeout(voltaIntervaloSair, parado ? 900 : VOLTA_INTERVALO_MS);
+  } catch (e) {}
+}
+function voltaIntervaloSair() {
+  const el = voltaIntervalo.el;
+  if (!el) return;
+  el.classList.add("saindo");
+  setTimeout(voltaIntervaloTirar, 450);
+}
+function voltaIntervaloTirar() {
+  clearTimeout(voltaIntervalo.timer);
+  const { el, av } = voltaIntervalo;
+  voltaIntervalo = { el: null, av: null, timer: null };
+  try {
+    if (av && av.destruir) av.destruir();
+  } catch (e) {}
+  if (el) el.remove();
+}

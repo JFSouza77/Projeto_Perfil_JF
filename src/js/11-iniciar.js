@@ -1011,6 +1011,7 @@ function iniciar() {
   setTimeout(cadAtualizarBotao, 0);
 
   // 1.7.9.11: tira a tela de carregamento (fica pelo menos ~0,9 s, pra dar tempo de ver; já não bloqueia toques)
+  const CARREGANDO_MIN_MS = 2400;
   function carregandoSair() {
     const c = document.getElementById("carregando");
     if (!c) return;
@@ -1019,10 +1020,12 @@ function iniciar() {
     try {
       jaFoi = performance.now();
     } catch (e) {}
+    // 2.0.9.4 (JF: "achei muito rápida, poderia demorar um pouquinho mais"): fica pelo menos 2,4 s (dá pra ver as
+    // cartas embaralhando e o C.A.O.S.) e sai mais devagar; continua sem bloquear toque
     setTimeout(() => {
       c.classList.add("saindo");
-      setTimeout(() => c.remove(), 400);
-    }, Math.max(0, 900 - jaFoi));
+      setTimeout(() => c.remove(), 650);
+    }, Math.max(0, CARREGANDO_MIN_MS - jaFoi));
   }
   (function startApp() {
     const playBtn = document.getElementById("goToRulesBtn");

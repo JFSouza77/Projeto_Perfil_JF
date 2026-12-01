@@ -988,6 +988,7 @@ function mcTicar() {
   if (mc.fase === "intervalo" && mc.intervalo && agora >= mc.intervalo.fimEm) {
     mc.pinata = null;
     mc.intervalo = null;
+    if (typeof voltaIntervaloMostrar === "function") voltaIntervaloMostrar("caos"); // 2.0.9.4 (JF): sem corte seco
     return mcNovaRodada();
   }
   if (mc.fase === "desafio" && mc.desafio && !mc.desafio.buzz && agora >= mc.desafio.proxEm) {
