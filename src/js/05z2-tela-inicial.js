@@ -116,9 +116,9 @@ function telaInicialRecado(emo) {
   const heroi = document.getElementById("splashHeroi");
   if (heroi) heroi.style.setProperty("--av-cor", cor);
   if (telaInicialMovimento()) {
-    av.falando(true);
-    clearTimeout(telaIni.fala);
-    telaIni.fala = setTimeout(() => av.falando(false), 1600);
+    // 2.0.9.2 (regra do JF: a boca acompanha toda a fala): fala pelo tamanho do recado
+    if (av.falarPor) av.falarPor(heroi ? heroi.textContent : 1600);
+    else av.falando(true);
   }
 }
 function telaInicialModos() {
@@ -256,9 +256,10 @@ function tutAvatarMostrar(el, passo) {
     }
     tutAvatar.mostrar(forma);
     if (telaInicialMovimento()) {
-      tutAvatar.falando(true);
-      clearTimeout(tutAvatar._fala);
-      tutAvatar._fala = setTimeout(() => tutAvatar && tutAvatar.falando(false), 1400);
+      // 2.0.9.2 (regra do JF): fala pelo tamanho da explicação do passo
+      const ov = document.getElementById("tutorialOverlay");
+      if (tutAvatar.falarPor) tutAvatar.falarPor(ov ? ov.textContent : 2500);
+      else tutAvatar.falando(true);
     }
     return true;
   } catch (e) {

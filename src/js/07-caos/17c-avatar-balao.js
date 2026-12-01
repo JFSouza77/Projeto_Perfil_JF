@@ -28,11 +28,11 @@ const CAOS_EMO_DO_CONSOLE = {
 };
 const CAOS_ROSTOS_DA_EMO = {
   calmo: ["anjinho", "calmo", "zen"],
-  orgulho: ["orgulhoso", "confiante", "campeao"],
-  raiva: ["tentado", "bronca", "perturbado"],
+  orgulho: ["todoProsa", "orgulhoso", "confiante"], // 2.0.9.2: cada humor com a sua cara (pedido do JF)
+  raiva: ["tentado", "estressado", "bronca"],
   furia: ["perturbado", "vermelho", "bronca"],
   deboche: ["tentado", "humorista", "desconfiado"],
-  tedio: ["sonolento", "distraido", "zen"],
+  tedio: ["entediado", "sonolento", "distraido"],
   carinho: ["anjinho", "parceiro", "amigao"],
   desafio: ["treinador", "confiante", "tentado"],
   pensando: ["pensando", "curioso", "pesquisador"],
@@ -44,9 +44,9 @@ const CAOS_ROSTOS_DA_EMO = {
   espiando: ["detetive", "desconfiado", "curioso"],
   recompondo: ["envergonhado", "calmo", "zen"],
   ombros: ["pensando", "distraido", "curioso"],
-  medo: ["alerta", "medo", "preocupado"],
+  medo: ["apavorado", "medo", "alerta"],
   nojo: ["nojinho", "desconfiado", "chocado"],
-  ansiedade: ["alerta", "preocupado", "medo"],
+  ansiedade: ["ansioso", "preocupado", "alerta"],
   vergonha: ["envergonhado", "triste", "calmo"],
   alivio: ["anjinho", "calmo", "zen"],
   inveja: ["desconfiado", "tentado", "nojinho"],
@@ -94,14 +94,36 @@ function caosBalaoAvatar(toast, emo) {
     if (toast.firstChild !== box) toast.prepend(box);
     const forma = caosBalaoForma(emo);
     if (!toast._av || !box.firstChild) toast._av = CaosAvatar.criarAvatar(box, { tamanho: "pequeno", forma });
-    else toast._av.mostrar(forma, { imediato: true });
+    // 2.0.9.2 (JF: "se no meio da fala ele vai se acalmando, o rosto muda pra se adequar"): com o balão já aberto
+    // (virada de emoção no meio da fala), a forma troca suave (rosto esmaece, cor passa pelo círculo das cores)
+    else toast._av.mostrar(forma, { imediato: !(toast.classList.contains("toast-av-on") && toast.classList.contains("show")) });
     toast._avEmo = emo;
     toast._avForma = forma;
     toast._avI = 0;
     toast._avProx = caosBalaoRostoProximo();
     toast.classList.add("toast-av-on");
-    toast._av.falando(true);
+    // 2.0.9.2 (regra do JF: "a boca acompanha toda a fala"): fala pelo tamanho do texto e depois fecha a boca
+    caosBalaoFalar(toast);
     if (!toast._avTique) toast._avTique = setInterval(() => caosBalaoRostoTique(toast), CAOS_BALAO_ROSTO_MS);
+  } catch (e) {}
+}
+// a boca do avatar do balão acompanha o texto que está no balão agora
+function caosBalaoFalar(toast) {
+  try {
+    if (!toast || !toast._av) return;
+    // pensando ("💭 ···"): boca fechada, ele ainda não começou a falar
+    if (toast.classList.contains("caos-thinking")) return toast._av.falando(false);
+    // o texto do balão sem o avatar (o desenho tem palavras, como "VAR" e "PRIII!", que não são fala)
+    const txt = toast.querySelector(".toast-txt, .rede-fala-txt");
+    const bruto = txt ? txt.textContent : [...toast.childNodes].filter((n) => n !== toast._avBox).map((n) => n.textContent).join(" ");
+    const t = String(bruto || "").replace(/^\s*\[C\.A\.O\.S\.\]\s*/, "");
+    // a mesma fala de novo (a virada de emoção repinta o balão): só o rosto muda, a boca segue de onde estava
+    const serial = typeof activeToastState !== "undefined" && activeToastState ? activeToastState.serial : null;
+    if (toast.id === "jfToast" && toast._falaTxt === t && toast._falaSerial === serial && toast.classList.contains("toast-av-on")) return;
+    toast._falaTxt = t;
+    toast._falaSerial = serial;
+    if (toast._av.falarPor) toast._av.falarPor(t);
+    else toast._av.falando(true);
   } catch (e) {}
 }
 function caosBalaoAvatarTirar(toast) {
@@ -200,6 +222,7 @@ function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
   if (emo) caosBalaoHumor(toast, emo);
   const ser = activeToastState && activeToastState.serial;
   txt.textContent = texto;
+  caosBalaoFalar(toast); // 2.0.9.2: a boca acompanha a reclamação
   toast.classList.add("toast-cutucado");
   if (toast._av) toast._av.mostrar(forma);
   caosBalaoEsticar(ms + 6000);
@@ -214,6 +237,7 @@ function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
 function caosBalaoVoltar(toast, prefixo) {
   const txt = toast.querySelector(".toast-txt");
   if (txt && toast._cutOriginal != null) txt.innerHTML = (prefixo ? prefixo + " " : "") + toast._cutOriginal;
+  caosBalaoFalar(toast); // 2.0.9.2: voltou pra fala: a boca volta a acompanhar
   toast._cutOriginal = null;
   toast.classList.remove("toast-cutucado");
   // volta a etiqueta e a cor da fala (a cor volta suave, pelo círculo das cores)

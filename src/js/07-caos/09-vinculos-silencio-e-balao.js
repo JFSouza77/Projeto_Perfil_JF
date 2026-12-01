@@ -668,6 +668,12 @@ function showToastMessage(msg, afterClose, bypassSilence, priority, noFreeze, _d
     if (typeof afterClose === "function") afterClose();
     return;
   }
+  // 2.0.9.2 (JF: "já que você pediu pra ele ficar quieto, ele fica quieto"): depois de reclamar com a galera
+  if (!bypassSilence && !priority && typeof caosQuietoAgora === "function" && caosQuietoAgora() && typeof msg === "string" && msg.indexOf("[C.A.O.S.]") !== -1) {
+    caosCortou(msg, "quieto depois de reclamar", priority);
+    if (typeof afterClose === "function") afterClose();
+    return;
+  }
   if (caosSilenced && !bypassSilence) {
     caosCortou(msg, "C.A.O.S. calado", priority);
     if (typeof afterClose === "function") afterClose();

@@ -824,6 +824,8 @@ function caosToastTexto(toast, texto) {
   // 2.0.9: o texto acabou de ser refeito (apagou tudo): o avatar do balão volta pro começo na hora (antes dependia de
   // um observador e, em algumas sequências de "pensando" → fala, o avatar ficava de fora)
   if (toast._avBox && toast.classList.contains("toast-av-on") && toast.firstChild !== toast._avBox) toast.prepend(toast._avBox);
+  // 2.0.9.2 (regra do JF: a boca acompanha a fala): o texto novo entrou agora: a boca fala ESTE texto
+  if (toast._av && toast.classList.contains("toast-av-on") && typeof caosBalaoFalar === "function") caosBalaoFalar(toast);
 }
 function caosTetoVozMs(msg) {
   const n = caosSpeechText(msg).length;
@@ -875,6 +877,13 @@ function caosPularFala(ev) {
     return;
   }
   if (!activeToastState) return;
+  // 2.0.9.2 (JF: "às vezes que ele for reclamar, não pode pular a fala dele: é o direito dele"): a reclamação com a
+  // galera não pula (ela é curta); o balão só dá uma chacoalhada
+  if (activeToastState.direito) {
+    const t = document.getElementById("jfToast");
+    if (t && t.animate) t.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 260 });
+    return;
+  }
   const eraCaos = String(activeToastState.msg || "").includes("[C.A.O.S.]") && !activeToastState.priority;
   caosVoiceCancel();
   closeActiveToast();
@@ -884,6 +893,8 @@ function caosPularFala(ev) {
   }
 }
 function caosRegistrarCorte(quemIdx) {
+  // 2.0.9.2: tentar pular a reclamação dele não conta como corte (ela não pula)
+  if (activeToastState && activeToastState.direito) return;
   caosCortes.total++;
   caosTatoReacao((caosTato.exib && caosTato.exib.text) || (caosLastPick && caosLastPick.text));
   const agora = Date.now();
@@ -913,6 +924,12 @@ function caosRegistrarCorte(quemIdx) {
       remaining: Math.max(caosMarked.idx === qi ? caosMarked.remaining : 0, 5),
     };
     caosLog("cortado", `${quem.name} pulou a fala (${n}ª vez) → marcado + rancor`);
+    // 2.0.9.2 (pedido do JF): na 3ª vez (e a cada 3 depois), ele reclama com a mesa toda, nomeando quem cala ele;
+    // fala curta, que não dá pra pular, e depois fica quieto um tempo. Com quem pediu "suave", só a fala de sempre.
+    if ((n === 3 || (n >= 6 && n % 3 === 0)) && playerHumor(quem) !== "suave" && typeof caosReclamarComAGalera === "function") {
+      caosReclamarComAGalera(quem);
+      return;
+    }
     if (n === 3) fala = getRandomReaction(C.terceira, quem.name);
     else if (n >= 6 && n % 3 === 0) fala = getRandomReaction(C.muitas, quem.name, n);
     else if (n === 1 && Math.random() < 0.35) fala = getRandomReaction(C.primeira, quem.name);

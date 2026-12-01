@@ -11,7 +11,7 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    ate: "2.0.9.1", // a lista junta os ajustes até essa versão
+    ate: "2.0.9.2", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
     nome: "Cara Nova",
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
@@ -23,8 +23,8 @@ const NOVIDADES = [
       "🧠 Curiosidades do C.A.O.S.: depois de algumas cartas, ele conta algo legal sobre a carta que acabou. No Júnior aparece mais; nos outros modos, de vez em quando. Dá pra deixar em Poucas ou desligar em Acessibilidade.",
     ],
     qol: [
-      "🎅 Formas novas do C.A.O.S.: Papai Noel no Natal, Crupiê embaralhando as cartas, Apresentador chamando o Mestre e Juiz pra resolver a teima.",
-      "🕵️ C.A.O.S. que reage: na mesa ele veste a roupa do momento (Detetive na carta de Pessoa, Turista na de Lugar, Sem reação no chute absurdo). Agora ele fala pelo avatar no balão, no lugar dos rostinhos, e responde quando você toca nele (cutucar demais deixa ele bravo e até faz ele esquecer o que ia falar).",
+      "🎅 Formas novas do C.A.O.S.: Papai Noel no Natal, Crupiê embaralhando as cartas, Apresentador chamando o Mestre, Juiz pra resolver a teima, VAR quando alguém contesta a resposta, e uma cara pra cada modo (Capeta no Hardcore, Relâmpago no Express, Cronometrista na Corrida e Vendado no Às Cegas).",
+      "🕵️ C.A.O.S. que reage: na mesa ele veste a roupa do momento (Detetive na carta de Pessoa, Turista na de Lugar, Cartão vermelho no chute absurdo). Agora ele fala pelo avatar no balão, mexendo a boca junto com a fala, no lugar dos rostinhos, e responde quando você toca nele, conforme o humor (orgulhoso, ele desconfia; entediado, se estressa). Ele também fala com quem mexe nos ajustes, briga com o dedo nervoso fora da vez, conta piada no Peça ao C.A.O.S. e reclama com a galera de quem cala ele toda hora.",
       "🏆 Memória do aparelho: a tela inicial mostra quem foi o último campeão neste aparelho.",
       "🎃 C.A.O.S. de temporada: em cada data ele veste a roupa dela (Papai Noel, Ano Novo, Folião, Coelhinho, Caipira, Abóbora e mais).",
       "📅 Datas novas: Dia dos Povos Indígenas (19/4), Dia do Orgulho Nerd (25/5) e Dia dos Professores (15/10), cada uma com a roupa do C.A.O.S. e presente no dia.",

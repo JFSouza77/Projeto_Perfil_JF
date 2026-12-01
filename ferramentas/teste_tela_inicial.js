@@ -75,7 +75,7 @@ const ARQ = acharMestre(process.argv[2]);
   Object.assign(out, await p.evaluate(() => {
     const o = {};
     caosAvatarOuvirJogada({ a: "errou", d: ["absurdo"] });
-    o.momentoAbsurdo = caosAvatarForma() === "chocado" && /absurdo/.test(caosAvatarPorque());
+    o.momentoAbsurdo = ["chocado", "vermelho"].includes(caosAvatarForma()) && /absurdo/.test(caosAvatarPorque()); // 2.0.9.2: sorteia Sem reação ou Cartão vermelho
     const cc = currentCard;
     currentCard = { category: "LUGAR" };
     caosAvatarOuvirJogada({ a: "virarCarta", d: [] });
@@ -94,6 +94,30 @@ const ARQ = acharMestre(process.argv[2]);
     const o = {};
     const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
     o.carrModoTodos = TELA_INICIAL_MODOS.every((m) => { const i = carregarModoInfo(m.id); return i && i.frases.length === 5 && !!CaosAvatar.FORMAS[i.forma]; });
+    // 2.0.9.2 (JF): as 5 formas da casa Perfil e onde elas entram
+    o.formasNovas = ["hardcore", "varJuiz", "vendado", "cronometrista", "relampago"].every((f) => CaosAvatar.FORMAS[f] && CaosAvatar.FORMAS[f].grupo === "casaPerfil");
+    o.formasTotal0ou5 = Object.keys(CaosAvatar.FORMAS).length % 5 === 0;
+    o.hardcoreSemCartao = carregarModoInfo("hardcore").forma === "hardcore" && carregarModoInfo("cegas").forma === "vendado";
+    o.chamaVar = (() => { const f = caosChamaVar(); const ok = /📺/.test(f) && CAOS_VAR_FALAS.every((x) => x.startsWith("📺")) && caosAvatarMom.forma === "varJuiz"; caosAvatarMom = { forma: null, ate: 0 }; return ok && CAOS_VAR_FALAS.length === 5; })();
+    // 2.0.9.2 (regra do JF: "deixar o C.A.O.S. vivo"): todo acessório se mexe (a balança e a tontura, pelo JS)
+    o.todoAcessorioMexe = (() => {
+      const d = document.createElement("div");
+      document.body.appendChild(d);
+      CaosAvatar.criarAvatar(d, { tamanho: "medio", forma: "calmo" });
+      const parados = [...d.querySelectorAll(".acc")].filter((g) => !["balanca", "tontura"].includes(g.dataset.acc) && ![g, ...g.querySelectorAll("*")].some((x) => getComputedStyle(x).animationName !== "none"));
+      d.remove();
+      if (parados.length) console.log("acessórios parados: " + parados.map((g) => g.dataset.acc).join(", "));
+      return !parados.length;
+    })();
+    // 2.0.9.2 (pedido do JF: "o C.A.O.S. reativo, o humor escalando quando você repete"): a escada sobe e desce
+    delete caosReacoes.teste;
+    const n1 = caosReagir("teste"), n2 = caosReagir("teste"), n3 = caosReagir("teste");
+    caosReacoes.teste.ult -= 130e3; // 2 min e pouco sem repetir: desce 2 degraus
+    o.escadaSobeEDesce = n1 === 1 && n2 === 2 && n3 === 3 && caosReagir("teste") === 2;
+    o.reativoFalasEm0ou5 = [CAOS_CONFIG_FALAS, CAOS_DEDO_FALAS].every((g) => g.every((d) => d.falas.length === 5)) && CAOS_RECLAMA_GALERA.length === 5 && CAOS_PIADAS.length % 5 === 0 && CAOS_PIADA_RABO.length === 5;
+    caosPiadaSaco = [];
+    const piadas = new Set(Array.from({ length: CAOS_PIADAS.length }, () => caosPiada().replace(/^😂 /, "").split(/ (…|Ba dum|Tá, essa|Pode rir|Essa eu)/)[0]));
+    o.piadaSemRepetir = piadas.size === CAOS_PIADAS.length;
     o.carrModoFrases0ou5 = Object.values(CARREGAR_MODO).reduce((n, m) => n + m.frases.length, 0) % 5 === 0;
     carregarModoMostrar("hardcore");
     const el = document.getElementById("carrModo");
@@ -108,6 +132,71 @@ const ARQ = acharMestre(process.argv[2]);
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     await espera(500);
     o.carrModoToqueFecha = !document.getElementById("carrModo");
+    // 2.0.9.2 (regra do JF: "a boca acompanha toda a fala"): falando, a boca de fala abre (até na boca reta do VAR) e
+    // fecha quando a fala acaba
+    const d = document.createElement("div");
+    d.style.cssText = "width:200px;height:200px";
+    document.body.appendChild(d);
+    const av = CaosAvatar.criarAvatar(d, { tamanho: "medio", forma: "varJuiz" });
+    av.falarPor(400);
+    await espera(60);
+    const bf = d.querySelector(".av-bocaFala");
+    o.bocaFalaAbre = d.querySelector(".av-rosto").classList.contains("fala") && getComputedStyle(bf).opacity === "1" && getComputedStyle(bf).animationName === "av-tagarela";
+    await espera(700);
+    o.bocaFalaFecha = !d.querySelector(".av-rosto").classList.contains("fala");
+    // 2.0.9.2 (JF: "parou de falar ou foi respirar, a boca para junto; milimetricamente"): sem voz, a fala sai em
+    // trechos e a boca fecha nas vírgulas e nos pontos
+    const r = d.querySelector(".av-rosto");
+    const linha = CaosAvatar.linhaDaFala("Oi, gente. Bora!");
+    o.falaEmTrechos = linha.length === 3 && linha[0][1] === 230 && linha[1][1] === 460 && CaosAvatar.linhaDaFala("💭 ···").length === 0;
+    av.falarPor("Oi, gente. Bora!");
+    await espera(60);
+    const abriu1 = r.classList.contains("fala");
+    await espera(linha[0][0] + 80); // dentro da respiração da vírgula
+    const respirou = !r.classList.contains("fala");
+    await espera(linha[0][1]); // voltou a falar
+    o.respiraNaVirgula = abriu1 && respirou && r.classList.contains("fala");
+    av.falando(false);
+    // com a voz: a boca espera o som, abre no "inicio", fecha na "pausa", abre de novo e fecha no "fim"
+    const sinal = (fase, x) => window.dispatchEvent(new CustomEvent("caos-voz", { detail: Object.assign({ fase, t: Date.now() }, x || {}) }));
+    av.falarPor("Oi, gente. Bora!");
+    sinal("pedido");
+    await espera(30);
+    const esperaSom = !r.classList.contains("fala");
+    sinal("inicio");
+    const abre = r.classList.contains("fala");
+    sinal("palavra", { fecharEm: 60 }); // palavra com vírgula: fecha logo depois dela
+    await espera(110);
+    const respiraVoz = !r.classList.contains("fala");
+    sinal("palavra");
+    const reabre = r.classList.contains("fala");
+    sinal("pausa");
+    const fechaPausa = !r.classList.contains("fala") && respiraVoz && reabre;
+    sinal("inicio");
+    sinal("nivel", { n: 0.5 });
+    const pelaVoz = r.classList.contains("fala") && av._volume > 0.5;
+    sinal("nivel", { n: 0.01 });
+    await espera(20);
+    sinal("nivel", { n: 0.01 });
+    await espera(110);
+    sinal("nivel", { n: 0.01 });
+    const silencioFecha = av._volume === 0; // silêncio: a abertura vai a zero (os formatos seguem o tempo do áudio)
+    sinal("fim");
+    // 2.0.9.2 (JF: "falar é a boca sincronizada com as palavras"): cada som tem o seu formato de boca, na ordem
+    const vs = CaosAvatar.visemasDe("Oi, mamãe!");
+    o.visemasNaOrdem = !!vs && vs.seq.map((x) => x.v).join("") === "oi_mamae";
+    av.falando(false);
+    av._boca(true, "mmmm aaaa", 800); // primeiro lábios fechados (M), depois bem aberta (A)
+    await espera(120);
+    const ebf = d.querySelector(".av-bocaFala");
+    const altura = () => { const p = (ebf.style.scale || "1").split(" "); return parseFloat(p[1] ?? p[0]); }; // "1 1" vira "1"
+    const yM = altura();
+    await espera(520);
+    const yA = altura();
+    o.bocaFazOsSons = yM < 0.2 && yA > 0.8;
+    av.falando(false);
+    o.bocaSegueAVoz = esperaSom && abre && fechaPausa && pelaVoz && silencioFecha && !r.classList.contains("fala");
+    d.remove();
     return o;
   }));
   out.erros = erros.slice(0, 3);

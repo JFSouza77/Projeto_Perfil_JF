@@ -99,7 +99,9 @@ function iaTeimaJulgar(scorerIdx, palpite) {
   iaOnline.ocupado = true;
   const { ov, box } = caosModalBase();
   ov.classList.add("ia-teima-ov");
-  box.append(caosModalMsg("⚖️ Pensando… comparando a resposta com o que foi dito, sem puxar sardinha pra ninguém."));
+  // 2.0.9.2 (pedido do JF, 01/12/2026: "chama o VAR!"): enquanto ele confere, é o VAR
+  const varFala = typeof caosChamaVar === "function" ? caosChamaVar() : "📺 Chama o VAR!";
+  box.append(caosModalMsg(varFala + "\nComparando a resposta com o que foi dito, sem puxar sardinha pra ninguém."));
   document.body.appendChild(ov);
   iaOnlinePedir("/ia/juiz", { resposta: carta.answer, palpite, categoria: carta.category })
     .then((v) => {
@@ -116,6 +118,8 @@ function iaTeimaJulgar(scorerIdx, palpite) {
 function iaTeimaVeredito(scorerIdx, palpite, v) {
   const quem = players[scorerIdx];
   const nome = quem ? quem.name : "a pessoa";
+  // 2.0.9.2: decidiu o VAR: vale = o Juiz da balança; não vale = cartão vermelho
+  if (typeof caosAvatarMomento === "function") caosAvatarMomento(v && v.vale ? "juiz" : "vermelho", 4500, "veredito do VAR");
   const { ov, box } = caosModalBase();
   ov.classList.add("ia-teima-ov");
   box.style.borderColor = v.vale ? "#22c55e" : "#f87171";
@@ -144,8 +148,8 @@ function iaTeimaVeredito(scorerIdx, palpite, v) {
   document.body.appendChild(ov);
   try {
     const a = CaosAvatar.criarAvatar(juiz, { tamanho: "medio", forma: "juiz" });
-    a.falando(true);
-    setTimeout(() => a.falando(false), 1800);
+    if (a.falarPor) a.falarPor(sub.textContent); // 2.0.9.2: a boca acompanha o veredito inteiro
+    else a.falando(true);
   } catch (e) {
     juiz.remove();
   }

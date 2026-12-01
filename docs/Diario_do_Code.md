@@ -39,6 +39,52 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.2 (continuação) · boca que fala, humores com cara própria e o C.A.O.S. reativo
+
+- **Pedido do JF:** "não basta a boca abrir e fechar, isso não é falar"; avatares pro orgulho, medo, ansiedade e
+  tédio; reagir ao toque conforme o humor; reclamar com a galera de quem cala ele (curta, sem pular, depois quieto);
+  piada a pedido; falar com quem mexe nos ajustes; dedo nervoso fora da vez; humor escalando quando repete.
+- **Achados:** medo e ansiedade usavam a mesma Sirene; o tédio usava o Sonolento; o toque só tinha 2 degraus; as
+  falas comuns esperam a janela fechar (`caosJanelaImportanteAberta`), então nos ajustes ele precisa de um caminho
+  próprio (balão da tela inicial ou faixinha dentro da janela).
+- **Mudou:** visemas na boca de fala (`VISEMA`, `visemasDe`, aplicados no laço do avatar; a voz manda texto e duração
+  de cada pedaço e palavra); 5 formas de humor (grupo `humores`, 100 formas); `07-caos/18-reativo.js` (escada
+  `caosReagir`, toque por humor, ajustes, dedo nervoso, reclamação com a galera, piadas); `caosPularFala` respeita a
+  fala de direito; `showToastMessage` respeita o "quieto depois de reclamar".
+- **Teste que segura:** `teste_tela_inicial` (formatos da boca na ordem e no tempo, escada sobe e desce, falas em
+  0/5, piada sem repetir) e `teste_avatar` (escada do toque no alegre e no tédio, humores com a forma nova).
+- **Online:** uma rodada do `teste_online --so=caos` não terminou a partida em 300 s (rodada 4, fase "janela",
+  1.813 passos); rodando de novo, terminou em 132 s. Os robôs não pulam falas (a reclamação nem disparou) e o dedo
+  nervoso ignora botões. Os outros 5 cenários passaram. Se voltar a estourar, olhar a duração das rodadas do Modo C.A.O.S.
+
+### 01/12/2026 · 2.0.9.2 · Capeta do Hardcore, VAR e uma cara pra cada modo (pedido do JF)
+
+- **O que o JF viu:** no Hardcore, a tela de carregamento usava o Cartão vermelho, "que não faz sentido pro Hardcore;
+  faz pro absurdo e pra quando alguém contesta". Pediu o diabinho vermelho ou uma forma nova, e um VAR ("chama o VAR!").
+- **Conferido:** o diabinho vermelho já existia (Capeta bravo, `perturbado`), mas é a cara da raiva forte. Ficou pra raiva.
+- **Mudou:** 5 formas da casa Perfil (o grupo foi a 10, o total a 95): `hardcore`, `varJuiz`, `vendado`,
+  `cronometrista`, `relampago`, com os acessórios `fogo`, `telaVar`, `venda`, `cronometro`, `raio` e `vento`.
+  Tela de cada modo: Hardcore, Express, Corrida e Às Cegas com a forma própria. Mesa: calmo, ele fica com a cara do
+  modo. Absurdo: Cartão vermelho ou Sem reação (sorteio). Contestar (Às Cegas) e Tirar teima: VAR + 5 falas; o veredito
+  é o Juiz (vale) ou o Cartão vermelho (não vale).
+- **Regra nova do JF (mesmo dia): "C.A.O.S. vivo".** A boca só achatava num ritmo fixo (`av-mexeBoca`, 0,16 s) e,
+  nas bocas retas (VAR, Juiz), nem aparecia; e no balão ela mexia o tempo todo, sem acompanhar a fala. Agora: boca de
+  fala (`.av-bocaFala`, posicionada pelo `getBBox` da boca da forma) com `av-tagarela` irregular, `a.falarPor(texto)`
+  em todo lugar onde ele fala (balão, cutucada, tela inicial, tutorial, veredito, tela de cada modo; a abertura, que é
+  desenho fixo, alterna fala e pausa pelo CSS). Os 8 acessórios parados (rabo, chifres, cachecol, boné, barba do Noel,
+  chapéu de bruxa, máscara, flor) ganharam movimento; o Vendado espia.
+- **Sincronia (3º pedido do JF no dia: "milimetricamente sincronizado").** Achados: a voz não avisava ninguém (o
+  `a.nivel` existia, mas ninguém chamava); a voz do aparelho só separa pedaços nos pontos; o balão trocava a emoção
+  ANTES do texto (a boca media a fala anterior); a virada de emoção reiniciava a boca e trocava o rosto seco; voz que
+  falhava sem soar deixava a boca fechada a fala toda; o avatar do canto mexia a boca enquanto existisse balão.
+  Agora: a voz manda sinais (`caosVozSinal`: pedido, inicio, palavra, pausa, nivel, fim), a voz natural passa por um
+  medidor de volume (RMS a cada quadro), o avatar segue a voz (`vozSeguir`) ou fala em trechos (`linhaDaFala`), o
+  `caosToastTexto` manda falar o texto novo, a virada troca o rosto suave sem recomeçar a boca.
+- **Teste que segura:** `teste_tela_inicial` (formas na casa Perfil, total em 0/5, Hardcore sem cartão, VAR com 📺,
+  todo acessório se mexe, a boca de fala abre e fecha, fala em trechos, respira na vírgula, segue a voz: espera o som,
+  abre, respira na palavra com vírgula, fecha na pausa, abre pelo volume, silêncio fecha).
+  Pegadinha: a 1ª versão do teste procurava "VAR" no texto, e uma das 5 falas não tinha a palavra (falhava 1 em 5).
+
 ### 01/12/2026 · 2.0.9.1 · tela de carregamento de cada modo (pedido do JF)
 
 - **Pedido:** "uma tela de carregamento pra cada modo antes de iniciar as partidas: dá mais dinamismo e cara de game

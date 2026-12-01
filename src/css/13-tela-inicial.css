@@ -472,10 +472,40 @@ body.batata-mode .ini-modo {
     transform: scaleY(0.1);
   }
 }
+/* 2.0.9.2 (regra do JF: "a boca acompanha toda a fala"): na abertura ele fala as frases do carregamento com a boca de
+   fala (abre e fecha sem ritmo fixo), dá uma pausa curta e volta a falar */
 .carr-av .av-boca {
+  animation: carrBocaPausa 2.6s steps(1) infinite;
+}
+.carregando .carr-av .av-bocaFala {
+  opacity: 1;
   transform-box: fill-box;
   transform-origin: center;
-  animation: carrFala 0.32s ease-in-out infinite alternate;
+  animation: carrTagarela 2.6s linear infinite;
+}
+@keyframes carrBocaPausa {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  74%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes carrTagarela {
+  0% { scale: 1 0.15; opacity: 1; }
+  8% { scale: 1 0.85; }
+  15% { scale: 0.95 0.3; }
+  23% { scale: 1.05 1; }
+  31% { scale: 1 0.2; }
+  39% { scale: 1 0.7; }
+  47% { scale: 0.95 0.12; }
+  55% { scale: 1.04 0.95; }
+  63% { scale: 1 0.35; }
+  71% { scale: 1 0.15; opacity: 1; }
+  73%,
+  100% { scale: 1 0.15; opacity: 0; }
 }
 @keyframes carrFala {
   from {
@@ -716,6 +746,14 @@ body.batata-mode .ini-modo {
   }
   .carr-av-1,
   .carr-frases span:first-child {
+    opacity: 1;
+  }
+  /* 2.0.9.2: sem movimento, a boca fica a da forma (sem a boca de fala) */
+  .carregando .carr-av .av-bocaFala {
+    animation: none;
+    opacity: 0;
+  }
+  .carr-av .av-boca {
     opacity: 1;
   }
 }

@@ -210,8 +210,11 @@ function cgPodeContestar(id) {
 function cgContestar(id) {
   if (!cgPodeContestar(id)) return;
   const c = cg.contesta;
+  // 2.0.9.2 (pedido do JF): contestou, chama o VAR
+  const varFala = typeof caosChamaVar === "function" ? caosChamaVar() : "";
   if (typeof iaOnlinePronta === "function" && iaOnlinePronta()) {
     c.juiz = true;
+    if (varFala) showToastMessage("[C.A.O.S.] " + varFala, null, false, true);
     cgFase("contestar", 25e3);
     const cat = cg.carta.cat,
       resp = cg.carta.resp,
@@ -219,7 +222,8 @@ function cgContestar(id) {
     iaOnlinePedir("/ia/juiz", { resposta: resp, palpite: c.txt, categoria: cat })
       .then((v) => {
         if (!cgAtivo() || cg.cartaN !== n || cg.fase !== "contestar") return;
-        showToastMessage(`[C.A.O.S.] ⚖️ ${v && v.motivo ? v.motivo : "Decidi."}`, null, false, true);
+        if (typeof caosAvatarMomento === "function") caosAvatarMomento(v && v.vale ? "juiz" : "vermelho", 4500, "veredito do VAR"); // 2.0.9.2
+        showToastMessage(`[C.A.O.S.] 📺 ${v && v.motivo ? v.motivo : "Decidi."}`, null, false, true);
         if (v && v.vale) cgAcertou(c.quem, true);
         else cgProximaVez();
       })
@@ -233,7 +237,9 @@ function cgAbrirVotacao() {
   if (!cg || !cg.contesta) return;
   cg.contesta.juiz = false;
   cg.contesta.votos = {};
-  showToastMessage(`[C.A.O.S.] 🗳️ ${cgNome(cg.contesta.quem)} contestou "${cg.contesta.txt}". A mesa decide: vale ou não vale?`, null, false, true);
+  // 2.0.9.2: o VAR (o próprio C.A.O.S. na forma de juiz de futebol) chama a mesa pra decidir
+  if (typeof caosAvatarMomento === "function") caosAvatarMomento("varJuiz", 8000, "VAR com a mesa");
+  showToastMessage(`[C.A.O.S.] 📺 ${cgNome(cg.contesta.quem)} contestou "${cg.contesta.txt}". VAR aberto: a mesa decide, vale ou não vale?`, null, false, true);
   cgFase("votacao", CG_VOTO_MS);
 }
 function cgPodeVotar(id, sim) {

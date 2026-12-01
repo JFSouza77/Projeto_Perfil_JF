@@ -45,6 +45,24 @@ function caosAvatarNaHora() {
 const CAOS_AVATAR_CALMOS = ["anjinho", "curioso", "pensando", "parceiro", "detetive", "calmo"];
 const CAOS_AVATAR_DA_CATEGORIA = { PESSOA: "detetive", LUGAR: "turista", COISA: "pesquisador", ANO: "vovo", ANIMAL: "petlover" };
 let caosAvatarMom = { forma: null, ate: 0, porque: "" };
+const CAOS_FORMA_DO_MODO = { hardcore: "hardcore", express: "relampago", corrida: "cronometrista" }; // 2.0.9.2
+// 2.0.9.2 (pedido do JF, 01/12/2026: "quando alguém contesta uma resposta: chama o VAR! O C.A.O.S. vestido de juiz de
+// futebol fazendo a checagem"): a forma VAR entra na hora da contestação (Às Cegas e Tirar teima), com uma fala
+const CAOS_VAR_FALAS = [
+  "📺 Chama o VAR! Revisando o lance…",
+  "📺 Opa, lance polêmico. Vou no monitor.",
+  "📺 Calma, calma: o VAR tá checando.",
+  "📺 Desenhei o quadradinho. Agora é com o VAR.",
+  "📺 Revisão em andamento. Ninguém sai do lugar.",
+];
+function caosChamaVar() {
+  try {
+    caosAvatarMomento("varJuiz", 8000, "chamaram o VAR");
+    return CAOS_VAR_FALAS[Math.floor(Math.random() * CAOS_VAR_FALAS.length)];
+  } catch (e) {
+    return CAOS_VAR_FALAS[0];
+  }
+}
 function caosAvatarMomento(forma, ms, porque) {
   caosAvatarMom = { forma, ate: Date.now() + (ms || 4000), porque: porque || forma };
   caosAvatarAtualizar();
@@ -62,7 +80,8 @@ function caosAvatarOuvirJogada(e) {
       break;
     }
     case "errou":
-      if (d.includes("absurdo")) caosAvatarMomento("chocado", 4500, "chute absurdo");
+      // 2.0.9.2 (JF, 01/12/2026: "o cartão vermelho faz sentido pro absurdo"): às vezes cartão vermelho, às vezes sem reação
+      if (d.includes("absurdo")) caosAvatarMomento(Math.random() < 0.5 ? "vermelho" : "chocado", 4500, "chute absurdo");
       else if (d.includes("pular")) caosAvatarMomento("pensando", 3000, "pulou");
       else caosAvatarMomento("desconfiado", 3000, "errou");
       break;
@@ -113,6 +132,9 @@ function caosAvatarFormaBase() {
     if (c && c.atual) {
       if (c.atual === "raiva" && c.g && c.g.raiva >= CAOS_AVATAR_FURIA) return "perturbado";
       // 2.0.9: a mesma tabela do balão (17c: CAOS_EMO_DO_CONSOLE → CAOS_ROSTOS_DA_EMO)
+      // 2.0.9.2 (pedido do JF, 01/12/2026): calmo, ele fica com a cara do modo (Capeta no Hardcore, Relâmpago no
+      // Express, Cronometrista na Corrida); com qualquer outra emoção, vale a tabela
+      if (c.atual === "calmo" && typeof CURRENT_MODE !== "undefined" && CAOS_FORMA_DO_MODO[CURRENT_MODE]) return CAOS_FORMA_DO_MODO[CURRENT_MODE];
       if (typeof caosFormaDoConsole === "function") return caosFormaDoConsole(c.atual);
       return CAOS_AVATAR_FORMA_DA_EMOCAO[c.atual] || "anjinho";
     }
@@ -146,8 +168,16 @@ function caosAvatarAtualizar() {
     // 2.0.8 (JF: "dois rostos ao mesmo tempo fica confuso"): com o balão na tela, quem fala é o avatar do balão
     caosAvatarMesa.el.hidden = typeof caosBalaoComAvatarNaTela === "function" && caosBalaoComAvatarNaTela();
     caosAvatarMesa.mostrar(caosAvatarForma());
-    // boca mexendo enquanto o balão do C.A.O.S. está na tela
-    caosAvatarMesa.falando(!!(typeof activeToastState !== "undefined" && activeToastState));
+    // 2.0.9.2 (regra do JF: a boca acompanha a fala): fala uma vez a fala da vez (antes a boca mexia o tempo todo
+    // enquanto houvesse balão). Com o balão com avatar na tela, ele está escondido e quem fala é o do balão.
+    const st = typeof activeToastState !== "undefined" ? activeToastState : null;
+    if (!st || caosAvatarMesa.el.hidden) {
+      if (caosAvatarMesa._falaSerial != null) caosAvatarMesa.falando(false);
+      caosAvatarMesa._falaSerial = null;
+    } else if (caosAvatarMesa._falaSerial !== st.serial) {
+      caosAvatarMesa._falaSerial = st.serial;
+      caosAvatarMesa.falarPor(st.msg || "");
+    }
   } catch (e) {}
 }
 /* 2.0.8 (pedido do JF, 30/11/2026: "quando você clica no avatar, o C.A.O.S. começa a falar com você de acordo com o
@@ -232,11 +262,8 @@ const CAOS_TOQUE_FALAS = {
     "[C.A.O.S.] Nojinho de leve. Já passa.",
   ],
 };
-const CAOS_TOQUE_ESPERA_MS = 6000;
-// 2.0.9 (JF: "se ele tá feliz e do nada se estressou porque você perturbou demais clicando nele"): 3 toques em 12 s
-// irritam (raiva no cérebro, o avatar muda de cara e de cor, suave) e ele reclama, mesmo dentro da espera
-const CAOS_TOQUE_IRRITA = 3;
-const CAOS_TOQUE_JANELA_MS = 12e3;
+// 2.0.9 (JF: "se ele tá feliz e do nada se estressou porque você perturbou demais clicando nele"); 2.0.9.2: a escada
+// do humor (18-reativo.js) fica no meio; do 4º toque seguido em diante ele irrita (raiva no cérebro, Estressado)
 const CAOS_TOQUE_IRRITADO = [
   "[C.A.O.S.] Ei! Para de me cutucar, que eu fico bravo!",
   "[C.A.O.S.] Tá achando que eu sou botão de elevador?",
@@ -245,25 +272,33 @@ const CAOS_TOQUE_IRRITADO = [
   "[C.A.O.S.] Assim não dá! Me deixa flutuar em paz!",
 ];
 let caosToqueEm = 0;
-let caosToques = [];
 function caosAvatarToque() {
   const agora = Date.now();
   if (typeof caosCutucouRegistrar === "function") caosCutucouRegistrar(caosQuemCutucou(), 0.3); // 2.0.9: ele marca quem cutuca
-  caosToques = caosToques.filter((t) => agora - t < CAOS_TOQUE_JANELA_MS).concat(agora);
-  if (caosToques.length >= CAOS_TOQUE_IRRITA) {
-    caosToques = [];
-    caosToqueEm = agora;
-    if (typeof caosSentir === "function") caosSentir("raiva", 4, "cutucaram o avatar");
-    if (typeof caosAvatarMomento === "function") caosAvatarMomento("bronca", 4500, "cutucaram demais");
-    showToastMessage(CAOS_TOQUE_IRRITADO[Math.floor(Math.random() * CAOS_TOQUE_IRRITADO.length)], null, false, true);
-    return;
-  }
-  if (agora - caosToqueEm < CAOS_TOQUE_ESPERA_MS) return;
+  // 2.0.9.2 (pedido do JF, 01/12/2026: "se quando ele está orgulhoso você começa a clicar nele, ele aos poucos vai
+  // ficar suspeito; no tédio, ele começa a se estressar"): cada toque sobe um degrau da escada do humor de agora
+  // (18-reativo.js). 1º toque: a fala do humor; 2º e 3º: a reação daquele humor; do 4º em diante: irritado. A escada
+  // desce sozinha (45 s sem tocar = um degrau a menos). Toque em cima de toque (menos de 1,8 s) não fala de novo.
+  if (agora - caosToqueEm < 1800) return;
   caosToqueEm = agora;
+  const nivel = typeof caosReagir === "function" ? caosReagir("toque", 45e3) : 1;
   let emo = "calmo";
   try {
     emo = (typeof caosConsole !== "undefined" && caosConsole && caosConsole.atual) || "calmo";
   } catch (e) {}
+  if (nivel >= 4) {
+    if (typeof caosSentir === "function") caosSentir("raiva", 4, "cutucaram o avatar");
+    if (typeof caosAvatarMomento === "function") caosAvatarMomento("estressado", 5000, "cutucaram demais");
+    showToastMessage(CAOS_TOQUE_IRRITADO[Math.floor(Math.random() * CAOS_TOQUE_IRRITADO.length)], null, false, true);
+    return;
+  }
+  const d = nivel >= 2 && typeof caosToqueDegrau === "function" ? caosToqueDegrau(emo, nivel) : null;
+  if (d) {
+    if (typeof caosSentir === "function") caosSentir(d.sente[0], d.sente[1], "cutucaram o avatar");
+    if (typeof caosAvatarMomento === "function") caosAvatarMomento(d.forma, 5000, `cutucaram (${nivel}º toque)`);
+    showToastMessage(d.fala, null, false, true);
+    return;
+  }
   const lista = CAOS_TOQUE_FALAS[emo] || CAOS_TOQUE_FALAS.calmo;
   const t = lista[Math.floor(Math.random() * lista.length)];
   if (typeof caosAvatarMomento === "function") caosAvatarMomento(caosAvatarForma(), 4000, "tocaram no avatar");
