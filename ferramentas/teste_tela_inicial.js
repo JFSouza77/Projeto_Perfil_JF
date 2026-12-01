@@ -104,7 +104,9 @@ const ARQ = acharMestre(process.argv[2]);
       const d = document.createElement("div");
       document.body.appendChild(d);
       CaosAvatar.criarAvatar(d, { tamanho: "medio", forma: "calmo" });
-      const parados = [...d.querySelectorAll(".acc")].filter((g) => !["balanca", "tontura"].includes(g.dataset.acc) && ![g, ...g.querySelectorAll("*")].some((x) => getComputedStyle(x).animationName !== "none"));
+      // 2.0.9.4 (pedido do JF: "tecido tem que parecer tecido"): a venda virou pano desenhado pelo código (quadro a quadro),
+      // sem animação de CSS; quem confere que ela cai, ondula e sobe é o teste_avatar (vendaTecido)
+      const parados = [...d.querySelectorAll(".acc")].filter((g) => !["balanca", "tontura", "venda"].includes(g.dataset.acc) && ![g, ...g.querySelectorAll("*")].some((x) => getComputedStyle(x).animationName !== "none"));
       d.remove();
       if (parados.length) console.log("acessórios parados: " + parados.map((g) => g.dataset.acc).join(", "));
       return !parados.length;
