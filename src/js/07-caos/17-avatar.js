@@ -576,25 +576,99 @@ const FORMAS = Object.freeze({
 });
 
 const ANIM_CORPO = ['nega', 'ri', 'levita', 'cambaleia', 'varre', 'respira', 'balanca', 'encolhe', 'trocaOlho', 'apitando', 'pulo'];
+// 2.0.9.4 (regra do JF, 01/12/2026: "tecido tem que parecer tecido; o que for objeto sólido a gente mantém sólido;
+// roupa tem que parecer que está se mexendo mesmo"): chapéu e o que fica na cabeça ASSENTA (inclina pela base, nunca
+// sai do lugar: o chapéu do Detetive "caía"); gravata, crachá e etiqueta são PÊNDULO (presos por cima); bandeira
+// TREMULA a partir do mastro; terno e faixa RESPIRAM com o corpo. Placa, apito, cartão e afins seguem sólidos.
 const ANIM_ACC = Object.freeze({
   cofrinho:'balanca', cartao:'vaivem', cartaoVermelho:'vaivem', meialua:'sobe', oculos:'sobe', oculosEscuros:'sobe', bengala:'bate',
   maleta:'balanca', lingua:'lingua', prancheta:'balanca', apito:'balanca', seta:'sobe', lousa:'pulsa', lotus:'pulsa', carimbo:'bate',
-  alvo:'pulsa', calendario:'balanca', cartola:'sobe', chapeuPraia:'balanca', touca:'balanca', corado:'pulsa', sobrancelhoes:'sobe',
-  bigodao:'bigode', bigode:'bigode', chapeu:'balanca', coroa:'balanca', gravata:'balanca', terno:'sobe', tesoura:'balanca',
-  boneCobrador:'sobe', faixa:'sobe', viseira:'sobe', chapeuDetetive:'balanca', turbante:'sobe', nariz:'pulsa', microfone:'balanca',
-  cruzFarmacia:'pulsa', pilula:'vaivem', capacete:'sobe', chaveInglesa:'balanca', sacolas:'balanca', trevo:'pulsa', cracha:'balanca', // 2.3.4.3
-  furadeira:'vaivem', mochila:'sobe', livro:'balanca', oculos3d:'sobe', pipoca:'balanca', notebook:'pulsa', chapeuPalha:'balanca', cesta:'balanca', boia:'balanca', // 2.3.4.4
-  bombaGas:'balanca', orelhasPet:'balanca', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'balanca', colher:'vaivem', // 17/11
-  chapeuGuia:'balanca', bandeira:'balanca', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
-  baralho:'balanca', cartasPerfil:'balanca', gorroNoel:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
-  telaVar:'balanca', cronometro:'vaivem', raio:'pulsa', topete:'balanca', // 2.0.9.2 (Perfil)
+  alvo:'pulsa', calendario:'balanca', cartola:'assenta', chapeuPraia:'assenta', touca:'assenta', corado:'pulsa', sobrancelhoes:'sobe',
+  bigodao:'bigode', bigode:'bigode', chapeu:'assenta', coroa:'assenta', gravata:'pendulo', terno:'respira', tesoura:'balanca',
+  boneCobrador:'assenta', faixa:'respira', viseira:'assenta', chapeuDetetive:'assenta', turbante:'assenta', nariz:'pulsa', microfone:'balanca',
+  cruzFarmacia:'pulsa', pilula:'vaivem', capacete:'assenta', chaveInglesa:'balanca', sacolas:'balanca', trevo:'pulsa', cracha:'pendulo', // 2.3.4.3
+  furadeira:'vaivem', mochila:'sobe', livro:'balanca', oculos3d:'sobe', pipoca:'balanca', notebook:'pulsa', chapeuPalha:'assenta', cesta:'balanca', boia:'balanca', // 2.3.4.4
+  bombaGas:'balanca', orelhasPet:'assenta', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'assenta', colher:'vaivem', // 17/11
+  chapeuGuia:'assenta', bandeira:'tremula', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
+  baralho:'balanca', cartasPerfil:'balanca', gorroNoel:'assenta', cocar:'assenta', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
+  telaVar:'balanca', cronometro:'vaivem', raio:'pulsa', topete:'assenta', // 2.0.9.2 (Perfil)
   // 2.0.9.2 (regra do JF, 01/12/2026: "o C.A.O.S. vivo, tudo se mexendo"): os acessórios que ainda ficavam parados
   // 2.0.9.4 (JF: "o cachecol não fica bem alinhado, fica meio travado"): ele não balança mais inteiro; a faixa segue o
   // corpo e só a ponta balança, como tecido (CSS .av-cachecolPonta)
-  rabo:'balanca', chifres:'sobe', bone:'sobe', barbaNoel:'bigode', chapeuBruxa:'balanca', mascara:'sobe', flor:'balanca',
-  orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
-  medidor:'balanca', evolucao:'sobe', capelo:'balanca', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
+  rabo:'balanca', chifres:'assenta', bone:'assenta', barbaNoel:'bigode', chapeuBruxa:'assenta', mascara:'assenta', flor:'balanca',
+  orelhasCoelho:'assenta', ovo:'balanca', bandeiraBR:'tremula', etiqueta:'pendulo', bolo:'pulsa', // 2.0.4 (Perfil)
+  medidor:'balanca', evolucao:'sobe', capelo:'assenta', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
 });
+
+/* 2.0.9.4 (JF: "a venda está muito curta pra cabeça; quando é puxada, desce como se fosse uma barra. Seria mais natural
+   se tivesse desnível, mais parecida com tecido"): a venda passa das bordas da cabeça (dá a volta, com o nó do lado) e
+   é desenhada em pedaços. q = o quanto o lado do nó escorregou (0 a 1); w = a fase da ondinha do pano. O lado preso
+   (esquerdo) fica quase parado; quanto mais perto do nó, mais o pano cai e ondula. */
+const VENDA_X0 = 90, VENDA_X1 = 310, VENDA_PEDACOS = 16;
+function vendaBorda(y0, cai, q, w, ondaMax) {
+  const pts = [];
+  for (let i = 0; i <= VENDA_PEDACOS; i++) {
+    const k = i / VENDA_PEDACOS, x = VENDA_X0 + (VENDA_X1 - VENDA_X0) * k;
+    const arco = -5 * Math.sin(Math.PI * k); // o pano contorna a cabeça
+    const queda = cai * q * Math.pow(k, 1.35);
+    const onda = (0.8 + ondaMax * q) * Math.sin(k * 7.5 - w) * k;
+    pts.push([x, y0 + arco + queda + onda]);
+  }
+  return pts;
+}
+const vendaP = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+function vendaPanoD(q, w) {
+  const cima = vendaBorda(178, 62, q, w, 3), baixo = vendaBorda(224, 50, q, w + 0.6, 3.5);
+  const fimC = cima[cima.length - 1], fimB = baixo[baixo.length - 1], iniC = cima[0], iniB = baixo[0];
+  return `M${vendaP(iniC)} ` + cima.slice(1).map((p) => 'L' + vendaP(p)).join(' ') +
+    ` Q ${(fimC[0] + 7).toFixed(1)} ${((fimC[1] + fimB[1]) / 2).toFixed(1)}, ${vendaP(fimB)} ` +
+    baixo.slice(0, -1).reverse().map((p) => 'L' + vendaP(p)).join(' ') +
+    ` Q ${(iniB[0] - 7).toFixed(1)} ${((iniC[1] + iniB[1]) / 2).toFixed(1)}, ${vendaP(iniC)} Z`;
+}
+function vendaDobraD(q, w) {
+  const m = vendaBorda(197, 56, q, w + 0.3, 3).slice(2, -2);
+  return 'M' + vendaP(m[0]) + ' ' + m.slice(1).map((p) => 'L' + vendaP(p)).join(' ');
+}
+function vendaNo(q) { return [312 + 2 * q, 202 + 56 * q]; }
+function vendaPontasD(q, w) {
+  const [x, y] = vendaNo(q), b = 4 * Math.sin(w * 0.8) + 10 * q;
+  return `M${x + 5} ${y - 3} q ${(22 - b * 0.4).toFixed(1)} ${(6 + b * 0.3).toFixed(1)} ${(30 - b).toFixed(1)} ${(28 + b * 0.5).toFixed(1)} M${x + 5} ${y + 5} q ${(12 - b * 0.2).toFixed(1)} ${(14 + b * 0.2).toFixed(1)} ${(14 - b * 0.6).toFixed(1)} ${(40 + b * 0.3).toFixed(1)}`;
+}
+// o ciclo do Vendado (7 s): o lado do nó escorrega, balança e assenta; ele olha pra um lado, pro outro, pisca e a venda sobe
+const VENDA_CICLO = 7000;
+function vendaQueda(fase) {
+  const sobe = (a, b) => Math.min(1, Math.max(0, (fase - a) / (b - a)));
+  if (fase < 0.52) return 0;
+  if (fase < 0.6) { const u = sobe(0.52, 0.6); return 1 - Math.pow(1 - u, 3); }
+  if (fase < 0.86) { const u = (fase - 0.6) * VENDA_CICLO / 1000; return 1 + 0.09 * Math.exp(-u * 2.2) * Math.sin(u * 9); } // o pano quica e assenta
+  if (fase < 0.93) { const u = sobe(0.86, 0.93); return 1 - (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); }
+  return 0;
+}
+function vendaAnimar(a, agora, q) {
+  const pano = q('vendaPano');
+  if (!pano) return;
+  const fase = (agora % VENDA_CICLO) / VENDA_CICLO, cai = vendaQueda(fase), w = agora / 260;
+  pano.setAttribute('d', vendaPanoD(cai, w));
+  q('vendaDobra').setAttribute('d', vendaDobraD(cai, w));
+  const [nx, ny] = vendaNo(cai);
+  q('vendaNo').setAttribute('cx', nx.toFixed(1));
+  q('vendaNo').setAttribute('cy', ny.toFixed(1));
+  q('vendaPonta').setAttribute('d', vendaPontasD(cai, w));
+  // os olhos: espia pra um lado, pro outro e pisca (com a venda caída)
+  const olhoE = q('olhoE'), olhoD = q('olhoD');
+  const dx = fase > 0.62 && fase < 0.7 ? -10 : fase > 0.72 && fase < 0.8 ? 10 : 0;
+  const pisca = fase > 0.82 && fase < 0.845;
+  const t = `${dx}px 0px`;
+  if (olhoE.style.translate !== t) { olhoE.style.translate = t; olhoD.style.translate = t; }
+  const sc = pisca ? '1 0.1' : '';
+  if (olhoD.style.scale !== sc) olhoD.style.scale = sc;
+}
+function vendaSoltar(a) {
+  // saiu do Vendado: os olhos voltam pro CSS de sempre
+  const e = a.el.querySelector('.av-olhoE'), d = a.el.querySelector('.av-olhoD');
+  if (e) e.style.translate = '';
+  if (d) { d.style.translate = ''; d.style.scale = ''; }
+}
 
 const SVG = `<g class="av-particulas"></g>
 <g class="av-flutua"><g class="av-forma">
@@ -1187,10 +1261,10 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g>
 <!-- 2.0.9.2 (Perfil, pedido do JF): acessórios das formas Capeta do Hardcore, VAR, Vendado, Cronometrista e Relâmpago -->
 <g class="acc" data-acc="venda"><g class="av-vendaFaixa">
-<path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M110 182 Q 200 168, 292 182 L 292 222 Q 200 208, 110 222 Z"/>
-<path class="neon" fill="none" stroke-width="2" stroke-opacity=".5" d="M124 196 Q 200 184, 280 196"/>
-<circle class="neon" cx="298" cy="202" r="7" fill="#0f1320" stroke-width="3"/>
-<path class="av-vendaPonta neon" fill="none" stroke-width="5" stroke-linecap="round" d="M304 198 q 24 4 38 26 M304 208 q 16 14 20 40"/>
+<path class="av-vendaPano neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="${vendaPanoD(0, 0)}"/>
+<path class="av-vendaDobra neon" fill="none" stroke-width="2" stroke-opacity=".5" d="${vendaDobraD(0, 0)}"/>
+<circle class="av-vendaNo neon" cx="312" cy="202" r="8" fill="#0f1320" stroke-width="3"/>
+<path class="av-vendaPonta neon" fill="none" stroke-width="5" stroke-linecap="round" d="${vendaPontasD(0, 0)}"/>
 </g></g>
 <g class="acc" data-acc="telaVar">
 <rect class="neon" x="300" y="170" width="84" height="60" rx="8" fill="#0f1320" stroke-width="4"/>
@@ -1679,6 +1753,9 @@ function quadro(agora) {
     });
     if (quieto) continue;
     const q = n => a.el.querySelector(`.av-${n}`);
+    // 2.0.9.4: a venda do Vendado é pano (desenhada a cada quadro)
+    if (a.atual === 'vendado') { vendaAnimar(a, agora, q); a._vendaOn = true; }
+    else if (a._vendaOn) { a._vendaOn = false; vendaSoltar(a); }
     // 2.0.9.2: a boca de fala no formato do som da vez (e, com a voz natural, aberta na medida do volume)
     if (a._vis) {
       const vz = visemaAgora(a._vis, agora);
@@ -1742,5 +1819,6 @@ function balanca(a, agora, q, semMoeda) {
   }
 }
 
-  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor, linhaDaFala, visemasDe }; // 2.0.9.2: os trechos e os sons da fala (pro teste)
+  // 2.0.9.2: os trechos e os sons da fala (pro teste); 2.0.9.4: a venda de pano e o jeito de mexer de cada acessório
+  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor, linhaDaFala, visemasDe, ANIM_ACC, venda: { queda: vendaQueda, pano: vendaPanoD } };
 })();

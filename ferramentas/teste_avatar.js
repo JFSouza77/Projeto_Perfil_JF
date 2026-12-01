@@ -264,9 +264,23 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       o.lupaAumentaOOlho = sD === "1.35" && sE === "1 0.45";
       a1.mostrar("desconfiado", { imediato: true });
       o.lupaTrocaOOlho = /av-lupaOlhoD/.test(nomes(caixa.querySelector(".av-olhoD"))) && /av-lupaOlhoE/.test(nomes(caixa.querySelector(".av-olhoE")));
+      // venda de pano (2.0.9.4): passa das bordas da cabeça (100 a 300), o lado do nó cai com desnível (curva, não
+      // barra reta) e volta; o ciclo cai, quica e sobe
+      const V = CaosAvatar.venda;
+      const pontos = (d) => [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+      const p0 = pontos(V.pano(0, 0)), p1 = pontos(V.pano(1, 0));
+      const xs = p0.map((x) => x[0]);
+      const larga = Math.min(...xs) < 100 && Math.max(...xs) > 300;
+      const fimC = (pts) => pts[16][1]; // a borda de cima no lado do nó
+      const meioC = (pts) => pts[8][1];
+      const cai = fimC(p1) - fimC(p0), caiMeio = meioC(p1) - meioC(p0);
+      const desnivel = cai > 40 && caiMeio > 5 && caiMeio < cai * 0.5; // o meio cai bem menos que a ponta: curva de pano
+      const ciclo = V.queda(0.3) === 0 && V.queda(0.7) > 0.9 && V.queda(0.95) === 0;
       a1.mostrar("vendado", { imediato: true });
-      const nD = nomes(caixa.querySelector(".av-olhoD"));
-      o.vendaEspiaEPisca = /av-vendaOlha/.test(nD) && /av-vendaPisca/.test(nD) && /av-espia/.test(nomes(caixa.querySelector(".av-vendaFaixa")));
+      o.vendaEspiaEPisca = larga && desnivel && ciclo && !!caixa.querySelector(".av-vendaPano");
+      // regra do JF: chapéu assenta (não cai da cabeça), pendurado é pêndulo, bandeira tremula, roupa respira
+      const M = CaosAvatar.ANIM_ACC;
+      o.tecidoESolido = ["chapeuDetetive", "chapeu", "gorroNoel", "cartola", "coroa"].every((k) => M[k] === "assenta") && M.gravata === "pendulo" && M.bandeira === "tremula" && M.terno === "respira" && !M.cachecol && M.apito === "balanca" && M.cartaoVermelho === "vaivem";
       caixa.remove();
       return o;
     }),
@@ -315,7 +329,8 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Cachecol de tecido: só a ponta balança (2.0.9.4)", r.cachecolDeTecido],
     ["Lupa: o olho embaixo aumenta, o outro aperta", r.lupaAumentaOOlho],
     ["Lupa troca de olho e os olhos trocam junto", r.lupaTrocaOOlho],
-    ["Vendado: a venda cai, ele olha pros lados e pisca", r.vendaEspiaEPisca],
+    ["Vendado: venda de pano, larga, cai com desnível e volta", r.vendaEspiaEPisca],
+    ["Tecido é tecido, sólido é sólido (chapéu assenta)", r.tecidoESolido],
     ["Desligar a opção some com ele na hora", r.desliga],
   ];
   linhas.forEach(([n, v]) => console.log(`${v ? "ok    " : "FALHOU"}  ${n}`));

@@ -106,6 +106,16 @@
 .caos-avatar .av-fitaSobe { animation:av-fitaSobe 1.6s ease-in-out infinite; }
 @keyframes av-fitaSobe { 0%,100% { translate:0 0; } 50% { translate:0 -12px; } }
 .caos-avatar .mexe { transform-box:fill-box; transform-origin:center; animation-duration:2.6s; animation-iteration-count:infinite; animation-timing-function:ease-in-out; }
+/* 2.0.9.4 (regra do JF): o que fica na cabeça ASSENTA (inclina pela base, sem sair do lugar); o que é pendurado é
+   PÊNDULO (preso por cima); bandeira TREMULA a partir do mastro (o mastro fica reto); roupa no corpo RESPIRA */
+.caos-avatar .mexe-assenta { transform-origin:center bottom; animation-name:av-mx-assenta; animation-duration:3.2s; }
+@keyframes av-mx-assenta { 0%,100% { rotate:-2deg; } 50% { rotate:2deg; } }
+.caos-avatar .mexe-pendulo { transform-origin:center top; animation-name:av-mx-pendulo; animation-duration:2.4s; }
+@keyframes av-mx-pendulo { 0%,100% { rotate:-5deg; } 50% { rotate:5deg; } }
+.caos-avatar .mexe-tremula { transform-origin:left center; animation-name:av-mx-tremula; animation-duration:1.6s; }
+@keyframes av-mx-tremula { 0%,100% { transform:skewY(0deg) scaleX(1); } 25% { transform:skewY(4deg) scaleX(.96); } 75% { transform:skewY(-3deg) scaleX(.98); } }
+.caos-avatar .mexe-respira { transform-origin:center bottom; animation-name:av-mx-respira; animation-duration:3.4s; }
+@keyframes av-mx-respira { 0%,100% { scale:1; } 50% { scale:1.015 1.03; } }
 .caos-avatar .mexe-balanca { animation-name:av-mx-balanca; }
 @keyframes av-mx-balanca { 0%,100% { rotate:-6deg; } 50% { rotate:6deg; } }
 .caos-avatar .mexe-sobe { animation-name:av-mx-sobe; }
@@ -305,8 +315,7 @@ html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
 @keyframes av-vento { 0% { transform:translateX(10px); opacity:.2; } 50% { opacity:1; } 100% { transform:translateX(-14px); opacity:.2; } }
 .caos-avatar .av-raio { transform-box:fill-box; transform-origin:center; animation:av-raio 1.2s ease-in-out infinite; }
 @keyframes av-raio { 0%,100% { opacity:1; } 45% { opacity:.55; } 50% { opacity:1; } }
-.caos-avatar .av-vendaPonta { transform-box:fill-box; transform-origin:left top; animation:av-vendaPonta 2.2s ease-in-out infinite; }
-@keyframes av-vendaPonta { 0%,100% { transform:rotate(0); } 50% { transform:rotate(8deg); } }
+/* 2.0.9.4: as pontas da venda agora balançam junto com o pano (vendaPontasD, no laço do avatar) */
 /* 2.0.9.2 (regra do JF, 01/12/2026: "deixar o C.A.O.S. vivo, o mais animado possível; a boca acompanha toda a fala,
    o olho pisca, tudo se mexendo, como se ele conversasse com o público"). Vale pra todo avatar, em todo canto.
    Falando: a boca da forma dá lugar a uma boca aberta que abre e fecha sem ritmo fixo (sílabas), e a cabeça acompanha
@@ -325,15 +334,11 @@ html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
 /* a sobrancelha sobe e desce um pouquinho enquanto ele fala (dá expressão à fala) */
 .caos-avatar .av-rosto.fala .av-sobrancelhas { animation:av-falaSob 1.7s ease-in-out infinite; }
 @keyframes av-falaSob { 0%,100% { translate:0 0; } 30% { translate:0 -3px; } 60% { translate:0 1px; } }
-/* Vendado: de vez em quando a faixa cai de um lado pra ele espiar com um olho, e sobe rapidinho.
-   2.0.9.4 (pedido do JF): a venda cai, ele olha pra um lado, olha pro outro, solta uma piscadinha e a venda sobe */
-.caos-avatar .av-vendaFaixa { transform-box:view-box; transform-origin:112px 200px; animation:av-espia 7s ease-in-out infinite; }
-@keyframes av-espia { 0%,52% { rotate:0deg; translate:0 0; } 58% { rotate:14deg; translate:0 8px; } 88% { rotate:14deg; translate:0 8px; } 93% { rotate:-1deg; translate:0 0; } 96%,100% { rotate:0deg; translate:0 0; } }
+/* Vendado (2.0.9.4, pedido do JF: "tecido tem que parecer tecido"): a venda é pano, desenhada a cada quadro no laço
+   do avatar (vendaAnimar, em 17-avatar.js): o lado do nó escorrega com desnível, quica, ondula e sobe. Os olhos
+   espiam e piscam no mesmo relógio. Aqui só a transição dos olhos */
 .caos-avatar[data-forma="vendado"] .av-olhoE,
-.caos-avatar[data-forma="vendado"] .av-olhoD { transform-box:fill-box; transform-origin:center; animation:av-vendaOlha 7s ease-in-out infinite; }
-.caos-avatar[data-forma="vendado"] .av-olhoD { animation:av-vendaOlha 7s ease-in-out infinite, av-vendaPisca 7s ease-in-out infinite; }
-@keyframes av-vendaOlha { 0%,60% { translate:0 0; } 64%,70% { translate:-10px 0; } 74%,80% { translate:10px 0; } 84%,100% { translate:0 0; } }
-@keyframes av-vendaPisca { 0%,82% { scale:1 1; } 84% { scale:1 .1; } 86%,100% { scale:1 1; } }
+.caos-avatar[data-forma="vendado"] .av-olhoD { transition:translate .25s ease-out, scale .08s; }
 /* 2.0.9.4 (pedido do JF): cachecol de tecido: a faixa acompanha o corpo, a ponta balança a partir do nó e as listras
    ondulam de leve */
 .caos-avatar .av-cachecolPonta { transform-box:fill-box; transform-origin:40% 0%; animation:av-cachecolPonta 2.6s ease-in-out infinite; }

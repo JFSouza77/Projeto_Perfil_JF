@@ -88,6 +88,9 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
   animado possível, em todos os avatares e em todos os cantos (Perfil e Carteira). A boca abre e fecha acompanhando
   toda a fala, o olho pisca, todo acessório se mexe (ex.: cartão vermelho vai e volta, a venda do Vendado cai pra ele
   espiar). Forma nova já nasce animada. Detalhes na skill `marca-jf`.
+  **Tecido é tecido, sólido é sólido (JF, 01/12/2026):** roupa e pano (venda, cachecol, bandeira, gravata) ondulam e
+  caem com desnível, como tecido; chapéu e o que fica na cabeça assentam (inclinam pela base, nunca caem); objeto
+  sólido (placa, apito, cartão) se mexe inteiro, firme.
 - **Marca JF (13/11/2026):** Perfil e Carteira são da mesma "casa": escuro com neon, ícones de traço, a mesma fonte de
   título (Baloo 2), o mesmo C.A.O.S. (núcleo). **Cores:** pode ser colorido e dinâmico, desde que cada cor queira dizer
   alguma coisa; nunca "carnaval de cor" ("às vezes o menos é mais", JF).

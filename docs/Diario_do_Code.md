@@ -63,6 +63,13 @@ segura**. Sem rodeio: é pra achar rápido.
   venda). Prévia: `node ferramentas/gerar_previa_musica.js intervalo`.
 - **Mapa:** "a voz soletra C-A-O-S" → algum `SpeechSynthesisUtterance` novo sem passar pelo limpador (`caosSpeechText`
   ou a troca por "Caos").
+- **Tecido x sólido (mesmo dia, JF olhando as fotos):** "a venda tá muito curta pra cabeça; quando é puxada desce
+  como uma barra"; "o chapéu do Detetive cai quando a cabeça inclina". Causa: a venda (110 a 292) não chegava nas
+  bordas da cabeça (100 a 300) e caía girando inteira; o chapéu tinha `balanca` (±6° em volta do próprio centro, então
+  saía da cabeça). Mudou: venda de 90 a 310, desenhada em 16 pedaços a cada quadro (`vendaAnimar`: o lado do nó cai
+  com desnível, quica e ondula; olhos espiam e piscam no mesmo relógio); `ANIM_ACC` com 4 jeitos novos: `assenta`
+  (chapéus, orelhas, cabelo), `pendulo` (gravata, crachá, etiqueta), `tremula` (bandeiras), `respira` (terno, faixa).
+  Teste: `teste_avatar` ("venda de pano", "tecido é tecido").
 - **Teste de publicação:** o `build.js --testar` falhou 2 vezes no passo "começar" (uma na 2.0.9.3, outra aqui),
   numa saída diferente cada vez. Reproduzi o roteiro 16 vezes e rodei mais 3 builds (28 rodadas): tudo ok. O
   "Sortear" só não abre a contagem com menos de 2 jogadores (aparece um aviso), então a suspeita é o cadastro do 2º
