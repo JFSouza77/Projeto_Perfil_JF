@@ -2248,6 +2248,7 @@ function beginGameplay() {
   }
   if (CURRENT_MODE === "caos" && !mcPodeComecar()) return;
   if (CURRENT_MODE === "cegas" && !cgPodeComecar()) return;
+  if (CURRENT_MODE === "corrida" && !starterChosen && typeof corridaPodeComecar === "function" && !corridaPodeComecar()) return; // 2.0.9.3: só online
   // 2.0.9.1 (pedido do JF, 01/12/2026): a tela de carregamento do modo, só na largada (a partida começa por baixo)
   if (!starterChosen && typeof carregarModoMostrar === "function") carregarModoMostrar(CURRENT_MODE);
   starterChosen = true;

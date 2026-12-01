@@ -2334,17 +2334,21 @@ function renderFinalScreen() {
   let headerHtml, rankingHtml;
   const wc = winCond();
   const cartasTxt = (v) => `${v} carta${v === 1 ? "" : "s"}`;
+  // 2.0.9.3 · Às Cegas: o valor é coroas + fichas/1000 (desempate); aqui mostra só as coroas
+  const coroasTxt = (v) => `${Math.floor(v)} coroa${Math.floor(v) === 1 ? "" : "s"}`;
   // Corrida · Tempo: o rank é pontos + cartas/1000 (corridaRank); aqui separa de volta
   const corridaTxt = (v) =>
     corridaVitoria === "tempo" ? `${Math.floor(v)} pts e ${cartasTxt(Math.round((v % 1) * 1000))}` : cartasTxt(v);
   const rankTxt = (v) =>
-    wc === "caos" ? cartasTxt(v) : wc === "cegas" ? `${v} pts` : wc === "corrida" ? corridaTxt(v) : wc === "pontos" ? `${v} pts` : wc === "joias" ? `${v} joia${v === 1 ? "" : "s"}` : `casa ${v}`;
+    wc === "caos" ? cartasTxt(v) : wc === "cegas" ? coroasTxt(v) : wc === "corrida" ? corridaTxt(v) : wc === "pontos" ? `${v} pts` : wc === "joias" ? `${v} joia${v === 1 ? "" : "s"}` : `casa ${v}`;
   const rankHead = (v) =>
     wc === "caos"
       ? `capturou ${cartasTxt(v)}`
       : wc === "corrida"
       ? `${corridaVitoria === "tempo" ? "somou" : "ficou com"} ${corridaTxt(v)}${corridaDesempateFeito ? " (no desempate relâmpago)" : ""}`
-      : wc === "pontos" || wc === "cegas"
+      : wc === "cegas"
+      ? `com ${coroasTxt(v)} 👑`
+      : wc === "pontos"
       ? `com ${v} pontos`
       : wc === "joias"
         ? `com ${v} joia${v === 1 ? "" : "s"} (o baralho acabou antes das ${GEMS_TO_WIN})`
@@ -2394,7 +2398,8 @@ function renderFinalScreen() {
       sorted.unshift(gemPlayer);
     }
     const medals = ["🥇", "🥈", "🥉"];
-    const allZero = !gemPlayer && sorted.every((p) => pv(p) === 0);
+    // 2.0.9.3 · Às Cegas: o valor tem as fichas como desempate; "ninguém venceu" é ninguém ter coroa
+    const allZero = !gemPlayer && sorted.every((p) => (wc === "cegas" ? Math.floor(pv(p)) : pv(p)) === 0);
     const topValue = sorted.length ? pv(sorted[0]) : 0;
     const tiedTop = sorted.filter((p) => pv(p) === topValue);
     let rank = 0;
@@ -2407,7 +2412,7 @@ function renderFinalScreen() {
     } else if (allZero) {
       headerHtml = isExpress
         ? `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">Ninguém pontuou nessa partida</p>`
-        : `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">${wc === "corrida" || wc === "caos" ? "Ninguém ficou com carta" : wc === "pontos" || wc === "cegas" ? "Ninguém pontuou" : wc === "joias" ? "Ninguém ganhou joia" : "Ninguém andou casa"} nessa partida</p>`;
+        : `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">${wc === "corrida" || wc === "caos" ? "Ninguém ficou com carta" : wc === "cegas" ? "Ninguém ganhou coroa" : wc === "pontos" ? "Ninguém pontuou" : wc === "joias" ? "Ninguém ganhou joia" : "Ninguém andou casa"} nessa partida</p>`;
     } else if (tiedTop.length > 1) {
       const names = tiedTop.map((p) => escapeHtml(p.name)).join(" e ");
       headerHtml = isExpress
@@ -2423,7 +2428,7 @@ function renderFinalScreen() {
         (p) => `
     <li class="${p.rank === 1 && !allZero ? "first-place" : ""}">
       <span>${(!allZero && medals[p.rank - 1]) || p.rank + "º"} ${playerNameHtml(p.name, p.color, p.avatar)}</span>
-      <span>${wc === "caos" ? `🃏 ${cartasTxt(p.score || 0)}` : wc === "cegas" ? `🙈 ${p.score || 0} pts` : wc === "corrida" ? (corridaVitoria === "tempo" ? "⏱️ " : "🃏 ") + corridaValorTxt(p) : isExpress ? `${p.score} ponto${p.score === 1 ? "" : "s"}` : `${p.score} pts — casa ${p.position}`}${gemBadgesHtml(p)}</span>
+      <span>${wc === "caos" ? `🃏 ${cartasTxt(p.score || 0)}` : wc === "cegas" ? `👑 ${p.score || 0} · 🪙 ${(typeof cg !== "undefined" && cg && cg.fichas && cg.fichas[p.id]) || 0}` : wc === "corrida" ? (corridaVitoria === "tempo" ? "⏱️ " : "🃏 ") + corridaValorTxt(p) : isExpress ? `${p.score} ponto${p.score === 1 ? "" : "s"}` : `${p.score} pts — casa ${p.position}`}${gemBadgesHtml(p)}</span>
     </li>
   `,
       )
@@ -2679,11 +2684,13 @@ function renderModeCardDescs() {
   );
   set(
     "mcDescCegas",
-    `Só online, cada um no seu dispositivo. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. ${CG_CARTAS} cartas.`,
+    // 2.0.9.3: coroas, lojinha, Carta de Ouro e duelo
+    `Só online, cada um no seu dispositivo. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. Primeiro a ${CG_COROAS_VENCE} 👑 coroas vence; lojinha com fichas, Carta de Ouro e duelo no empate.`,
   );
+  // 2.0.9.3 (pedido do JF): a Corrida virou só online (chave CORRIDA_SO_ONLINE)
   set(
     "mcDescCorrida",
-    `Relógio de ${CORRIDA_TEMPO_MS / 60e3} min (+${CORRIDA_BONUS_MS / 1e3} s por acerto), carta de ${corridaRelogioTxt(CORRIDA_CARTA_MS)}, vez de ${CORRIDA_ESCOLHA_SEG}+${CORRIDA_VEZ_SEG} s. Duas vitórias: ⏱️ Tempo (a carta vale os segundos que sobravam) ou 🃏 Cartas.`,
+    `${CORRIDA_SO_ONLINE ? "Só online. " : ""}Relógio de ${CORRIDA_TEMPO_MS / 60e3} min (+${CORRIDA_BONUS_MS / 1e3} s por acerto), carta de ${corridaRelogioTxt(CORRIDA_CARTA_MS)}, vez de ${CORRIDA_ESCOLHA_SEG}+${CORRIDA_VEZ_SEG} s. Duas vitórias: ⏱️ Tempo (a carta vale os segundos que sobravam) ou 🃏 Cartas.`,
   );
   set(
     "mcDescOldschool",

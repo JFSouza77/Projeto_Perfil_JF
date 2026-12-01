@@ -34,6 +34,10 @@ let x = SEM >>> 0; const rnd = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4
     window.setTimeout = (fn, ms, ...a) => st(fn, Math.min(Number(ms) || 0, 400), ...a);
   });
   await page.goto('file://' + ARQ);
+  // 2.0.9.3: a Corrida virou só online; o macaco testa a mecânica no aparelho único (a trava tem teste próprio)
+  const semTravaCorrida = () => page.evaluate(() => { if (typeof CORRIDA_SO_ONLINE !== 'undefined') CORRIDA_SO_ONLINE = false; }).catch(() => {});
+  await page.waitForTimeout(800);
+  await semTravaCorrida();
   await page.waitForTimeout(1500);
   const CENS = [
     { formato: 'versus', modo: 'classico', cond: 'tabuleiro', jog: 3 }, { formato: 'versus', modo: 'classico', cond: 'casa', jog: 4 },
@@ -117,7 +121,7 @@ let x = SEM >>> 0; const rnd = () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4
       const antes = await page.evaluate(() => { if (!starterChosen || gameEnded) return null; saveGameState(); const r = retratoPartida('mestre'); delete r.relogio; return JSON.stringify(r); }).catch(() => null);
       const geralAntes = await page.evaluate(() => (CURRENT_MODE === 'corrida' && typeof corridaGeralMs === 'function' ? corridaGeralMs() : null)).catch(() => null);
       if (antes) {
-        await page.reload(); await page.waitForTimeout(2500);
+        await page.reload(); await page.waitForTimeout(2500); await semTravaCorrida();
         const depois = await page.evaluate(() => { if (!starterChosen) return 'NAO RETOMOU'; const r = retratoPartida('mestre'); delete r.relogio; return JSON.stringify(r); }).catch((e) => 'erro ' + e.message);
         if (geralAntes !== null) { const g2 = await page.evaluate(() => (typeof corridaGeralMs === 'function' ? corridaGeralMs() : null)).catch(() => null); if (g2 === null || Math.abs(g2 - geralAntes) > 8000) erros.push(`recarregar mudou o relógio da Corrida: ${geralAntes} → ${g2}`); }
         // ordem das chaves não importa (as joias voltam do save em ordem canônica)

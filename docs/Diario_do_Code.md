@@ -39,6 +39,23 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.3 · Perfil às Cegas com regras completas e lojinha; Corrida só online (pedido do JF)
+
+- **Pedido:** "a gente nem definiu como vence o Às Cegas (tempo? pontos? coroa? tabuleiro?); tem duelo, rodada bônus…
+  vamos montar uma lojinha com itens que deem dica". E a Corrida: "acho que seria legal ser online".
+- **Achado:** o modo já tinha uma regra simples (10 cartas, pontos de 10 a 1, mais pontos vence), mas sem coroa,
+  bônus, desempate nem lojinha.
+- **Mudou:** regras em `docs/Perfil_as_Cegas_Regras.md`. Coroa por acerto (score = coroas; `rankValue` soma fichas/1000
+  como desempate), primeiro a 3, duelo só entre os empatados (`cg.duelo`, `cgOrdemVez`), fichas (começo 5, acerto pelas
+  dicas, "quase" 1, carta que acaba 1 pra todos), Carta de Ouro (5ª e 10ª), lojinha `CG_LOJA` (5 itens, até 2 de cada,
+  1 uso por carta) com o canal privado `cgPrivado` (painel `extra`, como o Modo C.A.O.S.). Corrida: `CORRIDA_SO_ONLINE`
+  + `corridaPodeComecar`; os testes de mecânica da Corrida desligam a chave.
+- **Teste que segura:** `ferramentas/teste_cegas.js` (31 pontos: cada item, segredo, coroa, fichas, ouro, 3 coroas,
+  duelo, desempate, comando só por si, Corrida só online) e `teste_online --so=cegas` (robôs compram e usam; zero
+  vazamento da resposta nos celulares antes do fim da carta).
+- **Teste da Corrida:** `bombaNaTela` e `hcCorre15` falham às vezes (janela de tempo apertada sob carga); o
+  `bombaNaTela` falha igual no main. Não é desta mudança.
+
 ### 01/12/2026 · 2.0.9.2 (continuação) · boca que fala, humores com cara própria e o C.A.O.S. reativo
 
 - **Pedido do JF:** "não basta a boca abrir e fechar, isso não é falar"; avatares pro orgulho, medo, ansiedade e

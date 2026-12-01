@@ -25,6 +25,9 @@ const ARQ = acharMestre(process.argv[2]);
   await p.waitForFunction(() => typeof saveGameState === "function" && !document.getElementById("goToRulesBtn").disabled);
   const r = await p.evaluate(async () => {
     const o = {};
+    // 2.0.9.3: a Corrida virou só online; este teste confere a mecânica, então joga no aparelho único (a trava tem
+    // teste próprio no teste_tela_inicial)
+    CORRIDA_SO_ONLINE = false;
     const esp = (ms) => new Promise((ok) => setTimeout(ok, ms));
     const f = () => {
       if (activeToastState) closeActiveToast();

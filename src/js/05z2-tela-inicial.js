@@ -12,9 +12,9 @@ const TELA_INICIAL_MODOS = [
   { id: "hardcore", ic: "💀", nome: "Hardcore", cor: "#f87171", frase: "Só 10 dicas, menos tempo e pontos em dobro." },
   { id: "oldschool", ic: "📻", nome: "Old School", cor: "#d6a15e", frase: "Cartas pra quem viveu a época." },
   { id: "express", ic: "🔥", nome: "Express", cor: "#f97316", frase: "Rápido e sem tabuleiro." },
-  { id: "corrida", ic: "⏱️", nome: "Corrida contra o Tempo", cor: "#22d3ee", frase: "Contra o relógio: quem acerta fica com a carta." },
+  { id: "corrida", ic: "⏱️", nome: "Corrida contra o Tempo", cor: "#22d3ee", frase: "Contra o relógio: quem acerta fica com a carta. Online." }, // 2.0.9.3: só online
   { id: "caos", ic: "🌀", nome: "Modo C.A.O.S.", cor: "#e879f9", frase: "Cada um com a sua carta secreta, lojinha e o C.A.O.S. aprontando." },
-  { id: "cegas", ic: "🙈", nome: "Perfil às Cegas", cor: "#a5b4fc", frase: "Ninguém sabe a resposta, só o C.A.O.S. Online." }, // 2.0.7
+  { id: "cegas", ic: "🙈", nome: "Perfil às Cegas", cor: "#a5b4fc", frase: "Ninguém sabe a resposta, só o C.A.O.S. Coroas, lojinha e duelo. Online." }, // 2.0.7; 2.0.9.3
 ];
 // recado do C.A.O.S. (emoção da frase) → forma do avatar; o resto vem do formaPara do avatar
 // 2.0.2 (JF, 30/11/2026: "nem sempre tem que ser um anjinho, tem que variar"): cada emoção tem um punhado de formas

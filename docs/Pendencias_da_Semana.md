@@ -231,3 +231,6 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
 - [ ] **Cartas de Ano muito difíceis** (2.0): revisar as de Ano no rework; até a Elisa, que joga Old School e
   Hardcore, tem dificuldade com elas.
 
+
+- [x] **Corrida contra o Tempo só online?** JF (01/12/2026): "acho que seria legal ser online". Feito na 2.0.9.3 (a chave
+  `CORRIDA_SO_ONLINE` volta atrás se ele mudar de ideia).

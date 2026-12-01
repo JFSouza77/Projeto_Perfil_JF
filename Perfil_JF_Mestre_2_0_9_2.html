@@ -12095,6 +12095,113 @@ body::before {
 html.acess-calmo .cg-barra i {
   transition: none;
 }
+/* 2.0.9.3 (pedido do JF: definir como vence e montar a lojinha do Às Cegas): meta de coroas, Carta de Ouro (dourado
+   quer dizer "vale mais"), duelo, a caixinha do que é só seu (fichas e o que os itens mostraram), a lojinha e o mural */
+.cg-meta {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-top: -6px;
+}
+.cg-selo-ouro {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fbbf2426;
+  border: 1px solid #fbbf24;
+  color: #fde68a;
+  font-weight: 700;
+}
+.cg-tela.cg-ouro .cg-carta {
+  border-color: #fbbf24;
+  box-shadow: 0 0 22px #fbbf2470;
+}
+.cg-tela.cg-em-duelo .cg-topo {
+  color: #fca5a5;
+  opacity: 1;
+}
+.cg-placar li.cg-duelista {
+  background: #ef444426;
+  box-shadow: inset 0 0 0 1px #ef4444;
+}
+.cg-priv {
+  border: 1px dashed color-mix(in srgb, var(--cg) 70%, transparent);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cg-priv-topo span {
+  opacity: 0.65;
+  font-size: 0.85rem;
+}
+.cg-priv-l {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.cg-priv-l b {
+  letter-spacing: 0.08em;
+  color: #fde68a;
+}
+.cg-usar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cg-loja {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+.cg-loja summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.cg-loja ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cg-loja li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cg-loja-nome small {
+  display: block;
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+.cg-loja-nome i {
+  opacity: 0.75;
+  font-style: normal;
+  font-size: 0.85rem;
+}
+.cg-loja button {
+  flex: 0 0 auto;
+  min-width: 64px;
+}
+.cg-loja button:disabled {
+  opacity: 0.4;
+}
+.cg-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  text-align: center;
+}
 /* 1.9.7.1 (29/11/2026, ao ligar o Natal mais cedo): a neve (e os confetes, pétalas e balões) caía mexendo no
    background-position, o que redesenha a tela inteira a cada quadro; em aparelho fraco (e no teste do build) os botões
    ficavam lentos pra responder. Agora cada camada (::before e ::after) anda com transform, que a placa de vídeo move
@@ -13843,7 +13950,7 @@ body.claro #splashEmBreve.ini-tile {
       <div class="mode-select-wrap mc-wrap" id="modeWrapHardcore" style="--mc:#f87171; --mc-glow:rgba(248,113,113,0.45);"><button class="mode-btn mc-card" id="modeBtnHardcore"><span class="mc-icon">💀</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Perfil Hardcore</span><span class="mc-chips"><span class="mc-age mc-badge">🎂 15+</span></span></span><span class="mc-desc" id="mcDescHardcore"></span></span></button></div>
       <div class="mode-select-wrap mc-wrap" id="modeWrapOldschool" style="--mc:#d6a15e; --mc-glow:rgba(214,161,94,0.45);"><button class="mode-btn mc-card" id="modeBtnOldschool"><span class="mc-icon">📻</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Perfil Old School</span><span class="mc-chips"><span class="mc-age mc-badge">🎂 20+</span></span></span><span class="mc-desc" id="mcDescOldschool"></span></span></button></div>
       <div class="mode-select-wrap mc-wrap" id="modeWrapExpress" style="--mc:#f97316; --mc-glow:rgba(249,115,22,0.45);"><button class="mode-btn mc-card" id="modeBtnExpress"><span class="mc-icon">🔥</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Perfil Express</span><span class="mc-chips"><span class="mc-age mc-badge">🎂 12+</span><span class="mc-badge">Rápido</span></span></span><span class="mc-desc" id="mcDescExpress"></span></span></button></div>
-      <div class="mode-select-wrap mc-wrap" id="modeWrapCorrida" style="--mc:#22d3ee; --mc-glow:rgba(34,211,238,0.45);"><button class="mode-btn mc-card" id="modeBtnCorrida"><span class="mc-icon">⏱️</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Corrida contra o Tempo</span><span class="mc-chips"><span class="mc-age mc-badge">🎂 12+</span><span class="mc-badge">Novo</span></span></span><span class="mc-desc" id="mcDescCorrida"></span></span></button></div>
+      <div class="mode-select-wrap mc-wrap" id="modeWrapCorrida" style="--mc:#22d3ee; --mc-glow:rgba(34,211,238,0.45);"><button class="mode-btn mc-card" id="modeBtnCorrida"><span class="mc-icon">⏱️</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Corrida contra o Tempo</span><span class="mc-chips"><span class="mc-age mc-badge">🎂 12+</span><span class="mc-badge mc-badge-online">🌐 online</span></span></span><span class="mc-desc" id="mcDescCorrida"></span></span></button></div>
       <div class="mode-select-wrap mc-wrap" id="modeWrapCaos" style="--mc:#e879f9; --mc-glow:rgba(232,121,249,0.45);"><button class="mode-btn mc-card" id="modeBtnCaos"><span class="mc-icon">🌀</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Modo C.A.O.S.</span><span class="mc-chips"><span class="mc-age mc-badge">🎂 16+</span><span class="mc-badge">Novo</span><span class="mc-badge mc-badge-online">🌐 online</span></span></span><span class="mc-desc" id="mcDescCaos"></span></span></button></div>
       <!-- 2.0.7 (ideia do JF, 30/11/2026): Perfil às Cegas, só online; cor índigo clara = "mistério", ninguém sabe a resposta -->
       <div class="mode-select-wrap mc-wrap" id="modeWrapCegas" style="--mc:#a5b4fc; --mc-glow:rgba(165,180,252,0.45);"><button class="mode-btn mc-card" id="modeBtnCegas"><span class="mc-icon">🙈</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Perfil às Cegas</span><span class="mc-chips"><span class="mc-badge">Novo</span><span class="mc-badge mc-badge-online">🌐 online</span></span></span><span class="mc-desc" id="mcDescCegas"></span></span></button></div>
@@ -14494,6 +14601,10 @@ const ULTIMA_RODADA = true;
 const PALPITE_MODES_OK = ["classico", "junior", "oldschool", "corrida"];
 // 1.7.10.6 · Corrida contra o Tempo (regras do JF em docs/Modos_1.7.10.6.md): relógio geral de 30 min (+10 s por
 // carta acertada), carta de 3:00, 25 s pra escolher a dica e 25 s pra responder (1.7.10.6.1), intervalo de 15 s congelado.
+// 2.0.9.3 (JF, 01/12/2026: "acho que seria legal a Corrida ser online, dá mais motivo pra galera jogar com os amigos
+// online"): a Corrida pede a sala online aberta. Chave única: false volta a Corrida no aparelho único da mesa. É "let"
+// pros testes da mecânica da Corrida poderem jogar sem montar sala.
+let CORRIDA_SO_ONLINE = true;
 const CORRIDA_TEMPO_MS = 30 * 60e3; // regra do JF: 30 min é o tempo padrão da Corrida e não entra no balanceamento (1.7.10.9.1 desfez os 20 min)
 const CORRIDA_BONUS_MS = 10e3;
 const CORRIDA_CARTA_MS = 180e3; // 1.7.10.6.1 (JF: "ridiculamente rápido"): 3:00 (era 2:30), pra caber a vez mais longa
@@ -16164,7 +16275,9 @@ function teamScore(id) {
 function rankValue(holder, teamId) {
   const w = winCond();
   if (w === "corrida") return teamId ? corridaRankEquipe(teamId) : corridaRank(holder); // pontos (Tempo) ou cartas; no Tempo, empate desempata por cartas
-  if (w === "express" || w === "caos" || w === "cegas") return holder.score || 0; // Modo C.A.O.S.: score = cartas capturadas; Às Cegas: pontos
+  // 2.0.9.3 · Às Cegas: score = coroas; empate em coroas desempata pelas fichas (o duelo vem antes, na partida)
+  if (w === "cegas") return (holder.score || 0) + (typeof cg !== "undefined" && cg && cg.fichas ? Math.min(999, cg.fichas[holder.id] || 0) / 1000 : 0);
+  if (w === "express" || w === "caos") return holder.score || 0; // Modo C.A.O.S.: score = cartas capturadas
   if (w === "pontos") return teamId ? teamScore(teamId) : holder.score || 0;
   if (w === "joias") return gemTotal(holder);
   return holder.position || 0;
@@ -16193,7 +16306,8 @@ function winCondRuleTextBase(goal) {
   const g = goal || WINNING_SCORE || 200,
     w = winCond();
   if (w === "caos") return "Vence quem tiver <b>mais cartas</b> quando os 10 minutos acabarem.";
-  if (w === "cegas") return `Vence quem tiver <b>mais pontos</b> depois de ${CG_CARTAS} cartas.`;
+  // 2.0.9.3 (pedido do JF: definir como se vence o Às Cegas)
+  if (w === "cegas") return `Vence quem chegar a <b>${CG_COROAS_VENCE} coroas</b> primeiro (acertou a carta = 1 👑). Depois de ${CG_CARTAS} cartas, vence quem tiver mais coroas; empate no topo vai pro <b>duelo</b>.`;
   if (w === "corrida")
     return `Vence quem tiver <b>mais cartas</b> quando o relógio geral (${CORRIDA_TEMPO_MS / 60e3} min, +${CORRIDA_BONUS_MS / 1e3} s por carta acertada) zerar. Empate: <b>desempate relâmpago</b>.`;
   if (w === "joias")
@@ -18865,6 +18979,7 @@ function beginGameplay() {
   }
   if (CURRENT_MODE === "caos" && !mcPodeComecar()) return;
   if (CURRENT_MODE === "cegas" && !cgPodeComecar()) return;
+  if (CURRENT_MODE === "corrida" && !starterChosen && typeof corridaPodeComecar === "function" && !corridaPodeComecar()) return; // 2.0.9.3: só online
   // 2.0.9.1 (pedido do JF, 01/12/2026): a tela de carregamento do modo, só na largada (a partida começa por baixo)
   if (!starterChosen && typeof carregarModoMostrar === "function") carregarModoMostrar(CURRENT_MODE);
   starterChosen = true;
@@ -21653,17 +21768,21 @@ function renderFinalScreen() {
   let headerHtml, rankingHtml;
   const wc = winCond();
   const cartasTxt = (v) => `${v} carta${v === 1 ? "" : "s"}`;
+  // 2.0.9.3 · Às Cegas: o valor é coroas + fichas/1000 (desempate); aqui mostra só as coroas
+  const coroasTxt = (v) => `${Math.floor(v)} coroa${Math.floor(v) === 1 ? "" : "s"}`;
   // Corrida · Tempo: o rank é pontos + cartas/1000 (corridaRank); aqui separa de volta
   const corridaTxt = (v) =>
     corridaVitoria === "tempo" ? `${Math.floor(v)} pts e ${cartasTxt(Math.round((v % 1) * 1000))}` : cartasTxt(v);
   const rankTxt = (v) =>
-    wc === "caos" ? cartasTxt(v) : wc === "cegas" ? `${v} pts` : wc === "corrida" ? corridaTxt(v) : wc === "pontos" ? `${v} pts` : wc === "joias" ? `${v} joia${v === 1 ? "" : "s"}` : `casa ${v}`;
+    wc === "caos" ? cartasTxt(v) : wc === "cegas" ? coroasTxt(v) : wc === "corrida" ? corridaTxt(v) : wc === "pontos" ? `${v} pts` : wc === "joias" ? `${v} joia${v === 1 ? "" : "s"}` : `casa ${v}`;
   const rankHead = (v) =>
     wc === "caos"
       ? `capturou ${cartasTxt(v)}`
       : wc === "corrida"
       ? `${corridaVitoria === "tempo" ? "somou" : "ficou com"} ${corridaTxt(v)}${corridaDesempateFeito ? " (no desempate relâmpago)" : ""}`
-      : wc === "pontos" || wc === "cegas"
+      : wc === "cegas"
+      ? `com ${coroasTxt(v)} 👑`
+      : wc === "pontos"
       ? `com ${v} pontos`
       : wc === "joias"
         ? `com ${v} joia${v === 1 ? "" : "s"} (o baralho acabou antes das ${GEMS_TO_WIN})`
@@ -21713,7 +21832,8 @@ function renderFinalScreen() {
       sorted.unshift(gemPlayer);
     }
     const medals = ["🥇", "🥈", "🥉"];
-    const allZero = !gemPlayer && sorted.every((p) => pv(p) === 0);
+    // 2.0.9.3 · Às Cegas: o valor tem as fichas como desempate; "ninguém venceu" é ninguém ter coroa
+    const allZero = !gemPlayer && sorted.every((p) => (wc === "cegas" ? Math.floor(pv(p)) : pv(p)) === 0);
     const topValue = sorted.length ? pv(sorted[0]) : 0;
     const tiedTop = sorted.filter((p) => pv(p) === topValue);
     let rank = 0;
@@ -21726,7 +21846,7 @@ function renderFinalScreen() {
     } else if (allZero) {
       headerHtml = isExpress
         ? `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">Ninguém pontuou nessa partida</p>`
-        : `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">${wc === "corrida" || wc === "caos" ? "Ninguém ficou com carta" : wc === "pontos" || wc === "cegas" ? "Ninguém pontuou" : wc === "joias" ? "Ninguém ganhou joia" : "Ninguém andou casa"} nessa partida</p>`;
+        : `<h2>🏁 Jogo encerrado</h2><p style="opacity:0.8;">${wc === "corrida" || wc === "caos" ? "Ninguém ficou com carta" : wc === "cegas" ? "Ninguém ganhou coroa" : wc === "pontos" ? "Ninguém pontuou" : wc === "joias" ? "Ninguém ganhou joia" : "Ninguém andou casa"} nessa partida</p>`;
     } else if (tiedTop.length > 1) {
       const names = tiedTop.map((p) => escapeHtml(p.name)).join(" e ");
       headerHtml = isExpress
@@ -21742,7 +21862,7 @@ function renderFinalScreen() {
         (p) => `
     <li class="${p.rank === 1 && !allZero ? "first-place" : ""}">
       <span>${(!allZero && medals[p.rank - 1]) || p.rank + "º"} ${playerNameHtml(p.name, p.color, p.avatar)}</span>
-      <span>${wc === "caos" ? `🃏 ${cartasTxt(p.score || 0)}` : wc === "cegas" ? `🙈 ${p.score || 0} pts` : wc === "corrida" ? (corridaVitoria === "tempo" ? "⏱️ " : "🃏 ") + corridaValorTxt(p) : isExpress ? `${p.score} ponto${p.score === 1 ? "" : "s"}` : `${p.score} pts — casa ${p.position}`}${gemBadgesHtml(p)}</span>
+      <span>${wc === "caos" ? `🃏 ${cartasTxt(p.score || 0)}` : wc === "cegas" ? `👑 ${p.score || 0} · 🪙 ${(typeof cg !== "undefined" && cg && cg.fichas && cg.fichas[p.id]) || 0}` : wc === "corrida" ? (corridaVitoria === "tempo" ? "⏱️ " : "🃏 ") + corridaValorTxt(p) : isExpress ? `${p.score} ponto${p.score === 1 ? "" : "s"}` : `${p.score} pts — casa ${p.position}`}${gemBadgesHtml(p)}</span>
     </li>
   `,
       )
@@ -21998,11 +22118,13 @@ function renderModeCardDescs() {
   );
   set(
     "mcDescCegas",
-    `Só online, cada um no seu dispositivo. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. ${CG_CARTAS} cartas.`,
+    // 2.0.9.3: coroas, lojinha, Carta de Ouro e duelo
+    `Só online, cada um no seu dispositivo. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. Primeiro a ${CG_COROAS_VENCE} 👑 coroas vence; lojinha com fichas, Carta de Ouro e duelo no empate.`,
   );
+  // 2.0.9.3 (pedido do JF): a Corrida virou só online (chave CORRIDA_SO_ONLINE)
   set(
     "mcDescCorrida",
-    `Relógio de ${CORRIDA_TEMPO_MS / 60e3} min (+${CORRIDA_BONUS_MS / 1e3} s por acerto), carta de ${corridaRelogioTxt(CORRIDA_CARTA_MS)}, vez de ${CORRIDA_ESCOLHA_SEG}+${CORRIDA_VEZ_SEG} s. Duas vitórias: ⏱️ Tempo (a carta vale os segundos que sobravam) ou 🃏 Cartas.`,
+    `${CORRIDA_SO_ONLINE ? "Só online. " : ""}Relógio de ${CORRIDA_TEMPO_MS / 60e3} min (+${CORRIDA_BONUS_MS / 1e3} s por acerto), carta de ${corridaRelogioTxt(CORRIDA_CARTA_MS)}, vez de ${CORRIDA_ESCOLHA_SEG}+${CORRIDA_VEZ_SEG} s. Duas vitórias: ⏱️ Tempo (a carta vale os segundos que sobravam) ou 🃏 Cartas.`,
   );
   set(
     "mcDescOldschool",
@@ -24938,9 +25060,9 @@ const TELA_INICIAL_MODOS = [
   { id: "hardcore", ic: "💀", nome: "Hardcore", cor: "#f87171", frase: "Só 10 dicas, menos tempo e pontos em dobro." },
   { id: "oldschool", ic: "📻", nome: "Old School", cor: "#d6a15e", frase: "Cartas pra quem viveu a época." },
   { id: "express", ic: "🔥", nome: "Express", cor: "#f97316", frase: "Rápido e sem tabuleiro." },
-  { id: "corrida", ic: "⏱️", nome: "Corrida contra o Tempo", cor: "#22d3ee", frase: "Contra o relógio: quem acerta fica com a carta." },
+  { id: "corrida", ic: "⏱️", nome: "Corrida contra o Tempo", cor: "#22d3ee", frase: "Contra o relógio: quem acerta fica com a carta. Online." }, // 2.0.9.3: só online
   { id: "caos", ic: "🌀", nome: "Modo C.A.O.S.", cor: "#e879f9", frase: "Cada um com a sua carta secreta, lojinha e o C.A.O.S. aprontando." },
-  { id: "cegas", ic: "🙈", nome: "Perfil às Cegas", cor: "#a5b4fc", frase: "Ninguém sabe a resposta, só o C.A.O.S. Online." }, // 2.0.7
+  { id: "cegas", ic: "🙈", nome: "Perfil às Cegas", cor: "#a5b4fc", frase: "Ninguém sabe a resposta, só o C.A.O.S. Coroas, lojinha e duelo. Online." }, // 2.0.7; 2.0.9.3
 ];
 // recado do C.A.O.S. (emoção da frase) → forma do avatar; o resto vem do formaPara do avatar
 // 2.0.2 (JF, 30/11/2026: "nem sempre tem que ser um anjinho, tem que variar"): cada emoção tem um punhado de formas
@@ -26327,6 +26449,9 @@ const ACOES = {
   cgPassar: { fn: "cgPassar", pode: (id) => cgPodeDecidir(id) },
   cgContestar: { fn: "cgContestar", pode: (id) => cgPodeContestar(id) },
   cgVotar: { fn: "cgVotar", pode: (id, sim) => cgPodeVotar(id, sim) },
+  // 2.0.9.3: a lojinha do Às Cegas (comprar e usar; a rede confere que é a própria pessoa em cgPodeComandar)
+  cgComprar: { fn: "cgComprar", pode: (id, item) => cgPodeComprar(id, item) },
+  cgUsar: { fn: "cgUsar", pode: (id, item) => cgPodeUsar(id, item) },
   mcVeredito: { fn: "mcVeredito", pode: (ok) => mcPodeVeredito() && typeof ok === "boolean" },
   mcDesfib: { fn: "mcUsarDesfib", pode: (id) => mcAtivo() && mc.fase === "desfibOferta" && !!mc.desfib && !!mc.desfib.oferta && mc.desfib.oferta.includes(id) },
   mcBatataPassar: { fn: "mcBatataPassar", pode: (id) => mcPodeBatata(id) },
@@ -30235,7 +30360,8 @@ function redeHostPublicar(forcar) {
     if (!redeOnline(a)) return;
     const opcoes = redeOpcoes(jid);
     // 1.7.10.6 · Modo C.A.O.S.: o que é só desse jogador (a carta dele, PC, itens…) vai junto, só pra ele
-    const extra = CURRENT_MODE === "caos" && typeof mcPrivado === "function" ? mcPrivado(jid) : null;
+    // 2.0.9.3 · Perfil às Cegas: fichas, itens e o que os itens mostraram, também só pra ele
+    const extra = CURRENT_MODE === "caos" && typeof mcPrivado === "function" ? mcPrivado(jid) : CURRENT_MODE === "cegas" && typeof cgPrivado === "function" ? cgPrivado(jid) : null;
     const aviso = typeof avisoParaJogador === "function" ? avisoParaJogador(jid) : null;
     const chave = JSON.stringify([opcoes, extra, aviso && aviso.id]) + "|" + partidaRevisao;
     if (!forcar && rede.paineis[jid] === chave) return;
@@ -35663,6 +35789,17 @@ function corridaZerar() {
   corridaAvisos = {};
   corridaEventosZerar();
 }
+// 2.0.9.3 (pedido do JF): a Corrida é só online. Sem sala aberta, avisa e volta pro cadastro (como o Às Cegas)
+function corridaPodeComecar() {
+  if (!CORRIDA_SO_ONLINE) return true;
+  if (typeof salaOnlineAberta === "function" && salaOnlineAberta()) return true;
+  const ors = document.getElementById("orderRevealSection"),
+    pp = document.getElementById("playerPanel");
+  if (ors) ors.style.display = "none";
+  if (pp) pp.style.display = "block";
+  showToastMessage("⏱️ A Corrida contra o Tempo é só online: abra a sala (🌐) e chame a galera, cada um no seu dispositivo.", null, true);
+  return false;
+}
 function corridaIniciar() {
   if (!corridaAtiva()) return;
   corridaLojaPreparar();
@@ -38240,14 +38377,33 @@ function mcPodeComecar() {
  *  · O C.A.O.S. julga o chute sozinho (conferirResposta, 05z4): ✅ certo, 🤏 quase, ❌ errado, 🙃 absurdo. Tolera erro
  *    de digitação e sobrenome ("Einstein" vale pra Albert Einstein). Achou injusto? 🙋 Contestar: com a IA ligada,
  *    quem decide é o Juiz da teima; sem ela, a mesa vota (maioria; empate não vale).
- *  · Acertou: pontos pelas dicas abertas (até 2 dicas = 10, depois 1 a menos por dica, mínimo 1) e a carta acaba
- *    pra todos. Abriram todas e ninguém acertou: a resposta aparece e ninguém pontua.
- *  · Partida de 10 cartas; vence quem tiver mais pontos. Só dicas de verdade (as instruções "*Volte 3 casas" ficam
- *    de fora, porque aqui não tem tabuleiro).
+ *  · 2.0.9.3 (pedido do JF, 01/12/2026: "a gente nem definiu como vence; vamos montar uma lojinha"): regras completas
+ *    em docs/Perfil_as_Cegas_Regras.md. Acertou = 1 👑 coroa (vence quem chegar a 3; limite de 10 cartas; empate no
+ *    topo vai pro ⚔️ duelo só entre os empatados). 🪙 Fichas (moeda da lojinha): acerto dá fichas pelas dicas abertas
+ *    (até 2 = 10, depois 1 a menos, mínimo 1), "quase" dá 1, toda carta que acaba dá 1 pra todos. A 5ª e a 10ª são
+ *    ✨ Cartas de Ouro (fichas em dobro). 🛒 Lojinha com 5 itens; as dicas dela chegam SÓ no dispositivo de quem usou.
+ *  · Abriram todas e ninguém acertou: a resposta aparece e ninguém ganha coroa. Só dicas de verdade (as instruções
+ *    "*Volte 3 casas" ficam de fora, porque aqui não tem tabuleiro).
  *  · A resposta fica SÓ no host: os celulares recebem a categoria, as dicas abertas e, no fim da carta, a resposta.
  * Tudo roda no host (autoridade da sala), no mesmo desenho do Modo C.A.O.S. (05q): retrato público, painel de cada
  * um e comandos pela porta de ações. */
 const CG_CARTAS = 10;
+// 2.0.9.3 (pedido do JF): como se vence, as fichas, a Carta de Ouro, o duelo e a lojinha
+const CG_COROAS_VENCE = 3; // primeiro a 3 coroas vence
+const CG_FICHAS_INICIO = 5;
+const CG_FICHA_CARTA = 1; // toda carta que acaba: +1 pra todo mundo
+const CG_FICHA_QUASE = 1; // chute "quase": +1 (uma vez por carta)
+const CG_OURO = [5, 10]; // Cartas de Ouro: fichas em dobro
+const CG_DUELO_MAX = 3; // cartas de duelo no desempate
+const CG_RELOGIO_MS = 20e3;
+const CG_INV_MAX = 2; // no máximo 2 de cada item guardados
+const CG_LOJA = {
+  relogio: { ic: "⏳", nome: "Relógio Extra", preco: 3, desc: "+20 s pra decidir, na sua vez" },
+  regua: { ic: "📏", nome: "Régua", preco: 4, desc: "quantas letras tem cada palavra da resposta (só pra você)" },
+  secreta: { ic: "🕵️", nome: "Dica Secreta", preco: 5, desc: "abre uma dica fechada só pra você" },
+  segunda: { ic: "🛡️", nome: "Segunda Chance", preco: 5, desc: "errou o chute? chuta de novo na mesma vez" },
+  letra: { ic: "🔤", nome: "Primeira Letra", preco: 7, desc: "a primeira letra da resposta (só pra você)" },
+};
 const CG_ESCOLHER_MS = 25e3;
 const CG_DECIDIR_MS = 45e3;
 const CG_CONTESTAR_MS = 12e3;
@@ -38255,11 +38411,33 @@ const CG_VOTO_MS = 15e3;
 const CG_REVELA_MS = 7e3;
 const CG_FALAS = {
   certo: [
-    "[C.A.O.S.] ✅ É isso! {nome} acertou: {resp}. Ganhou {pts} pontos.",
-    "[C.A.O.S.] ✅ Na mosca, {nome}! Era {resp}. +{pts}.",
-    "[C.A.O.S.] ✅ {nome} matou a charada: {resp}. {pts} pontos na conta.",
-    "[C.A.O.S.] ✅ Acertou, {nome}! {resp}. Eu tava torcendo em silêncio.",
-    "[C.A.O.S.] ✅ Isso aí, {nome}! {resp}, com {dicas} dica(s). +{pts}.",
+    "[C.A.O.S.] ✅ É isso! {nome} acertou: {resp}. 👑 +1 coroa e {fichas} fichas.",
+    "[C.A.O.S.] ✅ Na mosca, {nome}! Era {resp}. Coroa na cabeça e {fichas} fichas no bolso.",
+    "[C.A.O.S.] ✅ {nome} matou a charada: {resp}. 👑 e {fichas} fichas.",
+    "[C.A.O.S.] ✅ Acertou, {nome}! {resp}. Eu tava torcendo em silêncio. 👑",
+    "[C.A.O.S.] ✅ Isso aí, {nome}! {resp}, com {dicas} dica(s). 👑 +1 e {fichas} fichas.",
+  ],
+  // 2.0.9.3: Carta de Ouro, duelo e vitória por coroa
+  ouro: [
+    "[C.A.O.S.] ✨ Carta de Ouro! Quem acertar essa leva fichas em dobro.",
+    "[C.A.O.S.] ✨ Atenção: Carta de Ouro. Vale o dobro de fichas.",
+    "[C.A.O.S.] ✨ Brilhou! Essa é de Ouro: fichas em dobro pra quem acertar.",
+    "[C.A.O.S.] ✨ Carta de Ouro na mesa. Hora de gastar a lojinha?",
+    "[C.A.O.S.] ✨ Ouro! Acertou essa, o bolso agradece em dobro.",
+  ],
+  duelo: [
+    "[C.A.O.S.] ⚔️ Empate em coroas! Duelo entre {nomes}. Os outros assistem.",
+    "[C.A.O.S.] ⚔️ Ninguém desempatou: {nomes}, é duelo. Quem acertar leva.",
+    "[C.A.O.S.] ⚔️ Duelo! {nomes} disputam a coroa final.",
+    "[C.A.O.S.] ⚔️ Empatou? Então é no braço: duelo entre {nomes}.",
+    "[C.A.O.S.] ⚔️ Morte súbita, {nomes}. Uma carta, uma coroa.",
+  ],
+  coroas: [
+    "[C.A.O.S.] 👑 {nome} chegou a {n} coroas e venceu!",
+    "[C.A.O.S.] 👑 {n} coroas pra {nome}. Acabou, temos realeza!",
+    "[C.A.O.S.] 👑 {nome} fechou {n} coroas. Vitória!",
+    "[C.A.O.S.] 👑 Coroa número {n}! {nome} leva a partida.",
+    "[C.A.O.S.] 👑 {nome} completou {n} coroas. Palmas!",
   ],
   quase: [
     "[C.A.O.S.] 🤏 Acho que eu entendi onde você queria chegar, {nome}, mas não é por aí.",
@@ -38303,8 +38481,29 @@ function cgNome(id) {
   const p = jogadorPorId(id);
   return p ? p.name : "Alguém";
 }
+// 2.0.9.3: no duelo, a vez roda só entre os empatados
+function cgOrdemVez() {
+  return cg && cg.duelo ? cg.duelo.ids : cg ? cg.ordem : [];
+}
 function cgVezId() {
-  return cg && cg.ordem[cg.vez % cg.ordem.length];
+  const o = cgOrdemVez();
+  return cg && o.length ? o[cg.vez % o.length] : null;
+}
+// quem joga a carta de agora (no duelo, só os duelistas; nos outros momentos, todo mundo)
+function cgJoga(id) {
+  return !!cg && (!cg.duelo || cg.duelo.ids.includes(id));
+}
+function cgFichasMudar(id, n) {
+  if (!cg) return;
+  cg.fichas[id] = Math.max(0, (cg.fichas[id] || 0) + n);
+}
+function cgCoroas(id) {
+  return (jogadorPorId(id) || {}).score || 0;
+}
+// mural curto da mesa (compras e usos aparecem sem dizer o quê)
+function cgMural(t) {
+  if (!cg) return;
+  cg.feed = (cg.feed || []).concat(t).slice(-3);
 }
 function cgFala(tipo, extra) {
   const lista = CG_FALAS[tipo] || [];
@@ -38345,10 +38544,21 @@ function cgIniciar() {
     ultimo: null,
     contesta: null,
     usadas: [],
+    // 2.0.9.3: fichas, itens guardados, efeitos da carta de agora, duelo e mural
+    fichas: {},
+    inv: {},
+    efeito: {},
+    ouro: false,
+    duelo: null,
+    feed: [],
   };
-  players.forEach((p) => (p.score = 0));
+  // score = coroas (o placar e a tela final contam coroas; o desempate final é por fichas, em rankValue)
+  players.forEach((p) => {
+    p.score = 0;
+    cg.fichas[p.id] = CG_FICHAS_INICIO;
+  });
   if (typeof avisoMostrar === "function")
-    avisoMostrar({ ic: "🙈", titulo: "PERFIL ÀS CEGAS!", texto: `Ninguém sabe a resposta. Só eu. ${CG_CARTAS} cartas: leia a dica em voz alta e chute digitando.`, botao: "Bora! 🙈" });
+    avisoMostrar({ ic: "🙈", titulo: "PERFIL ÀS CEGAS!", texto: `Ninguém sabe a resposta. Só eu. Acertou = 👑 coroa: o primeiro a ${CG_COROAS_VENCE} vence (até ${CG_CARTAS} cartas). Leia a dica em voz alta, chute digitando e use a 🛒 lojinha.`, botao: "Bora! 🙈" });
   cgNovaCarta();
   cgTique = cgTique || setInterval(cgTicar, 250);
 }
@@ -38358,8 +38568,27 @@ function cgSortearCarta() {
   if (c) cg.usadas.push(c.id);
   return c;
 }
+// os que estão no topo das coroas (pro duelo)
+function cgLideres() {
+  const max = Math.max(0, ...cg.ordem.map(cgCoroas));
+  return cg.ordem.filter((id) => cgCoroas(id) === max);
+}
 function cgNovaCarta() {
-  if (cg.cartaN >= CG_CARTAS) return cgFim();
+  // 2.0.9.3: alguém chegou a 3 coroas → acabou; o duelo acaba com o 1º acerto ou depois de CG_DUELO_MAX cartas
+  const campeao = cg.ordem.find((id) => cgCoroas(id) >= CG_COROAS_VENCE);
+  if (campeao) {
+    cgFala("coroas", { nome: cgNome(campeao), n: cgCoroas(campeao) });
+    return cgFim();
+  }
+  if (cg.duelo) {
+    if (cg.duelo.vencedor || cg.duelo.n >= CG_DUELO_MAX) return cgFim();
+    cg.duelo.n++;
+  } else if (cg.cartaN >= CG_CARTAS) {
+    const topo = cgLideres();
+    if (topo.length < 2) return cgFim(); // um só no topo: venceu (empate no topo, inclusive em zero, vai pro duelo)
+    cg.duelo = { ids: topo, n: 1, vencedor: null };
+    cgFala("duelo", { nomes: topo.map(cgNome).join(" e ") });
+  }
   const c = cgSortearCarta();
   if (!c) return cgFim();
   cg.cartaN++;
@@ -38367,9 +38596,16 @@ function cgNovaCarta() {
   cg.abertas = [];
   cg.ultimo = null;
   cg.contesta = null;
-  // quem começa cada carta roda; a vez anda a partir dele
-  cg.vez = cg.primeiro % cg.ordem.length;
-  cg.primeiro++;
+  cg.efeito = {}; // os itens valem pra carta de agora
+  cg.quase = {};
+  cg.ouro = !cg.duelo && CG_OURO.includes(cg.cartaN);
+  if (cg.ouro) cgFala("ouro", {});
+  // quem começa cada carta roda; a vez anda a partir dele (no duelo, entre os duelistas)
+  if (cg.duelo) cg.vez = (cg.duelo.n - 1) % cg.duelo.ids.length;
+  else {
+    cg.vez = cg.primeiro % cg.ordem.length;
+    cg.primeiro++;
+  }
   cgFase("escolher", CG_ESCOLHER_MS);
 }
 function cgFase(f, ms) {
@@ -38379,7 +38615,7 @@ function cgFase(f, ms) {
   cgMudou();
 }
 function cgProximaVez() {
-  cg.vez = (cg.vez + 1) % cg.ordem.length;
+  cg.vez = (cg.vez + 1) % cgOrdemVez().length;
   if (cg.abertas.length >= cg.carta.dicas.length) return cgNinguem();
   cgFase("escolher", CG_ESCOLHER_MS);
 }
@@ -38411,18 +38647,34 @@ function cgChutar(id, txt) {
   const r = conferirResposta({ answer: cg.carta.resp, category: cg.carta.cat, aceitas: cg.carta.aceitas }, chute);
   cg.ultimo = { quem: id, txt: chute, v: r.v, por: r.por };
   if (r.v === "certo") return cgAcertou(id);
+  // 2.0.9.3: "quase" dá 1 ficha de consolação (uma vez por carta)
+  if (r.v === "quase" && !cg.quase[id]) {
+    cg.quase[id] = true;
+    cgFichasMudar(id, CG_FICHA_QUASE);
+  }
+  // 🛡️ Segunda Chance armada: o erro não passa a vez, chuta de novo (sem janela de contestar desse chute)
+  const ef = cg.efeito[id];
+  if (ef && ef.segundaArmada) {
+    ef.segundaArmada = false;
+    cgFala(r.v, { nome: cgNome(id) });
+    cgMural(`🛡️ ${cgNome(id)} usou a Segunda Chance e chuta de novo`);
+    return cgFase("decidir", Math.max(15e3, cg.ate - cgAgora()));
+  }
   cgFala(r.v, { nome: cgNome(id) });
   // errou: dá um tempinho pra contestar antes da vez andar
   cg.contesta = { quem: id, txt: chute, votos: null, juiz: false };
   cgFase("contestar", CG_CONTESTAR_MS);
 }
+// 2.0.9.3: acertou = 1 coroa (score) + fichas pelas dicas abertas (dobro na Carta de Ouro)
 function cgAcertou(id, porContestacao) {
-  const pts = cgPontos(cg.abertas.length);
+  const fichas = cgPontos(cg.abertas.length) * (cg.ouro ? 2 : 1);
   const p = jogadorPorId(id);
-  if (p) p.score = (p.score || 0) + pts;
+  if (p) p.score = (p.score || 0) + 1;
+  cgFichasMudar(id, fichas);
+  if (cg.duelo) cg.duelo.vencedor = id;
   cg.contesta = null;
-  cg.ultimo = { ...(cg.ultimo || {}), quem: id, v: "certo", pts, contestou: !!porContestacao };
-  cgFala("certo", { nome: cgNome(id), resp: cg.carta.resp, pts, dicas: cg.abertas.length });
+  cg.ultimo = { ...(cg.ultimo || {}), quem: id, v: "certo", fichas, contestou: !!porContestacao };
+  cgFala("certo", { nome: cgNome(id), resp: cg.carta.resp, fichas, dicas: cg.abertas.length });
   cgRevelar(id);
 }
 function cgNinguem() {
@@ -38431,6 +38683,8 @@ function cgNinguem() {
 }
 function cgRevelar(quem) {
   cg.revelou = { resp: cg.carta.resp, quem };
+  // 2.0.9.3: toda carta que acaba dá 1 ficha pra todo mundo (quem está atrás também consegue comprar)
+  cg.ordem.forEach((id) => cgFichasMudar(id, CG_FICHA_CARTA));
   cgFase("revela", CG_REVELA_MS);
   // 2.0.6: as curiosidades também valem aqui (a carta acabou e a resposta já é de todos)
   try {
@@ -38499,6 +38753,86 @@ function cgContarVotos() {
   cgProximaVez();
 }
 
+/* --- 2.0.9.3 · 🛒 Lojinha (pedido do JF: "itens que favoreçam o jogador, que deem alguma dica") ---
+   Compra a qualquer hora da carta (a mesa só vê "comprou alguma coisa"); cada item: até CG_INV_MAX guardados e 1 uso
+   por carta. As dicas dos itens vão SÓ pro dispositivo de quem usou (cgPrivado): a resposta continua só no host. */
+function cgPodeComprar(id, item) {
+  const it = Object.prototype.hasOwnProperty.call(CG_LOJA, item) ? CG_LOJA[item] : null;
+  return cgAtivo() && cg.fase !== "fim" && !!it && !!jogadorPorId(id) && (cg.fichas[id] || 0) >= it.preco && ((cg.inv[id] || {})[item] || 0) < CG_INV_MAX;
+}
+function cgComprar(id, item) {
+  if (!cgPodeComprar(id, item)) return;
+  cgFichasMudar(id, -CG_LOJA[item].preco);
+  cg.inv[id] = cg.inv[id] || {};
+  cg.inv[id][item] = (cg.inv[id][item] || 0) + 1;
+  try {
+    playSfx("joia");
+  } catch (e) {}
+  cgMural(`🛒 ${cgNome(id)} comprou alguma coisa…`); // o que foi é segredo
+  cgMudou();
+}
+function cgEfeito(id) {
+  return (cg.efeito[id] = cg.efeito[id] || { usou: {}, secretas: [] });
+}
+// dicas que ainda estão fechadas pra essa pessoa (nem abertas pra mesa, nem já espiadas por ela)
+function cgDicasFechadas(id) {
+  const sec = (cg.efeito[id] && cg.efeito[id].secretas) || [];
+  return cg.carta ? cg.carta.dicas.map((_, i) => i).filter((i) => !cg.abertas.includes(i) && !sec.includes(i)) : [];
+}
+function cgPodeUsar(id, item) {
+  if (!cgAtivo() || !Object.prototype.hasOwnProperty.call(CG_LOJA, item) || !jogadorPorId(id) || !cgJoga(id) || !cg.carta) return false;
+  if (((cg.inv[id] || {})[item] || 0) <= 0) return false;
+  const ef = cg.efeito[id];
+  if (ef && ef.usou[item]) return false; // 1 uso de cada item por carta
+  const naCarta = ["escolher", "decidir", "contestar", "votacao"].includes(cg.fase);
+  if (item === "relogio" || item === "segunda") return cg.fase === "decidir" && cgVezId() === id;
+  if (item === "secreta") return naCarta && cgDicasFechadas(id).length > 0;
+  return naCarta; // regua, letra
+}
+function cgUsar(id, item) {
+  if (!cgPodeUsar(id, item)) return;
+  cg.inv[id][item]--;
+  const ef = cgEfeito(id);
+  ef.usou[item] = true;
+  if (item === "relogio") {
+    cg.ate += CG_RELOGIO_MS;
+    cg.dur += CG_RELOGIO_MS;
+    cgMural(`⏳ ${cgNome(id)} ganhou +${CG_RELOGIO_MS / 1e3} s pra pensar`);
+  } else {
+    if (item === "segunda") ef.segundaArmada = true;
+    if (item === "regua") ef.regua = true;
+    if (item === "letra") ef.letra = true;
+    if (item === "secreta") {
+      const l = cgDicasFechadas(id);
+      ef.secretas.push(l[Math.floor(Math.random() * l.length)]);
+    }
+    cgMural(`🎒 ${cgNome(id)} usou alguma coisa…`);
+  }
+  cgMudou();
+}
+// 📏 quantas letras tem cada palavra ("_ _ _ _ _   _ _ _")
+function cgRegua(resp) {
+  const pal = String(resp || "")
+    .split(/[\s-]+/)
+    .map((w) => w.replace(/[^\p{L}\p{N}]/gu, ""))
+    .filter(Boolean);
+  return { padrao: pal.map((w) => "_ ".repeat(w.length).trim()).join("   "), letras: pal.map((w) => w.length), numero: pal.every((w) => /^\d+$/.test(w)) }; // numero: carta de Ano ("dígitos")
+}
+// só pro dispositivo de "id": fichas, itens e o que os itens mostraram (nunca a resposta)
+function cgPrivado(id) {
+  if (CURRENT_MODE !== "cegas" || !cg || !jogadorPorId(id)) return null;
+  const naCarta = !!cg.carta && !["revela", "fim"].includes(cg.fase);
+  const ef = cg.efeito[id] || {};
+  return {
+    fichas: cg.fichas[id] || 0,
+    inv: { ...(cg.inv[id] || {}) },
+    regua: naCarta && ef.regua ? cgRegua(cg.carta.resp) : null,
+    letra: naCarta && ef.letra ? (String(cg.carta.resp).match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase() : null,
+    secretas: naCarta ? (ef.secretas || []).map((n) => ({ n, t: cg.carta.dicas[n] })) : [],
+    segunda: !!ef.segundaArmada,
+  };
+}
+
 /* --- tique (prazos) --- */
 function cgTicar() {
   if (!cgAtivo()) return;
@@ -38557,8 +38891,13 @@ function cgRetrato() {
     ultimo: cg.ultimo,
     contesta: cg.contesta ? { quem: cg.contesta.quem, txt: cg.contesta.txt, juiz: !!cg.contesta.juiz, votaram: cg.contesta.votos ? Object.keys(cg.contesta.votos) : null } : null,
     revelou: cg.fase === "revela" || cg.fase === "fim" ? cg.revelou : null, // a resposta só sai quando a carta acaba
-    placar: cg.ordem.map((id) => ({ id, pts: (jogadorPorId(id) || {}).score || 0 })),
-    pontosAgora: c ? cgPontos(cg.abertas.length + (cg.fase === "escolher" ? 1 : 0)) : 0,
+    placar: cg.ordem.map((id) => ({ id, pts: (jogadorPorId(id) || {}).score || 0 })), // pts = coroas
+    // 2.0.9.3: fichas que um acerto vale agora (dobro na Carta de Ouro), a meta, o duelo e o mural
+    pontosAgora: c ? cgPontos(cg.abertas.length + (cg.fase === "escolher" ? 1 : 0)) * (cg.ouro ? 2 : 1) : 0,
+    meta: CG_COROAS_VENCE,
+    ouro: !!cg.ouro,
+    duelo: cg.duelo ? { ids: cg.duelo.ids.slice(), n: cg.duelo.n, max: CG_DUELO_MAX } : null,
+    feed: (cg.feed || []).slice(-3),
   };
 }
 function cgOpcoes(id) {
@@ -38576,6 +38915,9 @@ function cgOpcoes(id) {
     add("cgVotar", [id, true], `✅ Vale "${cg.contesta.txt}"`, "ok", "🗳️ A mesa decide");
     add("cgVotar", [id, false], "❌ Não vale", "nao", "🗳️ A mesa decide");
   }
+  // 2.0.9.3: lojinha (comprar) e itens guardados (usar)
+  Object.keys(CG_LOJA).forEach((k) => cgPodeUsar(id, k) && add("cgUsar", [id, k], `Usar ${CG_LOJA[k].ic} ${CG_LOJA[k].nome}`, "ok", "🎒 Seus itens"));
+  Object.keys(CG_LOJA).forEach((k) => cgPodeComprar(id, k) && add("cgComprar", [id, k], `${CG_LOJA[k].ic} ${CG_LOJA[k].preco}🪙`, "", "🛒 Lojinha"));
   add("pausar", [], "⏸️ Pausar");
   return op;
 }
@@ -38585,7 +38927,9 @@ function cgPodeComandar(acao, jid, dados) {
 
 /* --- tela (a mesma pro host e pros convidados) --- */
 const CG_COR = { ANO: "#3b82f6", PESSOA: "#ef4444", LUGAR: "#10b981", COISA: "#a855f7", ANIMAL: "#f59e0b" };
-function cgTelaHtml(r, eu, opcoes) {
+let cgLojaAberta = false; // a lojinha aberta/fechada sobrevive ao redesenho da tela
+// priv: o que é só desta pessoa (fichas, itens e o que eles mostraram), vindo de cgPrivado
+function cgTelaHtml(r, eu, opcoes, priv) {
   const G = r && r.cg;
   if (!G) return "";
   const jog = (id) => (r.jogadores || []).find((j) => j.id === id);
@@ -38611,7 +38955,7 @@ function cgTelaHtml(r, eu, opcoes) {
     const ult = G.abertas[G.abertas.length - 1];
     centro = `<div class="cg-dica-nova"><div class="cg-rot">Dica ${ult ? ult.n + 1 : ""}</div><div class="cg-dica-txt">${ult ? escapeHtml(ult.t) : ""}</div></div>${
       minha
-        ? `<p class="cg-vez">📢 <b>Leia a dica em voz alta</b> e chute, se souber (${G.pontosAgora} pontos agora).</p><form class="cg-chute-form"><input type="text" class="cg-chute-txt" maxlength="60" autocomplete="off" placeholder="Eu acho que é…" aria-label="Seu chute"><button type="submit">🎯 Chutar</button></form>`
+        ? `<p class="cg-vez">📢 <b>Leia a dica em voz alta</b> e chute, se souber (acertando agora: 👑 + ${G.pontosAgora} 🪙).</p><form class="cg-chute-form"><input type="text" class="cg-chute-txt" maxlength="60" autocomplete="off" placeholder="Eu acho que é…" aria-label="Seu chute"><button type="submit">🎯 Chutar</button></form>`
         : `<p class="cg-vez">📢 ${nome(G.vez)} lê a dica e decide se chuta.</p>`
     }`;
   } else if (G.fase === "contestar" && G.contesta) {
@@ -38620,26 +38964,57 @@ function cgTelaHtml(r, eu, opcoes) {
     centro = `<p class="cg-vez">🗳️ ${nome(G.contesta.quem)} disse <b>"${escapeHtml(G.contesta.txt)}"</b>. Vale? (${(G.contesta.votaram || []).length} votaram)</p>`;
   }
   const ult = G.ultimo && G.ultimo.txt && G.fase !== "revela" ? `<p class="cg-ultimo">${nome(G.ultimo.quem)}: "${escapeHtml(G.ultimo.txt)}" ${{ certo: "✅", quase: "🤏", errado: "❌", absurdo: "🙃" }[G.ultimo.v] || ""}</p>` : "";
+  // 2.0.9.3: placar em coroas (👑); no duelo, os duelistas aparecem marcados
+  const duelistas = (G.duelo && G.duelo.ids) || [];
   const placar = G.placar
     .slice()
     .sort((a, b) => b.pts - a.pts)
-    .map((p) => `<li${p.id === G.vez ? ' class="cg-davez"' : ""}>${nome(p.id)} <b>${p.pts}</b></li>`)
+    .map((p) => `<li class="${[p.id === G.vez ? "cg-davez" : "", duelistas.includes(p.id) ? "cg-duelista" : ""].join(" ").trim()}">${nome(p.id)} <b>👑 ${p.pts}</b></li>`)
     .join("");
+  const ehLoja = (o) => o.a === "cgComprar" || o.a === "cgUsar";
   const btn = (o, i) => `<button type="button" data-op="${i}" class="${o.a === "cgDica" ? "cg-num" : "rede-btn" + (o.c === "ok" ? " rede-ok" : o.c === "nao" ? " rede-nao" : "")}">${escapeHtml(o.t)}</button>`;
   const nums = (opcoes || []).map((o, i) => (o.a === "cgDica" ? btn(o, i) : "")).join("");
-  const outros = (opcoes || []).map((o, i) => (o.a !== "cgDica" ? btn(o, i) : "")).join("");
+  const outros = (opcoes || []).map((o, i) => (o.a !== "cgDica" && !ehLoja(o) ? btn(o, i) : "")).join("");
+  const usar = (opcoes || []).map((o, i) => (o.a === "cgUsar" ? btn(o, i) : "")).join("");
   const botoes = (nums ? `<div class="cg-nums">${nums}</div>` : "") + (outros ? `<div class="cg-botoes">${outros}</div>` : "");
-  const grupo = (opcoes || []).find((o) => o.g && o.a !== "pausar");
-  return `<div class="cg-tela" style="--cg:${cor}">
-    <div class="cg-topo">🙈 <b>Perfil às Cegas</b> · carta ${G.cartaN} de ${G.total}</div>
+  const grupo = (opcoes || []).find((o) => o.g && o.a !== "pausar" && !ehLoja(o));
+  // o que é só seu: fichas e o que os itens mostraram
+  let meu = "";
+  if (priv) {
+    const L = [];
+    if (priv.regua) L.push(`<div class="cg-priv-l">📏 <b>${escapeHtml(priv.regua.padrao)}</b> <span>(${priv.regua.letras.join(" + ")} ${priv.regua.numero ? "dígitos" : "letras"})</span></div>`);
+    if (priv.letra) L.push(`<div class="cg-priv-l">🔤 Começa com <b>${escapeHtml(priv.letra)}</b></div>`);
+    (priv.secretas || []).forEach((d) => L.push(`<div class="cg-priv-l">🕵️ Dica ${d.n + 1} (só você vê): ${escapeHtml(d.t)}</div>`));
+    if (priv.segunda) L.push(`<div class="cg-priv-l">🛡️ Segunda Chance armada: se errar, chuta de novo</div>`);
+    meu = `<div class="cg-priv"><div class="cg-priv-topo">🪙 <b>${priv.fichas}</b> ficha${priv.fichas === 1 ? "" : "s"} <span>· só você vê</span></div>${L.join("")}${usar ? `<div class="cg-usar">${usar}</div>` : ""}</div>`;
+  }
+  // a lojinha: a vitrine é a mesma pra todos (CG_LOJA); o botão de comprar só aparece pra quem pode
+  const vitrine = Object.keys(CG_LOJA)
+    .map((k) => {
+      const it = CG_LOJA[k];
+      const i = (opcoes || []).findIndex((o) => o.a === "cgComprar" && o.d[1] === k);
+      const tem = priv && priv.inv ? priv.inv[k] || 0 : 0;
+      return `<li><span class="cg-loja-nome">${it.ic} <b>${escapeHtml(it.nome)}</b>${tem ? ` <i>(tem ${tem})</i>` : ""}<small>${escapeHtml(it.desc)}</small></span>${i >= 0 ? `<button type="button" data-op="${i}" class="rede-btn">${it.preco}🪙</button>` : `<button type="button" class="rede-btn" disabled>${it.preco}🪙</button>`}</li>`;
+    })
+    .join("");
+  const loja = priv ? `<details class="cg-loja"${cgLojaAberta ? " open" : ""}><summary>🛒 Lojinha</summary><ul>${vitrine}</ul></details>` : "";
+  const topo = G.duelo ? `⚔️ <b>Duelo</b> · carta ${G.duelo.n} de ${G.duelo.max}` : `🙈 <b>Perfil às Cegas</b> · carta ${G.cartaN} de ${G.total}`;
+  const feed = (G.feed || []).length ? `<ul class="cg-feed">${G.feed.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>` : "";
+  return `<div class="cg-tela${G.ouro ? " cg-ouro" : ""}${G.duelo ? " cg-em-duelo" : ""}" style="--cg:${cor}">
+    <div class="cg-topo">${topo}${G.ouro ? ` <span class="cg-selo-ouro">✨ Carta de Ouro</span>` : ""}</div>
+    <div class="cg-meta">👑 Primeiro a ${G.meta || 3} coroas vence</div>
     <div class="cg-carta"><div class="cg-cat">É ${escapeHtml(G.label || G.cat || "")}</div><div class="cg-sub">Ninguém sabe a resposta. Só o C.A.O.S.</div></div>
     ${barra}${centro}${ult}
+    ${meu}
     ${dicas ? `<ol class="cg-dicas">${dicas}</ol>` : ""}
     ${botoes ? `<div class="cg-ops">${grupo ? `<div class="cg-ops-tit">${escapeHtml(grupo.g)}</div>` : ""}${botoes}</div>` : ""}
+    ${loja}${feed}
     <ul class="cg-placar">${placar}</ul>
   </div>`;
 }
 function cgLigar(box, ops, mandar) {
+  const lj = box.querySelector(".cg-loja");
+  if (lj) lj.addEventListener("toggle", () => (cgLojaAberta = lj.open));
   box.querySelectorAll("[data-op]").forEach((b) =>
     b.addEventListener("click", () => {
       const o = ops[+b.dataset.op];
@@ -38674,7 +39049,7 @@ function cgDesenharHost() {
   const foco = cgFocoGuardar();
   const r = retratoPartida("mesa");
   const ops = cgOpcoes(eu);
-  box.innerHTML = cgTelaHtml(r, eu, ops);
+  box.innerHTML = cgTelaHtml(r, eu, ops, cgPrivado(eu));
   cgLigar(box, ops, (a, d) => dispatchAction({ type: a, data: a === "cgChutar" ? [eu, d[1]] : d }));
   cgFocoVoltar(box, foco);
   cgContagens();
@@ -38684,7 +39059,7 @@ function cgDesenharConvidado(box) {
   const r = rede.retrato;
   const ops = (rede.painel && rede.painel.opcoes) || [];
   const foco = cgFocoGuardar();
-  box.innerHTML = `<div class="rede-sala">🌐 Sala <b>${escapeHtml(rede.sala || "")}</b></div>${r.fim ? '<div class="telao-espera">🏁 Fim de partida</div>' : ""}${cgTelaHtml(r, rede.eu, ops)}${redeSairHtml()}`;
+  box.innerHTML = `<div class="rede-sala">🌐 Sala <b>${escapeHtml(rede.sala || "")}</b></div>${r.fim ? '<div class="telao-espera">🏁 Fim de partida</div>' : ""}${cgTelaHtml(r, rede.eu, ops, (rede.painel && rede.painel.extra) || null)}${redeSairHtml()}`;
   cgLigar(box, ops, (a, d) => (a === "cgChutar" ? redeMandar(a, rede.eu, d[1]) : redeMandar(a, ...d)));
   cgFocoVoltar(box, foco);
   cgContagens();
@@ -38716,6 +39091,13 @@ function cgRetomar(s) {
   cgZerar();
   if (CURRENT_MODE !== "cegas" || !s || typeof s !== "object" || !s.carta) return;
   cg = s;
+  // 2.0.9.3: partida salva antes da lojinha (sem fichas, itens, efeitos)
+  cg.fichas = cg.fichas || {};
+  cg.inv = cg.inv || {};
+  cg.efeito = cg.efeito || {};
+  cg.quase = cg.quase || {};
+  cg.feed = cg.feed || [];
+  if (cg.duelo === undefined) cg.duelo = null;
   // prazos: recomeçam a contar a partir de agora
   if (cg.fase !== "fim") {
     cg.dur = cg.dur || CG_ESCOLHER_MS;
@@ -38729,12 +39111,13 @@ function cgSalvar() {
 
 /* --- regras e começo --- */
 function cgRegrasHtml() {
+  // 2.0.9.3 (pedido do JF): como se vence, fichas, Carta de Ouro, duelo e lojinha (docs/Perfil_as_Cegas_Regras.md)
   const li = [
-    "🙈 <b>Perfil às Cegas:</b> só online, um dispositivo por pessoa, cada um por si. <b>Ninguém sabe a resposta, só o C.A.O.S.</b>",
-    "🃏 <b>A carta é a mesma pra todo mundo</b> e só aparece a categoria (Pessoa, Lugar, Coisa ou Ano).",
-    `🔢 <b>Na sua vez:</b> escolha o número da dica (${CG_ESCOLHER_MS / 1e3} s). Ela abre na tela de todos e <b>você lê em voz alta</b>. Depois: 🎯 <b>Chutar</b> (digite a resposta) ou ⏭️ <b>Passar</b>.`,
-    "🤖 <b>O C.A.O.S. julga:</b> aceita erro de digitação, acento e o sobrenome (\"Einstein\" vale pra Albert Einstein). Achou injusto? 🙋 <b>Contestar</b>: com a IA ligada, decide o Juiz; sem ela, a mesa vota.",
-    `🏆 <b>Pontos:</b> acertou com até 2 dicas, 10 pontos; depois, 1 a menos por dica (mínimo 1). Partida de <b>${CG_CARTAS} cartas</b>: vence quem tiver mais pontos.`,
+    "🙈 <b>Perfil às Cegas:</b> só online, um dispositivo por pessoa, cada um por si. <b>Ninguém sabe a resposta, só o C.A.O.S.</b> A carta é a mesma pra todo mundo e só aparece a categoria.",
+    `🔢 <b>Na sua vez:</b> escolha o número da dica (${CG_ESCOLHER_MS / 1e3} s). Ela abre na tela de todos e <b>você lê em voz alta</b>. Depois: 🎯 <b>Chutar</b> (digite) ou ⏭️ <b>Passar</b>. O C.A.O.S. julga (aceita erro de digitação e sobrenome); achou injusto, 🙋 <b>Contestar</b>.`,
+    `👑 <b>Acertou = 1 coroa.</b> Vence quem chegar a <b>${CG_COROAS_VENCE} coroas</b> primeiro. Limite de ${CG_CARTAS} cartas: aí vence quem tiver mais coroas, e empate no topo vai pro ⚔️ <b>duelo</b> (só os empatados jogam; até ${CG_DUELO_MAX} cartas; depois, mais fichas).`,
+    `🪙 <b>Fichas:</b> começa com ${CG_FICHAS_INICIO}. Acertou com até 2 dicas, 10 fichas (1 a menos por dica, mínimo 1); "quase" dá 1; toda carta que acaba dá 1 pra todos. A ${CG_OURO.join("ª e a ")}ª carta são ✨ <b>Cartas de Ouro</b>: fichas em dobro.`,
+    `🛒 <b>Lojinha:</b> ${Object.values(CG_LOJA).map((it) => `${it.ic} ${it.nome} (${it.preco}🪙)`).join(", ")}. O que você compra e o que os itens mostram é só seu.`,
   ];
   return li.map((t) => "<li>" + t + "</li>").join("");
 }
@@ -92463,7 +92846,7 @@ const TUTORIAL_STEPS = [
     sec: 0,
     icon: "🃏",
     title: "Os modos (e as idades)",
-    text: "O selo neon mostra pra quem é cada modo:<ul><li>🧒 <b>Júnior (6+)</b>: cartas pra criançada, C.A.O.S. mais leve.</li><li>🃏 <b>Clássico (12+)</b>: o Perfil de sempre.</li><li>💀 <b>Hardcore (15+)</b>: só 10 dicas, pontos em dobro, menos tempo.</li><li>📻 <b>Old School (20+)</b>: cartas de quem viveu a época. Tem a versão <b>Acessibilidade</b> (letra maior, mais tempo). E qualquer modo pode ter letra maior e mais tempo pelo ♿ do menu ⋮.</li><li>🔥 <b>Express</b>: rápido, sem tabuleiro.</li><li>⏱️ <b>Corrida contra o Tempo</b>: sem tabuleiro, contra o relógio. Quem acerta fica com a carta (ou com os segundos que sobraram, na vitória por Tempo).</li><li>🌀 <b>Modo C.A.O.S. (16+, só online)</b>: cada um no seu dispositivo, cada um com a sua carta secreta, lojinha e o C.A.O.S. aprontando de verdade.</li><li>🎰 <b>Aleatório</b>: o jogo sorteia.</li></ul>Igual ao formato: toque pra marcar e depois no botão <b>🚀 Iniciar</b>.",
+    text: "O selo neon mostra pra quem é cada modo:<ul><li>🧒 <b>Júnior (6+)</b>: cartas pra criançada, C.A.O.S. mais leve.</li><li>🃏 <b>Clássico (12+)</b>: o Perfil de sempre.</li><li>💀 <b>Hardcore (15+)</b>: só 10 dicas, pontos em dobro, menos tempo.</li><li>📻 <b>Old School (20+)</b>: cartas de quem viveu a época. Tem a versão <b>Acessibilidade</b> (letra maior, mais tempo). E qualquer modo pode ter letra maior e mais tempo pelo ♿ do menu ⋮.</li><li>🔥 <b>Express</b>: rápido, sem tabuleiro.</li><li>⏱️ <b>Corrida contra o Tempo (só online)</b>: sem tabuleiro, contra o relógio. Quem acerta fica com a carta (ou com os segundos que sobraram, na vitória por Tempo).</li><li>🌀 <b>Modo C.A.O.S. (16+, só online)</b>: cada um no seu dispositivo, cada um com a sua carta secreta, lojinha e o C.A.O.S. aprontando de verdade.</li><li>🎰 <b>Aleatório</b>: o jogo sorteia.</li></ul>Igual ao formato: toque pra marcar e depois no botão <b>🚀 Iniciar</b>.",
     dark: true,
     mock:
       '<div class="mc-list">' +

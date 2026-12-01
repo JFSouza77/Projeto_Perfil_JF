@@ -1939,7 +1939,8 @@ function redeHostPublicar(forcar) {
     if (!redeOnline(a)) return;
     const opcoes = redeOpcoes(jid);
     // 1.7.10.6 · Modo C.A.O.S.: o que é só desse jogador (a carta dele, PC, itens…) vai junto, só pra ele
-    const extra = CURRENT_MODE === "caos" && typeof mcPrivado === "function" ? mcPrivado(jid) : null;
+    // 2.0.9.3 · Perfil às Cegas: fichas, itens e o que os itens mostraram, também só pra ele
+    const extra = CURRENT_MODE === "caos" && typeof mcPrivado === "function" ? mcPrivado(jid) : CURRENT_MODE === "cegas" && typeof cgPrivado === "function" ? cgPrivado(jid) : null;
     const aviso = typeof avisoParaJogador === "function" ? avisoParaJogador(jid) : null;
     const chave = JSON.stringify([opcoes, extra, aviso && aviso.id]) + "|" + partidaRevisao;
     if (!forcar && rede.paineis[jid] === chave) return;
