@@ -7,14 +7,33 @@
  *    mesma emoção (feliz → festeiro → sortudo...), como os rostinhos faziam. Menos movimento: rosto parado.
  *  · avatar desligado na Acessibilidade: volta o rostinho de texto (ninguém fica sem rosto).
  * Na temporada, a forma calma (Anjinho) vira a da data (caosAvatarNatal), como na mesa. */
+/* 2.0.9 (pedido do JF, 30/11/2026: "ligar os avatares aos humores e os humores ao cérebro, tudo bem organizado"):
+ * UMA tabela só. O cérebro sente uma emoção (console: calmo, alegria, raiva…) → CAOS_EMO_DO_CONSOLE diz a emoção de fala
+ * (festa, raiva, triste…) → CAOS_ROSTOS_DA_EMO diz a forma (a 1ª) e os rostos que ela alterna. A mesa, o balão e o
+ * toque usam a mesma tabela; a 1ª forma de cada emoção do console é a que o JF escolheu em 06/11 (calmo e carinho =
+ * Anjinho, alegria = Festeiro, raiva = Capetinha, tristeza = Tristinho, medo/ansiedade = Sirene, curiosidade =
+ * Pensador, tédio = Sonolento, vergonha = Envergonhado, nojo = Nojinho). */
+const CAOS_EMO_DO_CONSOLE = {
+  calmo: "calmo",
+  carinho: "carinho",
+  alegria: "festa",
+  raiva: "raiva",
+  tristeza: "triste",
+  medo: "medo",
+  ansiedade: "ansiedade",
+  curiosidade: "pensando",
+  tedio: "tedio",
+  vergonha: "vergonha",
+  nojo: "nojo",
+};
 const CAOS_ROSTOS_DA_EMO = {
   calmo: ["anjinho", "calmo", "zen"],
   orgulho: ["orgulhoso", "confiante", "campeao"],
-  raiva: ["perturbado", "bronca", "vermelho"],
+  raiva: ["tentado", "bronca", "perturbado"],
   furia: ["perturbado", "vermelho", "bronca"],
   deboche: ["tentado", "humorista", "desconfiado"],
   tedio: ["sonolento", "distraido", "zen"],
-  carinho: ["parceiro", "anjinho", "amigao"],
+  carinho: ["anjinho", "parceiro", "amigao"],
   desafio: ["treinador", "confiante", "tentado"],
   pensando: ["pensando", "curioso", "pesquisador"],
   preocupado: ["preocupado", "alerta", "medo"],
@@ -25,7 +44,7 @@ const CAOS_ROSTOS_DA_EMO = {
   espiando: ["detetive", "desconfiado", "curioso"],
   recompondo: ["envergonhado", "calmo", "zen"],
   ombros: ["pensando", "distraido", "curioso"],
-  medo: ["medo", "alerta", "preocupado"],
+  medo: ["alerta", "medo", "preocupado"],
   nojo: ["nojinho", "desconfiado", "chocado"],
   ansiedade: ["alerta", "preocupado", "medo"],
   vergonha: ["envergonhado", "triste", "calmo"],
@@ -34,7 +53,14 @@ const CAOS_ROSTOS_DA_EMO = {
   nostalgia: ["vovo", "pensando", "triste"],
   esperanca: ["anjinho", "curioso", "feliz"],
 };
-const CAOS_BALAO_ROSTO_MS = 1400;
+// 2.0.9 (JF, 01/12/2026: "os rostinhos mudando deveriam ser mais sutis e orgânicos"): o relógio bate a cada 0,7 s, mas
+// o rosto só troca depois de um tempo sorteado entre 2,4 e 3,8 s (nada de ritmo de metrônomo)
+const CAOS_BALAO_ROSTO_MS = 700;
+const CAOS_BALAO_ROSTO_ENTRE = [2400, 3800];
+function caosBalaoRostoProximo() {
+  const [a, b] = CAOS_BALAO_ROSTO_ENTRE;
+  return Date.now() + a + Math.random() * (b - a);
+}
 
 function caosBalaoAvatarLigado() {
   return typeof caosAvatarLigado === "function" && caosAvatarLigado() && typeof CaosAvatar === "object";
@@ -55,6 +81,9 @@ function caosBalaoAvatar(toast, emo) {
     if (!box) {
       box = toast._avBox = document.createElement("div");
       box.className = "toast-av";
+      // 2.0.9: cutucar o avatar do balão enquanto ele fala (ele reage; ver caosBalaoCutucar)
+      box.addEventListener("click", caosBalaoCutucar);
+      box.setAttribute("title", "Cutucar o C.A.O.S.");
       toast._av = null;
       try {
         new MutationObserver(() => {
@@ -69,6 +98,7 @@ function caosBalaoAvatar(toast, emo) {
     toast._avEmo = emo;
     toast._avForma = forma;
     toast._avI = 0;
+    toast._avProx = caosBalaoRostoProximo();
     toast.classList.add("toast-av-on");
     toast._av.falando(true);
     if (!toast._avTique) toast._avTique = setInterval(() => caosBalaoRostoTique(toast), CAOS_BALAO_ROSTO_MS);
@@ -84,10 +114,13 @@ function caosBalaoAvatarTirar(toast) {
 function caosBalaoRostoTique(toast) {
   try {
     // (o balão é position: fixed, então offsetParent é sempre null: vale a classe "show")
-    const aberto = toast.isConnected && toast.classList.contains("show") && toast.classList.contains("toast-av-on");
+    // (o balão do convidado, #redeFala, sai da página quando acaba; o do host fica e perde o "show")
+    const aberto = toast.isConnected && (toast.id !== "jfToast" || toast.classList.contains("show")) && toast.classList.contains("toast-av-on");
     if (!toast._av) return;
     if (!aberto) return toast._av.falando(false);
     if (typeof semMovimento === "function" && semMovimento()) return;
+    if (Date.now() < (toast._avProx || 0)) return;
+    toast._avProx = caosBalaoRostoProximo();
     const pool = CAOS_ROSTOS_DA_EMO[toast._avEmo] || CAOS_ROSTOS_DA_EMO.calmo;
     toast._avI = (toast._avI + 1) % pool.length;
     toast._av.rosto(toast._avI === 0 ? toast._avForma : pool[toast._avI]);
@@ -97,8 +130,134 @@ function caosBalaoRostoTique(toast) {
 function caosBalaoComAvatarNaTela() {
   try {
     const t = document.querySelector(".jf-toast-overlay.toast-av-on.show");
-    return !!(t && typeof activeToastState !== "undefined" && activeToastState);
+    if (t && typeof activeToastState !== "undefined" && activeToastState) return true;
+    // no celular do convidado, o balão é o #redeFala (embaixo, bem onde fica o avatar do canto)
+    return !!document.querySelector("#redeFala.toast-av-on");
   } catch (e) {
     return false;
   }
+}
+
+// forma do avatar pra uma emoção do console (a mesa usa; o balão usa CAOS_ROSTOS_DA_EMO direto)
+function caosFormaDoConsole(emoConsole) {
+  const pool = CAOS_ROSTOS_DA_EMO[CAOS_EMO_DO_CONSOLE[emoConsole]];
+  return pool ? pool[0] : "anjinho";
+}
+
+/* --- 2.0.9 · Cutucar o C.A.O.S. enquanto ele fala (pedido do JF, 30/11/2026) ---
+ * "Agora ele é interativo. Se alguém clica nele enquanto ele está falando, ele vira pra pessoa: 'Ei, dá pra parar de
+ * cutucar? Deixa eu terminar minha fala. Obrigado.' E volta. Se clicar mais de 3 vezes, interrompe, ativa o TDAH dele,
+ * ele esquece o que ia falar e fica bravo; só volta quando lembra."
+ *  · toques 1 a 3 no avatar do balão: ele para, muda de cara (bronca), dá o recado (sobe um degrau a cada toque) e volta
+ *    pra fala, com a cara e a cor de antes; o balão fica mais tempo na tela pra fala não se perder;
+ *  · 4º toque: esqueceu (forma Perturbado, raiva no cérebro), fica uns segundos bravo e "Ah! Lembrei!" e termina a fala;
+ *  · depois disso, mais toques nessa fala ele ignora (não vira loop). Cada lista tem 5 falas (regra do 0 ou 5). */
+const CAOS_CUTUCADA_FALAS = {
+  1: ["Ei, dá pra parar de cutucar? Deixa eu terminar minha fala.", "Opa! Calma, eu tô falando. Só um segundinho.", "Psiu! Deixa eu terminar, por favor.", "Tô no meio de uma frase aqui, hein!", "Ei, ei! Já te dou atenção, deixa eu acabar."],
+  2: ["De novo? Deixa eu terminar minha fala, por favor!", "Cutucou de novo… eu tô vendo, viu?", "Assim eu perco o fio da meada!", "Paciência de robô também acaba, tá?", "Segunda vez! Deixa eu falar!"],
+  3: ["Mais uma e eu esqueço o que ia falar, hein!", "Última chance: mais um toque e já era a minha fala.", "Tô contando: essa foi a terceira!", "Para, para, para! Tô quase perdendo a linha!", "Se cutucar mais uma vez, eu travo."],
+  esqueceu: ["…pronto. Esqueci o que eu ia falar. Satisfeito?", "Ahh, não! Fugiu da minha cabeça! Viu o que você fez?", "Esqueci. ESQUECI! Era uma coisa tão boa…", "Pronto, meu TDAH venceu. Perdi a frase.", "Travei. Não lembro mais nada. Obrigado, hein."],
+  lembrou: ["Ah! Lembrei! Era isso:", "Lembrei, lembrei! Então:", "Ufa, voltou! Como eu ia dizendo:", "Peraí… achei! Era assim:", "Voltou a memória! Bom, como eu dizia:"],
+};
+const CAOS_CUTUCADA_MS = 2600;
+const CAOS_ESQUECEU_MS = 4200;
+function caosCutucadaFala(nivel) {
+  const l = CAOS_CUTUCADA_FALAS[nivel] || CAOS_CUTUCADA_FALAS[1];
+  return l[Math.floor(Math.random() * l.length)];
+}
+// o balão fica mais tempo na tela (a fala não pode sumir no meio da bronca)
+function caosBalaoEsticar(ms) {
+  try {
+    if (!activeToastState) return;
+    const ser = activeToastState.serial;
+    if (toastTimeoutRef) clearTimeout(toastTimeoutRef);
+    toastTimeoutRef = setTimeout(() => {
+      if (activeToastState && activeToastState.serial === ser) closeActiveToast();
+    }, ms);
+  } catch (e) {}
+}
+// troca o texto do balão por um tempo e depois devolve a fala (com a cara de antes)
+// a emoção de cada degrau da bronca (a etiqueta e a cor do balão acompanham, trocando suave)
+const CAOS_CUTUCADA_EMO = { 1: "julgando", 2: "desafio", 3: "raiva", esqueceu: "furia" };
+function caosBalaoHumor(toast, emo) {
+  const E = typeof CAOS_EMOS !== "undefined" && CAOS_EMOS[emo];
+  if (!E) return;
+  const rt = toast.querySelector(".toast-rotulo");
+  if (rt) rt.textContent = E.nome;
+  if (CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", E.cor, 380);
+  toast.style.setProperty("--emo-bg", E.bg);
+}
+function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
+  const txt = toast.querySelector(".toast-txt");
+  if (!txt) return;
+  if (toast._cutOriginal == null) {
+    toast._cutOriginal = txt.innerHTML;
+    const rt = toast.querySelector(".toast-rotulo");
+    toast._cutRotulo = rt ? rt.textContent : null;
+    toast._cutCor = toast.style.getPropertyValue("--emo-cor");
+    toast._cutBg = toast.style.getPropertyValue("--emo-bg");
+  }
+  if (emo) caosBalaoHumor(toast, emo);
+  const ser = activeToastState && activeToastState.serial;
+  txt.textContent = texto;
+  toast.classList.add("toast-cutucado");
+  if (toast._av) toast._av.mostrar(forma);
+  caosBalaoEsticar(ms + 6000);
+  setTimeout(() => activeToastState && activeToastState.serial === ser && caosBalaoEsticar(ms + 6000), 80); // a voz cortada agenda o fechamento: estica de novo
+  clearTimeout(toast._cutTimer);
+  toast._cutTimer = setTimeout(() => {
+    if (!activeToastState || activeToastState.serial !== ser) return;
+    if (typeof depois === "function") return depois();
+    caosBalaoVoltar(toast, "");
+  }, ms);
+}
+function caosBalaoVoltar(toast, prefixo) {
+  const txt = toast.querySelector(".toast-txt");
+  if (txt && toast._cutOriginal != null) txt.innerHTML = (prefixo ? prefixo + " " : "") + toast._cutOriginal;
+  toast._cutOriginal = null;
+  toast.classList.remove("toast-cutucado");
+  // volta a etiqueta e a cor da fala (a cor volta suave, pelo círculo das cores)
+  const rt = toast.querySelector(".toast-rotulo");
+  if (rt && toast._cutRotulo) rt.textContent = toast._cutRotulo;
+  const E = typeof CAOS_EMOS !== "undefined" && CAOS_EMOS[toast._avEmo];
+  if (E && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", E.cor, 380);
+  if (toast._cutBg) toast.style.setProperty("--emo-bg", toast._cutBg);
+  if (toast._av && toast._avForma) toast._av.mostrar(toast._avForma);
+}
+function caosBalaoCutucar(ev) {
+  if (ev) {
+    ev.stopPropagation();
+    ev.preventDefault();
+  }
+  try {
+    const toast = document.getElementById("jfToast");
+    if (!toast || !activeToastState || !toast.classList.contains("show") || toast.classList.contains("caos-thinking")) return;
+    if (toast._cutSerial !== activeToastState.serial) {
+      toast._cutSerial = activeToastState.serial;
+      toast._cut = 0;
+      toast._cutOriginal = null;
+    }
+    if (toast._cut >= 4) return; // já esqueceu e lembrou nesta fala: agora ignora
+    toast._cut++;
+    // 2.0.9: cutucar no meio da fala pesa mais (e o 4º, que faz ele esquecer, pesa bem mais)
+    if (typeof caosCutucouRegistrar === "function") caosCutucouRegistrar(caosQuemCutucou(), toast._cut >= 4 ? 1.5 : 0.6);
+    if (typeof caosVoiceCancel === "function") caosVoiceCancel();
+    if (toast._cut <= 3) {
+      if (typeof caosSentir === "function") caosSentir("raiva", 1.5 * toast._cut, "cutucada");
+      return caosBalaoInterromper(toast, caosCutucadaFala(toast._cut), toast._cut === 3 ? "bronca" : "desconfiado", CAOS_CUTUCADA_MS, null, CAOS_CUTUCADA_EMO[toast._cut]);
+    }
+    // 4º toque: o TDAH ganhou. Esquece, fica bravo e só volta quando lembra.
+    if (typeof caosSentir === "function") caosSentir("raiva", 6, "cutucada demais");
+    caosBalaoInterromper(
+      toast,
+      caosCutucadaFala("esqueceu"),
+      "perturbado",
+      CAOS_ESQUECEU_MS,
+      () => {
+        caosBalaoVoltar(toast, caosCutucadaFala("lembrou"));
+        caosBalaoEsticar(6000);
+      },
+      CAOS_CUTUCADA_EMO.esqueceu,
+    );
+  } catch (e) {}
 }

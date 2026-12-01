@@ -592,7 +592,9 @@ function caosToastEmo(toast, emo, bank) {
   // C.A.O.S. 4.2: lembra que virou a mesa nesta partida (a fala "desvirei a mesa" só vale depois disso)
   if (toast._frames.some((f) => String(f).indexOf("┻━┻") !== -1)) caosEasterEggsUsed.add("virou_mesa");
   toast.dataset.fl = toast._frames.some((f) => f.length > 9) ? "1" : "";
-  toast.style.setProperty("--emo-cor", E.cor);
+  // 2.0.9 (pedido do JF): a cor do balão também troca suave, pelo círculo das cores
+  if (typeof CaosAvatar === "object" && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", E.cor);
+  else toast.style.setProperty("--emo-cor", E.cor);
   toast.style.setProperty("--emo-bg", E.bg);
   // 2.0.8 (pedido do JF): o avatar entra no lugar do rostinho de texto (17c-avatar-balao.js)
   if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(toast, emo);

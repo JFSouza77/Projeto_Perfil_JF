@@ -108,20 +108,90 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       const txt = t ? t.textContent : "";
       o.toqueFalaNoHumor = CAOS_TOQUE_FALAS.alegria.some((f) => txt.includes(f.replace("[C.A.O.S.] ", "")));
       o.falasEm0ou5 = Object.values(CAOS_TOQUE_FALAS).every((l) => l.length === 5) && Object.keys(CAOS_TOQUE_FALAS).length * 5 === 55;
-      o.balaoComAvatar = !!t && t.classList.contains("toast-av-on") && !!t.querySelector(".toast-av svg") && getComputedStyle(t, "::before").display === "none";
+      o.balaoComAvatar = !!t && t.classList.contains("toast-av-on") && !!t.querySelector(".toast-av svg") && getComputedStyle(t, "::before").content === '""' && getComputedStyle(t, "::before").position === "absolute"; // 2.0.9: o ::before agora é o balão (não o rostinho)
+      if (!o.balaoComAvatar) o.diagBalao = JSON.stringify({ cls: t && t.className, emo: t && t.dataset.emo, av: !!(t && t.querySelector(".toast-av svg")), box: !!t._avBox, dentro: !!(t._avBox && t.contains(t._avBox)), boxHtml: t._avBox ? t._avBox.innerHTML.length : -1, primeiro: t.firstChild && (t.firstChild.className || t.firstChild.nodeName), antes: getComputedStyle(t, "::before").content, pos: getComputedStyle(t, "::before").position, txt: txt.slice(0, 60) });
       caosAvatarAtualizar();
       o.cantoSomeComBalao = document.getElementById("caosAvatarMesa").hidden === true;
       const rosto0 = t.querySelector(".av-boca") && t.querySelector(".av-boca").getAttribute("d");
       const olho0 = t.querySelector(".av-olhoE") && t.querySelector(".av-olhoE").getAttribute("d");
+      // 2.0.9: o rosto troca num tempo sorteado (2,4 a 3,8 s); o teste confere a regra e adianta o relógio
+      o.rostoSemPressa = CAOS_BALAO_ROSTO_ENTRE[0] >= 2000 && caosBalaoRostoProximo() - Date.now() >= 2000;
+      t._avProx = 0;
       await new Promise((ok) => setTimeout(ok, CAOS_BALAO_ROSTO_MS * 2 + 400));
       const olho1 = t.querySelector(".av-olhoE") && t.querySelector(".av-olhoE").getAttribute("d");
       const rosto1 = t.querySelector(".av-boca") && t.querySelector(".av-boca").getAttribute("d");
       o.rostoVaria = !!olho0 && (olho0 !== olho1 || rosto0 !== rosto1);
       o.rostosExistem = Object.values(CAOS_ROSTOS_DA_EMO).every((l) => l.length === 3 && l.every((f) => !!CaosAvatar.FORMAS[f]));
+      // 2.0.9 (pedido do JF): cutucar o avatar do balão enquanto ele fala
+      const txtEl = () => t.querySelector(".toast-txt");
+      const original = txtEl().textContent;
+      t.querySelector(".toast-av").click();
+      await new Promise((ok) => setTimeout(ok, 120));
+      o.cutucada1Reclama = CAOS_CUTUCADA_FALAS[1].includes(txtEl().textContent) && t.classList.contains("toast-cutucado");
+      o.cutucadaMudaEtiqueta = (t.querySelector(".toast-rotulo") || {}).textContent === CAOS_EMOS.julgando.nome;
+      await new Promise((ok) => setTimeout(ok, CAOS_CUTUCADA_MS + 300));
+      o.cutucadaVoltaPraFala = txtEl().textContent === original && !t.classList.contains("toast-cutucado") && !!activeToastState;
+      for (let i = 0; i < 3; i++) {
+        t.querySelector(".toast-av").click();
+        await new Promise((ok) => setTimeout(ok, 80));
+      }
+      o.quartoToqueEsquece = CAOS_CUTUCADA_FALAS.esqueceu.includes(txtEl().textContent) && (t.querySelector(".toast-rotulo") || {}).textContent === CAOS_EMOS.furia.nome;
+      await new Promise((ok) => setTimeout(ok, CAOS_ESQUECEU_MS + 300));
+      o.lembraETerminaAFala = CAOS_CUTUCADA_FALAS.lembrou.some((l) => txtEl().textContent.startsWith(l)) && txtEl().textContent.endsWith(original) && !!activeToastState;
+      o.cutucadaFalasEm5 = Object.values(CAOS_CUTUCADA_FALAS).every((l) => l.length === 5);
       closeActiveToast();
       await new Promise((ok) => setTimeout(ok, 400));
       caosAvatarAtualizar();
       o.cantoVoltaDepois = document.getElementById("caosAvatarMesa").hidden === false;
+      // 3 toques seguidos no avatar do canto irritam (raiva no cérebro e reclamação)
+      caosToqueEm = 0;
+      caosToques = [];
+      const raivaAntes = (caosConsole.g && caosConsole.g.raiva) || 0;
+      for (let i = 0; i < 3; i++) document.getElementById("caosAvatarMesa").click();
+      for (let i = 0; i < 50 && !CAOS_TOQUE_IRRITADO.some((f) => t.textContent.includes(f.replace("[C.A.O.S.] ", ""))); i++) await new Promise((ok) => setTimeout(ok, 100));
+      o.tresToquesIrritam = CAOS_TOQUE_IRRITADO.some((f) => t.textContent.includes(f.replace("[C.A.O.S.] ", ""))) && ((caosConsole.g && caosConsole.g.raiva) || 0) > raivaAntes;
+      closeActiveToast();
+      // a cor troca pelo círculo das cores: do azul pro vermelho passa pelo roxo
+      const el = document.createElement("div");
+      el.style.setProperty("--cor", "#3b82f6");
+      CaosAvatar.trocarCor(el, "--cor", "#ef4444", 400);
+      await new Promise((ok) => setTimeout(ok, 200));
+      const meio = el.style.getPropertyValue("--cor");
+      const h = +((meio.match(/hsl\(([\d.]+)/) || [])[1] || -1);
+      o.corPassaPeloRoxo = h > 240 && h < 345;
+      await new Promise((ok) => setTimeout(ok, 350));
+      o.corChegaNoVermelho = el.style.getPropertyValue("--cor") === "#ef4444";
+      // uma tabela só: a forma da mesa sai da mesma tabela do balão
+      o.tabelaUnica = Object.keys(CAOS_EMO_DO_CONSOLE).every((k) => caosFormaDoConsole(k) === CAOS_ROSTOS_DA_EMO[CAOS_EMO_DO_CONSOLE[k]][0]);
+      return o;
+    }),
+  );
+  // 2.0.9 (pedido do JF): quem cutuca demais fica marcado (mesmo motor de quem pula/silencia as falas)
+  Object.assign(
+    r,
+    await page.evaluate(() => {
+      const o = {};
+      const antes = { players, starterChosen, gameEnded, mestreIndex, CURRENT_MODE };
+      players = [{ id: "j1", name: "Ana", humor: "normal" }, { id: "j2", name: "Beto", humor: "normal" }];
+      caosVinculoReset();
+      starterChosen = true;
+      gameEnded = false;
+      mestreIndex = 0;
+      CURRENT_MODE = "classico";
+      caosPartidaSerial++;
+      for (let i = 0; i < 3; i++) caosCutucouRegistrar(caosQuemCutucou(), 0.6);
+      o.marcaQuemCutuca = caosEhMarcado(players[0]) && !caosEhMarcado(players[1]) && (caosVinc.ress.Ana || 0) > 0;
+      o.bancosDoCaderninho = ["marcou", "castigo", "elogioCutucador"].every((k) => REACTIVE_VOICE.vinculo[k] && REACTIVE_VOICE.vinculo[k].length === 5);
+      CURRENT_MODE = "junior";
+      caosPartidaSerial++;
+      for (let i = 0; i < 4; i++) caosCutucouRegistrar(players[1], 0.6);
+      o.juniorNaoMarca = !caosEhMarcado(players[1]);
+      Object.assign(window, {});
+      players = antes.players;
+      starterChosen = antes.starterChosen;
+      gameEnded = antes.gameEnded;
+      mestreIndex = antes.mestreIndex;
+      CURRENT_MODE = antes.CURRENT_MODE;
       return o;
     }),
   );
@@ -141,13 +211,28 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Balão com o avatar no lugar do rostinho de texto", r.balaoComAvatar],
     ["Com o balão na tela, o avatar do canto some", r.cantoSomeComBalao],
     ["O rosto do balão varia dentro da mesma emoção", r.rostoVaria],
+    ["O rosto troca sem pressa (2,4 a 3,8 s, sorteado)", r.rostoSemPressa],
     ["Os rostos de cada emoção existem (3 formas cada)", r.rostosExistem],
     ["Fechou o balão: o avatar do canto volta", r.cantoVoltaDepois],
+    ["Cutucou falando: ele reclama (2.0.9)", r.cutucada1Reclama],
+    ["Cutucou: a etiqueta muda pro humor da bronca", r.cutucadaMudaEtiqueta],
+    ["Depois da bronca, ele volta pra fala", r.cutucadaVoltaPraFala],
+    ["4º toque: ele esquece e fica furioso", r.quartoToqueEsquece],
+    ["Lembra e termina a fala", r.lembraETerminaAFala],
+    ["Falas da cutucada: 5 em cada", r.cutucadaFalasEm5],
+    ["3 toques seguidos no canto irritam (raiva no cérebro)", r.tresToquesIrritam],
+    ["Cor do azul pro vermelho passa pelo roxo", r.corPassaPeloRoxo],
+    ["Cor chega na cor final", r.corChegaNoVermelho],
+    ["Uma tabela só liga cérebro, emoção e avatar", r.tabelaUnica],
+    ["Quem cutuca demais fica marcado (e o ressentimento sobe)", r.marcaQuemCutuca],
+    ["Falas do caderninho: 5 em cada", r.bancosDoCaderninho],
+    ["No Júnior ele reclama mas não marca ninguém", r.juniorNaoMarca],
     ...Object.entries(r.formas).map(([e, v]) => [`Humor ${e}: forma combinada`, v]),
     ["Raiva forte: capeta bravo", r.furia],
     ["Desligar a opção some com ele na hora", r.desliga],
   ];
   linhas.forEach(([n, v]) => console.log(`${v ? "ok    " : "FALHOU"}  ${n}`));
+  if (r.diagBalao) console.log("DIAG balão: " + r.diagBalao);
   if (erros.length) console.log("Erros na página: " + erros.slice(0, 3).join(" | "));
   const tudo = linhas.every((x) => x[1]) && !erros.length;
   if (!tudo) console.log("Error: teste do avatar falhou");

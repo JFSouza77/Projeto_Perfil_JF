@@ -148,6 +148,9 @@ function temporadaAplicar() {
       selo.textContent = t ? t.emoji + " " + t.selo : "";
       selo.hidden = !t;
     }
+    // 2.0.9 (JF, 01/12/2026): o mesmo selo aparece embaixo na tela de abertura ("🎄 Edição de Natal")
+    const carr = document.getElementById("carrSelo");
+    if (carr) carr.textContent = t ? t.emoji + " " + t.selo : "";
   } catch (e) {}
 }
 

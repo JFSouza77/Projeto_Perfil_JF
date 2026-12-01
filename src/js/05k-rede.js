@@ -715,7 +715,7 @@ function redeValidar(bruto) {
       (m.mais === undefined || typeof m.mais === "boolean"),
     aguarde: () => true,
     // C.A.O.S. 4.3: o celular conta pro host que pulou a fala ou ligou/desligou a voz do C.A.O.S.
-    sinal: () => ["pulou", "voz"].includes(m.tipo) && (m.ligada === undefined || typeof m.ligada === "boolean"),
+    sinal: () => ["pulou", "voz", "cutucou"].includes(m.tipo) && (m.ligada === undefined || typeof m.ligada === "boolean"),
     fala: () =>
       txt(m.texto, 240) &&
       (m.quem === undefined || (Array.isArray(m.quem) && m.quem.length <= 8 && m.quem.every(jogadorIdValido))) &&
@@ -1204,6 +1204,14 @@ function redeHostSinal(jid, m) {
     rede.pulouAt[jid] = agora;
     caosRegistrarCorte(i);
   }
+  // 2.0.9: a pessoa daquele aparelho cutucou o C.A.O.S. (ele marca quem cutuca)
+  if (m.tipo === "cutucou" && typeof caosCutucouRegistrar === "function") {
+    const agora = Date.now();
+    rede.cutucouAt = rede.cutucouAt || {};
+    if (agora - (rede.cutucouAt[jid] || 0) < 400) return;
+    rede.cutucouAt[jid] = agora;
+    caosCutucouRegistrar(players[i], 0.5);
+  }
 }
 function redeHostOi(m) {
   // 1.7.10: vale o build (convidado antigo não manda build: é mais velho, recusa igual)
@@ -1377,6 +1385,8 @@ function redeFalaProxima() {
   el.innerHTML =
     `<div class="rede-fala-topo"><span class="rede-fala-rosto">${escapeHtml(face || "🤖")}</span>${rotulo ? `<span class="rede-fala-rotulo">${escapeHtml(rotulo)}</span>` : ""}</div>` +
     `<div class="rede-fala-txt">[C.A.O.S.] ${escapeHtml(f.texto)}</div>`;
+  // 2.0.9 (pedido do JF): no celular também fala o avatar, num balão com rabinho (o rostinho de texto sai)
+  if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(el, E ? f.emo : null);
   // 1.7.10.3 (relato do JF: a voz só saía no host): o celular fala tudo o que mostra, se a voz dele estiver ligada
   // (cada aparelho liga a sua no botão 🗣️ Voz do C.A.O.S.; começa desligada, então não vira eco na mesma sala)
   // C.A.O.S. 4.4.2: a voz do dispositivo usa a emoção da fala (antes saía sempre no tom calmo)

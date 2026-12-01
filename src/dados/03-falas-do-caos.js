@@ -1724,6 +1724,31 @@ const REACTIVE_VOICE = {
       "Deixa {nome} em paz. Todo mundo erra. Uns com mais charme que outros.",
       "{nome} errou, mas errou com classe. Eu reparo nessas coisas.",
     ],
+    // 2.0.9 (pedido do JF, 30/11/2026: "você tocou nele e ele começou a brigar; ele se estressou com você, então você
+    // tá marcado pra ele. O mesmo motor de quando a mesa pula ou silencia as falas dele, só que mais engraçado"):
+    // quem cutuca demais entra no caderninho (marcou); depois, erro dessa pessoa ganha alfinetada (castigo) e acerto
+    // ganha elogio de má vontade (elogioCutucador). 5 cada (regra do 0 ou 5).
+    marcou: [
+      "Anotado: {nome}. Você tá marcado no meu caderninho.",
+      "{nome}, eu não esqueço quem me cutuca. Tá marcado.",
+      "Pronto, {nome}. Agora é pessoal.",
+      "{nome} entrou pra minha lista. E não é a de Natal.",
+      "Guardei seu nome, {nome}. Depois a gente conversa.",
+    ],
+    castigo: [
+      "Errou, {nome}? Quem mandou me cutucar.",
+      "{nome}, o universo tá do meu lado hoje.",
+      "Hmm, {nome} errou. Eu não falei nada… mas tô sorrindo por dentro.",
+      "Isso é o carma da cutucada, {nome}.",
+      "{nome}, cutuca menos e acerta mais.",
+    ],
+    elogioCutucador: [
+      "Tá, {nome} acertou. Ainda tô bravo, mas acertou.",
+      "{nome} acertou… vou fingir que não vi. Mas vi.",
+      "Boa, {nome}. Isso não apaga as cutucadas, viu?",
+      "Acertou, {nome}. Meu caderninho tá de olho em você mesmo assim.",
+      "{nome} mandou bem. Grrr. Parabéns.",
+    ],
     elogioContrariado: [
       "{nome} acertou de novo. Eu tô feliz. Por fora.",
       "Bom pra você, {nome}. Não que eu esteja contando. Eu estou contando.",
