@@ -246,6 +246,31 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       return o;
     }),
   );
+  // 2.0.9.4 (pedido do JF): cachecol de tecido (só a ponta balança), lupa que aumenta o olho, venda que espia e pisca
+  Object.assign(
+    r,
+    await page.evaluate(async () => {
+      const o = {};
+      const caixa = document.createElement("div");
+      document.body.appendChild(caixa);
+      const nomes = (el) => el.getAnimations().map((x) => x.animationName).join(",");
+      const a1 = CaosAvatar.criarAvatar(caixa, { tamanho: "medio", forma: "parceiro" });
+      const ponta = caixa.querySelector(".av-cachecolPonta");
+      o.cachecolDeTecido = !!ponta && /av-cachecolPonta/.test(nomes(ponta)) && !ponta.closest(".mexe");
+      a1.mostrar("formiga", { imediato: true });
+      await new Promise((ok) => setTimeout(ok, 500)); // o olho cresce suave (transição de 0,35 s)
+      const sD = getComputedStyle(caixa.querySelector(".av-olhoD")).scale,
+        sE = getComputedStyle(caixa.querySelector(".av-olhoE")).scale;
+      o.lupaAumentaOOlho = sD === "1.35" && sE === "1 0.45";
+      a1.mostrar("desconfiado", { imediato: true });
+      o.lupaTrocaOOlho = /av-lupaOlhoD/.test(nomes(caixa.querySelector(".av-olhoD"))) && /av-lupaOlhoE/.test(nomes(caixa.querySelector(".av-olhoE")));
+      a1.mostrar("vendado", { imediato: true });
+      const nD = nomes(caixa.querySelector(".av-olhoD"));
+      o.vendaEspiaEPisca = /av-vendaOlha/.test(nD) && /av-vendaPisca/.test(nD) && /av-espia/.test(nomes(caixa.querySelector(".av-vendaFaixa")));
+      caixa.remove();
+      return o;
+    }),
+  );
   r.desliga = await page.evaluate(() => {
     acessCfg.avatar = false;
     aplicarAcessibilidade();
@@ -287,6 +312,10 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Balão com avatar esconde o [C.A.O.S.] (texto segue inteiro)", r.prefixoSomeComAvatar],
     ["Balão sem avatar mostra o [C.A.O.S.]", r.prefixoVoltaSemAvatar],
     ["Troca de emoji vira fala do C.A.O.S.", r.memoriaViraFalaDoCaos],
+    ["Cachecol de tecido: só a ponta balança (2.0.9.4)", r.cachecolDeTecido],
+    ["Lupa: o olho embaixo aumenta, o outro aperta", r.lupaAumentaOOlho],
+    ["Lupa troca de olho e os olhos trocam junto", r.lupaTrocaOOlho],
+    ["Vendado: a venda cai, ele olha pros lados e pisca", r.vendaEspiaEPisca],
     ["Desligar a opção some com ele na hora", r.desliga],
   ];
   linhas.forEach(([n, v]) => console.log(`${v ? "ok    " : "FALHOU"}  ${n}`));

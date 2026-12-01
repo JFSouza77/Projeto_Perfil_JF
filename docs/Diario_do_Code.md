@@ -39,6 +39,36 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.4 · Brand New Game (lote de pedidos do JF)
+
+- **Pedidos:** nome "Brand New Game"; a voz lê "caos" sem soletrar; Às Cegas com todas as categorias e coroas com
+  cor/formato; abertura mais lenta; telinha na volta do intervalo; música nos intervalos; poucos sons novos; tela
+  inicial com som; cachecol, lupa e venda mais vivos.
+- **Achados:** (1) a voz do aparelho no tutorial ("ouvir o passo") e na leitura das dicas ia direto pro
+  `SpeechSynthesisUtterance`, sem o limpador: soletrava "C. A. O. S."; e a boca (`linhaDaFala`/`visemasDe`) parava 4
+  vezes no meio da frase, uma em cada ponto do nome. (2) O Às Cegas já sorteava das 5 categorias, mas solto (podiam
+  vir várias iguais seguidas). (3) A tela inicial só mexia a boca (`falarPor`), nunca chamava `caosSpeak`. (4) O
+  cachecol balançava inteiro (o grupo girava), e a faixa saía do pescoço. (5) No celular, o avatar fixo do canto cobria
+  o fim da tela (placar do Às Cegas).
+- **Mudou:** `nomeFalado` (avatar) e o limpador da voz aceitam "C.A.O.S" sem ponto ou com espaço; tutorial e dicas
+  também trocam. Às Cegas: `cg.ciclo` (rodízio das 5), `cg.coroasDe`, `CG_COROA_FORMA`/`cgCoroaSvg`, placar com as
+  coroas e "Em jogo" na carta. Abertura: mínimo 2,4 s (`CARREGANDO_MIN_MS`), saída 0,6 s. `voltaIntervaloMostrar`
+  (05z5) no fim do lobby do tabuleiro, da Corrida e do Modo C.A.O.S. (só quando a partida segue: `voltando === true`)
+  e no celular (retrato saiu do intervalo). Trilha: `MUSICA_FAIXAS` (loja e intervalo), `intervaloNaTela`; sons
+  "transicao" e "coroa" (`sfxDoBrandNewGame`). Tela inicial: `telaInicialFalar` (toque/reação na hora; sozinho, 30 s;
+  só depois do 1º toque). Avatar: `.av-cachecolPonta`, olhos com `scale` pela lupa (`:has(.acc.on[data-acc="lupa"])`),
+  Vendado em 7 s. Folga de 180 px no fim do `#gameScreen` com o avatar do canto (celular).
+- **Teste que segura:** `teste_cegas` (5 categorias rodam, coroa guarda a categoria, cor/formato, música do
+  intervalo), `teste_tela_inicial` (cortina da volta; recado com voz sem falatório), `teste_avatar` (cachecol, lupa,
+  venda). Prévia: `node ferramentas/gerar_previa_musica.js intervalo`.
+- **Mapa:** "a voz soletra C-A-O-S" → algum `SpeechSynthesisUtterance` novo sem passar pelo limpador (`caosSpeechText`
+  ou a troca por "Caos").
+- **Teste de publicação:** o `build.js --testar` falhou 2 vezes no passo "começar" (uma na 2.0.9.3, outra aqui),
+  numa saída diferente cada vez. Reproduzi o roteiro 16 vezes e rodei mais 3 builds (28 rodadas): tudo ok. O
+  "Sortear" só não abre a contagem com menos de 2 jogadores (aparece um aviso), então a suspeita é o cadastro do 2º
+  jogador não entrar de vez em quando. O `build.js` agora anota o estado da tela quando falha (jogadores, avisos,
+  balão): na próxima vez, a causa aparece no próprio erro.
+
 ### 01/12/2026 · 2.0.9.3 (ajustes) · prints do JF na 2.0.9.2
 
 - **O que o JF viu:** (1) balão com avatar e etiqueta escrito "[C.A.O.S.] …" (sobra); (2) "Era 👸, agora é 👑. Anne

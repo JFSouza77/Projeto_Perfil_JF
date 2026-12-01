@@ -211,6 +211,37 @@ const ARQ = acharMestre(process.argv[2]);
     d.remove();
     return o;
   }));
+  // 2.0.9.4 (JF: "na tela inicial o avatar se mexe, mas não tem som"): com a voz ligada o recado é dito; o que gira
+  // sozinho não fala de novo antes de 30 s; tocar pra trocar a frase fala na hora
+  await p.evaluate(() => {
+    ["splashScreen"].forEach((id) => (document.getElementById(id).style.display = ""));
+    document.getElementById("gameScreen").style.display = "none";
+  });
+  await p.mouse.click(2, 2); // o navegador só deixa sair som depois de um toque na página
+  Object.assign(out, await p.evaluate(() => {
+    const o = {};
+    const fal = [];
+    const orig = caosSpeak;
+    caosSpeak = (t) => (fal.push(t), true);
+    const vozAntes = caosVoiceOn;
+    caosVoiceOn = true;
+    telaIni.falouEm = 0;
+    telaInicialRecado("calmo");
+    const primeira = fal.length === 1 && fal[0].indexOf("[C.A.O.S.] ") === 0 && fal[0].length > 12;
+    telaInicialRecado("calmo");
+    const semFalatorio = fal.length === 1;
+    telaIni.falarJa = true;
+    telaInicialRecado("calmo");
+    const tocouFala = fal.length === 2;
+    caosVoiceOn = false;
+    telaIni.falarJa = true;
+    telaInicialRecado("calmo");
+    const vozDesligadaCala = fal.length === 2;
+    o.telaInicialFalaComVoz = primeira && semFalatorio && tocouFala && vozDesligadaCala;
+    caosVoiceOn = vozAntes;
+    caosSpeak = orig;
+    return o;
+  }));
   out.erros = erros.slice(0, 3);
   await b.close();
   const falhas = Object.entries(out).filter(([, v]) => v === false);

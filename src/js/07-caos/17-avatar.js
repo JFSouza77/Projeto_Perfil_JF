@@ -589,7 +589,9 @@ const ANIM_ACC = Object.freeze({
   baralho:'balanca', cartasPerfil:'balanca', gorroNoel:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
   telaVar:'balanca', cronometro:'vaivem', raio:'pulsa', topete:'balanca', // 2.0.9.2 (Perfil)
   // 2.0.9.2 (regra do JF, 01/12/2026: "o C.A.O.S. vivo, tudo se mexendo"): os acessórios que ainda ficavam parados
-  rabo:'balanca', chifres:'sobe', cachecol:'balanca', bone:'sobe', barbaNoel:'bigode', chapeuBruxa:'balanca', mascara:'sobe', flor:'balanca',
+  // 2.0.9.4 (JF: "o cachecol não fica bem alinhado, fica meio travado"): ele não balança mais inteiro; a faixa segue o
+  // corpo e só a ponta balança, como tecido (CSS .av-cachecolPonta)
+  rabo:'balanca', chifres:'sobe', bone:'sobe', barbaNoel:'bigode', chapeuBruxa:'balanca', mascara:'sobe', flor:'balanca',
   orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
   medidor:'balanca', evolucao:'sobe', capelo:'balanca', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
 });
@@ -809,8 +811,8 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g>
 <g class="acc" data-acc="cachecol">
 <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M112 274 Q 200 300, 288 274 L 290 290 Q 200 318, 110 290 Z"/>
-<path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M244 294 L 252 336 L 270 332 L 262 290"/>
-<path class="neon" fill="none" stroke-width="2" d="M150 286 v10 M180 292 v10 M210 294 v10 M240 290 v10"/>
+<path class="av-cachecolPonta neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M244 294 L 252 336 L 270 332 L 262 290"/>
+<path class="av-cachecolListra neon" fill="none" stroke-width="2" d="M150 286 v10 M180 292 v10 M210 294 v10 M240 290 v10"/>
 </g>
 <g class="acc" data-acc="terno">
 <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M128 282 L 112 344 H 288 L 272 282 Z"/>

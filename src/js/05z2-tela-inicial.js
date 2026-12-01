@@ -120,6 +120,29 @@ function telaInicialRecado(emo) {
     if (av.falarPor) av.falarPor(heroi ? heroi.textContent : 1600);
     else av.falando(true);
   }
+  telaInicialFalar();
+}
+// 2.0.9.4 (JF: "na tela inicial o avatar se mexe, mas não tem som"): com a voz do C.A.O.S. ligada, o recado é dito de
+// verdade (a boca segue a voz). Sem virar falatório: na hora quando a pessoa toca pra trocar a frase ou quando ele
+// reage (telaIni.falarJa); o recado que gira sozinho, no máximo a cada 30 s. Só depois do 1º toque na página (antes
+// disso o navegador não deixa sair som)
+const TELA_INICIAL_FALA_MS = 30e3;
+function telaInicialFalar() {
+  try {
+    const ja = telaIni.falarJa;
+    telaIni.falarJa = false;
+    if (typeof caosVoiceOn === "undefined" || !caosVoiceOn || typeof caosSpeak !== "function") return;
+    if (typeof navigator !== "undefined" && navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    const tela = document.getElementById("splashScreen");
+    if (!tela || tela.style.display === "none") return;
+    const agora = Date.now();
+    if (!ja && agora - (telaIni.falouEm || 0) < TELA_INICIAL_FALA_MS) return;
+    const t = document.querySelector("#splashCaos .sc-txt");
+    const txt = t ? t.textContent.trim() : "";
+    if (!txt) return;
+    telaIni.falouEm = agora;
+    caosSpeak("[C.A.O.S.] " + txt);
+  } catch (e) {}
 }
 function telaInicialModos() {
   const palco = document.getElementById("splashModosPalco"),

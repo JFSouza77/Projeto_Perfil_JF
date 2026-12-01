@@ -72,6 +72,7 @@ function iniciar() {
     caosSplashMostrar(el, 0);
     el.addEventListener("click", () => {
       caosSplashAt = 0;
+      if (typeof telaIni !== "undefined") telaIni.falarJa = true; // 2.0.9.4: tocou pra trocar a frase: ele diz a nova
       caosSplashMostrar(el, ++caosSplashIdx);
     });
     // 1.7.7.6: é um botão pra teclado também (Enter ou Espaço)
