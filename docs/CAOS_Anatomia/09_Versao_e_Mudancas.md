@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.1.1** · Beta 2.0.9.2 · Cara Nova (01/12/2026). Núcleo 2.0.9.
+**Versão atual no Perfil:** C.A.O.S. **6.1.1** · Beta 2.0.9.2 · Cara Nova (01/12/2026). Núcleo 2.1.0.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
@@ -12,7 +12,7 @@ Como ler a coluna **Porte**:
 
 | Versão | Data | O que mudou | Porte |
 |---|---|---|---|
-| 6.1.1 | 01/12 | 5 formas da casa Perfil (Capeta do Hardcore, VAR, Vendado, Cronometrista, Relâmpago); cartão vermelho pro absurdo e pro "não vale"; VAR na contestação | ✅ As formas estão no núcleo 2.0.9 (na Carteira podem ficar guardadas; o VAR serve pra uma "revisão" de lançamento) |
+| 6.1.1 | 01/12 | 5 formas da casa Perfil (Capeta do Hardcore, VAR, Vendado, Cronometrista, Relâmpago); cartão vermelho pro absurdo e pro "não vale"; VAR na contestação; **C.A.O.S. vivo**: boca de fala acompanhando o texto, todo acessório se mexendo | ✅ Formas no núcleo 2.0.9 e a regra do C.A.O.S. vivo no 2.1.0 (vale na Carteira também) (na Carteira podem ficar guardadas; o VAR serve pra uma "revisão" de lançamento) |
 | 6.1.0 | 01/12 | Tela de carregamento de cada modo: uma forma do C.A.O.S. e 5 frases por modo (40 no total) | 🔶 A Carteira pode ter uma por tela grande (Simulador, Relatório) |
 | 6.0.9 | 01/12 | Balão de fala de verdade (avatar fora, rabinho); tabela única cérebro → emoção → avatar → rostos; cor pelo círculo das cores; cutucar enquanto fala (3 avisos, no 4º esquece e fica bravo); quem cutuca fica marcado; rostos trocando devagar; tela de abertura nova | ✅ Tabela, cor, cutucar e marcado estão no núcleo 2.0.8 |
 | 6.0.8 | 30/11 | Fala pelo avatar no balão (rostinhos de texto aposentados), rosto variando dentro da emoção, toque no avatar responde no humor; Papai Noel novo | ✅ Avatar no balão e toque (a Carteira já tem balão com avatar; vale padronizar) |

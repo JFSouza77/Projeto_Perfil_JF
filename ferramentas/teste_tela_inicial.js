@@ -75,7 +75,7 @@ const ARQ = acharMestre(process.argv[2]);
   Object.assign(out, await p.evaluate(() => {
     const o = {};
     caosAvatarOuvirJogada({ a: "errou", d: ["absurdo"] });
-    o.momentoAbsurdo = caosAvatarForma() === "chocado" && /absurdo/.test(caosAvatarPorque());
+    o.momentoAbsurdo = ["chocado", "vermelho"].includes(caosAvatarForma()) && /absurdo/.test(caosAvatarPorque()); // 2.0.9.2: sorteia Sem reação ou Cartão vermelho
     const cc = currentCard;
     currentCard = { category: "LUGAR" };
     caosAvatarOuvirJogada({ a: "virarCarta", d: [] });
@@ -99,6 +99,16 @@ const ARQ = acharMestre(process.argv[2]);
     o.formasTotal0ou5 = Object.keys(CaosAvatar.FORMAS).length % 5 === 0;
     o.hardcoreSemCartao = carregarModoInfo("hardcore").forma === "hardcore" && carregarModoInfo("cegas").forma === "vendado";
     o.chamaVar = (() => { const f = caosChamaVar(); const ok = /📺/.test(f) && CAOS_VAR_FALAS.every((x) => x.startsWith("📺")) && caosAvatarMom.forma === "varJuiz"; caosAvatarMom = { forma: null, ate: 0 }; return ok && CAOS_VAR_FALAS.length === 5; })();
+    // 2.0.9.2 (regra do JF: "deixar o C.A.O.S. vivo"): todo acessório se mexe (a balança e a tontura, pelo JS)
+    o.todoAcessorioMexe = (() => {
+      const d = document.createElement("div");
+      document.body.appendChild(d);
+      CaosAvatar.criarAvatar(d, { tamanho: "medio", forma: "calmo" });
+      const parados = [...d.querySelectorAll(".acc")].filter((g) => !["balanca", "tontura"].includes(g.dataset.acc) && ![g, ...g.querySelectorAll("*")].some((x) => getComputedStyle(x).animationName !== "none"));
+      d.remove();
+      if (parados.length) console.log("acessórios parados: " + parados.map((g) => g.dataset.acc).join(", "));
+      return !parados.length;
+    })();
     o.carrModoFrases0ou5 = Object.values(CARREGAR_MODO).reduce((n, m) => n + m.frases.length, 0) % 5 === 0;
     carregarModoMostrar("hardcore");
     const el = document.getElementById("carrModo");
@@ -113,6 +123,18 @@ const ARQ = acharMestre(process.argv[2]);
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     await espera(500);
     o.carrModoToqueFecha = !document.getElementById("carrModo");
+    // 2.0.9.2 (regra do JF: "a boca acompanha toda a fala"): falando, a boca de fala abre (até na boca reta do VAR) e
+    // fecha quando a fala acaba
+    const d = document.createElement("div");
+    d.style.cssText = "width:200px;height:200px";
+    document.body.appendChild(d);
+    const av = CaosAvatar.criarAvatar(d, { tamanho: "medio", forma: "varJuiz" });
+    av.falarPor(400);
+    const bf = d.querySelector(".av-bocaFala");
+    o.bocaFalaAbre = d.querySelector(".av-rosto").classList.contains("fala") && getComputedStyle(bf).opacity === "1" && getComputedStyle(bf).animationName === "av-tagarela";
+    await espera(700);
+    o.bocaFalaFecha = !d.querySelector(".av-rosto").classList.contains("fala");
+    d.remove();
     return o;
   }));
   out.erros = erros.slice(0, 3);

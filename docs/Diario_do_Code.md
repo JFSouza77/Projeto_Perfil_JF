@@ -49,7 +49,14 @@ segura**. Sem rodeio: é pra achar rápido.
   Tela de cada modo: Hardcore, Express, Corrida e Às Cegas com a forma própria. Mesa: calmo, ele fica com a cara do
   modo. Absurdo: Cartão vermelho ou Sem reação (sorteio). Contestar (Às Cegas) e Tirar teima: VAR + 5 falas; o veredito
   é o Juiz (vale) ou o Cartão vermelho (não vale).
-- **Teste que segura:** `teste_tela_inicial` (formas na casa Perfil, total em 0/5, Hardcore sem cartão, VAR com 📺).
+- **Regra nova do JF (mesmo dia): "C.A.O.S. vivo".** A boca só achatava num ritmo fixo (`av-mexeBoca`, 0,16 s) e,
+  nas bocas retas (VAR, Juiz), nem aparecia; e no balão ela mexia o tempo todo, sem acompanhar a fala. Agora: boca de
+  fala (`.av-bocaFala`, posicionada pelo `getBBox` da boca da forma) com `av-tagarela` irregular, `a.falarPor(texto)`
+  em todo lugar onde ele fala (balão, cutucada, tela inicial, tutorial, veredito, tela de cada modo; a abertura, que é
+  desenho fixo, alterna fala e pausa pelo CSS). Os 8 acessórios parados (rabo, chifres, cachecol, boné, barba do Noel,
+  chapéu de bruxa, máscara, flor) ganharam movimento; o Vendado espia.
+- **Teste que segura:** `teste_tela_inicial` (formas na casa Perfil, total em 0/5, Hardcore sem cartão, VAR com 📺,
+  todo acessório se mexe, a boca de fala abre e fecha).
   Pegadinha: a 1ª versão do teste procurava "VAR" no texto, e uma das 5 falas não tinha a palavra (falhava 1 em 5).
 
 ### 01/12/2026 · 2.0.9.1 · tela de carregamento de cada modo (pedido do JF)

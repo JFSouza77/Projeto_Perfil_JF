@@ -100,8 +100,19 @@ function caosBalaoAvatar(toast, emo) {
     toast._avI = 0;
     toast._avProx = caosBalaoRostoProximo();
     toast.classList.add("toast-av-on");
-    toast._av.falando(true);
+    // 2.0.9.2 (regra do JF: "a boca acompanha toda a fala"): fala pelo tamanho do texto e depois fecha a boca
+    caosBalaoFalar(toast);
     if (!toast._avTique) toast._avTique = setInterval(() => caosBalaoRostoTique(toast), CAOS_BALAO_ROSTO_MS);
+  } catch (e) {}
+}
+// a boca do avatar do balão acompanha o texto que está no balão agora
+function caosBalaoFalar(toast) {
+  try {
+    if (!toast || !toast._av) return;
+    const txt = toast.querySelector(".toast-txt") || toast;
+    const t = String(txt.textContent || "").replace(/^\s*\[C\.A\.O\.S\.\]\s*/, "");
+    if (toast._av.falarPor) toast._av.falarPor(t);
+    else toast._av.falando(true);
   } catch (e) {}
 }
 function caosBalaoAvatarTirar(toast) {
@@ -200,6 +211,7 @@ function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
   if (emo) caosBalaoHumor(toast, emo);
   const ser = activeToastState && activeToastState.serial;
   txt.textContent = texto;
+  caosBalaoFalar(toast); // 2.0.9.2: a boca acompanha a reclamação
   toast.classList.add("toast-cutucado");
   if (toast._av) toast._av.mostrar(forma);
   caosBalaoEsticar(ms + 6000);
@@ -214,6 +226,7 @@ function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
 function caosBalaoVoltar(toast, prefixo) {
   const txt = toast.querySelector(".toast-txt");
   if (txt && toast._cutOriginal != null) txt.innerHTML = (prefixo ? prefixo + " " : "") + toast._cutOriginal;
+  caosBalaoFalar(toast); // 2.0.9.2: voltou pra fala: a boca volta a acompanhar
   toast._cutOriginal = null;
   toast.classList.remove("toast-cutucado");
   // volta a etiqueta e a cor da fala (a cor volta suave, pelo círculo das cores)

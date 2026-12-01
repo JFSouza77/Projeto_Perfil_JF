@@ -148,8 +148,8 @@ function iaTeimaVeredito(scorerIdx, palpite, v) {
   document.body.appendChild(ov);
   try {
     const a = CaosAvatar.criarAvatar(juiz, { tamanho: "medio", forma: "juiz" });
-    a.falando(true);
-    setTimeout(() => a.falando(false), 1800);
+    if (a.falarPor) a.falarPor(sub.textContent); // 2.0.9.2: a boca acompanha o veredito inteiro
+    else a.falando(true);
   } catch (e) {
     juiz.remove();
   }

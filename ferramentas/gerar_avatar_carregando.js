@@ -19,7 +19,9 @@ const FORMAS = ["crupie", "pensando", "guia", "feliz"]; // 2.0: o Crupiê (embar
     return formas.map((f) => {
       const el = document.createElement("div");
       document.body.appendChild(el);
-      CaosAvatar.criarAvatar(el, { tamanho: "grande", forma: f }).mostrar(f, { imediato: true });
+      const av = CaosAvatar.criarAvatar(el, { tamanho: "grande", forma: f });
+      av.mostrar(f, { imediato: true });
+      if (av._bocaPos) av._bocaPos(); // 2.0.9.2: a boca de fala já sai no lugar da boca da forma (o CSS faz ela falar)
       const svg = el.querySelector("svg");
       svg.querySelector(".av-particulas")?.replaceChildren();
       svg.querySelectorAll(".acc:not(.on)").forEach((g) => g.remove());

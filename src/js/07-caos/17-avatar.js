@@ -538,7 +538,7 @@ const FORMAS = Object.freeze({
     sob:'M146 196 L 174 200 M226 178 L 254 170', boca:'M184 250 L 216 250', extra:'' },
   vendado:   { nome:'🙈 Vendado', quando:'Perfil às Cegas: ninguém vê a resposta', cor:'#a5b4fc', modo:'calmo', grupo:'casaPerfil',
     acc:['venda'], corpo:'rotate(-3deg)',
-    olhoE:{ d:'M160 200 h2 v2 h-2 z', cheio:true }, olhoD:{ d:'M238 200 h2 v2 h-2 z', cheio:true },
+    olhoE:{ d:'M160 200 h2 v2 h-2 z', cheio:true }, olhoD:{ d:'M232 188 h16 v12 h-16 z', cheio:true }, // o olho que espia
     sob:'', boca:'M172 244 Q 200 264, 228 244', extra:'' },
   cronometrista:{ nome:'⏱️ Cronometrista', quando:'Corrida contra o Tempo: o relógio correndo', cor:'#22d3ee', modo:'agitado', grupo:'casaPerfil',
     acc:['cronometro','faixa'], corpo:'translateY(-4px) rotate(-3deg)',
@@ -562,7 +562,9 @@ const ANIM_ACC = Object.freeze({
   bombaGas:'balanca', orelhasPet:'balanca', osso:'vaivem', casinha:'pulsa', chave:'balanca', camera:'balanca', mala:'vaivem', chapeuChef:'balanca', colher:'vaivem', // 17/11
   chapeuGuia:'balanca', bandeira:'balanca', interrogacao:'pulsa', borboleta:'vaivem', formigas:'vaivem', binoculo:'sobe', // 17/11
   baralho:'balanca', cartasPerfil:'balanca', gorroNoel:'balanca', cocar:'balanca', maca:'balanca', oculosNerd:'sobe', dado:'vaivem', sankofa:'pulsa', // 2.0.5 (Perfil)
-  telaVar:'balanca', cronometro:'balanca', raio:'pulsa', // 2.0.9.2 (Perfil)
+  telaVar:'balanca', cronometro:'vaivem', raio:'pulsa', // 2.0.9.2 (Perfil)
+  // 2.0.9.2 (regra do JF, 01/12/2026: "o C.A.O.S. vivo, tudo se mexendo"): os acessórios que ainda ficavam parados
+  rabo:'balanca', chifres:'sobe', cachecol:'balanca', bone:'sobe', barbaNoel:'bigode', chapeuBruxa:'balanca', mascara:'sobe', flor:'balanca',
   orelhasCoelho:'balanca', ovo:'balanca', bandeiraBR:'balanca', etiqueta:'balanca', bolo:'pulsa', // 2.0.4 (Perfil)
   medidor:'balanca', evolucao:'sobe', capelo:'balanca', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
 });
@@ -1147,6 +1149,7 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g></g>
 <path class="av-sobrancelhas neon" fill="none" stroke-width="4" stroke-linecap="round"/>
 <path class="av-boca neon" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse class="av-bocaFala neon" cx="200" cy="250" rx="16" ry="10" fill="#0f1320" stroke-width="4"/>
 <text class="av-extra" x="200" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="var(--cor)" filter="url(#av-brilho)"></text>
 </g>
 <g class="acc" data-acc="oculosEscuros">
@@ -1156,12 +1159,12 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" d="M150 194 l 8 -4 M226 194 l 8 -4"/>
 </g>
 <!-- 2.0.9.2 (Perfil, pedido do JF): acessórios das formas Capeta do Hardcore, VAR, Vendado, Cronometrista e Relâmpago -->
-<g class="acc" data-acc="venda">
+<g class="acc" data-acc="venda"><g class="av-vendaFaixa">
 <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M110 182 Q 200 168, 292 182 L 292 222 Q 200 208, 110 222 Z"/>
 <path class="neon" fill="none" stroke-width="2" stroke-opacity=".5" d="M124 196 Q 200 184, 280 196"/>
 <circle class="neon" cx="298" cy="202" r="7" fill="#0f1320" stroke-width="3"/>
 <path class="av-vendaPonta neon" fill="none" stroke-width="5" stroke-linecap="round" d="M304 198 q 24 4 38 26 M304 208 q 16 14 20 40"/>
-</g>
+</g></g>
 <g class="acc" data-acc="telaVar">
 <rect class="neon" x="300" y="170" width="84" height="60" rx="8" fill="#0f1320" stroke-width="4"/>
 <text x="342" y="203" text-anchor="middle" font-size="22" font-weight="900" fill="var(--cor)">VAR</text>
@@ -1354,6 +1357,8 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     q('boca').classList.toggle('oscila', !parar() && !f.bocaTreme);
     q('boca').classList.toggle('tremula', !parar() && !!f.bocaTreme);
     q('extra').textContent = f.extra;
+    // 2.0.9.2: trocou o rosto no meio da fala: a boca de fala vai pro lugar da boca nova
+    if (a._bocaPos && q('rosto').classList.contains('fala')) a._bocaPos();
   }
 
   a.mostrar = (nome, { imediato = false } = {}) => {
@@ -1383,18 +1388,46 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     q('rosto').classList.add('troca');
     setTimeout(() => { desenharRosto({ ...base, olhoE: f.olhoE, olhoD: f.olhoD, sob: f.sob, boca: f.boca, gira: f.gira, bocaTreme: f.bocaTreme, extra: base.extra, cor: base.cor }); q('rosto').classList.remove('troca'); }, 300); // 2.0.9: troca no fundo do esmaecer (mais orgânico)
   };
-  a.falando = sim => { for (const b of [q('boca'), q('bigodeVivo')]) b?.classList.toggle('falando', !!sim && !parar()); };
+  // 2.0.9.2 (regra do JF, 01/12/2026: "as bocas têm que abrir, mexer, acompanhar toda a fala"): falando, a boca vira
+  // uma boca aberta (no lugar e na largura da boca da forma) que abre e fecha sem ritmo de metrônomo. Antes ela só
+  // achatava, e nas bocas retas (VAR, Juiz) nem dava pra ver.
+  const bocaFalaPosicionar = () => {
+    const b = q('boca'), e = q('bocaFala');
+    if (!b || !e) return;
+    let cx = 200, cy = 250, w = 32;
+    try {
+      const bb = b.getBBox();
+      if (bb && bb.width > 2) { cx = bb.x + bb.width / 2; cy = bb.y + bb.height / 2; w = bb.width; }
+    } catch (err) {}
+    const rx = Math.max(12, Math.min(24, w * 0.4));
+    e.setAttribute('cx', cx.toFixed(1)); e.setAttribute('cy', cy.toFixed(1));
+    e.setAttribute('rx', rx.toFixed(1)); e.setAttribute('ry', (rx * 0.78).toFixed(1));
+  };
+  a._bocaPos = bocaFalaPosicionar;
+  a.falando = sim => {
+    const fala = !!sim && !parar();
+    if (fala) bocaFalaPosicionar();
+    q('rosto')?.classList.toggle('fala', fala);
+    q('bigodeVivo')?.classList.toggle('falando', fala);
+    if (!fala) { clearTimeout(a._falaAte); a._falaAte = null; }
+  };
+  // fala pelo tempo do texto (≈ 60 ms por letra, de 1,2 a 7 s); passa um número pra dar o tempo direto
+  a.falarPor = t => {
+    const ms = typeof t === 'number' ? t : Math.max(1200, Math.min(7000, String(t || '').trim().length * 60));
+    a.falando(true);
+    clearTimeout(a._falaAte);
+    a._falaAte = setTimeout(() => a.falando(false), ms);
+  };
   // 2.1.7 (JF, 17/11: "seria muito legal se a boca dele mexesse quando a voz estivesse ligada"): com a voz natural, a
   // boca abre na medida do volume da fala (0 a 1); null volta ao normal. "Menos movimento" deixa a boca parada.
   a.nivel = x => {
-    const b = q('boca');
-    if (!b) return;
-    if (x == null || parar()) { b.style.scale = ''; b.classList.remove('voz'); return; }
-    b.classList.remove('falando');
-    b.classList.add('voz'); // tira a "respiração" da boca enquanto a voz natural fala
-    b.style.transformBox = 'fill-box';
-    b.style.transformOrigin = 'center';
-    b.style.scale = `${(1 + x * 0.15).toFixed(3)} ${(0.5 + x * 1.1).toFixed(3)}`;
+    const r = q('rosto'), e = q('bocaFala');
+    if (!r || !e) return;
+    if (x == null || parar()) { e.style.scale = ''; r.classList.remove('voz'); if (!a._falaAte) r.classList.remove('fala'); return; }
+    // 2.0.9.2: com a voz natural, a boca de fala abre na medida do volume (sem a animação sozinha)
+    if (!r.classList.contains('fala')) bocaFalaPosicionar();
+    r.classList.add('fala', 'voz');
+    e.style.scale = `${(1 + x * 0.12).toFixed(3)} ${(0.15 + x * 0.95).toFixed(3)}`;
   };
   a.destruir = () => { vivos.delete(a); el.innerHTML = ''; };
   a.mostrar(forma, { imediato: true });

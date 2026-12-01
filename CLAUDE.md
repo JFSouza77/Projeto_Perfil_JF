@@ -80,6 +80,10 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
 - **Código comentado com o porquê (JF, 13/11/2026):** todo trecho novo ou mexido leva um comentário curto dizendo **por
   que** existe (a versão e o pedido: "// 1.9.5 (pedido do JF): ..."), não só o que faz. Assim qualquer IA que abrir o
   código entende a razão. Vale pro Perfil e pra Carteira.
+- **C.A.O.S. vivo (JF, 01/12/2026, regra atual):** o C.A.O.S. tem que parecer vivo, conversando com o público, o mais
+  animado possível, em todos os avatares e em todos os cantos (Perfil e Carteira). A boca abre e fecha acompanhando
+  toda a fala, o olho pisca, todo acessório se mexe (ex.: cartão vermelho vai e volta, a venda do Vendado cai pra ele
+  espiar). Forma nova já nasce animada. Detalhes na skill `marca-jf`.
 - **Marca JF (13/11/2026):** Perfil e Carteira são da mesma "casa": escuro com neon, ícones de traço, a mesma fonte de
   título (Baloo 2), o mesmo C.A.O.S. (núcleo). **Cores:** pode ser colorido e dinâmico, desde que cada cor queira dizer
   alguma coisa; nunca "carnaval de cor" ("às vezes o menos é mais", JF).

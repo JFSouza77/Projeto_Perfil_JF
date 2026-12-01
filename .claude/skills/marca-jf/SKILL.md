@@ -50,11 +50,17 @@ Regra: antes de pôr uma cor nova, diga o que ela significa. Se não significa n
 
 - É um só nas duas casas: `docs/CAOS_Anatomia/caos_nucleo.json` (Perfil) é a fonte. Mudou algo que é dele (avatar,
   forma nova, jeito de falar): vai pro núcleo e é avisado ao outro lado pelo correio **no mesmo dia**.
-- **Avatar:** telinha neon que flutua, com pedacinhos girando em volta; 65 formas (`FORMAS` em
+- **Avatar:** telinha neon que flutua, com pedacinhos girando em volta; 95 formas (`FORMAS` em
   `src/js/07-caos/17-avatar.js` no Perfil, `js/avatar.js` na Carteira, mesmo desenho). Cada humor, momento ou assunto
   escolhe uma forma (anjinho = calmo, Professor = explicação, Guia = tutorial, Detetive = investigar…). Forma nova
   ganha nome, "quando" e rostinho que combina.
-- Fala em balão de verdade, com o rostinho (kaomoji) da forma; voz natural quando ligada.
+- Fala em balão de verdade, com o avatar fora e o rabinho apontando (o rostinho de texto só onde não há avatar);
+  voz natural quando ligada.
+- **Regra do C.A.O.S. vivo (JF, 01/12/2026):** ele é uma entidade que conversa com o público. Em todo avatar, em todo
+  canto: a boca acompanha **toda** a fala (abre e fecha sem ritmo de metrônomo, pelo tamanho do texto, e fecha quando
+  acaba; com a voz natural, pelo volume), o olho pisca, e **todo acessório se mexe** (cartão vai pra frente e pra trás,
+  cronômetro balança, a venda cai pra ele espiar e sobe rapidinho…). Forma nova já nasce com movimento em cada peça.
+  Onde ele fala: `a.falarPor(texto)`. Só "Menos movimento" deixa tudo parado.
 - Jeito: caótico leal, implicante do bem, nunca humilha; com criança na mesa, nada de zoeira pesada.
 
 ## Movimento
@@ -88,7 +94,8 @@ tempo extra; nada só por cor (joias têm forma além da cor).
 ## Checklist de tela nova (ou "deixar mais bonita")
 
 1. Qual é a ação principal? Ela manda na tela (um botão grande); o resto fica menor e agrupado.
-2. O C.A.O.S. está presente com a forma certa? (avatar, não só emoji)
+2. O C.A.O.S. está presente com a forma certa? (avatar, não só emoji) E está vivo: boca falando junto com o texto,
+   piscando, acessórios se mexendo?
 3. Cada cor tem sentido? Fundo calmo atrás de texto (nada de palavras ou padrões passando por trás da letra).
 4. Mostra a variedade que o app tem (modos, temporada, histórico) sem virar lista longa: fileira que desliza.
 5. Funciona com 360 px de largura, sem rolar de lado, e fica bonito no tablet/PC (duas colunas).

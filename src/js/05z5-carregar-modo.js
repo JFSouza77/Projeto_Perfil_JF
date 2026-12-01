@@ -54,6 +54,8 @@ function carregarModoMostrar(modo) {
     carrModo.el = el;
     try {
       carrModo.av = CaosAvatar.criarAvatar(el.querySelector(".carr-modo-av"), { tamanho: "medio", forma: m.forma });
+      // 2.0.9.2 (regra do JF: a boca acompanha toda a fala): ele "diz" a frase da tela
+      if (carrModo.av.falarPor) setTimeout(() => carrModo.av && carrModo.av.falarPor(frase), 250);
     } catch (e) {}
     // qualquer toque fecha (e segue pro jogo: a tela não pega o toque)
     document.addEventListener("pointerdown", carregarModoPular, true);
