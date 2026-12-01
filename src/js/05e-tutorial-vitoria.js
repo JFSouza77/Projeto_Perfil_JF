@@ -30,8 +30,13 @@ function vitoriaCategoriasJoia() {
     .map((c) => ic[c])
     .join(", ");
 }
-const VITORIA_JOIAS_MOCK =
-  '<div class="tut-row"><span class="tut-chip on">📅 Ano</span><span class="tut-chip on">🧑 Pessoa</span><span class="tut-chip">📍 Lugar</span><span class="tut-chip">📦 Coisa</span></div>';
+// 2.0.9.5 (achado no print do Júnior: o texto dizia "Animal" e o desenho mostrava "Ano"): o desenho das joias usa as
+// categorias do modo (no Júnior é Animal no lugar de Ano), as duas primeiras acesas
+function vitoriaJoiasMock() {
+  const ic = { ANO: "📅 Ano", PESSOA: "🧑 Pessoa", LUGAR: "📍 Lugar", COISA: "📦 Coisa", ANIMAL: "🐾 Animal" };
+  const cats = currentGemCategories();
+  return '<div class="tut-row">' + cats.map((c, i) => `<span class="tut-chip${i < 2 ? " on" : ""}">${ic[c] || c}</span>`).join("") + "</div>";
+}
 // Cada condição: lista de 5 passos montada na hora (os números dependem do modo e da mesa).
 const VITORIA_TUTORIAIS = {
   tabuleiro: () => [
@@ -97,7 +102,7 @@ const VITORIA_TUTORIAIS = {
       icon: "💎",
       title: "O que são as joias",
       text: `São <b>4 joias</b>, uma de cada categoria: ${vitoriaCategoriasJoia()}.`,
-      mock: VITORIA_JOIAS_MOCK,
+      mock: vitoriaJoiasMock(),
       dark: true,
     },
     {
@@ -177,7 +182,7 @@ const VITORIA_TUTORIAIS = {
       icon: "💎",
       title: "Pode sair Joias",
       text: `Vence quem juntar as <b>4 joias</b> (uma por categoria). Na Moda da Casa, cada joia vale acertando com até <b>${vitoriaLimiteJoia("casa")} dicas</b>.`,
-      mock: VITORIA_JOIAS_MOCK,
+      mock: vitoriaJoiasMock(),
       dark: true,
     },
     {

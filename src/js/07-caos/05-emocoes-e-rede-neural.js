@@ -593,9 +593,11 @@ function caosToastEmo(toast, emo, bank) {
   if (toast._frames.some((f) => String(f).indexOf("┻━┻") !== -1)) caosEasterEggsUsed.add("virou_mesa");
   toast.dataset.fl = toast._frames.some((f) => f.length > 9) ? "1" : "";
   // 2.0.9 (pedido do JF): a cor do balão também troca suave, pelo círculo das cores
-  if (typeof CaosAvatar === "object" && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", E.cor);
-  else toast.style.setProperty("--emo-cor", E.cor);
-  toast.style.setProperty("--emo-bg", E.bg);
+  // 2.0.9.5 (regra do JF: a cor do balão é a cor do avatar que fala): com avatar, vale a cor da forma
+  const K = (typeof caosBalaoCores === "function" && caosBalaoCores(emo)) || E;
+  if (typeof CaosAvatar === "object" && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", K.cor);
+  else toast.style.setProperty("--emo-cor", K.cor);
+  toast.style.setProperty("--emo-bg", K.bg);
   // 2.0.8 (pedido do JF): o avatar entra no lugar do rostinho de texto (17c-avatar-balao.js)
   if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(toast, emo);
 }
@@ -704,8 +706,9 @@ function caosViradaTrocar(serial, v, origem) {
     const toast = document.getElementById("jfToast");
     if (!toast || !toast.classList.contains("show") || toast.classList.contains("caos-thinking")) return false;
     v.feita = true;
-    const A = CAOS_EMOS[v.de],
-      B = CAOS_EMOS[v.para],
+    // 2.0.9.5: a virada passa da cor da forma de antes pra cor da forma nova (com avatar), como o rosto
+    const A = (typeof caosBalaoCores === "function" && caosBalaoCores(v.de)) || CAOS_EMOS[v.de],
+      B = (typeof caosBalaoCores === "function" && caosBalaoCores(v.para)) || CAOS_EMOS[v.para],
       a = A && caosHexRgb(A.cor),
       b = B && caosHexRgb(B.cor);
     caosToastEmo(toast, v.para, v.banco);

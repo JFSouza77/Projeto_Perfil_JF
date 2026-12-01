@@ -402,7 +402,10 @@ const FORMAS = Object.freeze({
     olhoE:{ d:'M148 190 L 176 202 V 216 H 148 Z', cheio:true }, olhoD:{ d:'M252 190 L 224 202 V 216 H 252 Z', cheio:true },
     sob:'M144 178 L 178 192 M256 178 L 222 192', boca:'M172 262 Q 200 238, 228 262', extra:'' },
   treinador: { nome:'🏋️ Treinador', quando:'ofensiva: dias seguidos anotando', cor:'#f97316', modo:'agitado', grupo:'gemini2',
-    acc:['chama','faixa','apito'], corpo:'translateY(-6px) rotate(-4deg)', anim:'ri',
+    // 2.0.9.5 (Perfil, print do JF no balão de "desafio": "não sei que diabo é aquele topete dele"): a chama com o "5"
+    // é a ofensiva da Carteira (dias seguidos anotando); no Perfil ela parecia um topete sem sentido. Aqui fica só a
+    // faixa e o apito (a Carteira continua com a chama).
+    acc:['faixa','apito'], corpo:'translateY(-6px) rotate(-4deg)', anim:'ri',
     olhoE:{ d:'M150 190 h22 v20 h-22 z', cheio:true }, olhoD:{ d:'M228 190 h22 v20 h-22 z', cheio:true },
     sob:'', boca:'M176 250 Q 190 256, 204 250', extra:'' },
   // 15/11 (JF): o C.A.O.S. Gamer, pra moedas de jogo e gastos com jogos. Fone com microfone e controle na mão.

@@ -266,6 +266,11 @@ function medir(tela) {
     await anotar("painel acessibilidade");
     await c("#acessFechar");
     await page.evaluate(() => (tutPassoMs = 0)); // 1.7.10.7: os 5 s por passo valem pra gente, não pro robô
+    // 2.0.9.5: o Como jogar mora no começo do Jogar (Versus ou Equipe?)
+    await page.evaluate(() => {
+      document.getElementById("splashScreen").style.display = "none";
+      document.getElementById("formatSelectScreen").style.display = "block";
+    });
     await c("#btnTutorial");
     await anotar("tutorial rápido");
     for (let i = 0; i < 12 && (await page.locator("#tutManual:visible").count()) === 0; i++) await c("#tutNext");
@@ -273,6 +278,10 @@ function medir(tela) {
     await c("#tutManual");
     await anotar("manual completo");
     await c("#tutClose");
+    await page.evaluate(() => {
+      document.getElementById("formatSelectScreen").style.display = "none";
+      document.getElementById("splashScreen").style.display = "";
+    });
     await c("#goToRulesBtn");
     await fecharJanelas("regras");
     await anotar("formato");

@@ -67,6 +67,10 @@ Regra: antes de pôr uma cor nova, diga o que ela significa. Se não significa n
   bandeira **tremula** a partir do mastro; terno e faixa **respiram** com o corpo; pano solto (venda, ponta do cachecol)
   é desenhado como tecido, com desnível e ondinha (nunca descer reto como barra); placa, apito, cartão e afins
   **balançam ou vão e voltam inteiros**. Lupa: o olho embaixo aumenta e o outro aperta.
+- **Cor do balão = cor do avatar (JF, 01/12/2026):** "cadê a regra do as cores correspondem ao avatar?". Com avatar, o
+  balão usa a cor da forma que fala (`caosBalaoCores`); a etiqueta diz a emoção. O avatar do balão é proporcional ao
+  balão e varia de lado (esquerda, direita, em cima). O avatar flutuante nunca cobre botão nem texto: arrastável, lugar
+  salvo por aparelho, e escorrega pro vão livre.
 - **Sincronia milimétrica (JF, 01/12/2026):** começou a falar, a boca abre; parou ou foi respirar, a boca fecha junto.
   Com a voz, quem manda é o som (evento `caos-voz`: pedido, inicio, palavra, pausa, nivel, fim; a voz natural mede o
   volume a cada quadro). Sem voz, a fala sai em trechos com respiração na vírgula e no ponto. "💭 ···" é boca fechada.

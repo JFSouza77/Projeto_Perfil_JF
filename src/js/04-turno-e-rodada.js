@@ -185,7 +185,10 @@ function casaSortearModo() {
     JFStore.setItem(CASA_ULTIMO_KEY, casaSorteado);
   } catch (e) {}
   caosLog("casa", "sorteou o modo " + casaSorteado);
-  casaAnunciar();
+  // 2.0.9.5 (pedido do JF: "o sorteio só é pra acontecer depois que a animação da tela de carregamento passar"): o modo
+  // já fica escolhido agora, mas a roleta (com o barulhinho) só aparece quando a tela de carregamento sai
+  if (typeof carregarModoDepois === "function") carregarModoDepois(casaAnunciar);
+  else casaAnunciar();
 }
 function advanceToNextCardTurn() {
   restoreBonusReader();

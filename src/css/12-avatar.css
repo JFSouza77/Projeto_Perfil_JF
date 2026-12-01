@@ -167,6 +167,13 @@
 .caos-avatar-mesa { position: fixed; left: 8px; bottom: 76px; width: 92px; z-index: 40; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; } /* 2.0.8: tocável (ele fala) */
 .caos-avatar-mesa[hidden] { display: none; }
 @media (min-width: 900px) { .caos-avatar-mesa { width: 128px; left: 16px; bottom: 24px; } }
+/* 2.0.9.5 (pedido do JF: "o avatarzinho tá muito pequenininho… deixa que ele seja maleável, a gente coloca ele onde
+   quiser, cada um no seu aparelho"; "ele não pode sobrepor botão nenhum"): maior, arrastável (o lugar fica salvo no
+   aparelho) e, quando o lugar escolhido cairia em cima de botão ou texto, ele escorrega pro vão livre mais perto */
+.caos-avatar-mesa.livre { bottom: auto; width: 116px; touch-action: none; transition: left .35s ease, top .35s ease; }
+.caos-avatar-mesa.livre.arrastando { transition: none; cursor: grabbing; filter: drop-shadow(0 6px 14px #000a); }
+@media (min-width: 900px) { .caos-avatar-mesa.livre { width: 144px; } }
+@media (prefers-reduced-motion: reduce) { .caos-avatar-mesa.livre { transition: none; } }
 /* 2.0.9.4 (achado na foto do Às Cegas): no celular o avatar fixo cobria o fim da tela (o placar). Uma folga no fim
    deixa rolar o último item até ele sair de baixo do avatar */
 @media (max-width: 899px) { body:has(.caos-avatar-mesa:not([hidden])) #gameScreen { padding-bottom: 180px; } }
@@ -247,6 +254,43 @@
   .jf-toast-overlay.caos-emo.toast-av-on::after { left: 100px; }
   .jf-toast-overlay.toast-av-on .toast-av { width: 100px; margin-top: -50px; }
 }
+/* 2.0.9.5 (pedido do JF: "tá muito pequenininho em relação ao balão de fala… um pouquinho mais proporcional"): o
+   avatar do balão cresce (84 → 108 px no celular, 100 → 132 px no computador) */
+.jf-toast-overlay.caos-emo.toast-av-on { padding-left: 128px; min-height: 112px; }
+.jf-toast-overlay.caos-emo.toast-av-on::before { inset: 0 0 0 116px; }
+.jf-toast-overlay.caos-emo.toast-av-on::after { left: 108px; }
+.jf-toast-overlay.toast-av-on .toast-av { width: 108px; margin-top: -54px; }
+@media (min-width: 900px) {
+  .jf-toast-overlay.caos-emo.toast-av-on { padding-left: 152px; min-height: 136px; }
+  .jf-toast-overlay.caos-emo.toast-av-on::before { left: 140px; }
+  .jf-toast-overlay.caos-emo.toast-av-on::after { left: 132px; }
+  .jf-toast-overlay.toast-av-on .toast-av { width: 132px; margin-top: -66px; }
+}
+/* 2.0.9.5 (pedido do JF: "às vezes inverter a ordem do balão e do avatar… um na esquerda, outro na direita, um em
+   cima, outro embaixo; dá um dinamismo muito melhor, já que agora ele tem um corpinho"): cada fala sorteia o lado.
+   Direita: o avatar fica à direita e o rabinho aponta pra ele. Cima: o avatar em cima, o balão embaixo. */
+.jf-toast-overlay.caos-emo.toast-av-on.av-dir { padding-left: 16px; padding-right: 128px; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-dir::before { inset: 0 116px 0 0; border-radius: 22px 22px 8px 22px; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-dir::after { left: auto; right: 108px; transform: rotate(-135deg); }
+.jf-toast-overlay.toast-av-on.av-dir .toast-av { left: auto; right: 0; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-cima { padding: 122px 16px 12px; min-height: 0; }
+/* altura explícita (como no balão de sempre: sem ela o Chrome deixa o pano do balão com 0 px) */
+.jf-toast-overlay.caos-emo.toast-av-on.av-cima::before { inset: 110px 0 auto 0; height: calc(100% - 110px); border-radius: 22px; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-cima::after { left: 50%; top: 110px; margin: -8px 0 0 -8px; transform: rotate(135deg); }
+.jf-toast-overlay.toast-av-on.av-cima .toast-av { left: 50%; top: 0; margin: 0 0 0 -54px; }
+@media (min-width: 900px) {
+  .jf-toast-overlay.caos-emo.toast-av-on.av-dir { padding-left: 16px; padding-right: 152px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.av-dir::before { left: 0; right: 140px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.av-dir::after { left: auto; right: 132px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.av-cima { padding: 146px 16px 12px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.av-cima::before { inset: 134px 0 auto 0; height: calc(100% - 134px); }
+  .jf-toast-overlay.caos-emo.toast-av-on.av-cima::after { left: 50%; top: 134px; }
+  .jf-toast-overlay.toast-av-on.av-cima .toast-av { margin: 0 0 0 -66px; }
+}
+.jf-toast-overlay.toast-av-on.av-dir.show::before { animation-name: avBalaoAbreDir; }
+.jf-toast-overlay.toast-av-on.av-cima.show::before { animation-name: avBalaoAbreCima; }
+@keyframes avBalaoAbreDir { from { opacity: 0; transform: translateX(14px) scale(0.92); } to { opacity: 1; } }
+@keyframes avBalaoAbreCima { from { opacity: 0; transform: translateY(-12px) scale(0.92); } to { opacity: 1; } }
 html.acess-calmo .jf-toast-overlay.toast-av-on .toast-av,
 html.acess-calmo .jf-toast-overlay.toast-av-on::before,
 html.acess-calmo .jf-toast-overlay.toast-av-on::after,

@@ -20,7 +20,22 @@ const CARREGAR_MODO = {
   cegas: { forma: "vendado", frases: ["Escondendo a resposta até de vocês…", "Hoje o Mestre sou eu.", "Ninguém sabe a resposta. Só eu.", "Afiando os olhos pra digitação…", "Vendando a mesa…"] },
 };
 const CARREGAR_MODO_MS = 3400; // abre em leque, embaralha e fecha em leque de novo (o ciclo das cartas é de 9 s)
-const carrModo = { el: null, av: null, timer: null };
+const carrModo = { el: null, av: null, timer: null, depois: [] };
+// 2.0.9.5 (pedido do JF: o sorteio espera a tela de carregamento acabar): o que é sorteio visível (roleta, som) entra
+// nesta fila e roda quando a tela sai (sozinha ou com o toque); sem tela na frente, roda na hora
+function carregarModoDepois(fn) {
+  if (typeof fn !== "function") return;
+  if (carrModo.el) carrModo.depois.push(fn);
+  else fn();
+}
+function carregarModoRodarDepois() {
+  const fila = carrModo.depois.splice(0);
+  fila.forEach((fn) => {
+    try {
+      fn();
+    } catch (e) {}
+  });
+}
 
 function carregarModoInfo(modo) {
   const base = (typeof TELA_INICIAL_MODOS !== "undefined" && TELA_INICIAL_MODOS.find((m) => m.id === modo)) || null;
@@ -75,12 +90,13 @@ function carregarModoFechar(agora) {
   const av = carrModo.av;
   carrModo.el = null;
   carrModo.av = null;
-  if (!el) return;
+  if (!el) return carregarModoRodarDepois();
   const tirar = () => {
     try {
       if (av && av.destruir) av.destruir();
     } catch (e) {}
     el.remove();
+    carregarModoRodarDepois();
   };
   if (agora || el.classList.contains("parado")) return tirar();
   el.classList.add("saindo");

@@ -130,8 +130,19 @@ function temporadaAplicar() {
       e.id = "temporadaEnfeite";
       e.className = "tmp-enfeite";
       e.setAttribute("aria-hidden", "true");
-      e.innerHTML = '<div class="tmp-neve"></div><div class="tmp-luzes"></div>';
+      e.innerHTML = '<div class="tmp-neve"></div>';
       document.body.prepend(e);
+    }
+    // 2.0.9.5 (pedido do JF: "se é o teto da tela… é pra ela ficar paradinha lá no topo… é apenas um enfeite"): o varal
+    // de luzinhas saiu da camada do fundo (que ficava atrás das telas e sumia debaixo dos cartões) e virou um teto
+    // fixo por cima do jogo, sem pegar toque; o resto do enfeite (neve, confete) continua no fundo
+    if (!document.getElementById("temporadaTeto")) {
+      const t = document.createElement("div");
+      t.id = "temporadaTeto";
+      t.className = "tmp-teto";
+      t.setAttribute("aria-hidden", "true");
+      t.innerHTML = '<div class="tmp-luzes"></div>';
+      document.body.prepend(t);
     }
     const log = document.getElementById("splashBuildLog");
     let selo = document.getElementById("splashTemporada");
