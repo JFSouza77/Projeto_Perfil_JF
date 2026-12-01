@@ -12,8 +12,10 @@
 @keyframes av-treme { 0%{translate:0 0} 25%{translate:2px -1px} 50%{translate:-2px 1px} 75%{translate:1px 2px} 100%{translate:0 0} }
 .caos-avatar .acc { opacity:0; transform:scale(.4); transition:opacity .45s, transform .6s cubic-bezier(.3,1.5,.5,1); }
 .caos-avatar .acc.on { opacity:1; transform:scale(1); }
-.caos-avatar .av-rosto { transition:opacity .15s; }
-.caos-avatar .av-rosto.troca { opacity:0; }
+/* 2.0.9 (JF, 01/12/2026: troca de rosto mais sutil e orgânica): o rosto só esmaece um pouco e encolhe de leve,
+   num tempo mais longo, em vez de piscar apagando */
+.caos-avatar .av-rosto { transition:opacity .32s ease-in-out, transform .32s ease-in-out; }
+.caos-avatar .av-rosto.troca { opacity:.25; transform:scale(.94); }
 .caos-avatar .neon { stroke:var(--cor); filter:url(#av-brilho); transition:stroke .5s, fill .5s; }
 /* 2.0.6 (pedido do JF, 30/11/2026): o Aniversário do Perfil fica colorido, com o traço nas cores das categorias */
 .caos-avatar[data-forma="aniversarioJogo"] .neon { stroke:url(#av-arcoiris); }
@@ -156,10 +158,136 @@
 .caos-avatar-mesa[hidden] { display: none; }
 @media (min-width: 900px) { .caos-avatar-mesa { width: 128px; left: 16px; bottom: 24px; } }
 
-/* 2.0.8 (pedido do JF, 30/11/2026: "aposentar os rostinhos e usar o avatarzinho com o balão de fala do lado"):
-   no balão, o avatar pequeno entra no lugar do rostinho de texto (o ::before some) */
-.jf-toast-overlay.caos-emo.toast-av-on:before { display: none; }
+/* 2.0.8/2.0.9 (pedido do JF, 30/11/2026, com print da tela inicial: "melhor seria se os balões fossem assim"): o
+   avatar fica FORA, à esquerda, e a fala vai num balão de verdade com o rabinho apontando pra ele, como na tela
+   inicial. O próprio aviso vira transparente; o ::before desenha o balão e o ::after, o rabinho (assim nada quebra
+   quando o texto é refeito). Entrada: o avatar "pula" e o balão abre a partir dele (só transform e opacity). */
+.jf-toast-overlay.caos-emo.toast-av-on {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 12px 16px 12px 104px;
+  min-height: 92px;
+  isolation: isolate;
+}
+.jf-toast-overlay.caos-emo.toast-av-on::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 0 92px;
+  /* altura explícita (sem ela o Chrome deixava o balão com 0 px) e sem a faixa de Natal do antigo rostinho */
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 !important;
+  background-image: none !important;
+  border: 2px solid var(--emo-cor);
+  border-radius: 22px 22px 22px 8px;
+  background: var(--emo-bg);
+  box-shadow: 0 8px 30px #0009, 0 0 calc(4px + 20px * var(--emo-k, 0.3)) var(--emo-cor);
+  z-index: -1;
+  transform: none;
+  text-shadow: none;
+}
+.jf-toast-overlay.caos-emo.toast-av-on::after {
+  content: "";
+  position: absolute;
+  left: 84px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--emo-bg);
+  border-left: 2px solid var(--emo-cor);
+  border-bottom: 2px solid var(--emo-cor);
+  border-radius: 0 0 0 4px;
+  transform: rotate(45deg);
+  z-index: -1;
+}
 .jf-toast-overlay .toast-av { display: none; }
-.jf-toast-overlay.toast-av-on .toast-av { display: block; flex: 0 0 64px; width: 64px; align-self: center; }
-.jf-toast-overlay.toast-av-on .toast-av.caos-avatar { --cor: var(--emo-cor, #7dd3fc); }
-@media (min-width: 900px) { .jf-toast-overlay.toast-av-on .toast-av { flex-basis: 76px; width: 76px; } }
+.jf-toast-overlay.toast-av-on .toast-av {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 84px;
+  margin-top: -42px;
+  cursor: pointer;
+  /* 2.0.9 (JF, 01/12/2026: "sem esse fundo escuro atrás dele"): sem o círculo escuro; o brilho do traço já destaca */
+}
+.jf-toast-overlay.toast-av-on .toast-av svg { filter: drop-shadow(0 0 4px var(--cor)) drop-shadow(0 1px 3px #000c); }
+/* entrada: o avatar pula e o balão abre a partir dele */
+.jf-toast-overlay.toast-av-on.show .toast-av { animation: avBalaoPula 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.jf-toast-overlay.toast-av-on.show::before,
+.jf-toast-overlay.toast-av-on.show::after { animation: avBalaoAbre 0.34s 0.08s ease-out both; }
+.jf-toast-overlay.toast-av-on.show > :not(.toast-av) { animation: avBalaoTexto 0.3s 0.16s ease-out both; }
+@keyframes avBalaoPula { from { opacity: 0; transform: scale(0.6) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes avBalaoAbre { from { opacity: 0; transform: translateX(-14px) scale(0.92); } to { opacity: 1; } }
+@keyframes avBalaoTexto { from { opacity: 0; } to { opacity: 1; } }
+/* o rabinho gira 45° sempre: a entrada dele só mexe na opacidade */
+.jf-toast-overlay.toast-av-on.show::after { animation-name: avBalaoTexto; }
+/* cutucado: o balão dá um tranco (ele virou pra quem cutucou) */
+.jf-toast-overlay.toast-av-on.toast-cutucado .toast-av { animation: avCutucado 0.35s ease-out; }
+@keyframes avCutucado { 0% { transform: rotate(0); } 30% { transform: rotate(-10deg) scale(1.06); } 60% { transform: rotate(6deg); } 100% { transform: none; } }
+@media (min-width: 900px) {
+  .jf-toast-overlay.caos-emo.toast-av-on { padding-left: 120px; }
+  .jf-toast-overlay.caos-emo.toast-av-on::before { left: 108px; }
+  .jf-toast-overlay.caos-emo.toast-av-on::after { left: 100px; }
+  .jf-toast-overlay.toast-av-on .toast-av { width: 100px; margin-top: -50px; }
+}
+html.acess-calmo .jf-toast-overlay.toast-av-on .toast-av,
+html.acess-calmo .jf-toast-overlay.toast-av-on::before,
+html.acess-calmo .jf-toast-overlay.toast-av-on::after,
+html.acess-calmo .jf-toast-overlay.toast-av-on > * { animation: none !important; }
+/* 2.0.9: o mesmo balão no celular do convidado (#redeFala, embaixo da tela) */
+.rede-fala.toast-av-on {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 10px 14px 10px 100px;
+  min-height: 90px;
+  isolation: isolate;
+}
+.rede-fala.toast-av-on::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 90px;
+  right: 0;
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--emo-cor, #a78bfa);
+  border-radius: 20px 20px 20px 8px;
+  background: #0b0820f2;
+  box-shadow: 0 8px 30px #0008, 0 0 18px color-mix(in srgb, var(--emo-cor, #a78bfa) 40%, transparent);
+  z-index: -1;
+}
+.rede-fala.toast-av-on::after {
+  content: "";
+  position: absolute;
+  left: 82px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: #0b0820f2;
+  border-left: 2px solid var(--emo-cor, #a78bfa);
+  border-bottom: 2px solid var(--emo-cor, #a78bfa);
+  border-radius: 0 0 0 4px;
+  transform: rotate(45deg);
+  z-index: -1;
+}
+.rede-fala .toast-av { display: none; }
+.rede-fala.toast-av-on .toast-av {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 82px;
+  margin-top: -41px;
+  animation: avBalaoPula 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.rede-fala.toast-av-on .rede-fala-rosto { display: none; }
+.rede-fala.toast-av-on::before { animation: avBalaoAbre 0.34s 0.08s ease-out both; }
+html.acess-calmo .rede-fala.toast-av-on .toast-av,
+html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }

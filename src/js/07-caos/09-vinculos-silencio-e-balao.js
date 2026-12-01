@@ -98,6 +98,11 @@ function caosVinculoErro(p, tipo) {
     caosFalaAgendar(() => getRandomReaction(REACTIVE_VOICE.vinculo.decepcao, p.name), 1300, "media");
     return;
   }
+  // 2.0.9: quem me cutucou e errou ganha alfinetada (às vezes, com espaço entre uma e outra)
+  if (caosEhMarcado(p) && Math.random() < 0.4 && stats.totalDrawn - caosVinc.cartaUlt >= 2) {
+    caosVinc.cartaUlt = stats.totalDrawn;
+    caosFalaAgendar(() => getRandomReaction(REACTIVE_VOICE.vinculo.castigo, p.name), 1300, "media");
+  }
   if (tipo === "absurdo") caosVincRessent(p, 1, "Absurdo");
   else if (tipo === "pular") caosVincRessent(p, 0.5, "pulou");
   else if (idx >= 0 && caosTrailing(idx, "M") >= 3) caosVincRessent(p, 0.5, "erros seguidos");
@@ -111,6 +116,8 @@ function caosVinculoAcerto(idx) {
   if (!p || !caosVinc) return;
   const n = p.name;
   if (caosVinc.ress[n]) caosVinc.ress[n] = Math.max(0, caosVinc.ress[n] - 0.7);
+  // 2.0.9: quem me cutucou e acertou ganha elogio de má vontade
+  if (caosEhMarcado(p) && Math.random() < 0.35) caosFalaAgendar(() => getRandomReaction(REACTIVE_VOICE.vinculo.elogioCutucador, n), 1600, "baixa");
   if (caosVinc.desafeto === n) {
     if (Math.random() < 0.35)
       caosFalaAgendar(() => getRandomReaction(REACTIVE_VOICE.vinculo.elogioContrariado, n), 1600, "baixa");
@@ -119,6 +126,48 @@ function caosVinculoAcerto(idx) {
       caosLog("vinculo", "🤝 " + n + " se redimiu");
     }
   }
+}
+/* 2.0.9 (pedido do JF, 30/11/2026): cutucadas no avatar entram no mesmo motor de ressentimento. Quem cutucou: no
+   celular, quem está nele (sinal "cutucou" pro host); no aparelho do host online, o jogador do host; no aparelho da
+   mesa, quem segura o dispositivo (o Mestre), o mesmo palpite do 👎. 3+ cutucadas na partida = marcado (fala uma vez);
+   o ressentimento sobe (desafeto) e, com 6+ cutucadas, vira mágoa na ficha (próxima partida ele lembra). Júnior,
+   Suave e iniciante: ele reclama, mas não marca ninguém. */
+let caosCutucadas = { serial: null, por: {}, marcados: {} };
+function caosCutucadasDaPartida() {
+  const ser = typeof caosPartidaSerial !== "undefined" ? caosPartidaSerial : null;
+  if (caosCutucadas.serial !== ser) caosCutucadas = { serial: ser, por: {}, marcados: {} };
+  return caosCutucadas;
+}
+function caosQuemCutucou() {
+  try {
+    if (!starterChosen || gameEnded) return null;
+    if (typeof salaOnlineAberta === "function" && salaOnlineAberta()) return typeof jogadorPorId === "function" ? jogadorPorId(rede.hostEu) : null;
+    return mestreIndex !== null && mestreIndex !== void 0 ? players[mestreIndex] : null;
+  } catch (e) {
+    return null;
+  }
+}
+function caosCutucouRegistrar(p, peso) {
+  try {
+    // no celular do convidado: quem decide é o host (manda o sinal; o host marca a pessoa daquele aparelho)
+    if (typeof rede !== "undefined" && rede && rede.papel === "convidado") {
+      if (typeof redeEnviar === "function") redeEnviar("sinal", { tipo: "cutucou" });
+      return;
+    }
+    if (!p || !caosVinc) return;
+    const C = caosCutucadasDaPartida();
+    const n = p.name;
+    C.por[n] = (C.por[n] || 0) + 1;
+    caosVincRessent(p, peso || 0.5, "cutucou o C.A.O.S.");
+    if (C.por[n] >= 3 && !C.marcados[n] && caosVincElegivelDesafeto(p)) {
+      C.marcados[n] = true;
+      caosLog("vinculo", "📒 marcado: " + n + " (cutucou " + C.por[n] + "x)");
+      caosFalaAgendar(() => getRandomReaction(REACTIVE_VOICE.vinculo.marcou, n), 3200, "media");
+    }
+  } catch (e) {}
+}
+function caosEhMarcado(p) {
+  return !!(p && caosCutucadasDaPartida().marcados[p.name]);
 }
 function caosVinculoCorte() {
   if (salaOnlineAberta()) return; // C.A.O.S. 4.2: no online não dá pra saber quem pulou
@@ -331,7 +380,8 @@ function caosMagoaFim() {
     players.forEach((p) => {
       if (!memContaFicha(p) || p.iniciante) return;
       const cortes = (caosCortes && caosCortes.por && caosCortes.por[p.name]) || 0;
-      const mag = cortes >= 4 || (caosVinc && caosVinc.desafetoFoi === p.name);
+      const cutucou = (caosCutucadasDaPartida().por[p.name] || 0) >= 6; // 2.0.9: cutucar muito também magoa
+      const mag = cortes >= 4 || cutucou || (caosVinc && caosVinc.desafetoFoi === p.name);
       fichaUpd(p.name, (f) => {
         f.magoa = mag ? Math.min(3, (f.magoa || 0) + 1) : Math.max(0, (f.magoa || 0) - 1);
       });

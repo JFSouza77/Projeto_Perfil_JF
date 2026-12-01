@@ -220,6 +220,11 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
 
 ## Sugestões
 
+- [ ] **Tela de carregamento pra cada modo antes da partida** (JF, 01/12/2026: "dá mais dinamismo e cara de game
+  sério, além de já ir aquecendo os players"). Ideia: mesma base da abertura (cartas embaralhando + C.A.O.S.), com a
+  cor, o ícone, a forma do avatar e frases de cada modo (Clássico, Júnior, Joias, Hardcore, Old School, Express,
+  Modo C.A.O.S., Às Cegas), 2 a 3 segundos, pulável com um toque. Pra quinta 03/12 (volta a agenda pesada).
+
 - [ ] **T2: dica escolhida bem evidente** (pode ficar pra T2 viva, 1.9): ao escolher, as outras apagam e a escolhida
   fica destacada, igual já é na tela do Mestre (1.7.10.9.x).
 - [ ] **Tempo de escolha da dica e tempo que a dica fica aberta**: rever.

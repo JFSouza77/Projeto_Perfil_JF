@@ -1182,6 +1182,46 @@ const vivos = new Set();
 let laco = null;
 let parar = () => false; // "menos movimento" (o app informa)
 
+// 2.0.9 (pedido do JF, 30/11/2026: "do azul ele não vai direto pro vermelho: passa rapidinho pelo roxo"): a cor troca
+// em ~0,45 s andando pelo círculo das cores pelo caminho mais curto (azul → roxo → vermelho; azul → verde → amarelo).
+// Faz só no traço (uma variável CSS), num avatar pequeno: leve. Menos movimento: troca na hora.
+function hexHsl(hex) {
+  let h = String(hex || '').replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+  const r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  let hh = 0, s = 0;
+  if (mx !== mn) {
+    const d = mx - mn;
+    s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    hh = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hh *= 60;
+  }
+  return [hh, s * 100, l * 100];
+}
+function trocarCor(el, prop, para, ms = 450) {
+  if (!el) return;
+  const atual = el.style.getPropertyValue(prop).trim();
+  // no meio de uma troca a cor está em hsl(): continua de onde parou
+  const de = el._corHsl || hexHsl(atual), ate = hexHsl(para);
+  if (el._corAnim) cancelAnimationFrame(el._corAnim);
+  if (!de || !ate || parar() || typeof requestAnimationFrame !== 'function') { el.style.setProperty(prop, para); el._corHsl = ate; return; }
+  let dh = ate[0] - de[0];
+  if (dh > 180) dh -= 360;
+  if (dh < -180) dh += 360;
+  const t0 = performance.now();
+  const passo = agora => {
+    const k = Math.min(1, (agora - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    if (k >= 1) { el.style.setProperty(prop, para); el._corAnim = null; el._corHsl = ate; return; }
+    const h = (de[0] + dh * e + 360) % 360, s = de[1] + (ate[1] - de[1]) * e, l = de[2] + (ate[2] - de[2]) * e;
+    el._corHsl = [h, s, l];
+    el.style.setProperty(prop, `hsl(${h.toFixed(1)} ${s.toFixed(1)}% ${l.toFixed(1)}%)`);
+    el._corAnim = requestAnimationFrame(passo);
+  };
+  el._corAnim = requestAnimationFrame(passo);
+}
+
 /** O app diz como saber se a pessoa quer menos movimento. */
 function configurarAvatar({ menosMovimento } = {}) {
   if (typeof menosMovimento === 'function') parar = menosMovimento;
@@ -1259,7 +1299,7 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     const f = FORMAS[nome] || FORMAS.calmo;
     if (a.atual === nome) return;
     a.atual = FORMAS[nome] ? nome : 'calmo';
-    el.style.setProperty('--cor', f.cor);
+    trocarCor(el, '--cor', f.cor); // 2.0.9: suave, pelo círculo das cores
     el.dataset.forma = a.atual;
     el.querySelectorAll('.acc').forEach(g => g.classList.toggle('on', f.acc.includes(g.dataset.acc)));
     corpo.style.transform = f.corpo;
@@ -1280,7 +1320,7 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     const base = FORMAS[a.atual] || FORMAS.calmo;
     if (parar()) return desenharRosto({ ...base, ...f, cor: base.cor });
     q('rosto').classList.add('troca');
-    setTimeout(() => { desenharRosto({ ...base, olhoE: f.olhoE, olhoD: f.olhoD, sob: f.sob, boca: f.boca, gira: f.gira, bocaTreme: f.bocaTreme, extra: base.extra, cor: base.cor }); q('rosto').classList.remove('troca'); }, 150);
+    setTimeout(() => { desenharRosto({ ...base, olhoE: f.olhoE, olhoD: f.olhoD, sob: f.sob, boca: f.boca, gira: f.gira, bocaTreme: f.bocaTreme, extra: base.extra, cor: base.cor }); q('rosto').classList.remove('troca'); }, 300); // 2.0.9: troca no fundo do esmaecer (mais orgânico)
   };
   a.falando = sim => { for (const b of [q('boca'), q('bigodeVivo')]) b?.classList.toggle('falando', !!sim && !parar()); };
   // 2.1.7 (JF, 17/11: "seria muito legal se a boca dele mexesse quando a voz estivesse ligada"): com a voz natural, a
@@ -1395,5 +1435,5 @@ function balanca(a, agora, q, semMoeda) {
   }
 }
 
-  return { criarAvatar, configurarAvatar, formaPara, FORMAS };
+  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor };
 })();

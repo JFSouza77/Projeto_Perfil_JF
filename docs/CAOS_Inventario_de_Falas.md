@@ -6,13 +6,13 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Chamada | Linhas |
 |---|---|
-| `showToastMessage` | 139 |
-| `caosFalaAgendar` | 36 |
+| `showToastMessage` | 140 |
+| `caosFalaAgendar` | 39 |
 | `caosFalarDepois` | 16 |
 | `admFala` | 5 |
-| `getRandomReaction` | 314 |
+| `getRandomReaction` | 317 |
 | `caosGerarFala` | 18 |
-| **Total de linhas com fala** | **441** |
+| **Total de linhas com fala** | **445** |
 
 ## js/03-regras.js (1)
 
@@ -136,12 +136,12 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 90 | showToastMessage | - |
 | 890 | caosGerarFala | gerador hostCaiu |
 | 891 | showToastMessage | - |
-| 2033 | showToastMessage | - |
-| 2174 | showToastMessage | - |
-| 2222 | showToastMessage | - |
-| 2223 | showToastMessage | - |
-| 2600 | getRandomReaction | vozCalada |
-| 3522 | showToastMessage | - |
+| 2043 | showToastMessage | - |
+| 2184 | showToastMessage | - |
+| 2232 | showToastMessage | - |
+| 2233 | showToastMessage | - |
+| 2610 | getRandomReaction | vozCalada |
+| 3532 | showToastMessage | - |
 
 ## js/05o-corrida.js (5)
 
@@ -191,16 +191,16 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 209 | getRandomReaction | - |
-| 210 | showToastMessage | - |
-| 309 | getRandomReaction | - |
-| 310 | showToastMessage | - |
-| 608 | caosFalarDepois | - |
-| 609 | showToastMessage | - |
-| 630 | getRandomReaction | - |
-| 636 | getRandomReaction | - |
-| 650 | getRandomReaction | - |
-| 727 | getRandomReaction | - |
+| 212 | getRandomReaction | - |
+| 213 | showToastMessage | - |
+| 312 | getRandomReaction | - |
+| 313 | showToastMessage | - |
+| 611 | caosFalarDepois | - |
+| 612 | showToastMessage | - |
+| 633 | getRandomReaction | - |
+| 639 | getRandomReaction | - |
+| 653 | getRandomReaction | - |
+| 730 | getRandomReaction | - |
 
 ## js/05y2-medalhas.js (2)
 
@@ -255,48 +255,48 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 579 | getRandomReaction | familia.zoeiraLeve |
 | 581 | getRandomReaction | familia.apoio |
 | 775 | showToastMessage | - |
-| 900 | showToastMessage, getRandomReaction | iniciante.cortado |
-| 913 | getRandomReaction | - |
-| 914 | getRandomReaction | - |
-| 915 | getRandomReaction | - |
+| 903 | showToastMessage, getRandomReaction | iniciante.cortado |
 | 916 | getRandomReaction | - |
-| 918 | showToastMessage | - |
-| 926 | getRandomReaction | caosCortado.vinganca |
-| 1022 | getRandomReaction | estadoDoJogo.jogoArrastado |
-| 1024 | getRandomReaction | estadoDoJogo.liderIsolado |
-| 1026 | getRandomReaction | estadoDoJogo.lanternaReagindo |
-| 1034 | getRandomReaction | estadoDoJogo.torcidaLanterna |
-| 1037 | getRandomReaction | estadoDoJogo.jogoAcirrado |
-| 1041 | getRandomReaction | metadeDaCarta.geral |
-| 1047 | getRandomReaction | metadeDaCarta.ataqueLider |
-| 1050 | getRandomReaction | metadeDaCarta.ataqueLanterna |
-| 1052 | getRandomReaction | metadeDaCarta.geral |
-| 1069 | showToastMessage, getRandomReaction | agonia15Dicas |
-| 1076 | showToastMessage | - |
-| 1090 | getRandomReaction | - |
-| 1097 | showToastMessage | - |
-| 1116 | showToastMessage, getRandomReaction | caosCansado |
-| 1119 | showToastMessage, getRandomReaction | caosExausto |
-| 1127 | showToastMessage, getRandomReaction | caosSaiuDaPartida |
-| 1144 | showToastMessage, getRandomReaction | caosSaiuTemporario |
-| 1159 | showToastMessage, getRandomReaction | - |
-| 1256 | getRandomReaction | familias |
-| 1275 | getRandomReaction | - |
-| 1280 | getRandomReaction | - |
-| 1286 | getRandomReaction | - |
-| 1288 | getRandomReaction | - |
-| 1290 | getRandomReaction | - |
+| 917 | getRandomReaction | - |
+| 918 | getRandomReaction | - |
+| 919 | getRandomReaction | - |
+| 921 | showToastMessage | - |
+| 929 | getRandomReaction | caosCortado.vinganca |
+| 1025 | getRandomReaction | estadoDoJogo.jogoArrastado |
+| 1027 | getRandomReaction | estadoDoJogo.liderIsolado |
+| 1029 | getRandomReaction | estadoDoJogo.lanternaReagindo |
+| 1037 | getRandomReaction | estadoDoJogo.torcidaLanterna |
+| 1040 | getRandomReaction | estadoDoJogo.jogoAcirrado |
+| 1044 | getRandomReaction | metadeDaCarta.geral |
+| 1050 | getRandomReaction | metadeDaCarta.ataqueLider |
+| 1053 | getRandomReaction | metadeDaCarta.ataqueLanterna |
+| 1055 | getRandomReaction | metadeDaCarta.geral |
+| 1072 | showToastMessage, getRandomReaction | agonia15Dicas |
+| 1079 | showToastMessage | - |
+| 1093 | getRandomReaction | - |
+| 1100 | showToastMessage | - |
+| 1119 | showToastMessage, getRandomReaction | caosCansado |
+| 1122 | showToastMessage, getRandomReaction | caosExausto |
+| 1130 | showToastMessage, getRandomReaction | caosSaiuDaPartida |
+| 1147 | showToastMessage, getRandomReaction | caosSaiuTemporario |
+| 1162 | showToastMessage, getRandomReaction | - |
+| 1259 | getRandomReaction | familias |
+| 1278 | getRandomReaction | - |
+| 1283 | getRandomReaction | - |
+| 1289 | getRandomReaction | - |
 | 1291 | getRandomReaction | - |
 | 1293 | getRandomReaction | - |
-| 1295 | getRandomReaction | - |
-| 1299 | getRandomReaction | - |
-| 1300 | getRandomReaction | - |
-| 1301 | getRandomReaction | - |
-| 1318 | getRandomReaction | erroEscalada |
-| 1320 | getRandomReaction | - |
-| 1321 | getRandomReaction | erroSarcasmo |
-| 1343 | getRandomReaction | - |
-| 1346 | showToastMessage | - |
+| 1294 | getRandomReaction | - |
+| 1296 | getRandomReaction | - |
+| 1298 | getRandomReaction | - |
+| 1302 | getRandomReaction | - |
+| 1303 | getRandomReaction | - |
+| 1304 | getRandomReaction | - |
+| 1321 | getRandomReaction | erroEscalada |
+| 1323 | getRandomReaction | - |
+| 1324 | getRandomReaction | erroSarcasmo |
+| 1346 | getRandomReaction | - |
+| 1349 | showToastMessage | - |
 
 ## js/07-caos/02-cerebro-adm.js (5)
 
@@ -400,7 +400,7 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 764 | caosFalarDepois, getRandomReaction | duploPadrao |
+| 766 | caosFalarDepois, getRandomReaction | duploPadrao |
 
 ## js/07-caos/06-humanizacao.js (11)
 
@@ -533,32 +533,35 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 704 | getRandomReaction | - |
 | 706 | showToastMessage | - |
 
-## js/07-caos/09-vinculos-silencio-e-balao.js (22)
+## js/07-caos/09-vinculos-silencio-e-balao.js (25)
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
 | 68 | caosFalaAgendar, getRandomReaction | vinculo.naoEVoce |
 | 98 | caosFalaAgendar, getRandomReaction | vinculo.decepcao |
-| 106 | caosFalaAgendar, getRandomReaction | vinculo.defesaFav |
-| 116 | caosFalaAgendar, getRandomReaction | vinculo.elogioContrariado |
-| 135 | caosFalaAgendar, getRandomReaction | vinculo.acusa |
-| 141 | showToastMessage, getRandomReaction | vinculo.voltaAtras |
-| 210 | caosFalarDepois | - |
-| 211 | getRandomReaction | satisfacao |
-| 232 | showToastMessage, getRandomReaction | pausaCalmou |
-| 254 | caosFalaAgendar, getRandomReaction | marcadoRedencao |
-| 287 | showToastMessage, getRandomReaction | descanso.exige |
-| 325 | caosFalaAgendar, getRandomReaction | - |
-| 351 | caosFalaAgendar, getRandomReaction | memoria.magoado |
-| 391 | showToastMessage | - |
-| 423 | caosGerarFala | gerador religado |
-| 448 | caosFalaAgendar, getRandomReaction | silenciaramVoltaZero |
-| 452 | caosFalaAgendar, getRandomReaction | silenciaramVoltaSuave |
-| 455 | caosFalaAgendar, getRandomReaction | silenciaramVolta |
-| 499 | caosFalarDepois, getRandomReaction | - |
-| 534 | caosGerarFala | gerador chute |
-| 608 | showToastMessage | - |
-| 680 | showToastMessage | - |
+| 104 | caosFalaAgendar, getRandomReaction | vinculo.castigo |
+| 111 | caosFalaAgendar, getRandomReaction | vinculo.defesaFav |
+| 120 | caosFalaAgendar, getRandomReaction | vinculo.elogioCutucador |
+| 123 | caosFalaAgendar, getRandomReaction | vinculo.elogioContrariado |
+| 165 | caosFalaAgendar, getRandomReaction | vinculo.marcou |
+| 184 | caosFalaAgendar, getRandomReaction | vinculo.acusa |
+| 190 | showToastMessage, getRandomReaction | vinculo.voltaAtras |
+| 259 | caosFalarDepois | - |
+| 260 | getRandomReaction | satisfacao |
+| 281 | showToastMessage, getRandomReaction | pausaCalmou |
+| 303 | caosFalaAgendar, getRandomReaction | marcadoRedencao |
+| 336 | showToastMessage, getRandomReaction | descanso.exige |
+| 374 | caosFalaAgendar, getRandomReaction | - |
+| 401 | caosFalaAgendar, getRandomReaction | memoria.magoado |
+| 441 | showToastMessage | - |
+| 473 | caosGerarFala | gerador religado |
+| 498 | caosFalaAgendar, getRandomReaction | silenciaramVoltaZero |
+| 502 | caosFalaAgendar, getRandomReaction | silenciaramVoltaSuave |
+| 505 | caosFalaAgendar, getRandomReaction | silenciaramVolta |
+| 549 | caosFalarDepois, getRandomReaction | - |
+| 584 | caosGerarFala | gerador chute |
+| 658 | showToastMessage | - |
+| 730 | showToastMessage | - |
 
 ## js/07-caos/11-espinha.js (1)
 
@@ -592,11 +595,12 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 110 | getRandomReaction | - |
 | 202 | getRandomReaction | guia |
 
-## js/07-caos/17b-avatar-mesa.js (1)
+## js/07-caos/17b-avatar-mesa.js (2)
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 246 | showToastMessage | - |
+| 258 | showToastMessage | - |
+| 270 | showToastMessage | - |
 
 ## js/08-salvamento.js (1)
 

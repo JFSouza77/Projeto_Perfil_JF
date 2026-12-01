@@ -112,6 +112,8 @@ function caosAvatarFormaBase() {
     const c = typeof caosConsole !== "undefined" ? caosConsole : null;
     if (c && c.atual) {
       if (c.atual === "raiva" && c.g && c.g.raiva >= CAOS_AVATAR_FURIA) return "perturbado";
+      // 2.0.9: a mesma tabela do balão (17c: CAOS_EMO_DO_CONSOLE → CAOS_ROSTOS_DA_EMO)
+      if (typeof caosFormaDoConsole === "function") return caosFormaDoConsole(c.atual);
       return CAOS_AVATAR_FORMA_DA_EMOCAO[c.atual] || "anjinho";
     }
     const falas = typeof rede !== "undefined" && rede && rede.falas;
@@ -231,9 +233,31 @@ const CAOS_TOQUE_FALAS = {
   ],
 };
 const CAOS_TOQUE_ESPERA_MS = 6000;
+// 2.0.9 (JF: "se ele tá feliz e do nada se estressou porque você perturbou demais clicando nele"): 3 toques em 12 s
+// irritam (raiva no cérebro, o avatar muda de cara e de cor, suave) e ele reclama, mesmo dentro da espera
+const CAOS_TOQUE_IRRITA = 3;
+const CAOS_TOQUE_JANELA_MS = 12e3;
+const CAOS_TOQUE_IRRITADO = [
+  "[C.A.O.S.] Ei! Para de me cutucar, que eu fico bravo!",
+  "[C.A.O.S.] Tá achando que eu sou botão de elevador?",
+  "[C.A.O.S.] Cutucou, cutucou, cutucou… agora eu tô irritado.",
+  "[C.A.O.S.] Chega! Vou contar até três. Em binário.",
+  "[C.A.O.S.] Assim não dá! Me deixa flutuar em paz!",
+];
 let caosToqueEm = 0;
+let caosToques = [];
 function caosAvatarToque() {
   const agora = Date.now();
+  if (typeof caosCutucouRegistrar === "function") caosCutucouRegistrar(caosQuemCutucou(), 0.3); // 2.0.9: ele marca quem cutuca
+  caosToques = caosToques.filter((t) => agora - t < CAOS_TOQUE_JANELA_MS).concat(agora);
+  if (caosToques.length >= CAOS_TOQUE_IRRITA) {
+    caosToques = [];
+    caosToqueEm = agora;
+    if (typeof caosSentir === "function") caosSentir("raiva", 4, "cutucaram o avatar");
+    if (typeof caosAvatarMomento === "function") caosAvatarMomento("bronca", 4500, "cutucaram demais");
+    showToastMessage(CAOS_TOQUE_IRRITADO[Math.floor(Math.random() * CAOS_TOQUE_IRRITADO.length)], null, false, true);
+    return;
+  }
   if (agora - caosToqueEm < CAOS_TOQUE_ESPERA_MS) return;
   caosToqueEm = agora;
   let emo = "calmo";

@@ -821,6 +821,9 @@ function caosToastTexto(toast, texto) {
     ac.appendChild(mu);
   }
   toast.appendChild(ac);
+  // 2.0.9: o texto acabou de ser refeito (apagou tudo): o avatar do balão volta pro começo na hora (antes dependia de
+  // um observador e, em algumas sequências de "pensando" → fala, o avatar ficava de fora)
+  if (toast._avBox && toast.classList.contains("toast-av-on") && toast.firstChild !== toast._avBox) toast.prepend(toast._avBox);
 }
 function caosTetoVozMs(msg) {
   const n = caosSpeechText(msg).length;

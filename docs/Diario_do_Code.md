@@ -39,6 +39,20 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9 · balão de fala, cutucar o C.A.O.S. e tela de abertura nova (pedidos do JF)
+
+- **O que o JF viu/pediu:** balão igual ao da tela inicial (avatar fora, balão com rabinho); emoções ligadas ao
+  cérebro e aos avatares; cutucar enquanto ele fala (3 avisos, no 4º esquece e fica bravo); quem cutuca fica marcado;
+  cor passando pelo roxo; depois, com print: a tela de abertura da proposta (C.A.O.S. ciano sem fundo escuro) e os
+  rostinhos trocando mais sutis e orgânicos. As cartas embaralhando ficam (JF: "dá uma cara muito única").
+- **Bug achado no caminho:** o avatar do balão sumia às vezes. Causa: `caosToastTexto` limpa o balão
+  (`textContent = ""`) e o observador recolocava o avatar tarde demais. Mudou: o próprio `caosToastTexto` devolve o
+  avatar na hora. O `::before` do balão encolhia a 0 no Natal (as listras da temporada mexiam no padding): altura fixa.
+- **Mudou:** `17c-avatar-balao.js` (tabela única, cutucar, rosto sorteado 2,4–3,8 s), `17-avatar.js` (`trocarCor`,
+  troca de rosto em 0,3 s), `09-vinculos...` (marcado), `12-avatar.css` (balão, sem fundo escuro atrás do avatar),
+  `13-tela-inicial.css` + `02-corpo.html` (abertura: ciano primeiro, esmaecer suave, leque maior, frase ciano, selo).
+- **Teste que segura:** `teste_avatar` (balão, rosto varia e sem pressa, cutucar, cor passa pelo roxo, marcado).
+
 ### 30/11/2026 · 2.0.8 · avatar no balão, toque no avatar, Papai Noel novo (pedido do JF)
 
 - **Rostinhos aposentados no balão** (JF: "dois rostos ao mesmo tempo fica confuso"): `17c-avatar-balao.js`. O

@@ -414,36 +414,46 @@ body.batata-mode .ini-modo {
     transform: translateY(-10px);
   }
 }
+/* 2.0.9 (JF, 01/12/2026: "amei essa versão [o C.A.O.S. azul da proposta], os rostinhos mudando deveriam ser mais
+   sutis e orgânicos"): abre no C.A.O.S. ciano (Pensador) e cada forma entra e sai num esmaecer suave, com um leve
+   zoom, em vez da troca seca. Sem fundo atrás dele. */
 .carr-av {
   position: absolute;
   inset: 0;
   opacity: 0;
-  animation: carrTroca 4.4s steps(1) infinite;
+  animation: carrTroca 8.8s ease-in-out infinite;
 }
 .carr-av svg {
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.carr-av-1 {
-  animation-delay: 0s;
-}
 .carr-av-2 {
-  animation-delay: 1.1s;
+  animation-delay: -0.5s; /* o ciano já aparece inteiro no primeiro instante */
 }
 .carr-av-3 {
-  animation-delay: 2.2s;
+  animation-delay: 1.7s;
 }
 .carr-av-4 {
-  animation-delay: 3.3s;
+  animation-delay: 3.9s;
+}
+.carr-av-1 {
+  animation-delay: 6.1s;
 }
 @keyframes carrTroca {
   0% {
-    opacity: 1;
+    opacity: 0;
+    transform: scale(0.96);
   }
-  25%,
+  6%,
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  32%,
   100% {
     opacity: 0;
+    transform: scale(0.97);
   }
 }
 /* olho piscando e boca falando, sem JS */
@@ -657,6 +667,34 @@ body.batata-mode .ini-modo {
   100% {
     opacity: 0;
   }
+}
+/* 2.0.9: o leque abre um pouco maior (como na proposta que o JF amou) e a animação começa JÁ aberta em leque */
+.carregando .carr-cartas {
+  transform: scale(1.16);
+  margin: 1.6vh 0 1.2vh;
+}
+.carr-cartas i {
+  animation-delay: -1.8s !important;
+}
+.carregando .carr-frases {
+  color: #3ef0ff;
+  font-weight: 700;
+  opacity: 1;
+}
+/* selo da temporada embaixo (o 05y-temporadas preenche) */
+.carr-selo {
+  position: absolute;
+  bottom: calc(5vh + env(safe-area-inset-bottom, 0px));
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid #fde68a88;
+  background: #fde68a14;
+  color: #fde68a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.carr-selo:empty {
+  display: none;
 }
 .carregando .carregando-nome {
   margin-top: 0.6vh;
