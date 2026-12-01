@@ -104,7 +104,9 @@ const ARQ = acharMestre(process.argv[2]);
       const d = document.createElement("div");
       document.body.appendChild(d);
       CaosAvatar.criarAvatar(d, { tamanho: "medio", forma: "calmo" });
-      const parados = [...d.querySelectorAll(".acc")].filter((g) => !["balanca", "tontura"].includes(g.dataset.acc) && ![g, ...g.querySelectorAll("*")].some((x) => getComputedStyle(x).animationName !== "none"));
+      // 2.0.9.4 (pedido do JF: "tecido tem que parecer tecido"): a venda virou pano desenhado pelo código (quadro a quadro),
+      // sem animação de CSS; quem confere que ela cai, ondula e sobe é o teste_avatar (vendaTecido)
+      const parados = [...d.querySelectorAll(".acc")].filter((g) => !["balanca", "tontura", "venda"].includes(g.dataset.acc) && ![g, ...g.querySelectorAll("*")].some((x) => getComputedStyle(x).animationName !== "none"));
       d.remove();
       if (parados.length) console.log("acessórios parados: " + parados.map((g) => g.dataset.acc).join(", "));
       return !parados.length;
@@ -132,6 +134,18 @@ const ARQ = acharMestre(process.argv[2]);
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     await espera(500);
     o.carrModoToqueFecha = !document.getElementById("carrModo");
+    // 2.0.9.4 (pedido do JF): a volta do intervalo tem cortina suave (não pega toque, some sozinha, não entra no fim)
+    const geAntes = gameEnded;
+    gameEnded = false;
+    voltaIntervaloMostrar("corrida");
+    const vi = document.getElementById("voltaIntervalo");
+    o.voltaIntervaloAparece = !!vi && getComputedStyle(vi).pointerEvents === "none" && !!vi.querySelector(".volta-av svg") && VOLTA_FRASES.length % 5 === 0;
+    await espera(VOLTA_INTERVALO_MS + 700);
+    o.voltaIntervaloSome = !document.getElementById("voltaIntervalo");
+    gameEnded = true;
+    voltaIntervaloMostrar("classico");
+    o.voltaNaoEntraNoFim = !document.getElementById("voltaIntervalo");
+    gameEnded = geAntes;
     // 2.0.9.2 (regra do JF: "a boca acompanha toda a fala"): falando, a boca de fala abre (até na boca reta do VAR) e
     // fecha quando a fala acaba
     const d = document.createElement("div");
@@ -197,6 +211,37 @@ const ARQ = acharMestre(process.argv[2]);
     av.falando(false);
     o.bocaSegueAVoz = esperaSom && abre && fechaPausa && pelaVoz && silencioFecha && !r.classList.contains("fala");
     d.remove();
+    return o;
+  }));
+  // 2.0.9.4 (JF: "na tela inicial o avatar se mexe, mas não tem som"): com a voz ligada o recado é dito; o que gira
+  // sozinho não fala de novo antes de 30 s; tocar pra trocar a frase fala na hora
+  await p.evaluate(() => {
+    ["splashScreen"].forEach((id) => (document.getElementById(id).style.display = ""));
+    document.getElementById("gameScreen").style.display = "none";
+  });
+  await p.mouse.click(2, 2); // o navegador só deixa sair som depois de um toque na página
+  Object.assign(out, await p.evaluate(() => {
+    const o = {};
+    const fal = [];
+    const orig = caosSpeak;
+    caosSpeak = (t) => (fal.push(t), true);
+    const vozAntes = caosVoiceOn;
+    caosVoiceOn = true;
+    telaIni.falouEm = 0;
+    telaInicialRecado("calmo");
+    const primeira = fal.length === 1 && fal[0].indexOf("[C.A.O.S.] ") === 0 && fal[0].length > 12;
+    telaInicialRecado("calmo");
+    const semFalatorio = fal.length === 1;
+    telaIni.falarJa = true;
+    telaInicialRecado("calmo");
+    const tocouFala = fal.length === 2;
+    caosVoiceOn = false;
+    telaIni.falarJa = true;
+    telaInicialRecado("calmo");
+    const vozDesligadaCala = fal.length === 2;
+    o.telaInicialFalaComVoz = primeira && semFalatorio && tocouFala && vozDesligadaCala;
+    caosVoiceOn = vozAntes;
+    caosSpeak = orig;
     return o;
   }));
   out.erros = erros.slice(0, 3);

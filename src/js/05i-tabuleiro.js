@@ -620,7 +620,7 @@ function tabLobbyAbrir() {
       const fala = getRandomReaction(REACTIVE_VOICE.tabuleiro.pular);
       if (fala) caosFalaAgendar(() => fala, 300, "baixa");
     }
-    tabLobbyFechar();
+    tabLobbyFechar(true);
   });
   tabCaosNoTabuleiro("abrir");
   const caixa = ov.querySelector("#tabCaixaLobby");
@@ -638,7 +638,7 @@ function tabLobbyAbrir() {
     const t = Date.now(),
       passou = t - antesTique;
     antesTique = t;
-    if (!ov.isConnected || gameEnded || (cardState !== "hidden" && cardState !== "bonusChoice")) return tabLobbyFechar();
+    if (!ov.isConnected || gameEnded || (cardState !== "hidden" && cardState !== "bonusChoice")) return tabLobbyFechar(!gameEnded && ov.isConnected);
     // aba escondida ou pausa: o relógio do lobby espera junto
     if ((document.hidden && !(typeof salaOnlineAberta === "function" && salaOnlineAberta())) || (typeof pausaEstaAberta === "function" && pausaEstaAberta())) {
       fim += passou;
@@ -650,7 +650,7 @@ function tabLobbyAbrir() {
       barra = ov.querySelector("#tbLobbyBarra");
     if (seg) seg.textContent = String(Math.ceil(resta / 1000));
     if (barra) barra.style.width = ((resta / (TAB_LOBBY_SEG * 1000)) * 100).toFixed(1) + "%";
-    if (resta <= 0) tabLobbyFechar();
+    if (resta <= 0) tabLobbyFechar(true);
   }, 250);
 }
 /* --- 1.7.9.5: o C.A.O.S. comenta o tabuleiro (ideia do JF) ---
@@ -696,13 +696,16 @@ function tabCaosNoTabuleiro(tipo) {
     }
   } catch (e) {}
 }
-function tabLobbyFechar() {
+// 2.0.9.4 (pedido do JF): voltando = o intervalo acabou e a partida segue (tempo, Pular, carta nova); aí entra a
+// cortina "Voltando pra partida…" em vez do corte seco (não entra quando o lobby some por zerar, desligar ou desfazer)
+function tabLobbyFechar(voltando) {
   clearInterval(tabLobbyRelogio);
   tabLobbyRelogio = null;
   const aberto = !!document.getElementById("tabLobby");
   document.getElementById("tabLobby")?.remove();
   tabLobbyFim = 0;
   if (aberto && typeof redeHostPublicar === "function") redeHostPublicar(true);
+  if (aberto && voltando === true && !gameEnded && typeof voltaIntervaloMostrar === "function") voltaIntervaloMostrar();
 }
 // Fim do intervalo (pro retrato da sala), ou null quando não tem intervalo aberto.
 function tabLobbyFimEm() {

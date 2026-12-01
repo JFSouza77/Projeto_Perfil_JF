@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.1.2** · Beta 2.0.9.3 · Cara Nova (01/12/2026). Núcleo 2.1.1.
+**Versão atual no Perfil:** C.A.O.S. **6.1.3** · Beta 2.0.9.4 · Brand New Game (01/12/2026). Núcleo 2.1.1.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
@@ -8,10 +8,11 @@ Como ler a coluna **Porte**:
 - 🔶 **Serve com adaptação**: a ideia vale, mas o evento é outro.
 - ⛔ **Só do Perfil**: é coisa do jogo (mesa, carta, celular da sala).
 
-## Mudanças da série 6 (Beta 2.0, Cara Nova)
+## Mudanças da série 6 (Beta 2.0, Brand New Game)
 
 | Versão | Data | O que mudou | Porte |
 |---|---|---|---|
+| 6.1.3 | 01/12 | Voz e boca leem "Caos" (nunca soletram nem pausam nos pontos do nome); recado da tela inicial com voz (sem falatório: 30 s); cachecol de tecido (só a ponta balança); lupa que aumenta o olho de baixo e aperta o outro; Vendado: venda de pano (passa das bordas da cabeça, cai com desnível, quica, ele olha pros lados, pisca e ela sobe); **tecido é tecido, sólido é sólido** (`ANIM_ACC`: assenta, pêndulo, tremula, respira) | ✅ Vale na Carteira também (voz, cachecol, lupa: avisado ao Wally pelo correio) |
 | 6.1.2 | 01/12 | Perfil às Cegas: falas de Carta de Ouro, duelo e vitória por coroas (5 cada) | ⛔ Só do Perfil (modo de jogo) |
 | 6.1.1 | 01/12 | 5 formas da casa Perfil (Capeta do Hardcore, VAR, Vendado, Cronometrista, Relâmpago); cartão vermelho pro absurdo e pro "não vale"; VAR na contestação; **C.A.O.S. vivo**: boca de fala acompanhando o texto, todo acessório se mexendo ; **boca que fala** (visemas, sincronizada com voz e texto); 5 formas de humor; **C.A.O.S. reativo** (toque pelo humor, ajustes, dedo nervoso, reclamação com a galera, piada) | ✅ Formas no núcleo 2.0.9, C.A.O.S. vivo no 2.1.0, boca que fala e reativo no 2.1.1 (vale na Carteira também) (na Carteira podem ficar guardadas; o VAR serve pra uma "revisão" de lançamento) |
 | 6.1.0 | 01/12 | Tela de carregamento de cada modo: uma forma do C.A.O.S. e 5 frases por modo (40 no total) | 🔶 A Carteira pode ter uma por tela grande (Simulador, Relatório) |

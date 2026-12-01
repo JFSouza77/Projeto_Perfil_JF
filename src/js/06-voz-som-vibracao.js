@@ -98,7 +98,7 @@ function caosSpeechText(msg, pausa) {
     .replace(CAOS_FEM_RE, (m, a, n, b) => a + caosNumFem(+n) + b)
     .replace(/⟦[^⟧]*⟧/g, "")
     .replace(/\[C\.A\.O\.S\.\]/g, "")
-    .replace(/C\.A\.O\.S\./g, "Caos")
+    .replace(/C\.\s?A\.\s?O\.\s?S\.?/g, "Caos") // 2.0.9.4 (JF): sem o ponto final ou com espaço também vira "Caos"
     .replace(/\b[Oo]\(A\)\s*/g, "")
     .replace(/\((a|as|o|os)\)/gi, "")
     .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u25C6]/gu, "")
@@ -737,6 +737,56 @@ function playBeep(frequency = 440, duration = 0.1) {
     oscillator.stop(audioCtx.currentTime + duration);
   } catch (e) {}
 }
+// 2.0.9.4: "transicao" = sopro macio + sininho (volta do intervalo, tela de cada modo); "coroa" = arpejo de sinos
+// subindo (ganhou coroa no Às Cegas). Volume dos efeitos (Acessibilidade) vale aqui também
+function sfxDoBrandNewGame(ctx, now, type) {
+  const vol = (typeof acessVolSom === "function" ? acessVolSom() : 1) || 0;
+  if (vol <= 0) return;
+  const out = ctx.createGain();
+  out.gain.value = vol;
+  out.connect(ctx.destination);
+  const sino = (hz, t, dur, pico) => {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(pico, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    [
+      [hz, 1],
+      [hz * 2.76, 0.18],
+    ].forEach(([f, nv]) => {
+      const o = ctx.createOscillator(),
+        og = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = f;
+      og.gain.value = nv;
+      o.connect(og).connect(g);
+      o.start(t);
+      o.stop(t + dur + 0.05);
+    });
+    g.connect(out);
+  };
+  if (type === "transicao") {
+    const n = Math.floor(ctx.sampleRate * 0.7),
+      buf = ctx.createBuffer(1, n, ctx.sampleRate),
+      d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((Math.PI * i) / n);
+    const src = ctx.createBufferSource(),
+      bp = ctx.createBiquadFilter(),
+      g = ctx.createGain();
+    src.buffer = buf;
+    bp.type = "bandpass";
+    bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(500, now);
+    bp.frequency.exponentialRampToValueAtTime(2400, now + 0.6);
+    g.gain.value = 0.05;
+    src.connect(bp).connect(g).connect(out);
+    src.start(now);
+    sino(1318.5, now + 0.32, 0.9, 0.035);
+    return;
+  }
+  // coroa: Dó, Mi, Sol, Dó agudo (sinos), o último mais longo
+  [523.25, 659.25, 783.99, 1046.5].forEach((hz, i) => sino(hz, now + i * 0.085, i === 3 ? 1.1 : 0.45, 0.06));
+}
 function playSfx(type) {
   if (!soundOn) return;
   try {
@@ -748,6 +798,8 @@ function playSfx(type) {
       playFanfare(audioCtx);
       return;
     }
+    // 2.0.9.4 (pedido do JF: "sons de transição, sons de conquista, mas sem exagerar"): poucos, curtos e baixinhos
+    if (type === "transicao" || type === "coroa") return sfxDoBrandNewGame(audioCtx, now, type);
     // musiquinha de vitória ao acertar uma carta (3 variações, pra não enjoar)
     if (type === "vitoriaCarta") {
       const M = [

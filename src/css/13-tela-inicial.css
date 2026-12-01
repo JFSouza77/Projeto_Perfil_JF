@@ -908,3 +908,86 @@ body.claro #splashEmBreve.ini-tile {
 .carr-modo.parado * {
   animation: none !important;
 }
+
+/* 2.0.9.4 (pedido do JF): volta do intervalo, sem corte seco. Cortina leve que não pega o toque */
+.volta-intervalo {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% 42%, color-mix(in srgb, var(--mc, #a78bfa) 20%, transparent) 0%, transparent 70%),
+    radial-gradient(120% 80% at 50% 40%, rgba(36, 32, 74, 0.97) 0%, rgba(18, 17, 42, 0.98) 55%, rgba(11, 10, 28, 0.99) 100%);
+  animation: voltaEntra 0.4s ease-out both;
+}
+.volta-intervalo.saindo {
+  animation: voltaSai 0.45s ease-in both;
+}
+.volta-caixa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.volta-av {
+  width: 120px;
+}
+.volta-frase {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #f1f5f9;
+  text-align: center;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--mc, #a78bfa) 60%, transparent);
+}
+.volta-pontos {
+  display: flex;
+  gap: 6px;
+}
+.volta-pontos i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mc, #a78bfa);
+  animation: voltaPonto 0.9s ease-in-out infinite;
+}
+.volta-pontos i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.volta-pontos i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.volta-intervalo.parado,
+.volta-intervalo.parado .volta-pontos i {
+  animation: none;
+}
+@keyframes voltaEntra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes voltaSai {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes voltaPonto {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}

@@ -361,6 +361,22 @@ async function testarNavegador(arquivo) {
     }
   } catch (e) {
     erros.push(`roteiro parou em "${etapa}": ` + e.message.split("\n")[0]);
+    // 2.0.9.4: falha rara no "começar" (1 em ~10 builds): anota o estado da tela pra achar a causa
+    try {
+      erros.push(
+        "estado: " +
+          (await page.evaluate(() =>
+            JSON.stringify({
+              jogadores: typeof players !== "undefined" ? players.map((p) => p.name) : null,
+              comecou: typeof starterChosen !== "undefined" ? starterChosen : null,
+              painel: (document.getElementById("playerPanel") || {}).style?.display,
+              ordem: (document.getElementById("orderRevealSection") || {}).style?.display,
+              avisos: [...document.querySelectorAll(".caos-modal-ov, .aviso-ov, .jf-modal-bg")].filter((x) => x.getClientRects().length).map((x) => x.textContent.replace(/\s+/g, " ").slice(0, 90)),
+              balao: ((document.querySelector(".jf-toast-overlay.show") || {}).textContent || "").replace(/\s+/g, " ").slice(0, 90),
+            }),
+          )),
+      );
+    } catch (e2) {}
   }
   await browser.close();
   return erros.length ? "FALHOU: " + erros.join(" | ") : `ok (${chegou}, sem erro no console)`;

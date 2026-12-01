@@ -11,8 +11,10 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
   estiver em segundo plano e focar só naquilo; publicar e só depois voltar pros testes e pendências.
 - **Beta 2.0 (JF, 29/11/2026):** a IA online do C.A.O.S. (tirar teima, conversa) virou a Beta 2.0 ("arquitetura grande
   bastante"). O Rework Update (lista abaixo) passa a ser a próxima versão grande depois dela.
-- **Nome da 2.0 (JF, 01/12/2026):** toda a 2.0 (todos os 2.0.x) é o **Brand New Day Update** ("update de um novo
-  dia"). Aparece na tela de abertura e nas novidades. O JF deixou aberto a sugerir outro nome.
+- **Nome da 2.0 (JF, 01/12/2026):** toda a 2.0 (todos os 2.0.x) é o **Brand New Game** (trocadilho com "Brand New
+  Day", nome que veio antes). Aparece na tela de abertura e nas novidades.
+- **Voz e boca leem "Caos" (JF, 01/12/2026):** nunca soletrar "C-A-O-S" nem pausar nos pontos do nome; vale pra voz
+  nova, voz do aparelho e a boca do avatar.
 - **Cartas de Ano (JF, 29/11/2026):** quando o JF mandar, entram de modo discreto, sem anúncio nas novidades e sem
   alarde (nem versão de correção por causa delas). Não são prioridade.
 - **Próximas versões (26/10/2026):** 1.9 = T2 viva (a tela do celular com dicas, C.A.O.S. mexendo com quem espera);
@@ -86,6 +88,9 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
   animado possível, em todos os avatares e em todos os cantos (Perfil e Carteira). A boca abre e fecha acompanhando
   toda a fala, o olho pisca, todo acessório se mexe (ex.: cartão vermelho vai e volta, a venda do Vendado cai pra ele
   espiar). Forma nova já nasce animada. Detalhes na skill `marca-jf`.
+  **Tecido é tecido, sólido é sólido (JF, 01/12/2026):** roupa e pano (venda, cachecol, bandeira, gravata) ondulam e
+  caem com desnível, como tecido; chapéu e o que fica na cabeça assentam (inclinam pela base, nunca caem); objeto
+  sólido (placa, apito, cartão) se mexe inteiro, firme.
 - **Marca JF (13/11/2026):** Perfil e Carteira são da mesma "casa": escuro com neon, ícones de traço, a mesma fonte de
   título (Baloo 2), o mesmo C.A.O.S. (núcleo). **Cores:** pode ser colorido e dinâmico, desde que cada cor queira dizer
   alguma coisa; nunca "carnaval de cor" ("às vezes o menos é mais", JF).

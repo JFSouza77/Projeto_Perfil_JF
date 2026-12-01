@@ -2430,6 +2430,25 @@ html.acess-calmo .cg-barra i {
 }
 /* 2.0.9.3 (pedido do JF: definir como vence e montar a lojinha do Às Cegas): meta de coroas, Carta de Ouro (dourado
    quer dizer "vale mais"), duelo, a caixinha do que é só seu (fichas e o que os itens mostraram), a lojinha e o mural */
+/* 2.0.9.4 (pedido do JF): coroa com a cor e o formato da categoria, como as joias */
+.cg-coroas {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.cg-coroa {
+  vertical-align: middle;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.6));
+}
+.cg-em-jogo {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0.9;
+}
 .cg-meta {
   text-align: center;
   font-size: 0.85rem;

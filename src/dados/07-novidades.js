@@ -11,15 +11,15 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    ate: "2.0.9.3", // a lista junta os ajustes até essa versão
+    ate: "2.0.9.4", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
-    nome: "Brand New Day Update", // 2.0.9.3 (JF, 01/12/2026): o nome de toda a 2.0, "update de um novo dia"
+    nome: "Brand New Game", // 2.0.9.4 (JF, 01/12/2026): o nome de toda a 2.0, trocadilho com "Brand New Day"
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
     itens: [
       "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
-      "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias. Antes de cada partida, cada modo tem a sua tela de carregamento, com a cor e o jeito dele.",
+      "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias. Antes de cada partida, cada modo tem a sua tela de carregamento, com a cor e o jeito dele, e na volta do intervalo entra uma telinha suave em vez do corte seco.",
       "🤖 C.A.O.S. na mesa: em qualquer modo ele aparece no canto da tela durante a partida e muda de forma com o humor. Dá pra desligar em Acessibilidade.",
-      "🙈 Perfil às Cegas: modo novo, só online. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. Acertou ganha coroa, e o primeiro a 3 coroas vence; empate vai pro duelo. Tem lojinha com fichas (Régua, Primeira Letra, Dica Secreta e mais), com musiquinha de elevador, e Carta de Ouro. A Corrida contra o Tempo também virou online, e o online saiu do selo de teste.",
+      "🙈 Perfil às Cegas: modo novo, só online. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. Acertou ganha coroa (as cartas rodam pelas 5 categorias e cada coroa tem a cor e o formato da categoria), e o primeiro a 3 coroas vence; empate vai pro duelo. Tem lojinha com fichas (Régua, Primeira Letra, Dica Secreta e mais), com musiquinha de elevador (e os intervalos ganharam uma música de caixinha), e Carta de Ouro. A Corrida contra o Tempo também virou online, e o online saiu do selo de teste.",
       "🧠 Curiosidades do C.A.O.S.: depois de algumas cartas, ele conta algo legal sobre a carta que acabou. No Júnior aparece mais; nos outros modos, de vez em quando. Dá pra deixar em Poucas ou desligar em Acessibilidade.",
     ],
     qol: [

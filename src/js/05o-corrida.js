@@ -447,7 +447,7 @@ function corridaIntervaloAbrir() {
     <details class="cr-cartas"><summary>🃏 Cartas da partida</summary>${cartasPartidaHostHtml()}</details>
   </div>`;
   document.body.appendChild(ov);
-  ov.querySelector("#crIntPular").addEventListener("click", corridaIntervaloFechar);
+  ov.querySelector("#crIntPular").addEventListener("click", () => corridaIntervaloFechar(true));
   // a lojinha só libera com o intervalo aberto na tela: redesenha agora que ele existe
   corridaIntervaloRedesenharLoja();
   let fim = Date.now() + CORRIDA_INTERVALO_SEG * 1e3,
@@ -458,7 +458,7 @@ function corridaIntervaloAbrir() {
     const t = Date.now(),
       passou = t - antes;
     antes = t;
-    if (!ov.isConnected || gameEnded || cardState !== "hidden") return corridaIntervaloFechar();
+    if (!ov.isConnected || gameEnded || cardState !== "hidden") return corridaIntervaloFechar(!gameEnded && ov.isConnected);
     if ((document.hidden && !(typeof salaOnlineAberta === "function" && salaOnlineAberta())) || pausaEstaAberta()) {
       fim += passou;
       if (corridaIntervaloIni) corridaIntervaloIni += passou; // pausado: a trava da lojinha espera junto
@@ -475,10 +475,11 @@ function corridaIntervaloAbrir() {
       barra = ov.querySelector("#crIntBarra");
     if (seg) seg.textContent = String(Math.ceil(resta / 1e3));
     if (barra) barra.style.width = ((resta / (CORRIDA_INTERVALO_SEG * 1e3)) * 100).toFixed(1) + "%";
-    if (resta <= 0) corridaIntervaloFechar();
+    if (resta <= 0) corridaIntervaloFechar(true);
   }, 250);
 }
-function corridaIntervaloFechar() {
+// 2.0.9.4: voltando = o intervalo acabou e a partida segue (tempo, Pular, carta nova): entra a cortina da volta
+function corridaIntervaloFechar(voltando) {
   clearInterval(corridaIntervaloRelogio);
   corridaIntervaloRelogio = null;
   const ov = document.getElementById("corridaIntervalo");
@@ -486,6 +487,8 @@ function corridaIntervaloFechar() {
   ov.remove();
   corridaIntervaloFim = 0;
   if (typeof redeHostPublicar === "function") redeHostPublicar(true);
+  // 2.0.9.4 (pedido do JF): sem corte seco na volta do intervalo
+  if (voltando === true && !gameEnded && typeof voltaIntervaloMostrar === "function") voltaIntervaloMostrar("corrida");
 }
 
 /* Regras na tela de cadastro (resumo e completas) */

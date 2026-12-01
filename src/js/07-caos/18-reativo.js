@@ -173,6 +173,7 @@ function caosSplashDizer(emo, txt, ms = 8000) {
     el.setAttribute("aria-label", `Recado do C.A.O.S.: ${txt} (toque pra outra frase)`);
     // o recado da tela inicial gira a cada 9 s: segura esta fala por "ms"
     if (typeof caosSplashAt !== "undefined") caosSplashAt = performance.now() - 9e3 + ms;
+    if (typeof telaIni !== "undefined") telaIni.falarJa = true; // 2.0.9.4: reação dele na tela inicial sai com voz
     if (typeof telaInicialRecado === "function") telaInicialRecado(emo);
     return true;
   } catch (e) {

@@ -3147,7 +3147,8 @@ function tutOuvirPasso() {
     window.speechSynthesis.cancel();
     const tmp = document.createElement("div");
     tmp.innerHTML = s.text;
-    const u = new SpeechSynthesisUtterance(s.title + ". " + tmp.textContent.replace(/\s+/g, " ").trim());
+    // 2.0.9.4 (pedido do JF): a voz do aparelho soletrava "C. A. O. S."; aqui também ela lê "Caos"
+    const u = new SpeechSynthesisUtterance((s.title + ". " + tmp.textContent.replace(/\s+/g, " ").trim()).replace(/C\.\s?A\.\s?O\.\s?S\.?/g, "Caos"));
     u.lang = "pt-BR";
     const v = typeof caosPickVoice === "function" ? caosPickVoice() : null;
     if (v) u.voice = v;
