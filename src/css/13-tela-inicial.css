@@ -991,3 +991,10 @@ body.claro #splashEmBreve.ini-tile {
     opacity: 1;
   }
 }
+
+/* 2.0.9.5 (pedido do JF): Online e Como jogar agora ficam no começo do Jogar (tela "Versus ou Equipe?"), lado a lado,
+   com um respiro antes da escolha do formato */
+.jogar-atalhos {
+  max-width: 520px;
+  margin: 14px auto 18px;
+}

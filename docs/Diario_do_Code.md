@@ -39,6 +39,49 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.5 · prints do JF jogando o Júnior (varal, sorteio, avatar arrastável, balões)
+
+- **Varal de luzinhas descia com a tela e sumia debaixo dos cartões.** Causa: as luzinhas moravam na camada do fundo
+  (`#temporadaEnfeite`, z-index −1), atrás de tudo. Mudou: viraram o teto (`#temporadaTeto`, fixo, z-index 9800, sem
+  pegar toque), por cima da partida e abaixo do avatar, do balão e das janelas. A neve continua no fundo; os fogos do
+  Ano Novo (120 px) continuam no fundo pra não cobrir o título. Teste: `teste_avatar` (varalNoTeto).
+- **A roleta da Moda da Casa (com o barulhinho) rodava por baixo da tela de carregamento.** Causa: `beginGameplay`
+  abre a tela de carregamento e segue na hora (a partida começa por baixo, de propósito). Mudou: o modo continua
+  sorteado na hora, mas a roleta entra na fila `carregarModoDepois` e só aparece quando a tela sai (sozinha ou no
+  toque). Teste: `teste_avatar` (sorteioEsperaCarregamento / sorteioDepoisDoCarregamento).
+- **Avatar do canto pequeno e em cima do Pausar.** Mudou: 116 px (144 no computador), arrastável (o lugar fica salvo
+  no aparelho, em fração da tela) e, quando o lugar escolhido cairia em cima de botão, campo ou texto, ele escorrega
+  pro vão livre mais perto (`caosAvatarLugarEscolher`, ~0,7 ms por ajuste). Quando ele fala, quem fala é o avatar do
+  balão no topo (o do canto some e volta pro lugar). Teste: `teste_avatar` (arrastaESalva, saiDeCimaDoBotao).
+- **Avatar do balão pequeno perto do balão.** Mudou: 84 → 108 px (100 → 132 no computador). E, a pedido do JF, cada
+  fala sorteia o lado: esquerda (metade), direita ou em cima (nunca "cima" duas vezes seguidas); a mesma fala não
+  troca de lado quando a virada de emoção repinta o balão (o sorteio é pelo texto). Detalhe: o "cima" precisava de
+  altura explícita no `::before`, senão o Chrome deixava o pano do balão com 4 px. Teste: `teste_avatar`.
+- **Cor do balão diferente do avatar (Treinador laranja num balão azul-piscina de "desafio").** Causa: a cor vinha da
+  emoção da fala. Mudou: com avatar, a cor (borda, brilho e fundo) é a da forma que fala (`caosBalaoCores`), também
+  na virada e na bronca da cutucada; a etiqueta continua dizendo a emoção. Teste: `teste_avatar` (balaoNaCorDoAvatar).
+- **"Topete" estranho no avatar do desafio.** Era a chama com "5" da ofensiva da Carteira. No Perfil, o Treinador
+  ficou só com a faixa e o apito.
+- **Tela inicial com muita informação.** Online e Como jogar saíram da tela inicial e ficam no começo do Jogar (tela
+  "Versus ou Equipe?"). Testes `teste_tela_inicial` e `auditar_botoes` atualizados.
+- **Jeito do balão (pedido do JF):** espetado no grito (raiva, fúria, festa), tracejado no sussurro (calmo, carinho,
+  alívio, recompondo, vergonha). A moldura espetada é um svg na cor da forma repetido pela borda (`border-image`,
+  `caosBalaoJeito` em `17d-pensar-alto.js`). Teste: `teste_avatar` (balaoGrito, balaoSussurro).
+- **Pensar em voz alta (pedido do JF):** nuvem com o avatar, sem voz e com a boca parada, no aparelho de cada um, com a
+  partida rolando e nada na frente; 1º depois de ~2 min, depois a cada 3 a 5 min (mais espaçado a cada pulo). Pular faz
+  ele pedir desculpa com calma ("tava pensando aqui"); no 3º pulo da partida ele avisa e para. Nunca mexe na raiva.
+  Teste: `teste_avatar` (pensa*, pulouPedeDesculpa, terceiroPuloPara, pensaNaoIrrita).
+- **Limite do arrasto (pedido do JF, ideia do Oli na Carteira):** o avatar fica entre o topo seguro (abaixo do
+  relógio/entalhe e do varal, mín. 56 px) e o fundo seguro (acima da barra do navegador e da linha de gesto, pelo
+  `visualViewport` e `env(safe-area-inset-*)`). Teste: `teste_avatar` (arrastoComLimite).
+- **`teste_rede` falhando de vez em quando em "o novo host joga com o próprio jogador"** (também na 2.0.9.4, então não
+  era desta versão). Causa: a conferência lia `rede.hostEu` na hora em que o sucessor assumia, e às vezes o assento é
+  acertado um instante depois. Mudou: espera até 5 s, como as outras conferências do teste.
+- **Carregamento do Júnior com o A azul de Ano** (o Júnior não tem Ano). O A agora é amarelo, de Animal, no Júnior.
+  Teste: `teste_tela_inicial` (juniorAAmarelo).
+- **Achado no print do tutorial do Júnior:** o texto dizia "Animal" e o desenho das joias mostrava "Ano". O desenho
+  agora usa as categorias do modo (`vitoriaJoiasMock`).
+
 ### 01/12/2026 · 2.0.9.4 · Brand New Game (lote de pedidos do JF)
 
 - **Pedidos:** nome "Brand New Game"; a voz lê "caos" sem soletrar; Às Cegas com todas as categorias e coroas com

@@ -73,10 +73,6 @@
     <div class="splash-subtitle" id="splashSubtitle">Preparando as cartas…</div>
 
     <div class="splash-go-flutua"><button class="btn-start btn-neo neo-solid neo-still splash-go" id="goToRulesBtn" style="--mc:#ff1f4b; --mc-glow:rgba(255,31,75,0.55);"><span class="sg-ic">🎮</span><span class="sg-tx">Jogar</span><span class="sg-sub" id="splashGoSub">8 modos · com ou sem internet</span></button></div>
-    <div class="ini-lado">
-      <button type="button" class="ini-tile" id="splashEmBreve" style="--c:#22d3ee;"><span class="ini-tile-tx">🌐 Jogar online</span><small>Entrar com o código</small></button>
-      <button type="button" class="ini-tile" id="btnTutorial" style="--c:#34d399;"><span class="ini-tile-tx">🎓 Como jogar</span><small>O C.A.O.S. explica</small></button>
-    </div>
     <!-- 2.0 (JF): a palavra "Modos" fica dentro do carrossel, centralizada; a moldura pega a cor do modo da vez -->
     <div class="ini-modos" id="splashModos" role="region" aria-roledescription="carrossel" aria-label="Modos de jogo">
       <div class="ini-modos-tit">Modos</div>
@@ -88,7 +84,7 @@
     <button type="button" class="ini-nov" id="splashNovosModos"><span class="eb-selo" aria-hidden="true">✦</span> Beta 2.0 · Cara nova do Perfil <span aria-hidden="true">›</span></button>
     <div class="splash-settings">
       <div id="storageStatus" style="margin-top:8px; font-size:0.68rem;"></div>
-      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0.9.4 · Brand New Game<br>C.A.O.S. 6.1.3 · Atualizada em 01/12/2026</div>
+      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0.9.5 · Brand New Game<br>C.A.O.S. 6.1.4 · Atualizada em 01/12/2026</div>
     </div>
   </section>
 
@@ -97,6 +93,13 @@
     <div style="font-size:3rem;">🎲</div>
     <div class="welcome-title">Versus ou Equipe?</div>
     <div class="welcome-subtitle">Escolha o formato da partida</div>
+    <!-- 2.0.9.5 (pedido do JF: "a tela inicial tá com muita informação… deixar o tutorial dentro da aba de jogar; dentro
+         do Jogar, tanto jogar online, tutorial, os modos, se vai ser individual ou equipe"): Online e Como jogar saíram da
+         tela inicial e moram aqui, no começo do Jogar -->
+    <div class="ini-lado jogar-atalhos">
+      <button type="button" class="ini-tile" id="splashEmBreve" style="--c:#22d3ee;"><span class="ini-tile-tx">🌐 Jogar online</span><small>Entrar com o código</small></button>
+      <button type="button" class="ini-tile" id="btnTutorial" style="--c:#34d399;"><span class="ini-tile-tx">🎓 Como jogar</span><small>O C.A.O.S. explica</small></button>
+    </div>
     <div class="mc-list">
       <div class="mode-select-wrap mc-wrap" id="fmtWrapVersus" style="--mc:#e11d48; --mc-glow:rgba(225,29,72,0.5);"><button class="mode-btn mc-card" id="btnFormatVersus"><span class="mc-icon">⚔️</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Versus</span><span class="mc-badge">Individual</span></span><span class="mc-desc" id="mcDescVersus"></span></span></button></div>
       <div class="mode-select-wrap mc-wrap" id="fmtWrapEquipe" style="--mc:#fbbf24; --mc-glow:rgba(251,191,36,0.45);"><button class="mode-btn mc-card" id="btnFormatEquipe"><span class="mc-icon">🤝</span><span class="mc-body"><span class="mc-top"><span class="mc-title">Equipe</span><span class="mc-badge">Times</span></span><span class="mc-desc" id="mcDescEquipe"></span></span></button></div>

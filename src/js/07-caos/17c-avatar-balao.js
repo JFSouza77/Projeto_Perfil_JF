@@ -62,6 +62,27 @@ function caosBalaoRostoProximo() {
   return Date.now() + a + Math.random() * (b - a);
 }
 
+// 2.0.9.5 (pedido do JF: "cadê a regra do as cores correspondem ao avatar? senão não faz sentido nenhum"): com o avatar
+// no balão, a cor do balão (borda, brilho e fundo) é a cor da FORMA que está falando, não a da emoção da fala (antes o
+// Treinador laranja falava num balão azul-piscina de "desafio"). A etiqueta continua dizendo a emoção.
+function caosBalaoCorFundo(hex) {
+  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || "");
+  if (!m) return null;
+  const mix = (c, base) => Math.round(parseInt(c, 16) * 0.16 + base * 0.84);
+  return `rgba(${mix(m[1], 12)},${mix(m[2], 16)},${mix(m[3], 32)},0.96)`;
+}
+function caosBalaoCores(emo, forma) {
+  const E = typeof CAOS_EMOS !== "undefined" ? CAOS_EMOS[emo] : null;
+  try {
+    if (caosBalaoAvatarLigado()) {
+      const f = forma || caosBalaoForma(emo);
+      const F = CaosAvatar.FORMAS && CaosAvatar.FORMAS[f];
+      const bg = F && caosBalaoCorFundo(F.cor);
+      if (bg) return { cor: F.cor, bg };
+    }
+  } catch (e) {}
+  return E ? { cor: E.cor, bg: E.bg } : null;
+}
 function caosBalaoAvatarLigado() {
   return typeof caosAvatarLigado === "function" && caosAvatarLigado() && typeof CaosAvatar === "object";
 }
@@ -107,6 +128,37 @@ function caosBalaoAvatar(toast, emo) {
     if (!toast._avTique) toast._avTique = setInterval(() => caosBalaoRostoTique(toast), CAOS_BALAO_ROSTO_MS);
   } catch (e) {}
 }
+// 2.0.9.5 (pedido do JF: "às vezes inverter a ordem: um na esquerda, outro na direita, um em cima, outro embaixo"):
+// cada fala nova sorteia onde o avatar fica (metade das vezes à esquerda, como sempre; às vezes à direita ou em cima).
+// A mesma fala não troca de lado no meio (a virada de emoção repinta o balão com o mesmo texto). Nunca repete "cima" duas vezes seguidas.
+const CAOS_BALAO_LADOS = [
+  ["", 0.5],
+  ["av-dir", 0.3],
+  ["av-cima", 0.2],
+];
+function caosBalaoLado(toast) {
+  try {
+    if (toast.id !== "jfToast") return;
+    // fala nova = texto novo no balão (o número da fala nem sempre muda: aviso rápido não abre uma fala nova)
+    const txt = toast.querySelector(".toast-txt");
+    const chave = (txt ? txt.textContent : toast.textContent) || "";
+    if (!chave || toast._ladoTxt === chave) return;
+    toast._ladoTxt = chave;
+    let r = Math.random(),
+      lado = "";
+    for (const [c, p] of CAOS_BALAO_LADOS) {
+      if (r < p) {
+        lado = c;
+        break;
+      }
+      r -= p;
+    }
+    if (lado === "av-cima" && toast._lado === "av-cima") lado = "av-dir";
+    toast._lado = lado;
+    toast.classList.remove("av-dir", "av-cima");
+    if (lado) toast.classList.add(lado);
+  } catch (e) {}
+}
 // a boca do avatar do balão acompanha o texto que está no balão agora
 function caosBalaoFalar(toast) {
   try {
@@ -127,7 +179,7 @@ function caosBalaoFalar(toast) {
   } catch (e) {}
 }
 function caosBalaoAvatarTirar(toast) {
-  toast.classList.remove("toast-av-on");
+  toast.classList.remove("toast-av-on", "av-dir", "av-cima");
   clearInterval(toast._avTique);
   toast._avTique = null;
   if (toast._av) toast._av.falando(false);
@@ -153,6 +205,8 @@ function caosBalaoComAvatarNaTela() {
   try {
     const t = document.querySelector(".jf-toast-overlay.toast-av-on.show");
     if (t && typeof activeToastState !== "undefined" && activeToastState) return true;
+    // 2.0.9.5: pensando em voz alta (a nuvem tem o avatar dele): o do canto também some
+    if (document.getElementById("caosPensa")) return true;
     // no celular do convidado, o balão é o #redeFala (embaixo, bem onde fica o avatar do canto)
     return !!document.querySelector("#redeFala.toast-av-on");
   } catch (e) {
@@ -201,13 +255,15 @@ function caosBalaoEsticar(ms) {
 // troca o texto do balão por um tempo e depois devolve a fala (com a cara de antes)
 // a emoção de cada degrau da bronca (a etiqueta e a cor do balão acompanham, trocando suave)
 const CAOS_CUTUCADA_EMO = { 1: "julgando", 2: "desafio", 3: "raiva", esqueceu: "furia" };
-function caosBalaoHumor(toast, emo) {
+function caosBalaoHumor(toast, emo, forma) {
   const E = typeof CAOS_EMOS !== "undefined" && CAOS_EMOS[emo];
   if (!E) return;
   const rt = toast.querySelector(".toast-rotulo");
   if (rt) rt.textContent = E.nome;
-  if (CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", E.cor, 380);
-  toast.style.setProperty("--emo-bg", E.bg);
+  const k = caosBalaoCores(emo, forma) || E; // 2.0.9.5: a cor é a da forma que está na tela
+  if (CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", k.cor, 380);
+  toast.style.setProperty("--emo-bg", k.bg);
+  if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, emo, forma); // 2.0.9.5: a bronca vira grito
 }
 function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
   const txt = toast.querySelector(".toast-txt");
@@ -219,7 +275,7 @@ function caosBalaoInterromper(toast, texto, forma, ms, depois, emo) {
     toast._cutCor = toast.style.getPropertyValue("--emo-cor");
     toast._cutBg = toast.style.getPropertyValue("--emo-bg");
   }
-  if (emo) caosBalaoHumor(toast, emo);
+  if (emo) caosBalaoHumor(toast, emo, forma);
   const ser = activeToastState && activeToastState.serial;
   txt.textContent = texto;
   caosBalaoFalar(toast); // 2.0.9.2: a boca acompanha a reclamação
@@ -243,9 +299,10 @@ function caosBalaoVoltar(toast, prefixo) {
   // volta a etiqueta e a cor da fala (a cor volta suave, pelo círculo das cores)
   const rt = toast.querySelector(".toast-rotulo");
   if (rt && toast._cutRotulo) rt.textContent = toast._cutRotulo;
-  const E = typeof CAOS_EMOS !== "undefined" && CAOS_EMOS[toast._avEmo];
+  const E = caosBalaoCores(toast._avEmo, toast._avForma); // 2.0.9.5: volta pra cor da forma da fala
   if (E && CaosAvatar.trocarCor) CaosAvatar.trocarCor(toast, "--emo-cor", E.cor, 380);
   if (toast._cutBg) toast.style.setProperty("--emo-bg", toast._cutBg);
+  if (typeof caosBalaoJeito === "function") caosBalaoJeito(toast, toast._avEmo, toast._avForma); // 2.0.9.5: volta o jeito da fala
   if (toast._av && toast._avForma) toast._av.mostrar(toast._avForma);
 }
 function caosBalaoCutucar(ev) {

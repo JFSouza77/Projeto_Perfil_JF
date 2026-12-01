@@ -285,6 +285,133 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       return o;
     }),
   );
+  // 2.0.9.5 (prints do JF, 01/12/2026): avatar do canto arrastável (lugar salvo no aparelho) e que sai de cima dos
+  // botões; balão com a cor do avatar que fala; o lado do avatar no balão varia; o sorteio espera o carregamento
+  Object.assign(
+    r,
+    await page.evaluate(async () => {
+      const o = {};
+      const espera = (ms) => new Promise((res) => setTimeout(res, ms));
+      document.querySelectorAll(".caos-modal-ov").forEach((x) => x.remove());
+      closeActiveToast();
+      CURRENT_MODE = "classico";
+      gameEnded = false;
+      starterChosen = true;
+      acessCfg.avatar = true;
+      document.getElementById("gameScreen").style.display = "flex";
+      caosAvatarAtualizar();
+      const el = document.getElementById("caosAvatarMesa");
+      o.cantoMaior = el.classList.contains("livre") && el.getBoundingClientRect().width >= 110;
+      // arrasta pro meio da tela e solta
+      const r0 = el.getBoundingClientRect();
+      const ev = (t, x, y) => new PointerEvent(t, { pointerId: 7, clientX: x, clientY: y, bubbles: true, button: 0 });
+      el.dispatchEvent(ev("pointerdown", r0.left + 20, r0.top + 20));
+      window.dispatchEvent(ev("pointermove", r0.left + 60, r0.top - 100));
+      window.dispatchEvent(ev("pointermove", 200, 300));
+      window.dispatchEvent(ev("pointerup", 200, 300));
+      let salvo = null;
+      try {
+        salvo = JSON.parse(JFStore.getItem(CAOS_AVATAR_LUGAR_KEY) || "null");
+      } catch (e) {}
+      o.arrastaESalva = !!salvo && salvo.fy < 0.8 && salvo.fy > 0.1;
+      o.arrastoNaoFala = Date.now() < caosAvatarLugar.semToqueAte;
+      // um botão de mentira bem no lugar escolhido: ele escorrega pra fora
+      await espera(450);
+      const ra = el.getBoundingClientRect();
+      const bt = document.createElement("button");
+      bt.textContent = "Botão de teste";
+      bt.style.cssText = `position:fixed;left:${ra.left}px;top:${ra.top}px;width:${ra.width}px;height:${ra.height}px;z-index:1`;
+      document.body.appendChild(bt);
+      caosAvatarLugar.ult = "";
+      caosAvatarLugarAjustar();
+      await espera(450);
+      const rb = el.getBoundingClientRect(),
+        q = bt.getBoundingClientRect();
+      o.saiDeCimaDoBotao = !(rb.right > q.left && rb.left < q.right && rb.bottom > q.top && rb.top < q.bottom);
+      bt.remove();
+      try {
+        JFStore.removeItem(CAOS_AVATAR_LUGAR_KEY);
+      } catch (e) {}
+      // balão: a cor é a da forma que fala (o Treinador do "desafio" fala em laranja, não no azul do desafio)
+      const toast = document.getElementById("jfToast");
+      caosToastEmo(toast, "desafio", null);
+      await espera(700);
+      const f = toast._avForma;
+      o.balaoNaCorDoAvatar = f === "treinador" && toast.style.getPropertyValue("--emo-cor").trim().toLowerCase() === CaosAvatar.FORMAS.treinador.cor.toLowerCase();
+      o.treinadorSemChama = !CaosAvatar.FORMAS.treinador.acc.includes("chama");
+      caosToastEmo(toast, null);
+      // o lado do avatar no balão varia entre as falas
+      const lados = new Set();
+      let ultima = "";
+      for (let i = 0; i < 25 && lados.size < 3; i++) {
+        toast.classList.add("toast-av-on");
+        ultima = "[C.A.O.S.] Fala de teste " + i;
+        caosToastTexto(toast, ultima);
+        lados.add(toast.classList.contains("av-dir") ? "dir" : toast.classList.contains("av-cima") ? "cima" : "esq");
+      }
+      o.balaoMudaDeLado = lados.size === 3;
+      const antes = toast.className;
+      caosToastTexto(toast, ultima); // a virada de emoção repinta o balão com o mesmo texto
+      o.mesmaFalaMesmoLado = toast.className === antes;
+      toast.classList.remove("toast-av-on", "av-dir", "av-cima");
+      // o sorteio visível espera a tela de carregamento sair
+      let rodou = 0;
+      carregarModoMostrar("classico");
+      carregarModoDepois(() => rodou++);
+      o.sorteioEsperaCarregamento = rodou === 0;
+      carregarModoFechar(true);
+      o.sorteioDepoisDoCarregamento = rodou === 1;
+      carregarModoDepois(() => rodou++);
+      o.semCarregamentoRodaNaHora = rodou === 2;
+      // 2.0.9.5 (pedido do JF): balão de grito espetado, de sussurro tracejado, o resto normal
+      caosToastEmo(toast, "raiva", null);
+      o.balaoGrito = toast.classList.contains("bal-grito") && /svg/.test(toast.style.getPropertyValue("--grito-img")) && getComputedStyle(toast, "::before").borderImageSource !== "none";
+      caosToastEmo(toast, "calmo", null);
+      o.balaoSussurro = toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito") && getComputedStyle(toast, "::before").borderTopStyle === "dashed";
+      caosToastEmo(toast, "pensando", null);
+      o.balaoNormal = !toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito");
+      caosToastEmo(toast, null);
+      o.pensamentosEm0ou5 = CAOS_PENSAMENTOS.length % 5 === 0 && CAOS_PENSA_DESCULPA.length === 5 && CAOS_PENSA_PARO.length === 5;
+      // pensar em voz alta: nuvem com avatar, sem voz (boca parada), o avatar do canto some
+      closeActiveToast();
+      caosPensarAlto("Teste de pensamento.");
+      const nuvem = document.getElementById("caosPensa");
+      o.pensaAparece = !!nuvem && !!nuvem.querySelector(".cp-av svg") && /Teste de pensamento/.test(nuvem.textContent);
+      o.pensaSemBoca = !nuvem.querySelector(".av-boca.falando");
+      caosAvatarAtualizar();
+      o.pensaEscondeOCanto = document.getElementById("caosAvatarMesa").hidden === true;
+      // pulou: ele pede desculpa (sem raiva); no 3º pulo da partida para
+      const raiva0 = (caosConsole && caosConsole.g && caosConsole.g.raiva) || 0;
+      caosPensa.pulos = 0;
+      caosPensa.parou = false;
+      nuvem.querySelector(".cp-pula").click();
+      await espera(700);
+      const fala1 = (activeToastState && activeToastState.msg) || "";
+      o.pulouPedeDesculpa = !document.getElementById("caosPensa") && CAOS_PENSA_DESCULPA.some((d) => fala1.indexOf(d) !== -1);
+      closeActiveToast();
+      caosPensarAlto("Segundo.");
+      document.querySelector("#caosPensa .cp-pula").click();
+      await espera(500);
+      closeActiveToast();
+      caosPensarAlto("Terceiro.");
+      document.querySelector("#caosPensa .cp-pula").click();
+      await espera(700);
+      const fala3 = (activeToastState && activeToastState.msg) || "";
+      o.terceiroPuloPara = caosPensa.parou === true && CAOS_PENSA_PARO.some((d) => fala3.indexOf(d) !== -1);
+      o.pensaNaoIrrita = ((caosConsole && caosConsole.g && caosConsole.g.raiva) || 0) <= raiva0;
+      closeActiveToast();
+      // limite do arrasto: nunca acima da barra de notificações nem abaixo da linha do aparelho
+      const cx = caosAvatarLugarCaixa(el);
+      o.arrastoComLimite = cx.yMin >= 56 && cx.yMax + cx.h <= window.innerHeight - 24;
+      // o varal de luzinhas é o teto: fixo, por cima da partida, sem pegar toque
+      document.documentElement.dataset.temporada = "natal";
+      temporadaAplicar();
+      const teto = document.getElementById("temporadaTeto");
+      const cs = teto && getComputedStyle(teto);
+      o.varalNoTeto = !!cs && cs.position === "fixed" && +cs.zIndex > 1000 && cs.pointerEvents === "none" && !!teto.querySelector(".tmp-luzes");
+      return o;
+    }),
+  );
   r.desliga = await page.evaluate(() => {
     acessCfg.avatar = false;
     aplicarAcessibilidade();
@@ -331,6 +458,29 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Lupa troca de olho e os olhos trocam junto", r.lupaTrocaOOlho],
     ["Vendado: venda de pano, larga, cai com desnível e volta", r.vendaEspiaEPisca],
     ["Tecido é tecido, sólido é sólido (chapéu assenta)", r.tecidoESolido],
+    ["Avatar do canto maior (2.0.9.5)", r.cantoMaior],
+    ["Arrasta e o lugar fica salvo no aparelho", r.arrastaESalva],
+    ["Soltar do arrasto não conta como toque", r.arrastoNaoFala],
+    ["Lugar em cima de botão: ele escorrega pra fora", r.saiDeCimaDoBotao],
+    ["Cor do balão = cor do avatar que fala", r.balaoNaCorDoAvatar],
+    ["Treinador sem a chama da Carteira", r.treinadorSemChama],
+    ["Avatar do balão varia de lado (esquerda, direita, cima)", r.balaoMudaDeLado],
+    ["A mesma fala não troca de lado", r.mesmaFalaMesmoLado],
+    ["Sorteio espera a tela de carregamento", r.sorteioEsperaCarregamento],
+    ["Sorteio roda quando a tela sai", r.sorteioDepoisDoCarregamento],
+    ["Sem tela de carregamento, roda na hora", r.semCarregamentoRodaNaHora],
+    ["Varal de luzinhas fixo no teto, sem pegar toque", r.varalNoTeto],
+    ["Balão de grito espetado (raiva, festa)", r.balaoGrito],
+    ["Balão de sussurro tracejado (calmo, carinho)", r.balaoSussurro],
+    ["Outras emoções: balão de sempre", r.balaoNormal],
+    ["Pensamentos e desculpas: 0 ou 5", r.pensamentosEm0ou5],
+    ["Pensar alto: nuvem com o avatar", r.pensaAparece],
+    ["Pensar alto: sem voz, boca parada", r.pensaSemBoca],
+    ["Pensar alto: o avatar do canto some", r.pensaEscondeOCanto],
+    ["Pulou o pensamento: ele pede desculpa", r.pulouPedeDesculpa],
+    ["3º pulo: ele avisa e para de pensar alto", r.terceiroPuloPara],
+    ["Pular o pensamento não deixa ele bravo", r.pensaNaoIrrita],
+    ["Arrasto com limite (topo e fundo da tela)", r.arrastoComLimite],
     ["Desligar a opção some com ele na hora", r.desliga],
   ];
   linhas.forEach(([n, v]) => console.log(`${v ? "ok    " : "FALHOU"}  ${n}`));

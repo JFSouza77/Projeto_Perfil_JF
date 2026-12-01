@@ -12,6 +12,25 @@
   overflow: hidden;
   display: none;
 }
+/* 2.0.9.5 (pedido do JF: o varal é o teto da tela, fica parado lá em cima e nada passa por cima dele): camada fixa
+   própria, acima das telas do jogo e abaixo do avatar, do balão do C.A.O.S. e das janelas (9900+); não pega toque */
+.tmp-teto {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  z-index: 9800;
+  pointer-events: none;
+  display: none;
+}
+html[data-temporada] .tmp-teto {
+  display: block;
+}
+/* os fogos do Ano Novo são altos (120px) e cobririam o título: esses continuam no fundo */
+html[data-temporada="anoNovo"] .tmp-teto {
+  z-index: -1;
+}
 .splash-temporada {
   display: inline-block;
   margin: 0 auto 6px;

@@ -835,6 +835,8 @@ function caosToastTexto(toast, texto) {
   if (toast._avBox && toast.classList.contains("toast-av-on") && toast.firstChild !== toast._avBox) toast.prepend(toast._avBox);
   // 2.0.9.2 (regra do JF: a boca acompanha a fala): o texto novo entrou agora: a boca fala ESTE texto
   if (toast._av && toast.classList.contains("toast-av-on") && typeof caosBalaoFalar === "function") caosBalaoFalar(toast);
+  // 2.0.9.5 (pedido do JF: o avatar às vezes à direita ou em cima do balão): o lado é sorteado quando o texto novo entra
+  if (toast.classList.contains("toast-av-on") && !/^💭/.test(limpo) && typeof caosBalaoLado === "function") caosBalaoLado(toast);
 }
 function caosTetoVozMs(msg) {
   const n = caosSpeechText(msg).length;

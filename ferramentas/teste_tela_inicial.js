@@ -50,6 +50,13 @@ const ARQ = acharMestre(process.argv[2]);
     o.pontinhoTroca = document.querySelectorAll("#splashModosPalco .ini-modo")[3].classList.contains("on") && document.querySelectorAll("#splashModosPontos .ini-ponto")[3].getAttribute("aria-pressed") === "true";
     o.soUmVisivel = [...document.querySelectorAll("#splashModosPalco .ini-modo")].filter((m) => m.getAttribute("aria-hidden") !== "true").length === 1;
     o.jogarVermelho = /255, 31, 75/.test(getComputedStyle(document.getElementById("goToRulesBtn")).boxShadow) || document.getElementById("goToRulesBtn").style.getPropertyValue("--mc").trim() === "#ff1f4b";
+    // 2.0.9.5 (pedido do JF): Online e Como jogar saíram da tela inicial e ficam no começo do Jogar (Versus ou Equipe?)
+    o.inicioMaisLimpo = !document.querySelector("#splashScreen #splashEmBreve, #splashScreen #btnTutorial");
+    const fmt = document.getElementById("formatSelectScreen"),
+      spl = document.getElementById("splashScreen");
+    o.atalhosNoJogar = !!fmt.querySelector("#splashEmBreve") && !!fmt.querySelector("#btnTutorial");
+    spl.style.display = "none";
+    fmt.style.display = "block";
     o.ladoALado = (() => {
       const a = document.getElementById("splashEmBreve").getBoundingClientRect(),
         t = document.getElementById("btnTutorial").getBoundingClientRect();
@@ -61,7 +68,7 @@ const ARQ = acharMestre(process.argv[2]);
     return o;
   });
   Object.assign(out, r);
-  // Como jogar abre o tutorial com o avatar
+  // Como jogar abre o tutorial com o avatar (2.0.9.5: o botão mora no Jogar, que ficou aberto acima)
   await p.click("#btnTutorial");
   await p.waitForTimeout(500);
   await p.evaluate(() => document.querySelectorAll(".caos-modal-ov").forEach((o) => [...o.querySelectorAll("button")][0]?.click()));
@@ -69,7 +76,11 @@ const ARQ = acharMestre(process.argv[2]);
   out.tutorialComAvatar = await p.evaluate(() => {
     if (!document.getElementById("tutorialOverlay")) openTutorial();
     const el = document.getElementById("tutIcon");
-    return !!el.querySelector("svg") && !!el.dataset.forma;
+    const ok = !!el.querySelector("svg") && !!el.dataset.forma;
+    // volta pra tela inicial (os testes de baixo usam a abertura)
+    document.getElementById("formatSelectScreen").style.display = "none";
+    document.getElementById("splashScreen").style.display = "";
+    return ok;
   });
   // 2.0.2 (JF: "o avatar tem que variar e reagir"): momentos da partida vestem a forma certa; o calmo gira
   Object.assign(out, await p.evaluate(() => {
@@ -126,6 +137,17 @@ const ARQ = acharMestre(process.argv[2]);
     o.carrModoAparece = !!el && /Hardcore/.test(el.textContent) && !!el.querySelector(".carr-modo-av svg") && el.querySelectorAll(".carr-cartas i").length === 4;
     o.carrModoNaoPegaToque = !!el && getComputedStyle(el).pointerEvents === "none";
     carregarModoFechar(true);
+    // 2.0.9.5 (pedido do JF): no Júnior o A é de Animal (amarelo), não de Ano (azul)
+    o.juniorAAmarelo = (() => {
+      const corA = () => document.querySelector("#carrModo .carr-cartas i").style.getPropertyValue("--c").trim().toLowerCase();
+      carregarModoMostrar("hardcore");
+      const hc = corA();
+      carregarModoFechar(true);
+      carregarModoMostrar("junior");
+      const jr = corA();
+      carregarModoFechar(true);
+      return hc === "#3b82f6" && jr === GEM_INFO.ANIMAL.color.toLowerCase();
+    })();
     o.carrModoDesconhecido = (carregarModoMostrar("__proto__"), !document.getElementById("carrModo"));
     carregarModoMostrar("caos");
     await espera(CARREGAR_MODO_MS + 600);

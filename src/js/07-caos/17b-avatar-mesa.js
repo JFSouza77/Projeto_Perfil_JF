@@ -166,12 +166,14 @@ function caosAvatarAtualizar() {
       document.body.appendChild(el);
       CaosAvatar.configurarAvatar({ menosMovimento: () => (typeof semMovimento === "function" ? semMovimento() : false) });
       caosAvatarMesa = CaosAvatar.criarAvatar(el, { tamanho: "pequeno", forma: caosAvatarForma() });
-      el.setAttribute("aria-label", "C.A.O.S.: toque pra ele falar com você"); // o criarAvatar marca aria-hidden; aqui ele é botão
+      el.setAttribute("aria-label", "C.A.O.S.: toque pra ele falar com você; arraste pra mudar ele de lugar"); // o criarAvatar marca aria-hidden; aqui ele é botão
       el.removeAttribute("aria-hidden");
+      caosAvatarLugarIniciar(el);
     }
     // 2.0.8 (JF: "dois rostos ao mesmo tempo fica confuso"): com o balão na tela, quem fala é o avatar do balão
     caosAvatarMesa.el.hidden = typeof caosBalaoComAvatarNaTela === "function" && caosBalaoComAvatarNaTela();
     caosAvatarMesa.mostrar(caosAvatarForma());
+    if (!caosAvatarMesa.el.hidden) caosAvatarLugarAjustar();
     // 2.0.9.2 (regra do JF: a boca acompanha a fala): fala uma vez a fala da vez (antes a boca mexia o tempo todo
     // enquanto houvesse balão). Com o balão com avatar na tela, ele está escondido e quem fala é o do balão.
     const st = typeof activeToastState !== "undefined" ? activeToastState : null;
@@ -278,6 +280,7 @@ const CAOS_TOQUE_IRRITADO = [
 let caosToqueEm = 0;
 function caosAvatarToque() {
   const agora = Date.now();
+  if (agora < caosAvatarLugar.semToqueAte) return; // 2.0.9.5: soltou de um arrasto, não é toque
   if (typeof caosCutucouRegistrar === "function") caosCutucouRegistrar(caosQuemCutucou(), 0.3); // 2.0.9: ele marca quem cutuca
   // 2.0.9.2 (pedido do JF, 01/12/2026: "se quando ele está orgulhoso você começa a clicar nele, ele aos poucos vai
   // ficar suspeito; no tédio, ele começa a se estressar"): cada toque sobe um degrau da escada do humor de agora
@@ -312,4 +315,185 @@ function caosAvatarIniciar() {
   if (caosAvatarTique) return;
   if (typeof acoesAoMudar === "function") acoesAoMudar(caosAvatarOuvirJogada); // 2.0.2: momentos da partida
   caosAvatarTique = setInterval(caosAvatarAtualizar, 700);
+}
+
+/* --- 2.0.9.5 · Avatar arrastável e que não cobre botão (pedido do JF, 01/12/2026) ---
+ * "Deixa que ele seja maleável, no sentido que a gente pode colocar o avatarzinho dele, na miniatura, aonde a gente
+ * quiser… cada um no seu aparelho… E ninguém fica achando ruim que ele tá atrapalhando o jogo." e "Ele não pode
+ * sobrepor botão nenhum… não pode ficar sobrepondo textos."
+ *  · arrastar (dedo ou mouse) muda ele de lugar; o lugar fica salvo só neste aparelho (fração da tela, então vale
+ *    deitado ou em pé);
+ *  · quando ele vai falar, quem fala é o avatar do balão lá no topo (este some e volta pro lugar depois);
+ *  · a cada ajuste (rolar a tela, abrir painel), se o lugar escolhido cairia em cima de botão, campo ou texto, ele
+ *    escorrega pro vão livre mais perto daquele lugar; sem vão livre, fica onde cobre menos. */
+const CAOS_AVATAR_LUGAR_KEY = "perfil_avatar_lugar";
+const caosAvatarLugar = { fx: null, fy: null, arrasto: null, semToqueAte: 0, ult: "" };
+function caosAvatarLugarLer() {
+  try {
+    const v = JSON.parse(JFStore.getItem(CAOS_AVATAR_LUGAR_KEY) || "null");
+    if (v && isFinite(v.fx) && isFinite(v.fy)) return { fx: Math.min(1, Math.max(0, v.fx)), fy: Math.min(1, Math.max(0, v.fy)) };
+  } catch (e) {}
+  return null;
+}
+function caosAvatarLugarSalvar() {
+  try {
+    JFStore.setItem(CAOS_AVATAR_LUGAR_KEY, JSON.stringify({ fx: +caosAvatarLugar.fx.toFixed(4), fy: +caosAvatarLugar.fy.toFixed(4) }));
+  } catch (e) {}
+}
+function caosAvatarLugarIniciar(el) {
+  el.classList.add("livre");
+  const salvo = caosAvatarLugarLer();
+  // sem lugar salvo: canto de baixo à esquerda, como sempre foi (e escorrega se tiver botão ali)
+  caosAvatarLugar.fx = salvo ? salvo.fx : 0;
+  caosAvatarLugar.fy = salvo ? salvo.fy : 1;
+  el.addEventListener("pointerdown", caosAvatarArrastoComeca);
+  window.addEventListener("scroll", caosAvatarLugarAjustarLogo, { passive: true });
+  window.addEventListener("resize", caosAvatarLugarAjustarLogo, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", caosAvatarLugarAjustarLogo, { passive: true }); // a barra do navegador some e volta
+}
+let caosAvatarLugarRaf = 0;
+function caosAvatarLugarAjustarLogo() {
+  if (caosAvatarLugarRaf) return;
+  caosAvatarLugarRaf = requestAnimationFrame(() => {
+    caosAvatarLugarRaf = 0;
+    caosAvatarLugarAjustar();
+  });
+}
+const CAOS_AVATAR_MARGEM = 8;
+// 2.0.9.5 (pedido do JF: "um limite até onde a gente pode arrastar, pra não sumir na barra de notificações nem ficar
+// muito abaixo da linha do aparelho"; ideia do Oli na Carteira: uma faixa segura entre o cabeçalho e a barra de baixo):
+// o topo fica abaixo do entalhe/relógio do celular e do varal; o fundo, acima da barra do navegador e da linha de
+// gesto. As bordas seguras vêm do próprio aparelho (env(safe-area-inset-*)), medidas uma vez.
+let caosAvatarBordas = null;
+function caosAvatarBordasSeguras() {
+  if (caosAvatarBordas) return caosAvatarBordas;
+  try {
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+    document.body.appendChild(d);
+    const cs = getComputedStyle(d);
+    caosAvatarBordas = { topo: parseFloat(cs.paddingTop) || 0, fundo: parseFloat(cs.paddingBottom) || 0 };
+    d.remove();
+  } catch (e) {
+    caosAvatarBordas = { topo: 0, fundo: 0 };
+  }
+  return caosAvatarBordas;
+}
+const CAOS_AVATAR_TOPO_MIN = 56; // relógio, bateria e o varal de luzinhas
+const CAOS_AVATAR_FUNDO_MIN = 24; // linha de gesto / barra do navegador
+function caosAvatarLugarCaixa(el) {
+  const w = el.offsetWidth || 116;
+  const h = el.offsetHeight || w;
+  const vv = window.visualViewport;
+  const vw = window.innerWidth;
+  // a parte da tela que dá pra ver de verdade (no iPhone a barra do Safari cobre o fim da janela)
+  const vh = vv ? Math.min(window.innerHeight, vv.height + vv.offsetTop) : window.innerHeight;
+  const b = caosAvatarBordasSeguras();
+  const topo = Math.max(CAOS_AVATAR_TOPO_MIN, b.topo + 30);
+  const fundo = vh - Math.max(CAOS_AVATAR_FUNDO_MIN, b.fundo + 12);
+  return { w, h, xMax: Math.max(CAOS_AVATAR_MARGEM, vw - w - CAOS_AVATAR_MARGEM), yMin: topo, yMax: Math.max(topo, fundo - h) };
+}
+// o que ele não pode cobrir: tudo que se toca e os textos da partida que estão na tela agora
+const CAOS_AVATAR_EVITA = "button, a[href], input, select, textarea, summary, [role=button], [onclick], .player-chip, h1, h2, h3, p, label";
+function caosAvatarObstaculos(el) {
+  const vh = window.innerHeight;
+  const vw = window.innerWidth;
+  const lista = [];
+  document.querySelectorAll(CAOS_AVATAR_EVITA).forEach((o) => {
+    if (el.contains(o) || o.closest(".caos-avatar-mesa, .tmp-teto, .tmp-enfeite, [hidden]")) return;
+    const r = o.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return;
+    if (r.width > vw * 0.95 && r.height > vh * 0.6) return; // caixa que ocupa a tela toda não conta
+    const cs = getComputedStyle(o);
+    if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0) return;
+    const toca = o.matches("button, a[href], input, select, textarea, summary, [role=button], [onclick]");
+    lista.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, peso: toca ? 10 : 1 });
+  });
+  return lista;
+}
+function caosAvatarCobre(x, y, w, h, obs) {
+  let n = 0;
+  for (const o of obs) {
+    const dx = Math.min(x + w, o.r) - Math.max(x, o.l);
+    const dy = Math.min(y + h, o.b) - Math.max(y, o.t);
+    if (dx > 0 && dy > 0) n += dx * dy * o.peso;
+  }
+  return n;
+}
+// acha o lugar: o escolhido, se estiver livre; se não, o vão livre mais perto dele (na mesma coluna, nas beiradas e
+// no meio); se não tiver vão livre, o que cobre menos
+function caosAvatarLugarEscolher(el) {
+  const c = caosAvatarLugarCaixa(el);
+  const x0 = CAOS_AVATAR_MARGEM + caosAvatarLugar.fx * (c.xMax - CAOS_AVATAR_MARGEM);
+  const y0 = c.yMin + caosAvatarLugar.fy * (c.yMax - c.yMin);
+  const obs = caosAvatarObstaculos(el);
+  if (!caosAvatarCobre(x0, y0, c.w, c.h, obs)) return { x: x0, y: y0 };
+  const colunas = [x0, CAOS_AVATAR_MARGEM, c.xMax, (CAOS_AVATAR_MARGEM + c.xMax) / 2];
+  let melhor = null;
+  for (const x of colunas) {
+    for (let y = c.yMin; y <= c.yMax + 0.5; y += 12) {
+      const cobre = caosAvatarCobre(x, y, c.w, c.h, obs);
+      const dist = Math.hypot(x - x0, y - y0);
+      const nota = cobre * 4 + dist; // cobrir pesa muito mais que andar
+      if (!melhor || nota < melhor.nota) melhor = { x, y, nota };
+    }
+  }
+  return melhor || { x: x0, y: y0 };
+}
+function caosAvatarLugarPor(el, x, y) {
+  el.style.left = Math.round(x) + "px";
+  el.style.top = Math.round(y) + "px";
+}
+function caosAvatarLugarAjustar() {
+  try {
+    const m = caosAvatarMesa;
+    if (!m || m.el.hidden || caosAvatarLugar.arrasto || caosAvatarLugar.fx == null) return;
+    const p = caosAvatarLugarEscolher(m.el);
+    const chave = Math.round(p.x) + "," + Math.round(p.y);
+    if (chave === caosAvatarLugar.ult) return;
+    caosAvatarLugar.ult = chave;
+    caosAvatarLugarPor(m.el, p.x, p.y);
+  } catch (e) {}
+}
+function caosAvatarArrastoComeca(ev) {
+  if (ev.button > 0) return;
+  const el = ev.currentTarget;
+  const r = el.getBoundingClientRect();
+  caosAvatarLugar.arrasto = { id: ev.pointerId, el, dx: ev.clientX - r.left, dy: ev.clientY - r.top, x0: ev.clientX, y0: ev.clientY, mexeu: false };
+  window.addEventListener("pointermove", caosAvatarArrastoMove);
+  window.addEventListener("pointerup", caosAvatarArrastoFim);
+  window.addEventListener("pointercancel", caosAvatarArrastoFim);
+}
+function caosAvatarArrastoMove(ev) {
+  const a = caosAvatarLugar.arrasto;
+  if (!a || ev.pointerId !== a.id) return;
+  if (!a.mexeu && Math.hypot(ev.clientX - a.x0, ev.clientY - a.y0) < 8) return; // toque parado continua sendo toque
+  if (!a.mexeu) {
+    a.mexeu = true;
+    a.el.classList.add("arrastando");
+    try {
+      a.el.setPointerCapture(a.id);
+    } catch (e) {}
+  }
+  ev.preventDefault();
+  const c = caosAvatarLugarCaixa(a.el);
+  const x = Math.min(c.xMax, Math.max(CAOS_AVATAR_MARGEM, ev.clientX - a.dx));
+  const y = Math.min(c.yMax, Math.max(c.yMin, ev.clientY - a.dy));
+  caosAvatarLugarPor(a.el, x, y);
+  caosAvatarLugar.fx = c.xMax > CAOS_AVATAR_MARGEM ? (x - CAOS_AVATAR_MARGEM) / (c.xMax - CAOS_AVATAR_MARGEM) : 0;
+  caosAvatarLugar.fy = c.yMax > c.yMin ? (y - c.yMin) / (c.yMax - c.yMin) : 0;
+}
+function caosAvatarArrastoFim(ev) {
+  const a = caosAvatarLugar.arrasto;
+  if (!a || ev.pointerId !== a.id) return;
+  window.removeEventListener("pointermove", caosAvatarArrastoMove);
+  window.removeEventListener("pointerup", caosAvatarArrastoFim);
+  window.removeEventListener("pointercancel", caosAvatarArrastoFim);
+  caosAvatarLugar.arrasto = null;
+  if (!a.mexeu) return;
+  a.el.classList.remove("arrastando");
+  caosAvatarLugar.semToqueAte = Date.now() + 400; // o "click" que vem depois do arrasto não faz ele falar
+  caosAvatarLugarSalvar();
+  caosAvatarLugar.ult = "";
+  caosAvatarLugarAjustar(); // se soltou em cima de botão, ele escorrega pro vão livre mais perto
 }

@@ -20,7 +20,22 @@ const CARREGAR_MODO = {
   cegas: { forma: "vendado", frases: ["Escondendo a resposta até de vocês…", "Hoje o Mestre sou eu.", "Ninguém sabe a resposta. Só eu.", "Afiando os olhos pra digitação…", "Vendando a mesa…"] },
 };
 const CARREGAR_MODO_MS = 3400; // abre em leque, embaralha e fecha em leque de novo (o ciclo das cartas é de 9 s)
-const carrModo = { el: null, av: null, timer: null };
+const carrModo = { el: null, av: null, timer: null, depois: [] };
+// 2.0.9.5 (pedido do JF: o sorteio espera a tela de carregamento acabar): o que é sorteio visível (roleta, som) entra
+// nesta fila e roda quando a tela sai (sozinha ou com o toque); sem tela na frente, roda na hora
+function carregarModoDepois(fn) {
+  if (typeof fn !== "function") return;
+  if (carrModo.el) carrModo.depois.push(fn);
+  else fn();
+}
+function carregarModoRodarDepois() {
+  const fila = carrModo.depois.splice(0);
+  fila.forEach((fn) => {
+    try {
+      fn();
+    } catch (e) {}
+  });
+}
 
 function carregarModoInfo(modo) {
   const base = (typeof TELA_INICIAL_MODOS !== "undefined" && TELA_INICIAL_MODOS.find((m) => m.id === modo)) || null;
@@ -43,9 +58,12 @@ function carregarModoMostrar(modo) {
     el.setAttribute("aria-live", "polite");
     const frase = m.frases[Math.floor(Math.random() * m.frases.length)];
     // as mesmas 4 cartas da abertura (A, P, L, C), embaralhando
+    // 2.0.9.5 (pedido do JF: "no Júnior não tem ano, o Júnior é animal; em vez do A azul de ano, o A amarelo de
+    // animal"): o A pega a cor da categoria que existe no modo
+    const corA = m.id === "junior" ? GEM_INFO.ANIMAL.color : "#3b82f6";
     el.innerHTML =
       `<div class="carr-modo-av" aria-hidden="true"></div>` +
-      `<div class="carr-cartas" aria-hidden="true"><i style="--c:#3b82f6;--x:-66px;--r:-14deg">A</i><i style="--c:#ef4444;--x:-22px;--r:-5deg">P</i><i style="--c:#10b981;--x:22px;--r:5deg">L</i><i style="--c:#a855f7;--x:66px;--r:14deg">C</i></div>` +
+      `<div class="carr-cartas" aria-hidden="true"><i style="--c:${corA};--x:-66px;--r:-14deg">A</i><i style="--c:#ef4444;--x:-22px;--r:-5deg">P</i><i style="--c:#10b981;--x:22px;--r:5deg">L</i><i style="--c:#a855f7;--x:66px;--r:14deg">C</i></div>` +
       `<div class="carr-modo-nome"><span aria-hidden="true">${m.ic}</span> ${escapeHtml(m.nome)}</div>` +
       `<div class="carr-modo-frase">${escapeHtml(frase)}</div>` +
       `<div class="carr-modo-barra" aria-hidden="true"><i></i></div>` +
@@ -75,12 +93,13 @@ function carregarModoFechar(agora) {
   const av = carrModo.av;
   carrModo.el = null;
   carrModo.av = null;
-  if (!el) return;
+  if (!el) return carregarModoRodarDepois();
   const tirar = () => {
     try {
       if (av && av.destruir) av.destruir();
     } catch (e) {}
     el.remove();
+    carregarModoRodarDepois();
   };
   if (agora || el.classList.contains("parado")) return tirar();
   el.classList.add("saindo");

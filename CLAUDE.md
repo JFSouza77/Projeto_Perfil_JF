@@ -91,6 +91,8 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
   **Tecido é tecido, sólido é sólido (JF, 01/12/2026):** roupa e pano (venda, cachecol, bandeira, gravata) ondulam e
   caem com desnível, como tecido; chapéu e o que fica na cabeça assentam (inclinam pela base, nunca caem); objeto
   sólido (placa, apito, cartão) se mexe inteiro, firme.
+  **A cor do balão é a cor do avatar que fala (JF, 01/12/2026):** borda, brilho e fundo do balão seguem a forma na
+  tela, não a emoção da fala (a etiqueta continua dizendo a emoção). O avatar nunca cobre botão nem texto.
 - **Marca JF (13/11/2026):** Perfil e Carteira são da mesma "casa": escuro com neon, ícones de traço, a mesma fonte de
   título (Baloo 2), o mesmo C.A.O.S. (núcleo). **Cores:** pode ser colorido e dinâmico, desde que cada cor queira dizer
   alguma coisa; nunca "carnaval de cor" ("às vezes o menos é mais", JF).
