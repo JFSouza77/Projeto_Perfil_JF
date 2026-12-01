@@ -157,6 +157,7 @@ function caosBalaoLado(toast) {
     toast._lado = lado;
     toast.classList.remove("av-dir", "av-cima");
     if (lado) toast.classList.add(lado);
+    if (typeof caosBalaoRedesenhar === "function") caosBalaoRedesenhar(toast); // 2.0.9.5: o desenho segue o novo tamanho
   } catch (e) {}
 }
 // a boca do avatar do balão acompanha o texto que está no balão agora

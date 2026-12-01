@@ -7,7 +7,7 @@
 
   HISTÓRICO (uma linha por versão). Numeração: 1.7.N.M; depois do .9 sobe o número do meio. Log com no máximo 7 itens
   por versão; o 3º número só sobe com o OK do JF; o 2º, com a série fechada + 7 coisas grandes: docs/Regras_dos_Logs.md.
-  2.0.9.5 · 01/12/2026 · Ajustes dos prints do JF: o varal de luzinhas virou o teto da tela (fica parado em cima de tudo); a roleta da Moda da Casa espera a tela de carregamento acabar; o avatar do canto ficou maior, dá pra arrastar (o lugar fica salvo no aparelho) e escorrega pra fora de botão e texto; o avatar do balão cresceu, às vezes fica à direita ou em cima do balão, e a cor do balão é a cor do avatar; o Treinador perdeu a chama da Carteira; no carregamento do Júnior o A é amarelo (Animal), não azul (Ano); Online e Como jogar foram pro começo do Jogar; balão de grito espetado como 🗯️ e tracejado no sussurro; o C.A.O.S. às vezes pensa alto numa nuvem 💭 sem voz, distraído (não sonolento) (pular faz ele pedir desculpa; no 3º pulo ele para); o arrasto do avatar tem limite (nada de sumir na barra de notificações ou embaixo da linha do aparelho). C.A.O.S. 6.1.4.
+  2.0.9.5 · 01/12/2026 · Ajustes dos prints do JF: o varal de luzinhas virou o teto da tela (fica parado em cima de tudo); a roleta da Moda da Casa espera a tela de carregamento acabar; o avatar do canto ficou maior, dá pra arrastar (o lugar fica salvo no aparelho) e escorrega pra fora de botão e texto; o avatar do balão cresceu, às vezes fica à direita ou em cima do balão, e a cor do balão é a cor do avatar; o Treinador perdeu a chama da Carteira; no carregamento do Júnior o A é amarelo (Animal), não azul (Ano); Online e Como jogar foram pro começo do Jogar; balões ovais (nada de retângulo): espetado como 🗯️ no grito, tracejado no sussurro; o C.A.O.S. às vezes pensa alto numa nuvem 💭 sem voz, distraído (não sonolento) (pular faz ele pedir desculpa; no 3º pulo ele para); o arrasto do avatar tem limite (nada de sumir na barra de notificações ou embaixo da linha do aparelho). C.A.O.S. 6.1.4.
   2.0.9.4 · 01/12/2026 · Brand New Game (nome da 2.0, pedido do JF). Voz e boca leem "Caos" (sem soletrar nem pausar nos pontos). Às Cegas: as cartas rodam pelas 5 categorias e cada coroa tem a cor e o formato da categoria. Abertura mais lenta; cortina "Voltando pra partida…" no fim dos intervalos (também no celular). Música nova dos intervalos (caixinha), sons de transição e de coroa. Tela inicial com voz. Avatares (tecido é tecido, sólido é sólido): venda de pano mais larga que cai com desnível, espia e pisca; cachecol de tecido; chapéus assentam na cabeça; gravata em pêndulo; bandeira tremulando; lupa que aumenta o olho. C.A.O.S. 6.1.3.
   2.0.9.3 · 01/12/2026 · Perfil às Cegas com regras completas (pedido do JF): acertou = 1 coroa, primeiro a 3 vence (limite de 10 cartas; empate no topo vai pro duelo só entre os empatados; depois, fichas); fichas como moeda; 5ª e 10ª são Cartas de Ouro (fichas em dobro); lojinha com 5 itens (Relógio Extra, Régua, Dica Secreta, Segunda Chance, Primeira Letra), o que o item mostra vai só pra quem usou. Corrida contra o Tempo só online (chave CORRIDA_SO_ONLINE). Musiquinha de elevador nas lojinhas (pedido do JF: bossa gerada no próprio jogo, bem baixinha, só com a lojinha na tela, segue o 🔊 Som e abaixa quando o C.A.O.S. fala). Regras em docs/Perfil_as_Cegas_Regras.md. C.A.O.S. 6.1.2. Build 2093.
   2.0.9.2 · 01/12/2026 · Formas novas do C.A.O.S. (pedido do JF): Capeta do Hardcore, VAR (contestou a resposta: chama o VAR!), Vendado (Às Cegas), Cronometrista (Corrida) e Relâmpago (Express); cartão vermelho pro chute absurdo e pro "não vale"; calmo na mesa, ele fica com a cara do modo. 95 formas. Regra do C.A.O.S. vivo: a boca acompanha toda a fala (abre e fecha pelo tamanho do texto), o olho pisca e todo acessório se mexe (o Vendado espia); sincronia milimétrica com a voz (o som manda: pedaço, palavra, volume; sem voz, respira na vírgula e no ponto; a virada de emoção troca o rosto na hora); boca que fala (formato de cada som); 5 formas de humor (Todo Prosa, Apavorado, Ansioso, Entediado, Estressado); C.A.O.S. reativo (toque pelo humor, ajustes, dedo nervoso, reclamação com a galera, piada). C.A.O.S. 6.1.1. Build 2092.
@@ -13045,28 +13045,34 @@ html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
 .pc-piada { width:100%; margin:4px 0 8px; }
 
 /* 2.0.9.5 (pedido do JF: "eufórico ou brigando, o balão fica espetadinho, como balão de grito; calmo ou sussurrando,
-   fica pontilhado, tracejado, como se falasse em voz baixa"). A moldura espetada é um desenho na cor da forma
-   (--grito-img, feito no 17d-pensar-alto.js) que se repete pelas bordas; o brilho vem do filtro. */
-/* os espetos ficam pra fora do balão (margem negativa), pra não apertar o texto */
-.jf-toast-overlay.caos-emo.toast-av-on.bal-grito::before {
-  margin: -9px;
-  height: calc(100% + 18px);
-  border: 22px solid transparent;
-  border-image: var(--grito-img) 16 fill round;
-  background: none;
+   fica pontilhado, tracejado"; ajuste: "os balões estão muito quadrados… mais arredondados, pra dar um ar mais natural
+   à fala"). O contorno do balão é um desenho (--bal-img, feito no 17d-pensar-alto.js) no tamanho exato dele: oval liso,
+   tracejado (sussurro), espetado (grito) ou de nuvem (pensamento). O desenho passa 10 px da caixa do texto, pra parte
+   redonda não apertar as palavras; o rabinho anda junto. */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg::before {
+  margin: -10px;
+  height: calc(100% + 20px);
+  border: none;
   border-radius: 0;
+  background: var(--bal-img) center / 100% 100% no-repeat !important;
   box-shadow: none;
-  filter: drop-shadow(0 0 calc(3px + 8px * var(--emo-k, 0.4)) var(--emo-cor));
+  filter: drop-shadow(0 8px 16px #0009) drop-shadow(0 0 calc(3px + 9px * var(--emo-k, 0.3)) var(--emo-cor));
 }
-.jf-toast-overlay.caos-emo.toast-av-on.bal-grito.av-cima::before { height: calc(100% - 110px + 18px); }
-@media (min-width: 900px) { .jf-toast-overlay.caos-emo.toast-av-on.bal-grito.av-cima::before { height: calc(100% - 134px + 18px); } }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::before { height: calc(100% - 110px + 20px); }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg::after { left: 98px; }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-dir::after { left: auto; right: 98px; }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::after { left: 50%; top: 100px; }
+@media (min-width: 900px) {
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::before { height: calc(100% - 134px + 20px); }
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg::after { left: 122px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-dir::after { left: auto; right: 122px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::after { left: 50%; top: 124px; }
+}
+/* o grito não tem rabinho de pano: os espetos já apontam pra todo lado */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.bal-grito::after { display: none; }
 .jf-toast-overlay.caos-emo.toast-av-on.bal-grito .toast-txt { font-weight: 800; letter-spacing: 0.01em; }
 .jf-toast-overlay.toast-av-on.bal-grito.show .toast-txt { animation: avBalaoGrito 0.42s 0.16s ease-out both; }
 @keyframes avBalaoGrito { 0% { opacity: 0; transform: scale(0.9); } 40% { opacity: 1; transform: scale(1.04) rotate(-1deg); } 70% { transform: scale(0.99) rotate(0.6deg); } 100% { transform: none; } }
-.jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro::before {
-  border-style: dashed;
-  box-shadow: 0 8px 30px #0009, 0 0 6px color-mix(in srgb, var(--emo-cor) 45%, transparent);
-}
 .jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro .toast-txt { font-style: italic; opacity: 0.94; }
 .jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro::after { border-left-style: dashed; border-bottom-style: dashed; }
 html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation: none !important; }
@@ -13095,15 +13101,15 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 @keyframes cpEntra { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } to { opacity: 1; transform: translateX(-50%); } }
 @keyframes cpSai { to { opacity: 0; transform: translateX(-50%) translateY(-6px); } }
 .caos-pensa .cp-av { position: absolute; left: 0; top: 50%; width: 100px; margin-top: -50px; filter: drop-shadow(0 0 4px var(--cor)); }
-/* 2.0.9.5 (JF: "pensamento é 💭"): nuvem com gomos redondos em toda a volta (moldura --nuvem-img, na cor da forma) */
+/* 2.0.9.5 (JF: "pensamento é 💭"; "menos quadrado"): nuvem oval com gomos em toda a volta (--nuvem-img, desenhada no
+   tamanho do texto, na cor da forma) */
 .caos-pensa .cp-nuvem {
   position: relative;
   flex: 1;
   pointer-events: auto;
   cursor: pointer;
-  padding: 4px 40px 4px 8px;
-  border: 22px solid transparent;
-  border-image: var(--nuvem-img) 16 fill round;
+  padding: 22px 50px 22px 26px;
+  background: var(--nuvem-img) center / 100% 100% no-repeat;
   color: #eef;
   filter: drop-shadow(0 6px 14px #0009) drop-shadow(0 0 6px var(--cor));
   font-size: 0.98rem;
@@ -13113,7 +13119,7 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 .caos-pensa .cp-txt { font-style: italic; }
 .caos-pensa .cp-pula {
   position: absolute;
-  right: 8px;
+  right: 16px;
   top: 50%;
   transform: translateY(-50%);
   width: 34px;
@@ -53544,6 +53550,7 @@ function caosBalaoLado(toast) {
     toast._lado = lado;
     toast.classList.remove("av-dir", "av-cima");
     if (lado) toast.classList.add(lado);
+    if (typeof caosBalaoRedesenhar === "function") caosBalaoRedesenhar(toast); // 2.0.9.5: o desenho segue o novo tamanho
   } catch (e) {}
 }
 // a boca do avatar do balão acompanha o texto que está no balão agora
@@ -53744,24 +53751,96 @@ function caosBalaoCutucar(ev) {
  *  · não pulou: a nuvem some sozinha (8 s) e ninguém leva bronca. Nunca mexe com a raiva dele. */
 const CAOS_BALAO_GRITO = new Set(["raiva", "furia", "festa"]);
 const CAOS_BALAO_SUSSURRO = new Set(["calmo", "carinho", "alivio", "recompondo", "vergonha"]);
-// a moldura é um desenho (svg) na cor da forma, repetido pelas bordas (border-image): cada pedaço de 16 tem os seus
-// detalhes, e os cantos têm os maiores
-// 2.0.9.5 (JF: "grito é 🗯️"): espetos desiguais (uns maiores, outros menores), como o balão de raiva dos quadrinhos;
-// antes eram dentinhos iguais, parecia serrote
-function caosBalaoMolduraImg(d, cor, bg) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><path d="${d}" fill="${bg}" stroke="${cor}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+// 2.0.9.5 (ajuste, JF: "os balões estão muito quadrados… um pouquinho mais arredondados, menos retangular e quadradão,
+// pra dar um ar mais natural à fala"): o balão não é mais um retângulo de cantos redondos. O contorno é desenhado (svg)
+// no tamanho exato de cada balão, numa forma oval "gordinha" (superelipse: redonda, mas sem apertar o texto nos cantos):
+//  · normal: o oval liso;  · sussurro: o mesmo oval, tracejado;
+//  · grito 🗯️: espetos desiguais em volta do oval;  · pensamento 💭: gomos de nuvem em volta do oval.
+// A cor é a da forma que fala (regra do JF). O desenho refaz quando o balão muda de tamanho.
+const CAOS_BALAO_N = 3; // 2 = elipse; quanto maior, mais quadrado. 3 fica oval sem cortar o texto
+function caosBalaoPontoOval(cx, cy, a, b, t) {
+  const c = Math.cos(t),
+    s = Math.sin(t),
+    e = 2 / CAOS_BALAO_N;
+  return [cx + a * Math.sign(c) * Math.pow(Math.abs(c), e), cy + b * Math.sign(s) * Math.pow(Math.abs(s), e)];
+}
+const CAOS_GRITO_ESPETOS = [1, 0.5, 0.85, 0.4, 0.95, 0.6, 0.75, 0.45]; // tamanhos desiguais, como 🗯️
+function caosBalaoContorno(tipo, w, h) {
+  const cx = w / 2,
+    cy = h / 2,
+    f = (n) => n.toFixed(1);
+  const perim = Math.PI * (w + h) * 0.5;
+  if (tipo === "grito") {
+    const n = Math.max(14, Math.round(perim / 30)),
+      base = 15;
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      const t0 = (i / n) * 2 * Math.PI,
+        t1 = ((i + 0.5) / n) * 2 * Math.PI;
+      const [x0, y0] = caosBalaoPontoOval(cx, cy, cx - base, cy - base, t0);
+      const L = 4 + 9 * CAOS_GRITO_ESPETOS[i % CAOS_GRITO_ESPETOS.length];
+      const [x1, y1] = caosBalaoPontoOval(cx, cy, cx - base + L, cy - base + L, t1);
+      d += (i ? "L" : "M") + f(x0) + " " + f(y0) + "L" + f(x1) + " " + f(y1);
+    }
+    return d + "Z";
+  }
+  if (tipo === "nuvem") {
+    const n = Math.max(10, Math.round(perim / 44)),
+      base = 10;
+    const pts = [];
+    for (let i = 0; i < n; i++) pts.push(caosBalaoPontoOval(cx, cy, cx - base, cy - base, (i / n) * 2 * Math.PI));
+    let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+    for (let i = 1; i <= n; i++) {
+      const [x0, y0] = pts[i - 1],
+        [x1, y1] = pts[i % n];
+      const r = Math.hypot(x1 - x0, y1 - y0) * 0.58;
+      d += "A" + f(r) + " " + f(r) + " 0 0 1 " + f(x1) + " " + f(y1); // gomo pra fora
+    }
+    return d + "Z";
+  }
+  let d = "";
+  for (let i = 0; i < 96; i++) {
+    const [x, y] = caosBalaoPontoOval(cx, cy, cx - 2, cy - 2, (i / 96) * 2 * Math.PI);
+    d += (i ? "L" : "M") + f(x) + " " + f(y);
+  }
+  return d + "Z";
+}
+function caosBalaoDesenho(tipo, w, h, cor, bg) {
+  const traco = tipo === "sussurro" ? ' stroke-dasharray="8 6" stroke-linecap="round"' : "";
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.round(w)} ${Math.round(h)}" width="${Math.round(w)}" height="${Math.round(h)}" preserveAspectRatio="none">` +
+    `<path d="${caosBalaoContorno(tipo, w, h)}" fill="${bg}" stroke="${cor}" stroke-width="${tipo === "grito" ? 2.4 : 2.2}" stroke-linejoin="round"${traco}/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
-const CAOS_MOLDURA_GRITO =
-  "M16 13 L20 5 L23 12 L28 1 L32 13 L46 2 L35 16 L43 21 L36 24 L47 28 L35 32 L45 46 L32 35 L27 44 L24 36 L19 46 L16 35 L2 45 L13 32 L4 27 L12 24 L1 19 L13 16 L3 2 Z";
-// 2.0.9.5 (JF: "pensamento é 💭"): a nuvem, com gomos redondos em toda a volta
-const CAOS_MOLDURA_NUVEM =
-  "M16 12 A8 8 0 0 1 32 12 A6 6 0 1 1 36 16 A8 8 0 0 1 36 32 A6 6 0 1 1 32 36 A8 8 0 0 1 16 36 A6 6 0 1 1 12 32 A8 8 0 0 1 12 16 A6 6 0 1 1 16 12 Z";
-function caosBalaoGritoImg(cor, bg) {
-  return caosBalaoMolduraImg(CAOS_MOLDURA_GRITO, cor, bg);
+// o balão de fala do C.A.O.S. (com avatar): guarda o jeito e a cor e desenha no tamanho do ::before
+function caosBalaoRedesenhar(toast) {
+  try {
+    if (!toast || !toast._balK || !toast.classList.contains("toast-av-on") || !toast.classList.contains("caos-emo")) {
+      if (toast) toast.classList.remove("bal-svg");
+      return;
+    }
+    toast.classList.add("bal-svg");
+    const cs = getComputedStyle(toast, "::before");
+    const w = parseFloat(cs.width),
+      h = parseFloat(cs.height);
+    if (!(w > 20 && h > 20)) return;
+    const chave = [toast._balTipo, Math.round(w), Math.round(h), toast._balK.cor].join("|");
+    if (toast._balChave === chave) return;
+    toast._balChave = chave;
+    toast.style.setProperty("--bal-img", caosBalaoDesenho(toast._balTipo, w, h, toast._balK.cor, toast._balK.bg));
+  } catch (e) {}
 }
-function caosBalaoNuvemImg(cor, bg) {
-  return caosBalaoMolduraImg(CAOS_MOLDURA_NUVEM, cor, bg);
+function caosBalaoVigiarTamanho(toast) {
+  if (!toast || toast._balRo || typeof ResizeObserver !== "function") return;
+  let raf = 0;
+  toast._balRo = new ResizeObserver(() => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      caosBalaoRedesenhar(toast);
+    });
+  });
+  toast._balRo.observe(toast);
 }
 function caosBalaoJeito(toast, emo, forma) {
   try {
@@ -53770,10 +53849,25 @@ function caosBalaoJeito(toast, emo, forma) {
     const sussurro = !!emo && !grito && CAOS_BALAO_SUSSURRO.has(emo);
     toast.classList.toggle("bal-grito", grito);
     toast.classList.toggle("bal-sussurro", sussurro);
-    if (grito) {
-      const k = (typeof caosBalaoCores === "function" && caosBalaoCores(emo, forma)) || null;
-      if (k) toast.style.setProperty("--grito-img", caosBalaoGritoImg(k.cor, k.bg));
-    }
+    toast._balTipo = grito ? "grito" : sussurro ? "sussurro" : "normal";
+    toast._balK = emo && typeof caosBalaoCores === "function" ? caosBalaoCores(emo, forma) : null;
+    caosBalaoVigiarTamanho(toast);
+    caosBalaoRedesenhar(toast);
+    requestAnimationFrame(() => caosBalaoRedesenhar(toast)); // o avatar entra logo depois e o tamanho final vem no quadro seguinte
+  } catch (e) {}
+}
+// a nuvem do "pensar alto" (2.0.9.5): mesmo desenho, com gomos
+function caosPensaNuvemDesenhar(el) {
+  try {
+    const n = el && el.querySelector(".cp-nuvem");
+    if (!n) return;
+    const w = n.offsetWidth,
+      h = n.offsetHeight;
+    if (!(w > 20 && h > 20)) return;
+    const cs = getComputedStyle(el);
+    const cor = cs.getPropertyValue("--cor").trim() || "#3ef0ff",
+      bg = cs.getPropertyValue("--fundo").trim() || "rgba(14,22,40,0.96)";
+    n.style.setProperty("--nuvem-img", caosBalaoDesenho("nuvem", w, h, cor, bg));
   } catch (e) {}
 }
 
@@ -53877,7 +53971,6 @@ function caosPensarAlto(texto) {
       el.style.setProperty("--cor", F.cor);
       const bg = (typeof caosBalaoCorFundo === "function" && caosBalaoCorFundo(F.cor)) || "rgba(14,22,40,0.96)";
       el.style.setProperty("--fundo", bg);
-      el.style.setProperty("--nuvem-img", caosBalaoNuvemImg(F.cor, bg)); // 2.0.9.5: a nuvem 💭 na cor da forma
     }
     el.innerHTML =
       `<div class="cp-av" aria-hidden="true"></div>` +
@@ -53885,6 +53978,7 @@ function caosPensarAlto(texto) {
       `<div class="cp-nuvem"><span class="cp-rotulo" aria-hidden="true">pensando alto</span><span class="cp-txt">💭 ${escapeHtml(t)}</span>` +
       `<button type="button" class="cp-pula" aria-label="Pular o pensamento do C.A.O.S.">⏭️</button></div>`;
     document.body.appendChild(el);
+    caosPensaNuvemDesenhar(el); // 2.0.9.5: a nuvem 💭 no tamanho do texto, na cor da forma
     caosPensa.el = el;
     caosPensa.ate = Date.now() + CAOS_PENSA_MS;
     try {

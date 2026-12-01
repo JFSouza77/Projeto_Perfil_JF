@@ -13,24 +13,96 @@
  *  · não pulou: a nuvem some sozinha (8 s) e ninguém leva bronca. Nunca mexe com a raiva dele. */
 const CAOS_BALAO_GRITO = new Set(["raiva", "furia", "festa"]);
 const CAOS_BALAO_SUSSURRO = new Set(["calmo", "carinho", "alivio", "recompondo", "vergonha"]);
-// a moldura é um desenho (svg) na cor da forma, repetido pelas bordas (border-image): cada pedaço de 16 tem os seus
-// detalhes, e os cantos têm os maiores
-// 2.0.9.5 (JF: "grito é 🗯️"): espetos desiguais (uns maiores, outros menores), como o balão de raiva dos quadrinhos;
-// antes eram dentinhos iguais, parecia serrote
-function caosBalaoMolduraImg(d, cor, bg) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><path d="${d}" fill="${bg}" stroke="${cor}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+// 2.0.9.5 (ajuste, JF: "os balões estão muito quadrados… um pouquinho mais arredondados, menos retangular e quadradão,
+// pra dar um ar mais natural à fala"): o balão não é mais um retângulo de cantos redondos. O contorno é desenhado (svg)
+// no tamanho exato de cada balão, numa forma oval "gordinha" (superelipse: redonda, mas sem apertar o texto nos cantos):
+//  · normal: o oval liso;  · sussurro: o mesmo oval, tracejado;
+//  · grito 🗯️: espetos desiguais em volta do oval;  · pensamento 💭: gomos de nuvem em volta do oval.
+// A cor é a da forma que fala (regra do JF). O desenho refaz quando o balão muda de tamanho.
+const CAOS_BALAO_N = 3; // 2 = elipse; quanto maior, mais quadrado. 3 fica oval sem cortar o texto
+function caosBalaoPontoOval(cx, cy, a, b, t) {
+  const c = Math.cos(t),
+    s = Math.sin(t),
+    e = 2 / CAOS_BALAO_N;
+  return [cx + a * Math.sign(c) * Math.pow(Math.abs(c), e), cy + b * Math.sign(s) * Math.pow(Math.abs(s), e)];
+}
+const CAOS_GRITO_ESPETOS = [1, 0.5, 0.85, 0.4, 0.95, 0.6, 0.75, 0.45]; // tamanhos desiguais, como 🗯️
+function caosBalaoContorno(tipo, w, h) {
+  const cx = w / 2,
+    cy = h / 2,
+    f = (n) => n.toFixed(1);
+  const perim = Math.PI * (w + h) * 0.5;
+  if (tipo === "grito") {
+    const n = Math.max(14, Math.round(perim / 30)),
+      base = 15;
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      const t0 = (i / n) * 2 * Math.PI,
+        t1 = ((i + 0.5) / n) * 2 * Math.PI;
+      const [x0, y0] = caosBalaoPontoOval(cx, cy, cx - base, cy - base, t0);
+      const L = 4 + 9 * CAOS_GRITO_ESPETOS[i % CAOS_GRITO_ESPETOS.length];
+      const [x1, y1] = caosBalaoPontoOval(cx, cy, cx - base + L, cy - base + L, t1);
+      d += (i ? "L" : "M") + f(x0) + " " + f(y0) + "L" + f(x1) + " " + f(y1);
+    }
+    return d + "Z";
+  }
+  if (tipo === "nuvem") {
+    const n = Math.max(10, Math.round(perim / 44)),
+      base = 10;
+    const pts = [];
+    for (let i = 0; i < n; i++) pts.push(caosBalaoPontoOval(cx, cy, cx - base, cy - base, (i / n) * 2 * Math.PI));
+    let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+    for (let i = 1; i <= n; i++) {
+      const [x0, y0] = pts[i - 1],
+        [x1, y1] = pts[i % n];
+      const r = Math.hypot(x1 - x0, y1 - y0) * 0.58;
+      d += "A" + f(r) + " " + f(r) + " 0 0 1 " + f(x1) + " " + f(y1); // gomo pra fora
+    }
+    return d + "Z";
+  }
+  let d = "";
+  for (let i = 0; i < 96; i++) {
+    const [x, y] = caosBalaoPontoOval(cx, cy, cx - 2, cy - 2, (i / 96) * 2 * Math.PI);
+    d += (i ? "L" : "M") + f(x) + " " + f(y);
+  }
+  return d + "Z";
+}
+function caosBalaoDesenho(tipo, w, h, cor, bg) {
+  const traco = tipo === "sussurro" ? ' stroke-dasharray="8 6" stroke-linecap="round"' : "";
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.round(w)} ${Math.round(h)}" width="${Math.round(w)}" height="${Math.round(h)}" preserveAspectRatio="none">` +
+    `<path d="${caosBalaoContorno(tipo, w, h)}" fill="${bg}" stroke="${cor}" stroke-width="${tipo === "grito" ? 2.4 : 2.2}" stroke-linejoin="round"${traco}/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
-const CAOS_MOLDURA_GRITO =
-  "M16 13 L20 5 L23 12 L28 1 L32 13 L46 2 L35 16 L43 21 L36 24 L47 28 L35 32 L45 46 L32 35 L27 44 L24 36 L19 46 L16 35 L2 45 L13 32 L4 27 L12 24 L1 19 L13 16 L3 2 Z";
-// 2.0.9.5 (JF: "pensamento é 💭"): a nuvem, com gomos redondos em toda a volta
-const CAOS_MOLDURA_NUVEM =
-  "M16 12 A8 8 0 0 1 32 12 A6 6 0 1 1 36 16 A8 8 0 0 1 36 32 A6 6 0 1 1 32 36 A8 8 0 0 1 16 36 A6 6 0 1 1 12 32 A8 8 0 0 1 12 16 A6 6 0 1 1 16 12 Z";
-function caosBalaoGritoImg(cor, bg) {
-  return caosBalaoMolduraImg(CAOS_MOLDURA_GRITO, cor, bg);
+// o balão de fala do C.A.O.S. (com avatar): guarda o jeito e a cor e desenha no tamanho do ::before
+function caosBalaoRedesenhar(toast) {
+  try {
+    if (!toast || !toast._balK || !toast.classList.contains("toast-av-on") || !toast.classList.contains("caos-emo")) {
+      if (toast) toast.classList.remove("bal-svg");
+      return;
+    }
+    toast.classList.add("bal-svg");
+    const cs = getComputedStyle(toast, "::before");
+    const w = parseFloat(cs.width),
+      h = parseFloat(cs.height);
+    if (!(w > 20 && h > 20)) return;
+    const chave = [toast._balTipo, Math.round(w), Math.round(h), toast._balK.cor].join("|");
+    if (toast._balChave === chave) return;
+    toast._balChave = chave;
+    toast.style.setProperty("--bal-img", caosBalaoDesenho(toast._balTipo, w, h, toast._balK.cor, toast._balK.bg));
+  } catch (e) {}
 }
-function caosBalaoNuvemImg(cor, bg) {
-  return caosBalaoMolduraImg(CAOS_MOLDURA_NUVEM, cor, bg);
+function caosBalaoVigiarTamanho(toast) {
+  if (!toast || toast._balRo || typeof ResizeObserver !== "function") return;
+  let raf = 0;
+  toast._balRo = new ResizeObserver(() => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      caosBalaoRedesenhar(toast);
+    });
+  });
+  toast._balRo.observe(toast);
 }
 function caosBalaoJeito(toast, emo, forma) {
   try {
@@ -39,10 +111,25 @@ function caosBalaoJeito(toast, emo, forma) {
     const sussurro = !!emo && !grito && CAOS_BALAO_SUSSURRO.has(emo);
     toast.classList.toggle("bal-grito", grito);
     toast.classList.toggle("bal-sussurro", sussurro);
-    if (grito) {
-      const k = (typeof caosBalaoCores === "function" && caosBalaoCores(emo, forma)) || null;
-      if (k) toast.style.setProperty("--grito-img", caosBalaoGritoImg(k.cor, k.bg));
-    }
+    toast._balTipo = grito ? "grito" : sussurro ? "sussurro" : "normal";
+    toast._balK = emo && typeof caosBalaoCores === "function" ? caosBalaoCores(emo, forma) : null;
+    caosBalaoVigiarTamanho(toast);
+    caosBalaoRedesenhar(toast);
+    requestAnimationFrame(() => caosBalaoRedesenhar(toast)); // o avatar entra logo depois e o tamanho final vem no quadro seguinte
+  } catch (e) {}
+}
+// a nuvem do "pensar alto" (2.0.9.5): mesmo desenho, com gomos
+function caosPensaNuvemDesenhar(el) {
+  try {
+    const n = el && el.querySelector(".cp-nuvem");
+    if (!n) return;
+    const w = n.offsetWidth,
+      h = n.offsetHeight;
+    if (!(w > 20 && h > 20)) return;
+    const cs = getComputedStyle(el);
+    const cor = cs.getPropertyValue("--cor").trim() || "#3ef0ff",
+      bg = cs.getPropertyValue("--fundo").trim() || "rgba(14,22,40,0.96)";
+    n.style.setProperty("--nuvem-img", caosBalaoDesenho("nuvem", w, h, cor, bg));
   } catch (e) {}
 }
 
@@ -146,7 +233,6 @@ function caosPensarAlto(texto) {
       el.style.setProperty("--cor", F.cor);
       const bg = (typeof caosBalaoCorFundo === "function" && caosBalaoCorFundo(F.cor)) || "rgba(14,22,40,0.96)";
       el.style.setProperty("--fundo", bg);
-      el.style.setProperty("--nuvem-img", caosBalaoNuvemImg(F.cor, bg)); // 2.0.9.5: a nuvem 💭 na cor da forma
     }
     el.innerHTML =
       `<div class="cp-av" aria-hidden="true"></div>` +
@@ -154,6 +240,7 @@ function caosPensarAlto(texto) {
       `<div class="cp-nuvem"><span class="cp-rotulo" aria-hidden="true">pensando alto</span><span class="cp-txt">💭 ${escapeHtml(t)}</span>` +
       `<button type="button" class="cp-pula" aria-label="Pular o pensamento do C.A.O.S.">⏭️</button></div>`;
     document.body.appendChild(el);
+    caosPensaNuvemDesenhar(el); // 2.0.9.5: a nuvem 💭 no tamanho do texto, na cor da forma
     caosPensa.el = el;
     caosPensa.ate = Date.now() + CAOS_PENSA_MS;
     try {
