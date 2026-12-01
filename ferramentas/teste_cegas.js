@@ -142,6 +142,31 @@ const ARQ = acharMestre(process.argv[2]);
     const tela = document.getElementById("cgTela");
     o.telaTemLoja = !!tela && tela.querySelectorAll(".cg-loja li").length === Object.keys(CG_LOJA).length && !!tela.querySelector(".cg-priv") && !tela.innerHTML.includes(cg.carta.resp);
     o.lojaEm0ou5 = Object.keys(CG_LOJA).length % 5 === 0 && Object.values(CG_FALAS).every((l) => l.length === 5);
+    // 16b) 2.0.9.3 (pedido do JF): musiquinha de elevador só com a lojinha aberta; segue o 🔊 Som
+    soundOn = true;
+    cgLojaAberta = true;
+    cgDesenharHost();
+    lojaMusicaVigiar();
+    const tocouAberta = lojaMusica.tocando === true;
+    await esp(700); // o agendador já colocou notas na fila
+    const andou = lojaMusica.tempoIdx > 0;
+    cgLojaAberta = false;
+    cgDesenharHost();
+    lojaMusicaVigiar();
+    const parouFechada = lojaMusica.tocando === false;
+    cgLojaAberta = true;
+    cgDesenharHost();
+    soundOn = false;
+    lojaMusicaVigiar();
+    const semSom = lojaMusica.tocando === false;
+    soundOn = true;
+    cgLojaAberta = false;
+    cgDesenharHost();
+    lojaMusicaVigiar();
+    const previa = await lojaMusicaPrevia(3);
+    let pico = 0;
+    previa.getChannelData(0).forEach((x) => (pico = Math.max(pico, Math.abs(x))));
+    o.musicaDaLojinha = tocouAberta && andou && parouFechada && semSom && pico > 0.01 && pico < 1;
     // 17) a Corrida é só online: sem sala, não começa (a chave volta tudo como era)
     const salaOrig = salaOnlineAberta;
     salaOnlineAberta = () => false;
