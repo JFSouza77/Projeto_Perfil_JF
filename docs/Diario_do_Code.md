@@ -39,6 +39,26 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.3 (ajustes) · prints do JF na 2.0.9.2
+
+- **O que o JF viu:** (1) balão com avatar e etiqueta escrito "[C.A.O.S.] …" (sobra); (2) "Era 👸, agora é 👑. Anne
+  chegou se achando…" num aviso amarelo, sem avatar; (3) o avatar do canto por cima da Idade e do "Sortear quem
+  começa" no cadastro; (4) Equipe dizendo "ou Corrida" sem avisar que ela virou só online.
+- **Causa:** (1) o texto do balão levava o prefixo junto. (2) as falas da memória (`memoria.trocouEmoji`,
+  `trocouHumor`, `recordePessoal`, `tempoMedio`) são funções e o `caosFalasMontar` só põe o prefixo nas falas em texto;
+  sem "[C.A.O.S.]" o `showToastMessage` trata como aviso comum. (3) `caosAvatarNaHora` só olhava se a tela do jogo
+  estava aberta, e o cadastro fica nela.
+- **Mudou:** (1) o prefixo vai num `<span class="toast-pref">` (host e convidado) e o CSS esconde com `.toast-av-on`;
+  o texto por dentro continua inteiro (voz, silêncio e testes não mudam). (2) `caosComPrefixo` nas boas-vindas
+  (`07-momentos-da-partida.js`). (3) sem `starterChosen`, o avatar do canto não aparece (no celular, igual). (4) texto
+  da Equipe.
+- **Teste que segura:** `teste_avatar` (5 pontos novos: cadastro sem canto, partida com canto, prefixo some e volta,
+  troca de emoji vira fala do C.A.O.S.).
+- **Mapa:** "fala do C.A.O.S. saiu como aviso amarelo" → a fala é função sem "[C.A.O.S.]" (varri todos os bancos:
+  boas-vindas e falas do tabuleiro corrigidas; `metadeDaCarta` ganha o prefixo em quem chama; `caosSaiu*`,
+  `especialExpress*`, `var.*` são avisos de sistema de propósito; `autoConsciencia`, `bolaTaxa` e `autoZoeiraGiria`
+  são pedaços colados numa fala que já tem o prefixo).
+
 ### 01/12/2026 · 2.0.9.3 · Perfil às Cegas com regras completas e lojinha; Corrida só online (pedido do JF)
 
 - **Pedido:** "a gente nem definiu como vence o Às Cegas (tempo? pontos? coroa? tabuleiro?); tem duelo, rodada bônus…

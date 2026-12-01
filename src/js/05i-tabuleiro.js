@@ -687,10 +687,11 @@ function tabCaosNoTabuleiro(tipo) {
     if (tipo === "peao") {
       const sel = document.querySelector("#tabLobby .tb-peao.tb-sel");
       const p = sel && tabPecasDaPartida().find((q) => q.k === sel.dataset.k);
-      const fala = p && getRandomReaction(V.peao, p.titulo.replace(/: casa -?\d+$/, ""));
+      // 2.0.9.3 (mesmo defeito do print do JF): estas falas são funções sem "[C.A.O.S.]" e saíam como aviso comum
+      const fala = p && caosComPrefixo(getRandomReaction(V.peao, p.titulo.replace(/: casa -?\d+$/, "")));
       if (fala) caosFalaAgendar(() => fala, 400, "baixa");
     } else if (V[tipo]) {
-      const fala = getRandomReaction(V[tipo]);
+      const fala = caosComPrefixo(getRandomReaction(V[tipo]));
       if (fala) caosFalaAgendar(() => fala, 400, "baixa");
     }
   } catch (e) {}

@@ -791,7 +791,16 @@ function caosToastTexto(toast, texto) {
   if (ehCaos) {
     const tx = document.createElement("span");
     tx.className = "toast-txt";
-    tx.textContent = limpo;
+    // 2.0.9.3 (print do JF): no balão com avatar, o "[C.A.O.S.]" sobrava (o desenho e a etiqueta já dizem quem
+    // fala). O prefixo vai num pedaço próprio que o CSS esconde com o avatar; o texto continua inteiro por dentro.
+    const m = limpo.match(/^(\s*\[C\.A\.O\.S\.\]\s*)([\s\S]*)$/);
+    if (m) {
+      const pf = document.createElement("span");
+      pf.className = "toast-pref";
+      pf.textContent = m[1];
+      tx.appendChild(pf);
+      tx.appendChild(document.createTextNode(m[2]));
+    } else tx.textContent = limpo;
     toast.appendChild(tx);
   } else toast.textContent = limpo;
   if (ehCaos && toast.dataset.emo && CAOS_EMOS[toast.dataset.emo]) {

@@ -2703,7 +2703,7 @@ function renderModeCardDescs() {
       : "O jogo sorteia o modo: Júnior, Clássico, Hardcore, Old School ou Express.",
   );
   set("mcDescVersus", `Cada um por si. De ${MIN_PLAYERS} a ${MAX_PLAYERS} jogadores, o Mestre roda a cada carta. Todos os modos, inclusive a Corrida e o Modo C.A.O.S.`);
-  set("mcDescEquipe", "Times sorteados equilibrando as idades. 4, 6, 8, 9 ou 10 jogadores, até 5 equipes (🔴🔵🟢⚫⚪). Clássico, Hardcore, Old School ou Corrida.");
+  set("mcDescEquipe", "Times sorteados equilibrando as idades. 4, 6, 8, 9 ou 10 jogadores, até 5 equipes (🔴🔵🟢⚫⚪). Clássico, Hardcore, Old School ou Corrida (só online)."); // 2.0.9.3 (print do JF): a Corrida virou só online
 }
 function atualizarRotuloModo() {
   const el = document.getElementById("trocarModoLabel");
