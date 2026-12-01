@@ -11,13 +11,13 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    ate: "2.0.9", // a lista junta os ajustes até essa versão
+    ate: "2.0.9.1", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
     nome: "Cara Nova",
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
     itens: [
       "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
-      "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias.",
+      "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias. Antes de cada partida, cada modo tem a sua tela de carregamento, com a cor e o jeito dele.",
       "🤖 C.A.O.S. na mesa: em qualquer modo ele aparece no canto da tela durante a partida e muda de forma com o humor. Dá pra desligar em Acessibilidade.",
       "🙈 Perfil às Cegas: modo novo, só online. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. Ele aceita erro de digitação e o sobrenome; achou injusto, dá pra contestar. E o online saiu do selo de teste.",
       "🧠 Curiosidades do C.A.O.S.: depois de algumas cartas, ele conta algo legal sobre a carta que acabou. No Júnior aparece mais; nos outros modos, de vez em quando. Dá pra deixar em Poucas ou desligar em Acessibilidade.",

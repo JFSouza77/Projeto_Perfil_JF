@@ -63,14 +63,14 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 2202 | showToastMessage, getRandomReaction | sorteioMestreJf |
 | 2237 | showToastMessage | - |
 | 2238 | getRandomReaction | - |
-| 2375 | caosFalaAgendar, getRandomReaction | desistiuBonus |
-| 2388 | caosFalaAgendar, getRandomReaction | desistiu |
-| 2487 | getRandomReaction | caosCofrinhoUso |
-| 2499 | showToastMessage, getRandomReaction | mercyPontos |
-| 2503 | showToastMessage, getRandomReaction | mercyBonus |
-| 2534 | showToastMessage | - |
-| 2669 | admFala, getRandomReaction | admSaida |
-| 2670 | admFala, getRandomReaction | caosCofrinho |
+| 2377 | caosFalaAgendar, getRandomReaction | desistiuBonus |
+| 2390 | caosFalaAgendar, getRandomReaction | desistiu |
+| 2489 | getRandomReaction | caosCofrinhoUso |
+| 2501 | showToastMessage, getRandomReaction | mercyPontos |
+| 2505 | showToastMessage, getRandomReaction | mercyBonus |
+| 2536 | showToastMessage | - |
+| 2671 | admFala, getRandomReaction | admSaida |
+| 2672 | admFala, getRandomReaction | caosCofrinho |
 
 ## js/05-tela.js (25)
 
@@ -140,8 +140,8 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 2184 | showToastMessage | - |
 | 2232 | showToastMessage | - |
 | 2233 | showToastMessage | - |
-| 2610 | getRandomReaction | vozCalada |
-| 3532 | showToastMessage | - |
+| 2612 | getRandomReaction | vozCalada |
+| 3534 | showToastMessage | - |
 
 ## js/05o-corrida.js (5)
 

@@ -220,7 +220,7 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
 
 ## Sugestões
 
-- [ ] **Tela de carregamento pra cada modo antes da partida** (JF, 01/12/2026: "dá mais dinamismo e cara de game
+- [x] **Tela de carregamento pra cada modo antes da partida** (feito na 2.0.9.1, 01/12) (JF, 01/12/2026: "dá mais dinamismo e cara de game
   sério, além de já ir aquecendo os players"). Ideia: mesma base da abertura (cartas embaralhando + C.A.O.S.), com a
   cor, o ícone, a forma do avatar e frases de cada modo (Clássico, Júnior, Joias, Hardcore, Old School, Express,
   Modo C.A.O.S., Às Cegas), 2 a 3 segundos, pulável com um toque. Pra quinta 03/12 (volta a agenda pesada).

@@ -778,3 +778,95 @@ body.claro .ini-modos-tit {
 body.claro #splashEmBreve.ini-tile {
   background: color-mix(in srgb, var(--c) 18%, #ffffff);
 }
+
+/* 2.0.9.1 (pedido do JF, 01/12/2026: "uma tela de carregamento pra cada modo antes da partida, dá cara de game sério e
+   já vai aquecendo os players"): a mesma base da abertura (cartas embaralhando + C.A.O.S.), tingida com a cor do modo.
+   Não pega o toque (a partida já começa por baixo); um toque em qualquer lugar fecha. */
+.carr-modo {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4vh;
+  padding: 0 16px;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% 36%, color-mix(in srgb, var(--mc) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(120% 80% at 50% 38%, #24204a 0%, #12112a 55%, #0b0a1c 100%);
+  animation: carrModoEntra 0.32s ease-out both;
+}
+.carr-modo.saindo {
+  animation: carrModoSai 0.36s ease-in both;
+}
+@keyframes carrModoEntra {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes carrModoSai {
+  to { opacity: 0; transform: scale(0.98); }
+}
+.carr-modo-av {
+  width: min(40vw, 170px);
+  aspect-ratio: 1;
+  animation: carrBoia 3.2s ease-in-out infinite;
+}
+.carr-modo .carr-cartas {
+  transform: scale(1.1);
+  margin: 1vh 0 0.6vh;
+}
+.carr-modo-nome {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 8vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--mc);
+  text-align: center;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--mc) 55%, transparent);
+  animation: carrModoNome 0.5s 0.12s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes carrModoNome {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+.carr-modo-frase {
+  color: #e5e7eb;
+  font-weight: 700;
+  text-align: center;
+  max-width: 320px;
+  animation: carrModoNome 0.5s 0.3s ease-out both;
+}
+.carr-modo-barra {
+  width: min(62vw, 240px);
+  height: 6px;
+  border-radius: 99px;
+  background: #ffffff14;
+  overflow: hidden;
+  margin-top: 0.6vh;
+}
+/* a barra enche no tempo da tela (3,4 s): só transform */
+.carr-modo-barra i {
+  display: block;
+  height: 100%;
+  background: var(--mc);
+  box-shadow: 0 0 10px var(--mc);
+  transform-origin: left;
+  animation: carrModoBarra 3.4s linear both;
+}
+@keyframes carrModoBarra {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.carr-modo-pula {
+  position: absolute;
+  bottom: calc(4vh + env(safe-area-inset-bottom, 0px));
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+/* Menos movimento: tudo parado, a barra já cheia */
+.carr-modo.parado,
+.carr-modo.parado * {
+  animation: none !important;
+}
