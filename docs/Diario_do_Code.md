@@ -53,6 +53,9 @@ segura**. Sem rodeio: é pra achar rápido.
   fala de direito; `showToastMessage` respeita o "quieto depois de reclamar".
 - **Teste que segura:** `teste_tela_inicial` (formatos da boca na ordem e no tempo, escada sobe e desce, falas em
   0/5, piada sem repetir) e `teste_avatar` (escada do toque no alegre e no tédio, humores com a forma nova).
+- **Online:** uma rodada do `teste_online --so=caos` não terminou a partida em 300 s (rodada 4, fase "janela",
+  1.813 passos); rodando de novo, terminou em 132 s. Os robôs não pulam falas (a reclamação nem disparou) e o dedo
+  nervoso ignora botões. Os outros 5 cenários passaram. Se voltar a estourar, olhar a duração das rodadas do Modo C.A.O.S.
 
 ### 01/12/2026 · 2.0.9.2 · Capeta do Hardcore, VAR e uma cara pra cada modo (pedido do JF)
 
