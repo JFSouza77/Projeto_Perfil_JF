@@ -170,6 +170,20 @@ const ARQ = acharMestre(process.argv[2]);
     previa.getChannelData(0).forEach((x) => (pico = Math.max(pico, Math.abs(x))));
     document.getElementById("gameScreen").style.display = gsDisp;
     o.musicaDaLojinha = tocouAberta && andou && parouFechada && semSom && pico > 0.01 && pico < 1;
+    // 2.0.9.4 (pedido do JF): intervalo sem lojinha toca a música do intervalo; com lojinha, volta a da loja
+    const lobby = document.createElement("div");
+    lobby.id = "tabLobby";
+    lobby.textContent = "intervalo";
+    document.body.appendChild(lobby);
+    lojaMusicaVigiar();
+    const tocaIntervalo = lojaMusica.tocando && lojaMusica.faixa === "intervalo";
+    lobby.remove();
+    lojaMusicaVigiar();
+    const paraSemIntervalo = !lojaMusica.tocando;
+    const pi = await lojaMusicaPrevia(3, "intervalo");
+    let picoI = 0;
+    pi.getChannelData(0).forEach((x) => (picoI = Math.max(picoI, Math.abs(x))));
+    o.musicaDoIntervalo = tocaIntervalo && paraSemIntervalo && picoI > 0.01 && picoI < 1;
     // 2.0.9.4 (pedido do JF): as 5 categorias rodam (5 cartas seguidas = 5 categorias diferentes) e cada coroa
     // guarda a categoria, com cor e formato próprios
     novaPartida();

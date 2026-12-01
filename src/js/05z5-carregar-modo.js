@@ -57,6 +57,7 @@ function carregarModoMostrar(modo) {
       // 2.0.9.2 (regra do JF: a boca acompanha toda a fala): ele "diz" a frase da tela
       if (carrModo.av.falarPor) setTimeout(() => carrModo.av && carrModo.av.falarPor(frase), 250);
     } catch (e) {}
+    if (typeof playSfx === "function") playSfx("transicao"); // 2.0.9.4 (pedido do JF): som de transição
     // qualquer toque fecha (e segue pro jogo: a tela não pega o toque)
     document.addEventListener("pointerdown", carregarModoPular, true);
     document.addEventListener("keydown", carregarModoPular, true);
@@ -114,7 +115,7 @@ function voltaIntervaloMostrar(modo) {
       voltaIntervalo.av = CaosAvatar.criarAvatar(el.querySelector(".volta-av"), { tamanho: "medio", forma: (m && m.forma) || "calmo" });
       if (voltaIntervalo.av.falarPor) setTimeout(() => voltaIntervalo.av && voltaIntervalo.av.falarPor(frase), 200);
     } catch (e) {}
-    if (typeof somTransicao === "function") somTransicao();
+    if (typeof playSfx === "function") playSfx("transicao"); // 2.0.9.4: som de transição
     voltaIntervalo.timer = setTimeout(voltaIntervaloSair, parado ? 900 : VOLTA_INTERVALO_MS);
   } catch (e) {}
 }

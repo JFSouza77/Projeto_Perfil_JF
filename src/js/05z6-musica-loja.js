@@ -37,7 +37,113 @@ const LOJA_MELODIA = [
   [28, 67, 1], [29, 70, 1], [30, 72, 2],
 ];
 const LOJA_LOOP_TEMPOS = 32;
-const lojaMusica = { tocando: false, ctx: null, mestre: null, timer: null, proximo: 0, tempoIdx: 0, abaixada: false, vigia: null, trilha: null };
+const lojaMusica = { tocando: false, ctx: null, mestre: null, timer: null, proximo: 0, tempoIdx: 0, abaixada: false, vigia: null, trilha: null, faixa: null };
+
+/* 2.0.9.4 (pedido do JF: "a musiquinha pode tocar em todos os intervalos, e nas lojinhas também; e você pode criar uma
+ * musiquinha nova pros intervalos, pra galera que tá esperando"): a música do intervalo é uma caixinha de música bem
+ * calma em Dó, 72 bpm, 8 compassos: pad macio, caixinha (celesta) arpejando, baixo redondo e um tique-taque baixinho.
+ * Com lojinha na tela toca a bossa da loja; num intervalo sem lojinha (tabuleiro, celular esperando o host), esta. */
+const INTERVALO_ACORDES = [
+  // [tempo de início, notas do pad, baixo]
+  [0, [60, 64, 67], 36], // C
+  [4, [57, 60, 64], 45], // Am
+  [8, [53, 57, 60], 41], // F
+  [12, [55, 59, 62], 43], // G
+  [16, [60, 64, 67], 36], // C
+  [20, [52, 55, 59], 40], // Em
+  [24, [53, 57, 60], 41], // F
+  [28, [55, 59, 62, 65], 43], // G7
+];
+// a caixinha arpeja o acorde uma oitava acima: [tempo dentro do compasso, qual nota do acorde, oitavas a mais]
+const INTERVALO_ARPEJO = [[0, 0, 1], [1, 2, 1], [1.5, 1, 1], [2, 0, 2], [3, 1, 1], [3.5, 2, 1]];
+function intervaloTrilhaCriar(ctx, destino) {
+  const ruido = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.03), ctx.sampleRate);
+  const d = ruido.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const filtroPad = ctx.createBiquadFilter();
+  filtroPad.type = "lowpass";
+  filtroPad.frequency.value = 1400;
+  filtroPad.connect(destino);
+  const pad = (m, t, dur) => {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.03, t + dur * 0.3);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur * 1.05);
+    [-6, 6].forEach((det) => {
+      const o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = lojaMidiHz(m);
+      o.detune.value = det;
+      o.connect(g);
+      o.start(t);
+      o.stop(t + dur * 1.1);
+    });
+    g.connect(filtroPad);
+  };
+  const caixinha = (m, t) => {
+    const f = lojaMidiHz(m),
+      g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.05, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    [
+      [f, 1],
+      [f * 3, 0.08],
+    ].forEach(([hz, nv]) => {
+      const o = ctx.createOscillator(),
+        og = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = hz;
+      og.gain.value = nv;
+      o.connect(og).connect(g);
+      o.start(t);
+      o.stop(t + 1.2);
+    });
+    g.connect(destino);
+  };
+  const baixo = (m, t, dur) => {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.11, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.value = lojaMidiHz(m);
+    o.connect(g).connect(destino);
+    o.start(t);
+    o.stop(t + dur + 0.1);
+  };
+  const tique = (t) => {
+    const s = ctx.createBufferSource(),
+      hp = ctx.createBiquadFilter(),
+      g = ctx.createGain();
+    s.buffer = ruido;
+    hp.type = "highpass";
+    hp.frequency.value = 5000;
+    g.gain.value = 0.012;
+    s.connect(hp).connect(g).connect(destino);
+    s.start(t);
+  };
+  const oitavo = (o, t, seg) => {
+    const tempo = o / 2;
+    for (const [ini, notas, raiz] of INTERVALO_ACORDES) {
+      const rel = tempo - ini;
+      if (rel < 0 || rel >= 4) continue;
+      if (rel === 0) {
+        notas.forEach((n) => pad(n, t, 4 * seg));
+        baixo(raiz, t, 1.8 * seg);
+      }
+      if (rel === 2) baixo(raiz + 7, t, 1.5 * seg);
+      for (const [quando, qual, oit] of INTERVALO_ARPEJO) if (quando === rel) caixinha(notas[qual % notas.length] + 12 * oit, t);
+    }
+    if (o % 2 === 0) tique(t);
+  };
+  return { oitavo, parar: () => {} };
+}
+const MUSICA_FAIXAS = {
+  loja: { bpm: LOJA_MUSICA_BPM, tempos: LOJA_LOOP_TEMPOS, criar: lojaTrilhaCriar },
+  intervalo: { bpm: 72, tempos: 32, criar: intervaloTrilhaCriar },
+};
 
 function lojaMidiHz(m) {
   return 440 * Math.pow(2, (m - 69) / 12);
@@ -154,8 +260,9 @@ function lojaMusicaVolume() {
   const v = typeof acessVolSom === "function" ? acessVolSom() : 1;
   return LOJA_MUSICA_NIVEL * (typeof v === "number" ? v : 1) * (lojaMusica.abaixada ? 0.35 : 1);
 }
-function lojaMusicaTocar() {
+function lojaMusicaTocar(faixa) {
   if (lojaMusica.tocando) return;
+  const F = MUSICA_FAIXAS[faixa] || MUSICA_FAIXAS.loja;
   try {
     const ctx = audioContexto();
     audioRetomar(ctx);
@@ -164,19 +271,20 @@ function lojaMusicaTocar() {
     mestre.connect(ctx.destination);
     lojaMusica.ctx = ctx;
     lojaMusica.mestre = mestre;
-    lojaMusica.trilha = lojaTrilhaCriar(ctx, mestre);
+    lojaMusica.trilha = F.criar(ctx, mestre);
+    lojaMusica.faixa = MUSICA_FAIXAS[faixa] ? faixa : "loja";
     lojaMusica.tocando = true;
     lojaMusica.proximo = ctx.currentTime + 0.12;
     lojaMusica.tempoIdx = 0;
     mestre.gain.setTargetAtTime(lojaMusicaVolume(), ctx.currentTime, 0.6); // entra esmaecendo
-    const seg = 60 / LOJA_MUSICA_BPM;
+    const seg = 60 / F.bpm;
     // agenda um pouco à frente (o jeito certo de tocar no tempo com o WebAudio)
     lojaMusica.timer = setInterval(() => {
       if (!lojaMusica.tocando) return;
       while (lojaMusica.proximo < ctx.currentTime + 0.4) {
         lojaMusica.trilha.oitavo(lojaMusica.tempoIdx, lojaMusica.proximo, seg);
         lojaMusica.proximo += seg / 2;
-        lojaMusica.tempoIdx = (lojaMusica.tempoIdx + 1) % (LOJA_LOOP_TEMPOS * 2);
+        lojaMusica.tempoIdx = (lojaMusica.tempoIdx + 1) % (F.tempos * 2);
       }
     }, 100);
   } catch (e) {
@@ -186,6 +294,7 @@ function lojaMusicaTocar() {
 function lojaMusicaParar() {
   if (!lojaMusica.tocando) return;
   lojaMusica.tocando = false;
+  lojaMusica.faixa = null;
   clearInterval(lojaMusica.timer);
   const { ctx, mestre, trilha } = lojaMusica;
   try {
@@ -207,11 +316,21 @@ function lojaNaTela() {
     return false;
   }
 }
+// 2.0.9.4: intervalo sem lojinha na tela deste aparelho (tabuleiro entre as cartas, celular esperando o host)
+function intervaloNaTela() {
+  try {
+    return [...document.querySelectorAll("#tabLobby, #corridaIntervalo, .rede-intervalo")].some((e) => e.getClientRects().length > 0);
+  } catch (e) {
+    return false;
+  }
+}
 function lojaMusicaVigiar() {
-  const deve = !!soundOn && !document.hidden && lojaNaTela();
-  if (deve && !lojaMusica.tocando) lojaMusicaTocar();
-  else if (!deve && lojaMusica.tocando) lojaMusicaParar();
-  else if (deve && lojaMusica.mestre) lojaMusica.mestre.gain.setTargetAtTime(lojaMusicaVolume(), lojaMusica.ctx.currentTime, 0.3);
+  const pode = !!soundOn && !document.hidden;
+  const qual = !pode ? null : lojaNaTela() ? "loja" : intervaloNaTela() ? "intervalo" : null;
+  // trocou de faixa (ex.: saiu da lojinha e ficou no intervalo): para esta; a próxima entra no próximo giro
+  if (lojaMusica.tocando && qual !== lojaMusica.faixa) return lojaMusicaParar();
+  if (qual && !lojaMusica.tocando) lojaMusicaTocar(qual);
+  else if (qual && lojaMusica.mestre) lojaMusica.mestre.gain.setTargetAtTime(lojaMusicaVolume(), lojaMusica.ctx.currentTime, 0.3);
 }
 if (typeof window !== "undefined") {
   lojaMusica.vigia = setInterval(lojaMusicaVigiar, 500);
@@ -224,14 +343,15 @@ if (typeof window !== "undefined") {
   });
 }
 // Prévia (pro JF ouvir e pro teste): gera "seg" segundos da música num OfflineAudioContext e devolve o áudio pronto
-async function lojaMusicaPrevia(seg = 22) {
+async function lojaMusicaPrevia(seg = 22, faixa = "loja") {
+  const F = MUSICA_FAIXAS[faixa] || MUSICA_FAIXAS.loja;
   const sr = 44100;
   const ctx = new OfflineAudioContext(1, Math.floor(sr * seg), sr);
   const mestre = ctx.createGain();
   mestre.gain.value = LOJA_MUSICA_NIVEL * 3; // um pouco mais alto que no jogo, só pra ouvir a prévia
   mestre.connect(ctx.destination);
-  const t = lojaTrilhaCriar(ctx, mestre);
-  const s = 60 / LOJA_MUSICA_BPM;
-  for (let i = 0, tm = 0.05; tm < seg - 0.5; i++, tm += s / 2) t.oitavo(i % (LOJA_LOOP_TEMPOS * 2), tm, s);
+  const t = F.criar(ctx, mestre);
+  const s = 60 / F.bpm;
+  for (let i = 0, tm = 0.05; tm < seg - 0.5; i++, tm += s / 2) t.oitavo(i % (F.tempos * 2), tm, s);
   return ctx.startRendering();
 }

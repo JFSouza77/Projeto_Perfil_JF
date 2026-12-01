@@ -336,6 +336,9 @@ function cgAcertou(id, porContestacao) {
   const p = jogadorPorId(id);
   if (p) p.score = (p.score || 0) + 1;
   (cg.coroasDe[id] = cg.coroasDe[id] || []).push(cg.carta.cat); // 2.0.9.4: a coroa é da categoria da carta
+  try {
+    playSfx("coroa"); // 2.0.9.4 (pedido do JF): som de conquista
+  } catch (e) {}
   cgFichasMudar(id, fichas);
   if (cg.duelo) cg.duelo.vencedor = id;
   cg.contesta = null;
