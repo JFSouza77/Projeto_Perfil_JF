@@ -137,6 +137,17 @@ const ARQ = acharMestre(process.argv[2]);
     o.carrModoAparece = !!el && /Hardcore/.test(el.textContent) && !!el.querySelector(".carr-modo-av svg") && el.querySelectorAll(".carr-cartas i").length === 4;
     o.carrModoNaoPegaToque = !!el && getComputedStyle(el).pointerEvents === "none";
     carregarModoFechar(true);
+    // 2.0.9.5 (pedido do JF): no Júnior o A é de Animal (amarelo), não de Ano (azul)
+    o.juniorAAmarelo = (() => {
+      const corA = () => document.querySelector("#carrModo .carr-cartas i").style.getPropertyValue("--c").trim().toLowerCase();
+      carregarModoMostrar("hardcore");
+      const hc = corA();
+      carregarModoFechar(true);
+      carregarModoMostrar("junior");
+      const jr = corA();
+      carregarModoFechar(true);
+      return hc === "#3b82f6" && jr === GEM_INFO.ANIMAL.color.toLowerCase();
+    })();
     o.carrModoDesconhecido = (carregarModoMostrar("__proto__"), !document.getElementById("carrModo"));
     carregarModoMostrar("caos");
     await espera(CARREGAR_MODO_MS + 600);

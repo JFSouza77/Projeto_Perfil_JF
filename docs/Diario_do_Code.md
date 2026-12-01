@@ -64,6 +64,8 @@ segura**. Sem rodeio: é pra achar rápido.
   ficou só com a faixa e o apito.
 - **Tela inicial com muita informação.** Online e Como jogar saíram da tela inicial e ficam no começo do Jogar (tela
   "Versus ou Equipe?"). Testes `teste_tela_inicial` e `auditar_botoes` atualizados.
+- **Carregamento do Júnior com o A azul de Ano** (o Júnior não tem Ano). O A agora é amarelo, de Animal, no Júnior.
+  Teste: `teste_tela_inicial` (juniorAAmarelo).
 - **Achado no print do tutorial do Júnior:** o texto dizia "Animal" e o desenho das joias mostrava "Ano". O desenho
   agora usa as categorias do modo (`vitoriaJoiasMock`).
 
