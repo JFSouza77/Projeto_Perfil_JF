@@ -74,6 +74,9 @@ segura**. Sem rodeio: é pra achar rápido.
 - **Limite do arrasto (pedido do JF, ideia do Oli na Carteira):** o avatar fica entre o topo seguro (abaixo do
   relógio/entalhe e do varal, mín. 56 px) e o fundo seguro (acima da barra do navegador e da linha de gesto, pelo
   `visualViewport` e `env(safe-area-inset-*)`). Teste: `teste_avatar` (arrastoComLimite).
+- **`teste_rede` falhando de vez em quando em "o novo host joga com o próprio jogador"** (também na 2.0.9.4, então não
+  era desta versão). Causa: a conferência lia `rede.hostEu` na hora em que o sucessor assumia, e às vezes o assento é
+  acertado um instante depois. Mudou: espera até 5 s, como as outras conferências do teste.
 - **Carregamento do Júnior com o A azul de Ano** (o Júnior não tem Ano). O A agora é amarelo, de Animal, no Júnior.
   Teste: `teste_tela_inicial` (juniorAAmarelo).
 - **Achado no print do tutorial do Júnior:** o texto dizia "Animal" e o desenho das joias mostrava "Ano". O desenho

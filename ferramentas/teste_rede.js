@@ -580,7 +580,9 @@ async function rodar(b, modo, porta, turn) {
   // nada se perdeu = não voltou nenhuma revisão e o placar é o mesmo (o novo host pode avançar logo depois de assumir)
   if (revDepois !== revTroca || placarDepois !== placarTroca) console.log(`[diag perdeu] ${turn ? "turn" : modo}: revTroca=${revTroca} hostAntesDeFechar=${revPreFecho} pacote=${pacoteRev} emDia=${pacoteEmDia} novoHost=${revDepois} placar ${placarTroca} → ${placarDepois}`);
   conf("Nada se perdeu: nenhuma revisão voltou e o placar é o mesmo", revDepois >= revTroca && revDepois <= revTroca + 1 && placarDepois === placarTroca);
-  conf("O novo host joga com o próprio jogador (Beto)", (await gV.evaluate(() => rede.hostEu)) === ids.vez);
+  // 2.0.9.5: o novo host acerta o próprio assento logo depois de abrir a sala (às vezes um instante depois de "assumiu");
+  // espera até 5 s, como as outras conferências daqui (antes lia na hora e falhava de vez em quando, também na 2.0.9.4)
+  conf("O novo host joga com o próprio jogador (Beto)", await esperar(gV, (v) => rede.hostEu === v, ids.vez, 5000));
   conf("O outro celular se reconecta ao novo host sozinho", await esperar(gM, () => rede.estado === "dentro" && !!rede.painel && Date.now() - rede.ultimoHost < 5000, null, 40000));
   // o host antigo volta: descobre que já tem host e entra como jogador
   const velhoHost = await abrir("");
