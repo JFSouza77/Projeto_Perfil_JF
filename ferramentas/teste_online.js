@@ -132,6 +132,8 @@ async function montar(host, cen) {
     if (pa) pa.style.display = "block";
     // 1.7.10.6: o Modo C.A.O.S. só começa com a sala aberta e todo mundo dentro (o teste começa depois)
     if (cen.modo === "caos" || cen.modo === "cegas") return redeAbrirSala("internet"); // 2.0.7: Às Cegas também
+    // 2.0.9.3 (pedido do JF): a Corrida virou só online; a sala abre antes, senão o jogo recusa começar
+    const salaCorrida = cen.modo === "corrida" ? await redeAbrirSala("internet") : null;
     beginGameplay();
     // 1.7.10.6: a Corrida começa com o relógio curto (senão a partida do teste dura 30 min)
     if (cen.modo === "corrida") {
@@ -140,7 +142,7 @@ async function montar(host, cen) {
     }
     await new Promise((r) => setTimeout(r, 300));
     if (activeToastState) closeActiveToast();
-    return redeAbrirSala("internet");
+    return salaCorrida || redeAbrirSala("internet");
   }, cen);
 }
 // Um celular entra, escolhe o nome e o host aceita.

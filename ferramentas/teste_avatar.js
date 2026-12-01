@@ -34,6 +34,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       const el0 = document.getElementById("caosAvatarMesa");
       out.foraDaPartida = !el0 || el0.hidden;
       document.getElementById("gameScreen").style.display = "flex";
+      starterChosen = true; // 2.0.9.3 (prints do JF): no cadastro (antes do sorteio) ele não aparece
       caosAvatarAtualizar();
       const elC = document.getElementById("caosAvatarMesa");
       out.noClassico = !!elC && !elC.hidden;

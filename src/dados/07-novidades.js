@@ -13,7 +13,7 @@ const NOVIDADES = [
     v: "Beta 2.0",
     ate: "2.0.9.3", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
-    nome: "Cara Nova",
+    nome: "Brand New Day Update", // 2.0.9.3 (JF, 01/12/2026): o nome de toda a 2.0, "update de um novo dia"
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
     itens: [
       "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",

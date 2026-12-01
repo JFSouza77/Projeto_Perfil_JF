@@ -54,6 +54,11 @@ segura**. Sem rodeio: é pra achar rápido.
   da Equipe.
 - **Teste que segura:** `teste_avatar` (5 pontos novos: cadastro sem canto, partida com canto, prefixo some e volta,
   troca de emoji vira fala do C.A.O.S.).
+- **Testes:** o `teste_online --so=corrida` começava a partida antes de abrir a sala; com a Corrida só online o jogo
+  recusa (certo), e o teste foi ajustado pra abrir a sala antes. O `teste_avatar` passou a marcar `starterChosen` antes
+  de pedir o avatar do canto. O `build.js --testar` falhou uma vez na compacta ("começar", 15 s) e passou na 2ª
+  (máquina carregada). O `teste_rede` falhou uma vez em "o novo host joga com o próprio jogador" e passou na 2ª.
+- **Nome:** a 2.0 inteira virou o **Brand New Day Update** (JF), na tela de abertura e nas novidades.
 - **Mapa:** "fala do C.A.O.S. saiu como aviso amarelo" → a fala é função sem "[C.A.O.S.]" (varri todos os bancos:
   boas-vindas e falas do tabuleiro corrigidas; `metadeDaCarta` ganha o prefixo em quem chama; `caosSaiu*`,
   `especialExpress*`, `var.*` são avisos de sistema de propósito; `autoConsciencia`, `bolaTaxa` e `autoZoeiraGiria`

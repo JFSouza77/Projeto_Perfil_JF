@@ -16,6 +16,12 @@ planejado; nada foi feito no jogo.
 - **Pergunta aberta:** o JF falou em 3 modos que só funcionam online (Modo C.A.O.S., Às Cegas e "outro que não lembro").
   Confirmar qual é o terceiro antes de mexer (a Corrida tem a Lojinha só online, mas joga nos dois).
 
+## Achado nos testes da 2.0.9.3 (01/12/2026), pra ver com calma
+
+- **Nome vermelho no placar com contraste baixo:** a auditoria dos botões mediu o nome de quem joga com a cor vermelha
+  (`#e94560`) sobre o placar escuro em 3,78:1 (o mínimo é 4,5). Já era assim antes da 2.0.9.3 (placar e cores não
+  mudaram). Ideia: clarear só o texto do nome no placar (a bolinha da cor continua a mesma), sem mudar a cor da pessoa.
+
 ## Para a quinta, 3/12 (pedido do JF em 30/11/2026: "deixar o Perfil muito mais bonito, muito mais completo")
 
 Proposta mandada ao JF (página "C.A.O.S. no Perfil"). Começar quando ele disser o que vai:

@@ -7077,6 +7077,10 @@ body.fx-urgente:after {
   color: #10101a;
   white-space: nowrap;
 }
+/* 2.0.9.3 (print do JF): com o avatar no balão, o "[C.A.O.S.]" sobra; o desenho e a etiqueta já dizem quem fala */
+.toast-av-on .toast-pref {
+  display: none;
+}
 .jf-toast-overlay .toast-txt {
   flex: 1 1 auto;
   min-width: 0;
@@ -13922,7 +13926,7 @@ body.claro #splashEmBreve.ini-tile {
     <button type="button" class="ini-nov" id="splashNovosModos"><span class="eb-selo" aria-hidden="true">✦</span> Beta 2.0 · Cara nova do Perfil <span aria-hidden="true">›</span></button>
     <div class="splash-settings">
       <div id="storageStatus" style="margin-top:8px; font-size:0.68rem;"></div>
-      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0.9.3 · Cara Nova<br>C.A.O.S. 6.1.2 · Atualizada em 01/12/2026</div>
+      <div class="splash-buildlog" id="splashBuildLog">🚀 Beta 2.0.9.3 · Brand New Day<br>C.A.O.S. 6.1.2 · Atualizada em 01/12/2026</div>
     </div>
   </section>
 
@@ -22138,7 +22142,7 @@ function renderModeCardDescs() {
       : "O jogo sorteia o modo: Júnior, Clássico, Hardcore, Old School ou Express.",
   );
   set("mcDescVersus", `Cada um por si. De ${MIN_PLAYERS} a ${MAX_PLAYERS} jogadores, o Mestre roda a cada carta. Todos os modos, inclusive a Corrida e o Modo C.A.O.S.`);
-  set("mcDescEquipe", "Times sorteados equilibrando as idades. 4, 6, 8, 9 ou 10 jogadores, até 5 equipes (🔴🔵🟢⚫⚪). Clássico, Hardcore, Old School ou Corrida.");
+  set("mcDescEquipe", "Times sorteados equilibrando as idades. 4, 6, 8, 9 ou 10 jogadores, até 5 equipes (🔴🔵🟢⚫⚪). Clássico, Hardcore, Old School ou Corrida (só online)."); // 2.0.9.3 (print do JF): a Corrida virou só online
 }
 function atualizarRotuloModo() {
   const el = document.getElementById("trocarModoLabel");
@@ -28321,10 +28325,11 @@ function tabCaosNoTabuleiro(tipo) {
     if (tipo === "peao") {
       const sel = document.querySelector("#tabLobby .tb-peao.tb-sel");
       const p = sel && tabPecasDaPartida().find((q) => q.k === sel.dataset.k);
-      const fala = p && getRandomReaction(V.peao, p.titulo.replace(/: casa -?\d+$/, ""));
+      // 2.0.9.3 (mesmo defeito do print do JF): estas falas são funções sem "[C.A.O.S.]" e saíam como aviso comum
+      const fala = p && caosComPrefixo(getRandomReaction(V.peao, p.titulo.replace(/: casa -?\d+$/, "")));
       if (fala) caosFalaAgendar(() => fala, 400, "baixa");
     } else if (V[tipo]) {
-      const fala = getRandomReaction(V[tipo]);
+      const fala = caosComPrefixo(getRandomReaction(V[tipo]));
       if (fala) caosFalaAgendar(() => fala, 400, "baixa");
     }
   } catch (e) {}
@@ -30043,7 +30048,7 @@ function redeFalaProxima() {
   if (E) el.dataset.emo = f.emo; // C.A.O.S. 4.4.3: o balão do convidado mexe conforme a emoção (CSS)
   el.innerHTML =
     `<div class="rede-fala-topo"><span class="rede-fala-rosto">${escapeHtml(face || "🤖")}</span>${rotulo ? `<span class="rede-fala-rotulo">${escapeHtml(rotulo)}</span>` : ""}</div>` +
-    `<div class="rede-fala-txt">[C.A.O.S.] ${escapeHtml(f.texto)}</div>`;
+    `<div class="rede-fala-txt"><span class="toast-pref">[C.A.O.S.] </span>${escapeHtml(f.texto)}</div>`; // 2.0.9.3 (print do JF): com avatar, o prefixo some (CSS)
   // 2.0.9 (pedido do JF): no celular também fala o avatar, num balão com rabinho (o rostinho de texto sai)
   if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(el, E ? f.emo : null);
   // 1.7.10.3 (relato do JF: a voz só saía no host): o celular fala tudo o que mostra, se a voz dele estiver ligada
@@ -41353,7 +41358,16 @@ function caosToastTexto(toast, texto) {
   if (ehCaos) {
     const tx = document.createElement("span");
     tx.className = "toast-txt";
-    tx.textContent = limpo;
+    // 2.0.9.3 (print do JF): no balão com avatar, o "[C.A.O.S.]" sobrava (o desenho e a etiqueta já dizem quem
+    // fala). O prefixo vai num pedaço próprio que o CSS esconde com o avatar; o texto continua inteiro por dentro.
+    const m = limpo.match(/^(\s*\[C\.A\.O\.S\.\]\s*)([\s\S]*)$/);
+    if (m) {
+      const pf = document.createElement("span");
+      pf.className = "toast-pref";
+      pf.textContent = m[1];
+      tx.appendChild(pf);
+      tx.appendChild(document.createTextNode(m[2]));
+    } else tx.textContent = limpo;
     toast.appendChild(tx);
   } else toast.textContent = limpo;
   if (ehCaos && toast.dataset.emo && CAOS_EMOS[toast.dataset.emo]) {
@@ -46377,7 +46391,7 @@ function caosWelcomePlayer(p) {
   } else if (!conhecido && prevNickMs >= 9e4 && typeof p.nickMs === "number" && p.nickMs < 3e4 && R() < 0.8)
     bank = REACTIVE_VOICE.nickDemora.evoluiu;
   else if (!p.nickEmprestado && p._fichaAntes && R() < (conhecido ? 0.6 : 0.85) && (troca = caosTrocouMemoria(p)))
-    return showToastMessage(troca);
+    return showToastMessage(caosComPrefixo(troca));
   else if (isAnneName(name) && p.avatar === "👸") {
     const g = caosGerarFala("anneChegou", p);
     if (g) return showToastMessage(g);
@@ -46434,7 +46448,12 @@ function caosWelcomePlayer(p) {
     } else bank = B.novo;
   }
   const msg = getRandomReaction(bank, ...args);
-  if (msg) showToastMessage(msg);
+  if (msg) showToastMessage(caosComPrefixo(msg));
+}
+// 2.0.9.3 (print do JF): as falas da memória (troca de emoji ou humor, recorde, tempo médio) são funções escritas
+// sem o "[C.A.O.S.]" e saíam como aviso amarelo comum, sem avatar. Quem cumprimenta é sempre o C.A.O.S.
+function caosComPrefixo(t) {
+  return typeof t === "string" && t && t.indexOf("[C.A.O.S.]") === -1 ? CAOS_PREFIXO + t : t;
 }
 function caosSeenNicks() {
   try {
@@ -52169,7 +52188,11 @@ function caosAvatarNaHora() {
   if (typeof gameEnded !== "undefined" && gameEnded) return false;
   const tela = document.getElementById("gameScreen");
   const noCelular = typeof rede !== "undefined" && rede && rede.papel === "convidado";
-  return noCelular || !!(tela && tela.style.display !== "none");
+  if (noCelular) return true;
+  // 2.0.9.3 (prints do JF): no cadastro ele ficava por cima da Idade e do "Sortear quem começa". Só aparece com a
+  // partida rolando (no cadastro, quem fala é o balão)
+  if (typeof starterChosen !== "undefined" && !starterChosen) return false;
+  return !!(tela && tela.style.display !== "none");
 }
 /* 2.0.2 (pedido do JF, 30/11/2026: "nem sempre tem que ser um anjinho, tem que variar"; "os avatares vão começar a ser
    mais presentes do que os rostinhos"): o avatar da mesa agora segue 3 camadas, da mais forte pra mais fraca:
@@ -93665,7 +93688,7 @@ const NOVIDADES = [
     v: "Beta 2.0",
     ate: "2.0.9.3", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
-    nome: "Cara Nova",
+    nome: "Brand New Day Update", // 2.0.9.3 (JF, 01/12/2026): o nome de toda a 2.0, "update de um novo dia"
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
     itens: [
       "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
