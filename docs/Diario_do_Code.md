@@ -39,6 +39,19 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.2 · Capeta do Hardcore, VAR e uma cara pra cada modo (pedido do JF)
+
+- **O que o JF viu:** no Hardcore, a tela de carregamento usava o Cartão vermelho, "que não faz sentido pro Hardcore;
+  faz pro absurdo e pra quando alguém contesta". Pediu o diabinho vermelho ou uma forma nova, e um VAR ("chama o VAR!").
+- **Conferido:** o diabinho vermelho já existia (Capeta bravo, `perturbado`), mas é a cara da raiva forte. Ficou pra raiva.
+- **Mudou:** 5 formas da casa Perfil (o grupo foi a 10, o total a 95): `hardcore`, `varJuiz`, `vendado`,
+  `cronometrista`, `relampago`, com os acessórios `fogo`, `telaVar`, `venda`, `cronometro`, `raio` e `vento`.
+  Tela de cada modo: Hardcore, Express, Corrida e Às Cegas com a forma própria. Mesa: calmo, ele fica com a cara do
+  modo. Absurdo: Cartão vermelho ou Sem reação (sorteio). Contestar (Às Cegas) e Tirar teima: VAR + 5 falas; o veredito
+  é o Juiz (vale) ou o Cartão vermelho (não vale).
+- **Teste que segura:** `teste_tela_inicial` (formas na casa Perfil, total em 0/5, Hardcore sem cartão, VAR com 📺).
+  Pegadinha: a 1ª versão do teste procurava "VAR" no texto, e uma das 5 falas não tinha a palavra (falhava 1 em 5).
+
 ### 01/12/2026 · 2.0.9.1 · tela de carregamento de cada modo (pedido do JF)
 
 - **Pedido:** "uma tela de carregamento pra cada modo antes de iniciar as partidas: dá mais dinamismo e cara de game

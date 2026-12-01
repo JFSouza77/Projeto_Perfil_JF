@@ -291,3 +291,16 @@ html.acess-calmo .jf-toast-overlay.toast-av-on > * { animation: none !important;
 .rede-fala.toast-av-on::before { animation: avBalaoAbre 0.34s 0.08s ease-out both; }
 html.acess-calmo .rede-fala.toast-av-on .toast-av,
 html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
+/* 2.0.9.2 (Perfil, pedido do JF, 01/12/2026): animações dos acessórios novos (só transform e opacidade) */
+.caos-avatar .av-ponteiro { transform-box:view-box; transform-origin:74px 214px; animation:av-ponteiro 2s steps(12) infinite; }
+@keyframes av-ponteiro { to { transform:rotate(360deg); } }
+.caos-avatar .av-varPonto { animation:av-varPonto 2.4s ease-in-out infinite alternate; }
+@keyframes av-varPonto { to { transform:translateX(60px); } }
+.caos-avatar .av-varQuadro { animation:av-varQuadro 1.6s ease-in-out infinite; }
+@keyframes av-varQuadro { 0%,100% { opacity:.35; } 50% { opacity:1; } }
+.caos-avatar .av-vento { animation:av-vento .6s linear infinite; }
+@keyframes av-vento { 0% { transform:translateX(10px); opacity:.2; } 50% { opacity:1; } 100% { transform:translateX(-14px); opacity:.2; } }
+.caos-avatar .av-raio { transform-box:fill-box; transform-origin:center; animation:av-raio 1.2s ease-in-out infinite; }
+@keyframes av-raio { 0%,100% { opacity:1; } 45% { opacity:.55; } 50% { opacity:1; } }
+.caos-avatar .av-vendaPonta { transform-box:fill-box; transform-origin:left top; animation:av-vendaPonta 2.2s ease-in-out infinite; }
+@keyframes av-vendaPonta { 0%,100% { transform:rotate(0); } 50% { transform:rotate(8deg); } }

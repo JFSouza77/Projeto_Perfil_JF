@@ -45,6 +45,24 @@ function caosAvatarNaHora() {
 const CAOS_AVATAR_CALMOS = ["anjinho", "curioso", "pensando", "parceiro", "detetive", "calmo"];
 const CAOS_AVATAR_DA_CATEGORIA = { PESSOA: "detetive", LUGAR: "turista", COISA: "pesquisador", ANO: "vovo", ANIMAL: "petlover" };
 let caosAvatarMom = { forma: null, ate: 0, porque: "" };
+const CAOS_FORMA_DO_MODO = { hardcore: "hardcore", express: "relampago", corrida: "cronometrista" }; // 2.0.9.2
+// 2.0.9.2 (pedido do JF, 01/12/2026: "quando alguém contesta uma resposta: chama o VAR! O C.A.O.S. vestido de juiz de
+// futebol fazendo a checagem"): a forma VAR entra na hora da contestação (Às Cegas e Tirar teima), com uma fala
+const CAOS_VAR_FALAS = [
+  "📺 Chama o VAR! Revisando o lance…",
+  "📺 Opa, lance polêmico. Vou no monitor.",
+  "📺 Calma, calma: o VAR tá checando.",
+  "📺 Desenhei o quadradinho. Agora é com o VAR.",
+  "📺 Revisão em andamento. Ninguém sai do lugar.",
+];
+function caosChamaVar() {
+  try {
+    caosAvatarMomento("varJuiz", 8000, "chamaram o VAR");
+    return CAOS_VAR_FALAS[Math.floor(Math.random() * CAOS_VAR_FALAS.length)];
+  } catch (e) {
+    return CAOS_VAR_FALAS[0];
+  }
+}
 function caosAvatarMomento(forma, ms, porque) {
   caosAvatarMom = { forma, ate: Date.now() + (ms || 4000), porque: porque || forma };
   caosAvatarAtualizar();
@@ -62,7 +80,8 @@ function caosAvatarOuvirJogada(e) {
       break;
     }
     case "errou":
-      if (d.includes("absurdo")) caosAvatarMomento("chocado", 4500, "chute absurdo");
+      // 2.0.9.2 (JF, 01/12/2026: "o cartão vermelho faz sentido pro absurdo"): às vezes cartão vermelho, às vezes sem reação
+      if (d.includes("absurdo")) caosAvatarMomento(Math.random() < 0.5 ? "vermelho" : "chocado", 4500, "chute absurdo");
       else if (d.includes("pular")) caosAvatarMomento("pensando", 3000, "pulou");
       else caosAvatarMomento("desconfiado", 3000, "errou");
       break;
@@ -113,6 +132,9 @@ function caosAvatarFormaBase() {
     if (c && c.atual) {
       if (c.atual === "raiva" && c.g && c.g.raiva >= CAOS_AVATAR_FURIA) return "perturbado";
       // 2.0.9: a mesma tabela do balão (17c: CAOS_EMO_DO_CONSOLE → CAOS_ROSTOS_DA_EMO)
+      // 2.0.9.2 (pedido do JF, 01/12/2026): calmo, ele fica com a cara do modo (Capeta no Hardcore, Relâmpago no
+      // Express, Cronometrista na Corrida); com qualquer outra emoção, vale a tabela
+      if (c.atual === "calmo" && typeof CURRENT_MODE !== "undefined" && CAOS_FORMA_DO_MODO[CURRENT_MODE]) return CAOS_FORMA_DO_MODO[CURRENT_MODE];
       if (typeof caosFormaDoConsole === "function") return caosFormaDoConsole(c.atual);
       return CAOS_AVATAR_FORMA_DA_EMOCAO[c.atual] || "anjinho";
     }

@@ -94,6 +94,11 @@ const ARQ = acharMestre(process.argv[2]);
     const o = {};
     const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
     o.carrModoTodos = TELA_INICIAL_MODOS.every((m) => { const i = carregarModoInfo(m.id); return i && i.frases.length === 5 && !!CaosAvatar.FORMAS[i.forma]; });
+    // 2.0.9.2 (JF): as 5 formas da casa Perfil e onde elas entram
+    o.formasNovas = ["hardcore", "varJuiz", "vendado", "cronometrista", "relampago"].every((f) => CaosAvatar.FORMAS[f] && CaosAvatar.FORMAS[f].grupo === "casaPerfil");
+    o.formasTotal0ou5 = Object.keys(CaosAvatar.FORMAS).length % 5 === 0;
+    o.hardcoreSemCartao = carregarModoInfo("hardcore").forma === "hardcore" && carregarModoInfo("cegas").forma === "vendado";
+    o.chamaVar = (() => { const f = caosChamaVar(); const ok = /📺/.test(f) && CAOS_VAR_FALAS.every((x) => x.startsWith("📺")) && caosAvatarMom.forma === "varJuiz"; caosAvatarMom = { forma: null, ate: 0 }; return ok && CAOS_VAR_FALAS.length === 5; })();
     o.carrModoFrases0ou5 = Object.values(CARREGAR_MODO).reduce((n, m) => n + m.frases.length, 0) % 5 === 0;
     carregarModoMostrar("hardcore");
     const el = document.getElementById("carrModo");
