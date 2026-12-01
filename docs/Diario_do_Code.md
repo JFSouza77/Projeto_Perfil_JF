@@ -53,6 +53,10 @@ segura**. Sem rodeio: é pra achar rápido.
 - **Teste que segura:** `ferramentas/teste_cegas.js` (31 pontos: cada item, segredo, coroa, fichas, ouro, 3 coroas,
   duelo, desempate, comando só por si, Corrida só online) e `teste_online --so=cegas` (robôs compram e usam; zero
   vazamento da resposta nos celulares antes do fim da carta).
+- **Musiquinha da lojinha (mesmo dia, pedido do JF):** `05z6-musica-loja.js`, bossa gerada no WebAudio (agendada um
+  pouco à frente, como manda o WebAudio), vigia a cada 0,5 s se tem lojinha na tela (`.cg-loja[open]`, `.mc-vitrine`,
+  `.cr-loja`); abaixa no evento `caos-voz`. Prévia gerada num OfflineAudioContext. Teste no `teste_cegas`
+  (toca aberta, anda, para fechada, não toca sem Som).
 - **Teste da Corrida:** `bombaNaTela` e `hcCorre15` falham às vezes (janela de tempo apertada sob carga); o
   `bombaNaTela` falha igual no main. Não é desta mudança.
 

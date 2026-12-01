@@ -61,6 +61,13 @@ As dicas da lojinha aparecem **só no dispositivo de quem usou**: a resposta con
 - Cada item: no máximo 2 guardados, e cada um vale 1 uso por carta.
 - 5 itens (regra do 0 ou 5).
 
+## 🎵 Musiquinha da lojinha
+
+JF (01/12/2026): "uma trilhazinha sonora dentro da lojinha, músicazinha de elevador, bem fraquinha, só pra galera matar
+o tempo". Uma bossa de elevador gerada no próprio jogo (`src/js/05z6-musica-loja.js`, sem arquivo de áudio): toca só
+com a lojinha na tela (Às Cegas aberta, intervalo do Modo C.A.O.S. e da Corrida), segue o 🔊 Som e o volume dos
+efeitos, entra e sai esmaecendo e abaixa quando o C.A.O.S. fala. Prévia: `docs/musica_lojinha_previa.wav`.
+
 ## Corrida contra o Tempo: só online
 
 JF (01/12/2026): "Acho que seria legal ser online, porque dá mais motivo pra galera jogar com os amigos online." A

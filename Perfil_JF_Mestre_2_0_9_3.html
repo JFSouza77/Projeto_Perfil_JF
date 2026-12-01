@@ -7,7 +7,7 @@
 
   HISTÓRICO (uma linha por versão). Numeração: 1.7.N.M; depois do .9 sobe o número do meio. Log com no máximo 7 itens
   por versão; o 3º número só sobe com o OK do JF; o 2º, com a série fechada + 7 coisas grandes: docs/Regras_dos_Logs.md.
-  2.0.9.3 · 01/12/2026 · Perfil às Cegas com regras completas (pedido do JF): acertou = 1 coroa, primeiro a 3 vence (limite de 10 cartas; empate no topo vai pro duelo só entre os empatados; depois, fichas); fichas como moeda; 5ª e 10ª são Cartas de Ouro (fichas em dobro); lojinha com 5 itens (Relógio Extra, Régua, Dica Secreta, Segunda Chance, Primeira Letra), o que o item mostra vai só pra quem usou. Corrida contra o Tempo só online (chave CORRIDA_SO_ONLINE). Regras em docs/Perfil_as_Cegas_Regras.md. C.A.O.S. 6.1.2. Build 2093.
+  2.0.9.3 · 01/12/2026 · Perfil às Cegas com regras completas (pedido do JF): acertou = 1 coroa, primeiro a 3 vence (limite de 10 cartas; empate no topo vai pro duelo só entre os empatados; depois, fichas); fichas como moeda; 5ª e 10ª são Cartas de Ouro (fichas em dobro); lojinha com 5 itens (Relógio Extra, Régua, Dica Secreta, Segunda Chance, Primeira Letra), o que o item mostra vai só pra quem usou. Corrida contra o Tempo só online (chave CORRIDA_SO_ONLINE). Musiquinha de elevador nas lojinhas (pedido do JF: bossa gerada no próprio jogo, bem baixinha, só com a lojinha na tela, segue o 🔊 Som e abaixa quando o C.A.O.S. fala). Regras em docs/Perfil_as_Cegas_Regras.md. C.A.O.S. 6.1.2. Build 2093.
   2.0.9.2 · 01/12/2026 · Formas novas do C.A.O.S. (pedido do JF): Capeta do Hardcore, VAR (contestou a resposta: chama o VAR!), Vendado (Às Cegas), Cronometrista (Corrida) e Relâmpago (Express); cartão vermelho pro chute absurdo e pro "não vale"; calmo na mesa, ele fica com a cara do modo. 95 formas. Regra do C.A.O.S. vivo: a boca acompanha toda a fala (abre e fecha pelo tamanho do texto), o olho pisca e todo acessório se mexe (o Vendado espia); sincronia milimétrica com a voz (o som manda: pedaço, palavra, volume; sem voz, respira na vírgula e no ponto; a virada de emoção troca o rosto na hora); boca que fala (formato de cada som); 5 formas de humor (Todo Prosa, Apavorado, Ansioso, Entediado, Estressado); C.A.O.S. reativo (toque pelo humor, ajustes, dedo nervoso, reclamação com a galera, piada). C.A.O.S. 6.1.1. Build 2092.
   2.0.9.1 · 01/12/2026 · Tela de carregamento de cada modo (pedido do JF): antes da partida, a base da abertura (cartas embaralhando) com a cor, o ícone, a forma do C.A.O.S. e 5 frases de cada um dos 8 modos; também no celular do convidado; não trava o jogo e um toque fecha. C.A.O.S. 6.1.0. Build 2091.
   2.0.9 · 01/12/2026 · Balão de fala de verdade (pedido do JF, com print): avatar fora, balão com rabinho, entrada animada; cor troca suave pelo círculo das cores; uma tabela liga cérebro → emoção → avatar → rostos; cutucar o C.A.O.S. enquanto fala (3 avisos, no 4º ele esquece e fica bravo até lembrar); 3 toques seguidos no avatar irritam; quem cutuca fica marcado. Tela de abertura nova (C.A.O.S. ciano sem fundo, leque APLC, selo da temporada) e rostos trocando devagar e suave. C.A.O.S. 6.0.9. Build 2090.
@@ -25653,6 +25653,243 @@ function carregarModoFechar(agora) {
   if (agora || el.classList.contains("parado")) return tirar();
   el.classList.add("saindo");
   setTimeout(tirar, 380);
+}
+/* --- 2.0.9.3 · Musiquinha da lojinha (pedido do JF, 01/12/2026) ---
+ * "Seria muito legal se tivéssemos uma trilhazinha sonora dentro da lojinha. Músicazinha de elevador, de loja, bem
+ * fraquinha, bem tranquilinha, só pra galera matar o tempo. Eu quero botar trilha sonora no jogo, mas quero começar
+ * pela lojinha."
+ * A música é gerada aqui mesmo (WebAudio): nada de arquivo (não pesa o jogo, funciona offline, sem direito autoral).
+ * Uma bossa de elevador em Fá, 88 bpm, 8 compassos em loop: piano elétrico fazendo a batida da bossa, contrabaixo,
+ * vibrafone com a melodia (com o "tremido" do vibrafone) e um chocalhinho bem baixo.
+ * Quando toca: só enquanto uma lojinha está na tela deste aparelho (Às Cegas: com a lojinha aberta; Modo C.A.O.S. e
+ * Corrida: no intervalo da vitrine). Segue o 🔊 Som e o volume dos efeitos (Acessibilidade); começa e termina
+ * esmaecendo; abaixa quando o C.A.O.S. fala (a voz vem primeiro); para com a aba escondida. */
+const LOJA_MUSICA_BPM = 88;
+const LOJA_MUSICA_NIVEL = 0.22; // volume geral: bem fraquinha (vezes o volume dos efeitos)
+// a música em oitavos (64 oitavos = 8 compassos de 4 tempos). Notas em MIDI.
+const LOJA_ACORDES = [
+  // [tempo de início (em tempos), duração (tempos), notas do piano, baixo (fundamental), quinta do baixo]
+  [0, 4, [53, 57, 60, 64], 41, 48], // Fmaj7
+  [4, 2, [55, 58, 62, 65], 43, 50], // Gm7
+  [6, 2, [55, 58, 60, 64], 36, 43], // C7
+  [8, 4, [53, 57, 60, 64], 41, 48], // Fmaj7
+  [12, 4, [53, 57, 60, 62], 38, 45], // Dm7
+  [16, 4, [55, 58, 62, 65], 43, 50], // Gm7
+  [20, 4, [55, 58, 60, 64], 36, 43], // C7
+  [24, 2, [55, 57, 60, 64], 45, 52], // Am7
+  [26, 2, [54, 57, 60, 62], 38, 45], // D7
+  [28, 2, [55, 58, 62, 65], 43, 50], // Gm7
+  [30, 2, [55, 58, 60, 64], 36, 43], // C7
+];
+// a melodia do vibrafone: [tempo, nota, duração]
+const LOJA_MELODIA = [
+  [0, 72, 1.5], [1.5, 69, 0.5], [2, 72, 1], [3, 76, 1],
+  [4, 74, 1.5], [5.5, 70, 0.5], [6, 72, 2],
+  [8, 69, 1], [9, 72, 1], [10, 77, 1.5], [11.5, 76, 0.5],
+  [12, 74, 3],
+  [16, 70, 1], [17, 74, 1], [18, 77, 1], [19, 74, 1],
+  [20, 72, 2], [22, 70, 1], [23, 67, 1],
+  [24, 72, 1.5], [25.5, 69, 0.5], [26, 66, 1], [27, 69, 1],
+  [28, 67, 1], [29, 70, 1], [30, 72, 2],
+];
+const LOJA_LOOP_TEMPOS = 32;
+const lojaMusica = { tocando: false, ctx: null, mestre: null, timer: null, proximo: 0, tempoIdx: 0, abaixada: false, vigia: null, trilha: null };
+
+function lojaMidiHz(m) {
+  return 440 * Math.pow(2, (m - 69) / 12);
+}
+// Monta os instrumentos num contexto (o de verdade ou um OfflineAudioContext, pra gerar a prévia) e devolve quem
+// agenda os oitavos. Tudo vai pra "destino".
+function lojaTrilhaCriar(ctx, destino) {
+  const ruido = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.06), ctx.sampleRate);
+  const d = ruido.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  // vibrafone: um tremido único (LFO) no grupo todo
+  const vibes = ctx.createGain();
+  vibes.gain.value = 1;
+  const lfo = ctx.createOscillator(),
+    lfoG = ctx.createGain();
+  lfo.frequency.value = 5.2;
+  lfoG.gain.value = 0.25;
+  lfo.connect(lfoG).connect(vibes.gain);
+  lfo.start();
+  vibes.connect(destino);
+  const filtroPiano = ctx.createBiquadFilter();
+  filtroPiano.type = "lowpass";
+  filtroPiano.frequency.value = 2200;
+  filtroPiano.connect(destino);
+  const filtroBaixo = ctx.createBiquadFilter();
+  filtroBaixo.type = "lowpass";
+  filtroBaixo.frequency.value = 650;
+  filtroBaixo.connect(destino);
+  const env = (g, t, pico, ataque, fim) => {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(pico, t + ataque);
+    g.gain.exponentialRampToValueAtTime(0.0001, fim);
+  };
+  // piano elétrico: seno com um brilho de oitava, ataque curto e decaimento suave
+  const piano = (m, t, dur) => {
+    const f = lojaMidiHz(m),
+      g = ctx.createGain();
+    env(g, t, 0.05, 0.012, t + dur * 0.95 + 0.25);
+    [
+      [f, "sine", 1],
+      [f * 2, "triangle", 0.12],
+    ].forEach(([hz, tipo, nv]) => {
+      const o = ctx.createOscillator(),
+        og = ctx.createGain();
+      o.type = tipo;
+      o.frequency.value = hz;
+      o.detune.value = tipo === "sine" ? 3 : -4;
+      og.gain.value = nv;
+      o.connect(og).connect(g);
+      o.start(t);
+      o.stop(t + dur + 0.4);
+    });
+    g.connect(filtroPiano);
+  };
+  const baixo = (m, t, dur) => {
+    const g = ctx.createGain();
+    env(g, t, 0.16, 0.015, t + dur * 0.9 + 0.08);
+    const o = ctx.createOscillator();
+    o.type = "triangle";
+    o.frequency.value = lojaMidiHz(m);
+    o.connect(g).connect(filtroBaixo);
+    o.start(t);
+    o.stop(t + dur + 0.2);
+  };
+  const vibra = (m, t, dur) => {
+    const f = lojaMidiHz(m),
+      g = ctx.createGain();
+    env(g, t, 0.07, 0.006, t + Math.max(0.6, dur * 1.6));
+    [
+      [f, 1],
+      [f * 4, 0.1],
+    ].forEach(([hz, nv]) => {
+      const o = ctx.createOscillator(),
+        og = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = hz;
+      og.gain.value = nv;
+      o.connect(og).connect(g);
+      o.start(t);
+      o.stop(t + Math.max(0.7, dur * 1.7));
+    });
+    g.connect(vibes);
+  };
+  const chocalho = (t, forte) => {
+    const s = ctx.createBufferSource(),
+      bp = ctx.createBiquadFilter(),
+      g = ctx.createGain();
+    s.buffer = ruido;
+    bp.type = "bandpass";
+    bp.frequency.value = 7000;
+    bp.Q.value = 0.8;
+    g.gain.value = forte ? 0.035 : 0.018;
+    s.connect(bp).connect(g).connect(destino);
+    s.start(t);
+  };
+  // agenda o oitavo "o" (0 a 63) começando em "t" (segundos), com "seg" segundos por tempo
+  const oitavo = (o, t, seg) => {
+    const tempo = o / 2;
+    for (const [ini, dur, notas, raiz, quinta] of LOJA_ACORDES) {
+      const rel = tempo - ini;
+      if (rel < 0 || rel >= dur) continue;
+      // a batida da bossa no piano: 1, "e" do 2, 4 (acorde de 2 tempos: 1 e "e" do 2)
+      if (dur === 4 ? [0, 1.5, 3].includes(rel) : [0, 1.5].includes(rel)) notas.forEach((n) => piano(n, t, (rel === 0 ? 1.2 : 0.8) * seg));
+      // o baixo: fundamental no 1 e no 3, quinta no "e" do 2 e do 4
+      if (rel === 0 || rel === 2) baixo(raiz, t, 1.3 * seg);
+      if (rel === 1.5 || rel === 3.5) baixo(quinta, t, 0.45 * seg);
+    }
+    for (const [ini, nota, dur] of LOJA_MELODIA) if (ini === tempo) vibra(nota, t, dur * seg);
+    chocalho(t, o % 2 === 1);
+  };
+  return { oitavo, parar: () => lfo.stop() };
+}
+function lojaMusicaVolume() {
+  const v = typeof acessVolSom === "function" ? acessVolSom() : 1;
+  return LOJA_MUSICA_NIVEL * (typeof v === "number" ? v : 1) * (lojaMusica.abaixada ? 0.35 : 1);
+}
+function lojaMusicaTocar() {
+  if (lojaMusica.tocando) return;
+  try {
+    const ctx = audioContexto();
+    audioRetomar(ctx);
+    const mestre = ctx.createGain();
+    mestre.gain.value = 0.0001;
+    mestre.connect(ctx.destination);
+    lojaMusica.ctx = ctx;
+    lojaMusica.mestre = mestre;
+    lojaMusica.trilha = lojaTrilhaCriar(ctx, mestre);
+    lojaMusica.tocando = true;
+    lojaMusica.proximo = ctx.currentTime + 0.12;
+    lojaMusica.tempoIdx = 0;
+    mestre.gain.setTargetAtTime(lojaMusicaVolume(), ctx.currentTime, 0.6); // entra esmaecendo
+    const seg = 60 / LOJA_MUSICA_BPM;
+    // agenda um pouco à frente (o jeito certo de tocar no tempo com o WebAudio)
+    lojaMusica.timer = setInterval(() => {
+      if (!lojaMusica.tocando) return;
+      while (lojaMusica.proximo < ctx.currentTime + 0.4) {
+        lojaMusica.trilha.oitavo(lojaMusica.tempoIdx, lojaMusica.proximo, seg);
+        lojaMusica.proximo += seg / 2;
+        lojaMusica.tempoIdx = (lojaMusica.tempoIdx + 1) % (LOJA_LOOP_TEMPOS * 2);
+      }
+    }, 100);
+  } catch (e) {
+    lojaMusica.tocando = false;
+  }
+}
+function lojaMusicaParar() {
+  if (!lojaMusica.tocando) return;
+  lojaMusica.tocando = false;
+  clearInterval(lojaMusica.timer);
+  const { ctx, mestre, trilha } = lojaMusica;
+  try {
+    mestre.gain.cancelScheduledValues(ctx.currentTime);
+    mestre.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25); // sai esmaecendo
+    setTimeout(() => {
+      try {
+        mestre.disconnect();
+        trilha.parar();
+      } catch (e) {}
+    }, 1500);
+  } catch (e) {}
+}
+// tem lojinha na tela deste aparelho? (Às Cegas aberta, vitrine do Modo C.A.O.S., lojinha da Corrida)
+function lojaNaTela() {
+  try {
+    return [...document.querySelectorAll(".cg-loja[open], .mc-vitrine, .cr-loja")].some((e) => e.getClientRects().length > 0);
+  } catch (e) {
+    return false;
+  }
+}
+function lojaMusicaVigiar() {
+  const deve = !!soundOn && !document.hidden && lojaNaTela();
+  if (deve && !lojaMusica.tocando) lojaMusicaTocar();
+  else if (!deve && lojaMusica.tocando) lojaMusicaParar();
+  else if (deve && lojaMusica.mestre) lojaMusica.mestre.gain.setTargetAtTime(lojaMusicaVolume(), lojaMusica.ctx.currentTime, 0.3);
+}
+if (typeof window !== "undefined") {
+  lojaMusica.vigia = setInterval(lojaMusicaVigiar, 500);
+  // a voz do C.A.O.S. vem primeiro: enquanto ele fala, a música abaixa
+  window.addEventListener("caos-voz", (ev) => {
+    const f = ev.detail && ev.detail.fase;
+    if (f !== "inicio" && f !== "fim") return;
+    lojaMusica.abaixada = f === "inicio";
+    if (lojaMusica.tocando && lojaMusica.mestre) lojaMusica.mestre.gain.setTargetAtTime(lojaMusicaVolume(), lojaMusica.ctx.currentTime, 0.15);
+  });
+}
+// Prévia (pro JF ouvir e pro teste): gera "seg" segundos da música num OfflineAudioContext e devolve o áudio pronto
+async function lojaMusicaPrevia(seg = 22) {
+  const sr = 44100;
+  const ctx = new OfflineAudioContext(1, Math.floor(sr * seg), sr);
+  const mestre = ctx.createGain();
+  mestre.gain.value = LOJA_MUSICA_NIVEL * 3; // um pouco mais alto que no jogo, só pra ouvir a prévia
+  mestre.connect(ctx.destination);
+  const t = lojaTrilhaCriar(ctx, mestre);
+  const s = 60 / LOJA_MUSICA_BPM;
+  for (let i = 0, tm = 0.05; tm < seg - 0.5; i++, tm += s / 2) t.oitavo(i % (LOJA_LOOP_TEMPOS * 2), tm, s);
+  return ctx.startRendering();
 }
 /* ----------------------------------------------------------------------
  * 5c. O C.A.O.S. SUGERE O TUTORIAL (1.7.6): rede de segurança pra quem nunca jogou.
@@ -93434,7 +93671,7 @@ const NOVIDADES = [
       "✨ Tela inicial nova: o C.A.O.S. aparece de corpo inteiro com o recado num balão da cor dele, o Jogar ganhou destaque, Online e Como jogar ficaram lado a lado e os 7 modos passam num carrossel, cada um com o que tem de diferente.",
       "🎓 Tutorial com o C.A.O.S.: cada passo do Como jogar é explicado por uma forma dele (o Guia, o Professor, o Detetive…), e a tela de carregamento ganhou o C.A.O.S. e as cartas das categorias. Antes de cada partida, cada modo tem a sua tela de carregamento, com a cor e o jeito dele.",
       "🤖 C.A.O.S. na mesa: em qualquer modo ele aparece no canto da tela durante a partida e muda de forma com o humor. Dá pra desligar em Acessibilidade.",
-      "🙈 Perfil às Cegas: modo novo, só online. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. Acertou ganha coroa, e o primeiro a 3 coroas vence; empate vai pro duelo. Tem lojinha com fichas (Régua, Primeira Letra, Dica Secreta e mais) e Carta de Ouro. A Corrida contra o Tempo também virou online, e o online saiu do selo de teste.",
+      "🙈 Perfil às Cegas: modo novo, só online. Ninguém sabe a resposta, só o C.A.O.S.: na sua vez você lê a dica em voz alta e chuta digitando. Acertou ganha coroa, e o primeiro a 3 coroas vence; empate vai pro duelo. Tem lojinha com fichas (Régua, Primeira Letra, Dica Secreta e mais), com musiquinha de elevador, e Carta de Ouro. A Corrida contra o Tempo também virou online, e o online saiu do selo de teste.",
       "🧠 Curiosidades do C.A.O.S.: depois de algumas cartas, ele conta algo legal sobre a carta que acabou. No Júnior aparece mais; nos outros modos, de vez em quando. Dá pra deixar em Poucas ou desligar em Acessibilidade.",
     ],
     qol: [
