@@ -7,7 +7,7 @@
 
   HISTÓRICO (uma linha por versão). Numeração: 1.7.N.M; depois do .9 sobe o número do meio. Log com no máximo 7 itens
   por versão; o 3º número só sobe com o OK do JF; o 2º, com a série fechada + 7 coisas grandes: docs/Regras_dos_Logs.md.
-  2.0.9.5 · 01/12/2026 · Ajustes dos prints do JF: o varal de luzinhas virou o teto da tela (fica parado em cima de tudo); a roleta da Moda da Casa espera a tela de carregamento acabar; o avatar do canto ficou maior, dá pra arrastar (o lugar fica salvo no aparelho) e escorrega pra fora de botão e texto; o avatar do balão cresceu, às vezes fica à direita ou em cima do balão, e a cor do balão é a cor do avatar; o Treinador perdeu a chama da Carteira; no carregamento do Júnior o A é amarelo (Animal), não azul (Ano); Online e Como jogar foram pro começo do Jogar; balões ovais (nada de retângulo): espetado como 🗯️ no grito, tracejado no sussurro; o C.A.O.S. às vezes pensa alto numa nuvem 💭 sem voz, distraído (não sonolento) (pular faz ele pedir desculpa; no 3º pulo ele para); o arrasto do avatar tem limite (nada de sumir na barra de notificações ou embaixo da linha do aparelho). C.A.O.S. 6.1.4.
+  2.0.9.5 · 01/12/2026 · Ajustes dos prints do JF: o varal de luzinhas virou o teto da tela (fica parado em cima de tudo); a roleta da Moda da Casa espera a tela de carregamento acabar; o avatar do canto ficou maior, dá pra arrastar (o lugar fica salvo no aparelho) e escorrega pra fora de botão e texto; o avatar do balão cresceu, às vezes fica à direita ou em cima do balão, e a cor do balão é a cor do avatar; o Treinador perdeu a chama da Carteira; no carregamento do Júnior o A é amarelo (Animal), não azul (Ano); Online e Como jogar foram pro começo do Jogar; balões num padrão só (avatar 88 px, botões dentro, frase na largura toda): pílula, oval, tracejado no sussurro e espetado como 🗯️ no grito; o C.A.O.S. às vezes pensa alto numa nuvem 💭 sem voz, distraído (não sonolento) (pular faz ele pedir desculpa; no 3º pulo ele para); o arrasto do avatar tem limite (nada de sumir na barra de notificações ou embaixo da linha do aparelho). C.A.O.S. 6.1.4.
   2.0.9.4 · 01/12/2026 · Brand New Game (nome da 2.0, pedido do JF). Voz e boca leem "Caos" (sem soletrar nem pausar nos pontos). Às Cegas: as cartas rodam pelas 5 categorias e cada coroa tem a cor e o formato da categoria. Abertura mais lenta; cortina "Voltando pra partida…" no fim dos intervalos (também no celular). Música nova dos intervalos (caixinha), sons de transição e de coroa. Tela inicial com voz. Avatares (tecido é tecido, sólido é sólido): venda de pano mais larga que cai com desnível, espia e pisca; cachecol de tecido; chapéus assentam na cabeça; gravata em pêndulo; bandeira tremulando; lupa que aumenta o olho. C.A.O.S. 6.1.3.
   2.0.9.3 · 01/12/2026 · Perfil às Cegas com regras completas (pedido do JF): acertou = 1 coroa, primeiro a 3 vence (limite de 10 cartas; empate no topo vai pro duelo só entre os empatados; depois, fichas); fichas como moeda; 5ª e 10ª são Cartas de Ouro (fichas em dobro); lojinha com 5 itens (Relógio Extra, Régua, Dica Secreta, Segunda Chance, Primeira Letra), o que o item mostra vai só pra quem usou. Corrida contra o Tempo só online (chave CORRIDA_SO_ONLINE). Musiquinha de elevador nas lojinhas (pedido do JF: bossa gerada no próprio jogo, bem baixinha, só com a lojinha na tela, segue o 🔊 Som e abaixa quando o C.A.O.S. fala). Regras em docs/Perfil_as_Cegas_Regras.md. C.A.O.S. 6.1.2. Build 2093.
   2.0.9.2 · 01/12/2026 · Formas novas do C.A.O.S. (pedido do JF): Capeta do Hardcore, VAR (contestou a resposta: chama o VAR!), Vendado (Às Cegas), Cronometrista (Corrida) e Relâmpago (Express); cartão vermelho pro chute absurdo e pro "não vale"; calmo na mesa, ele fica com a cara do modo. 95 formas. Regra do C.A.O.S. vivo: a boca acompanha toda a fala (abre e fecha pelo tamanho do texto), o olho pisca e todo acessório se mexe (o Vendado espia); sincronia milimétrica com a voz (o som manda: pedaço, palavra, volume; sem voz, respira na vírgula e no ponto; a virada de emoção troca o rosto na hora); boca que fala (formato de cada som); 5 formas de humor (Todo Prosa, Apavorado, Ansioso, Entediado, Estressado); C.A.O.S. reativo (toque pelo humor, ajustes, dedo nervoso, reclamação com a galera, piada). C.A.O.S. 6.1.1. Build 2092.
@@ -13049,27 +13049,6 @@ html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
    à fala"). O contorno do balão é um desenho (--bal-img, feito no 17d-pensar-alto.js) no tamanho exato dele: oval liso,
    tracejado (sussurro), espetado (grito) ou de nuvem (pensamento). O desenho passa 10 px da caixa do texto, pra parte
    redonda não apertar as palavras; o rabinho anda junto. */
-.jf-toast-overlay.caos-emo.toast-av-on.bal-svg::before {
-  margin: -10px;
-  height: calc(100% + 20px);
-  border: none;
-  border-radius: 0;
-  background: var(--bal-img) center / 100% 100% no-repeat !important;
-  box-shadow: none;
-  filter: drop-shadow(0 8px 16px #0009) drop-shadow(0 0 calc(3px + 9px * var(--emo-k, 0.3)) var(--emo-cor));
-}
-.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::before { height: calc(100% - 110px + 20px); }
-.jf-toast-overlay.caos-emo.toast-av-on.bal-svg::after { left: 98px; }
-.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-dir::after { left: auto; right: 98px; }
-.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::after { left: 50%; top: 100px; }
-@media (min-width: 900px) {
-  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::before { height: calc(100% - 134px + 20px); }
-  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg::after { left: 122px; }
-  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-dir::after { left: auto; right: 122px; }
-  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::after { left: 50%; top: 124px; }
-}
-/* o grito não tem rabinho de pano: os espetos já apontam pra todo lado */
-.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.bal-grito::after { display: none; }
 .jf-toast-overlay.caos-emo.toast-av-on.bal-grito .toast-txt { font-weight: 800; letter-spacing: 0.01em; }
 .jf-toast-overlay.toast-av-on.bal-grito.show .toast-txt { animation: avBalaoGrito 0.42s 0.16s ease-out both; }
 @keyframes avBalaoGrito { 0% { opacity: 0; transform: scale(0.9); } 40% { opacity: 1; transform: scale(1.04) rotate(-1deg); } 70% { transform: scale(0.99) rotate(0.6deg); } 100% { transform: none; } }
@@ -13138,6 +13117,86 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
   .caos-pensa .cp-av { width: 124px; margin-top: -62px; }
   .caos-pensa .cp-b1 { left: 122px; }
   .caos-pensa .cp-b2 { left: 131px; }
+}
+
+/* ===== 2.0.9.6 · Padrão do balão de fala (pedido do JF, 01/12/2026: "os balões ficaram grandes demais… alguns não
+   centralizaram a frase… confira tamanhos, espaçamento e os botões de mutar e pular; alguns podem manter o formato
+   antigo de pílula, outros podem ser mais dinâmicos"). Um tamanho só, medido, pra todos os jeitos:
+   · avatar 88 px no celular (108 no computador), 10 px de vão até o balão, rabinho no meio do vão;
+   · balão mais largo no celular (96% da tela), pra frase não virar uma coluna fininha;
+   · etiqueta e botões (pular, mutar) numa linha em cima, botões de 34 px, sempre dentro do balão;
+   · jeitos: pílula (o de sempre), oval (pensando, surpresa, orgulho, esperança, nostalgia), pílula tracejada
+     (sussurro) e grito 🗯️ (espetos desiguais pra fora da pílula, desenhados; o texto fica onde sempre ficou). ===== */
+.jf-toast-overlay.caos-emo.toast-av-on {
+  --av: 88px;
+  --vao: 10px;
+  width: min(96vw, 560px);
+  padding: 12px 14px 12px calc(var(--av) + var(--vao) + 14px);
+  min-height: calc(var(--av) + 8px);
+  box-sizing: border-box;
+  align-items: center;
+  align-content: center;
+}
+@media (min-width: 900px) {
+  .jf-toast-overlay.caos-emo.toast-av-on { --av: 108px; width: min(70vw, 600px); }
+}
+.jf-toast-overlay.toast-av-on .toast-av { width: var(--av); margin-top: calc(var(--av) / -2); left: 0; }
+.jf-toast-overlay.caos-emo.toast-av-on::before {
+  inset: 0 0 0 calc(var(--av) + var(--vao));
+  height: 100%;
+  border-radius: 26px;
+}
+.jf-toast-overlay.caos-emo.toast-av-on::after { left: calc(var(--av) + var(--vao) - 8px); }
+/* direita */
+.jf-toast-overlay.caos-emo.toast-av-on.av-dir { padding: 12px calc(var(--av) + var(--vao) + 14px) 12px 14px; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-dir::before { inset: 0 calc(var(--av) + var(--vao)) 0 0; border-radius: 26px; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-dir::after { left: auto; right: calc(var(--av) + var(--vao) - 8px); transform: rotate(-135deg); }
+.jf-toast-overlay.toast-av-on.av-dir .toast-av { left: auto; right: 0; }
+/* em cima */
+.jf-toast-overlay.caos-emo.toast-av-on.av-cima { padding: calc(var(--av) + var(--vao) + 12px) 14px 12px; min-height: 0; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-cima::before { inset: calc(var(--av) + var(--vao)) 0 auto 0; height: calc(100% - var(--av) - var(--vao)); border-radius: 26px; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-cima::after { left: 50%; top: calc(var(--av) + var(--vao)); margin: -8px 0 0 -8px; transform: rotate(135deg); }
+.jf-toast-overlay.toast-av-on.av-cima .toast-av { left: 50%; top: 0; margin: 0 0 0 calc(var(--av) / -2); }
+/* etiqueta e botões numa linha; a fala embaixo, na largura toda do balão */
+.jf-toast-overlay.caos-emo.toast-av-on { flex-wrap: wrap; row-gap: 6px; column-gap: 8px; }
+.jf-toast-overlay.caos-emo.toast-av-on .toast-rotulo { order: 1; }
+.jf-toast-overlay.caos-emo.toast-av-on .toast-acoes { order: 2; flex-direction: row; margin-left: auto; gap: 6px; }
+.jf-toast-overlay.caos-emo.toast-av-on .toast-txt { order: 3; flex: 1 1 100%; text-align: left; line-height: 1.32; }
+.jf-toast-overlay.caos-emo.toast-av-on .toast-skip,
+.jf-toast-overlay.caos-emo.toast-av-on .toast-mute { min-width: 34px; min-height: 34px; width: 34px; height: 34px; padding: 0; font-size: 0.92rem; }
+/* oval: cantos bem redondos e um respiro a mais dos lados (as palavras não encostam na curva) */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-oval::before { border-radius: 48px / 40px; }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-oval { padding-right: 22px; }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-oval:not(.av-dir):not(.av-cima) { padding-left: calc(var(--av) + var(--vao) + 22px); }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-oval.av-dir { padding-left: 22px; padding-right: calc(var(--av) + var(--vao) + 22px); }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-oval.av-cima { padding-left: 22px; }
+/* sussurro: a pílula tracejada */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro::before { border-style: dashed; box-shadow: 0 8px 26px #0009, 0 0 6px color-mix(in srgb, var(--emo-cor) 45%, transparent); }
+/* grito 🗯️: o desenho (--bal-img) tem a pílula do texto no meio e os espetos até 10 px pra fora */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg::before {
+  margin: -10px;
+  height: calc(100% + 20px);
+  border: none;
+  border-radius: 0;
+  background: var(--bal-img) center / 100% 100% no-repeat !important;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 14px #0009) drop-shadow(0 0 calc(3px + 8px * var(--emo-k, 0.3)) var(--emo-cor));
+}
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::before { height: calc(100% - var(--av) - var(--vao) + 20px); }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.bal-grito::after { display: none; }
+
+/* nuvem do pensar alto no mesmo padrão: avatar 88 (108), nuvem com gomos pequenos e o texto bem no meio */
+.caos-pensa { width: min(96vw, 560px); min-height: 96px; padding-left: 98px; }
+.caos-pensa .cp-av { width: 88px; margin-top: -44px; }
+.caos-pensa .cp-b1 { left: 86px; }
+.caos-pensa .cp-b2 { left: 93px; }
+.caos-pensa .cp-nuvem { padding: 20px 54px 20px 24px; }
+.caos-pensa .cp-pula { right: 16px; width: 34px; height: 34px; }
+@media (min-width: 900px) {
+  .caos-pensa { width: min(70vw, 600px); padding-left: 120px; min-height: 116px; }
+  .caos-pensa .cp-av { width: 108px; margin-top: -54px; }
+  .caos-pensa .cp-b1 { left: 106px; }
+  .caos-pensa .cp-b2 { left: 113px; }
 }
 /* 2.0 · Tela inicial nova (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara").
    Regras da skill marca-jf: Jogar continua vermelho e manda na tela; cada cor quer dizer algo (o balão é da cor da
@@ -53751,57 +53810,74 @@ function caosBalaoCutucar(ev) {
  *  · não pulou: a nuvem some sozinha (8 s) e ninguém leva bronca. Nunca mexe com a raiva dele. */
 const CAOS_BALAO_GRITO = new Set(["raiva", "furia", "festa"]);
 const CAOS_BALAO_SUSSURRO = new Set(["calmo", "carinho", "alivio", "recompondo", "vergonha"]);
+// 2.0.9.6 (JF: "alguns podem manter o formato antigo de pílula, outros podem ser mais dinâmicos"): o oval
+const CAOS_BALAO_OVAL = new Set(["pensando", "surpresa", "orgulho", "esperanca", "nostalgia"]);
 // 2.0.9.5 (ajuste, JF: "os balões estão muito quadrados… um pouquinho mais arredondados, menos retangular e quadradão,
 // pra dar um ar mais natural à fala"): o balão não é mais um retângulo de cantos redondos. O contorno é desenhado (svg)
 // no tamanho exato de cada balão, numa forma oval "gordinha" (superelipse: redonda, mas sem apertar o texto nos cantos):
 //  · normal: o oval liso;  · sussurro: o mesmo oval, tracejado;
 //  · grito 🗯️: espetos desiguais em volta do oval;  · pensamento 💭: gomos de nuvem em volta do oval.
 // A cor é a da forma que fala (regra do JF). O desenho refaz quando o balão muda de tamanho.
-const CAOS_BALAO_N = 3; // 2 = elipse; quanto maior, mais quadrado. 3 fica oval sem cortar o texto
+// 2.0.9.6 (JF: "grandes demais, o de raiva tá esquisito, o de pensamento cortou a frase"): só o grito e a nuvem são
+// desenhados. O meio do desenho é a pílula do texto (o texto fica onde sempre ficou, centrado), e os espetos/gomos
+// ficam numa faixa pequena por fora (10 px). Pílula, oval e sussurro são CSS puro.
+const CAOS_BALAO_N = 6; // superelipse quase retangular, de cantos redondos (a "pílula" desenhada)
 function caosBalaoPontoOval(cx, cy, a, b, t) {
   const c = Math.cos(t),
     s = Math.sin(t),
     e = 2 / CAOS_BALAO_N;
   return [cx + a * Math.sign(c) * Math.pow(Math.abs(c), e), cy + b * Math.sign(s) * Math.pow(Math.abs(s), e)];
 }
-const CAOS_GRITO_ESPETOS = [1, 0.5, 0.85, 0.4, 0.95, 0.6, 0.75, 0.45]; // tamanhos desiguais, como 🗯️
+const CAOS_GRITO_ESPETOS = [1, 0.45, 0.8, 0.35, 0.95, 0.55, 0.7, 0.4]; // tamanhos desiguais, como 🗯️
+// pontos espalhados por igual ao longo do contorno (pelo comprimento, não pelo ângulo: pelo ângulo, o meio das bordas
+// retas ficava com um vão enorme e o gomo da nuvem saía cortado)
+function caosBalaoAmostras(cx, cy, a, b, passo) {
+  const fino = [];
+  for (let i = 0; i <= 480; i++) fino.push(caosBalaoPontoOval(cx, cy, a, b, (i / 480) * 2 * Math.PI));
+  const acum = [0];
+  for (let i = 1; i < fino.length; i++) acum.push(acum[i - 1] + Math.hypot(fino[i][0] - fino[i - 1][0], fino[i][1] - fino[i - 1][1]));
+  const total = acum[acum.length - 1];
+  const n = Math.max(12, Math.round(total / passo));
+  const out = [];
+  let j = 0;
+  for (let k = 0; k < n * 2; k++) {
+    // 2n pontos: os pares são a base, os ímpares ficam no meio (ponta do espeto)
+    const alvo = (k / (n * 2)) * total;
+    while (j < acum.length - 2 && acum[j + 1] < alvo) j++;
+    const u = (alvo - acum[j]) / (acum[j + 1] - acum[j] || 1);
+    out.push([fino[j][0] + (fino[j + 1][0] - fino[j][0]) * u, fino[j][1] + (fino[j + 1][1] - fino[j][1]) * u, fino[j], fino[j + 1]]);
+  }
+  return out;
+}
 function caosBalaoContorno(tipo, w, h) {
   const cx = w / 2,
     cy = h / 2,
     f = (n) => n.toFixed(1);
   const perim = Math.PI * (w + h) * 0.5;
   if (tipo === "grito") {
-    const n = Math.max(14, Math.round(perim / 30)),
-      base = 15;
+    const base = 10; // a folga do desenho em volta da pílula (CSS: margin -10px)
+    const pts = caosBalaoAmostras(cx, cy, cx - base, cy - base, 19); // um espeto a cada ~38 px
     let d = "";
-    for (let i = 0; i < n; i++) {
-      const t0 = (i / n) * 2 * Math.PI,
-        t1 = ((i + 0.5) / n) * 2 * Math.PI;
-      const [x0, y0] = caosBalaoPontoOval(cx, cy, cx - base, cy - base, t0);
-      const L = 4 + 9 * CAOS_GRITO_ESPETOS[i % CAOS_GRITO_ESPETOS.length];
-      const [x1, y1] = caosBalaoPontoOval(cx, cy, cx - base + L, cy - base + L, t1);
-      d += (i ? "L" : "M") + f(x0) + " " + f(y0) + "L" + f(x1) + " " + f(y1);
-    }
+    pts.forEach(([x, y, p0, p1], k) => {
+      if (k % 2 === 0) return void (d += (k ? "L" : "M") + f(x) + " " + f(y));
+      // a ponta sai na direção pra fora do contorno (perpendicular ao trecho)
+      const L = 3 + 7 * CAOS_GRITO_ESPETOS[((k - 1) / 2) % CAOS_GRITO_ESPETOS.length]; // de 5 a 10 px, desiguais
+      const tx = p1[0] - p0[0],
+        ty = p1[1] - p0[1],
+        m = Math.hypot(tx, ty) || 1;
+      d += "L" + f(x + (ty / m) * L) + " " + f(y - (tx / m) * L);
+    });
     return d + "Z";
   }
-  if (tipo === "nuvem") {
-    const n = Math.max(10, Math.round(perim / 44)),
-      base = 10;
-    const pts = [];
-    for (let i = 0; i < n; i++) pts.push(caosBalaoPontoOval(cx, cy, cx - base, cy - base, (i / n) * 2 * Math.PI));
-    let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
-    for (let i = 1; i <= n; i++) {
-      const [x0, y0] = pts[i - 1],
-        [x1, y1] = pts[i % n];
-      const r = Math.hypot(x1 - x0, y1 - y0) * 0.58;
-      d += "A" + f(r) + " " + f(r) + " 0 0 1 " + f(x1) + " " + f(y1); // gomo pra fora
-    }
-    return d + "Z";
-  }
-  let d = "";
-  for (let i = 0; i < 96; i++) {
-    const [x, y] = caosBalaoPontoOval(cx, cy, cx - 2, cy - 2, (i / 96) * 2 * Math.PI);
-    d += (i ? "L" : "M") + f(x) + " " + f(y);
+  // nuvem: gomos iguais (corda de ~28 px) em volta da pílula; cada gomo sobe ~9 px, dentro da folga de 10 px
+  const base = 10;
+  const pts = caosBalaoAmostras(cx, cy, cx - base, cy - base, 14).filter((p, k) => k % 2 === 0);
+  let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+  for (let i = 1; i <= pts.length; i++) {
+    const [x0, y0] = pts[i - 1],
+      [x1, y1] = pts[i % pts.length];
+    const r = Math.hypot(x1 - x0, y1 - y0) * 0.56;
+    d += "A" + f(r) + " " + f(r) + " 0 0 1 " + f(x1) + " " + f(y1); // gomo pra fora
   }
   return d + "Z";
 }
@@ -53815,7 +53891,7 @@ function caosBalaoDesenho(tipo, w, h, cor, bg) {
 // o balão de fala do C.A.O.S. (com avatar): guarda o jeito e a cor e desenha no tamanho do ::before
 function caosBalaoRedesenhar(toast) {
   try {
-    if (!toast || !toast._balK || !toast.classList.contains("toast-av-on") || !toast.classList.contains("caos-emo")) {
+    if (!toast || !toast._balK || toast._balTipo !== "grito" || !toast.classList.contains("toast-av-on") || !toast.classList.contains("caos-emo")) {
       if (toast) toast.classList.remove("bal-svg");
       return;
     }
@@ -53847,9 +53923,11 @@ function caosBalaoJeito(toast, emo, forma) {
     if (!toast) return;
     const grito = !!emo && CAOS_BALAO_GRITO.has(emo);
     const sussurro = !!emo && !grito && CAOS_BALAO_SUSSURRO.has(emo);
+    const oval = !!emo && !grito && !sussurro && CAOS_BALAO_OVAL.has(emo);
     toast.classList.toggle("bal-grito", grito);
     toast.classList.toggle("bal-sussurro", sussurro);
-    toast._balTipo = grito ? "grito" : sussurro ? "sussurro" : "normal";
+    toast.classList.toggle("bal-oval", oval);
+    toast._balTipo = grito ? "grito" : sussurro ? "sussurro" : oval ? "oval" : "pilula";
     toast._balK = emo && typeof caosBalaoCores === "function" ? caosBalaoCores(emo, forma) : null;
     caosBalaoVigiarTamanho(toast);
     caosBalaoRedesenhar(toast);

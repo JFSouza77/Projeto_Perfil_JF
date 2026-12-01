@@ -13,57 +13,74 @@
  *  · não pulou: a nuvem some sozinha (8 s) e ninguém leva bronca. Nunca mexe com a raiva dele. */
 const CAOS_BALAO_GRITO = new Set(["raiva", "furia", "festa"]);
 const CAOS_BALAO_SUSSURRO = new Set(["calmo", "carinho", "alivio", "recompondo", "vergonha"]);
+// 2.0.9.6 (JF: "alguns podem manter o formato antigo de pílula, outros podem ser mais dinâmicos"): o oval
+const CAOS_BALAO_OVAL = new Set(["pensando", "surpresa", "orgulho", "esperanca", "nostalgia"]);
 // 2.0.9.5 (ajuste, JF: "os balões estão muito quadrados… um pouquinho mais arredondados, menos retangular e quadradão,
 // pra dar um ar mais natural à fala"): o balão não é mais um retângulo de cantos redondos. O contorno é desenhado (svg)
 // no tamanho exato de cada balão, numa forma oval "gordinha" (superelipse: redonda, mas sem apertar o texto nos cantos):
 //  · normal: o oval liso;  · sussurro: o mesmo oval, tracejado;
 //  · grito 🗯️: espetos desiguais em volta do oval;  · pensamento 💭: gomos de nuvem em volta do oval.
 // A cor é a da forma que fala (regra do JF). O desenho refaz quando o balão muda de tamanho.
-const CAOS_BALAO_N = 3; // 2 = elipse; quanto maior, mais quadrado. 3 fica oval sem cortar o texto
+// 2.0.9.6 (JF: "grandes demais, o de raiva tá esquisito, o de pensamento cortou a frase"): só o grito e a nuvem são
+// desenhados. O meio do desenho é a pílula do texto (o texto fica onde sempre ficou, centrado), e os espetos/gomos
+// ficam numa faixa pequena por fora (10 px). Pílula, oval e sussurro são CSS puro.
+const CAOS_BALAO_N = 6; // superelipse quase retangular, de cantos redondos (a "pílula" desenhada)
 function caosBalaoPontoOval(cx, cy, a, b, t) {
   const c = Math.cos(t),
     s = Math.sin(t),
     e = 2 / CAOS_BALAO_N;
   return [cx + a * Math.sign(c) * Math.pow(Math.abs(c), e), cy + b * Math.sign(s) * Math.pow(Math.abs(s), e)];
 }
-const CAOS_GRITO_ESPETOS = [1, 0.5, 0.85, 0.4, 0.95, 0.6, 0.75, 0.45]; // tamanhos desiguais, como 🗯️
+const CAOS_GRITO_ESPETOS = [1, 0.45, 0.8, 0.35, 0.95, 0.55, 0.7, 0.4]; // tamanhos desiguais, como 🗯️
+// pontos espalhados por igual ao longo do contorno (pelo comprimento, não pelo ângulo: pelo ângulo, o meio das bordas
+// retas ficava com um vão enorme e o gomo da nuvem saía cortado)
+function caosBalaoAmostras(cx, cy, a, b, passo) {
+  const fino = [];
+  for (let i = 0; i <= 480; i++) fino.push(caosBalaoPontoOval(cx, cy, a, b, (i / 480) * 2 * Math.PI));
+  const acum = [0];
+  for (let i = 1; i < fino.length; i++) acum.push(acum[i - 1] + Math.hypot(fino[i][0] - fino[i - 1][0], fino[i][1] - fino[i - 1][1]));
+  const total = acum[acum.length - 1];
+  const n = Math.max(12, Math.round(total / passo));
+  const out = [];
+  let j = 0;
+  for (let k = 0; k < n * 2; k++) {
+    // 2n pontos: os pares são a base, os ímpares ficam no meio (ponta do espeto)
+    const alvo = (k / (n * 2)) * total;
+    while (j < acum.length - 2 && acum[j + 1] < alvo) j++;
+    const u = (alvo - acum[j]) / (acum[j + 1] - acum[j] || 1);
+    out.push([fino[j][0] + (fino[j + 1][0] - fino[j][0]) * u, fino[j][1] + (fino[j + 1][1] - fino[j][1]) * u, fino[j], fino[j + 1]]);
+  }
+  return out;
+}
 function caosBalaoContorno(tipo, w, h) {
   const cx = w / 2,
     cy = h / 2,
     f = (n) => n.toFixed(1);
   const perim = Math.PI * (w + h) * 0.5;
   if (tipo === "grito") {
-    const n = Math.max(14, Math.round(perim / 30)),
-      base = 15;
+    const base = 10; // a folga do desenho em volta da pílula (CSS: margin -10px)
+    const pts = caosBalaoAmostras(cx, cy, cx - base, cy - base, 19); // um espeto a cada ~38 px
     let d = "";
-    for (let i = 0; i < n; i++) {
-      const t0 = (i / n) * 2 * Math.PI,
-        t1 = ((i + 0.5) / n) * 2 * Math.PI;
-      const [x0, y0] = caosBalaoPontoOval(cx, cy, cx - base, cy - base, t0);
-      const L = 4 + 9 * CAOS_GRITO_ESPETOS[i % CAOS_GRITO_ESPETOS.length];
-      const [x1, y1] = caosBalaoPontoOval(cx, cy, cx - base + L, cy - base + L, t1);
-      d += (i ? "L" : "M") + f(x0) + " " + f(y0) + "L" + f(x1) + " " + f(y1);
-    }
+    pts.forEach(([x, y, p0, p1], k) => {
+      if (k % 2 === 0) return void (d += (k ? "L" : "M") + f(x) + " " + f(y));
+      // a ponta sai na direção pra fora do contorno (perpendicular ao trecho)
+      const L = 3 + 7 * CAOS_GRITO_ESPETOS[((k - 1) / 2) % CAOS_GRITO_ESPETOS.length]; // de 5 a 10 px, desiguais
+      const tx = p1[0] - p0[0],
+        ty = p1[1] - p0[1],
+        m = Math.hypot(tx, ty) || 1;
+      d += "L" + f(x + (ty / m) * L) + " " + f(y - (tx / m) * L);
+    });
     return d + "Z";
   }
-  if (tipo === "nuvem") {
-    const n = Math.max(10, Math.round(perim / 44)),
-      base = 10;
-    const pts = [];
-    for (let i = 0; i < n; i++) pts.push(caosBalaoPontoOval(cx, cy, cx - base, cy - base, (i / n) * 2 * Math.PI));
-    let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
-    for (let i = 1; i <= n; i++) {
-      const [x0, y0] = pts[i - 1],
-        [x1, y1] = pts[i % n];
-      const r = Math.hypot(x1 - x0, y1 - y0) * 0.58;
-      d += "A" + f(r) + " " + f(r) + " 0 0 1 " + f(x1) + " " + f(y1); // gomo pra fora
-    }
-    return d + "Z";
-  }
-  let d = "";
-  for (let i = 0; i < 96; i++) {
-    const [x, y] = caosBalaoPontoOval(cx, cy, cx - 2, cy - 2, (i / 96) * 2 * Math.PI);
-    d += (i ? "L" : "M") + f(x) + " " + f(y);
+  // nuvem: gomos iguais (corda de ~28 px) em volta da pílula; cada gomo sobe ~9 px, dentro da folga de 10 px
+  const base = 10;
+  const pts = caosBalaoAmostras(cx, cy, cx - base, cy - base, 14).filter((p, k) => k % 2 === 0);
+  let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+  for (let i = 1; i <= pts.length; i++) {
+    const [x0, y0] = pts[i - 1],
+      [x1, y1] = pts[i % pts.length];
+    const r = Math.hypot(x1 - x0, y1 - y0) * 0.56;
+    d += "A" + f(r) + " " + f(r) + " 0 0 1 " + f(x1) + " " + f(y1); // gomo pra fora
   }
   return d + "Z";
 }
@@ -77,7 +94,7 @@ function caosBalaoDesenho(tipo, w, h, cor, bg) {
 // o balão de fala do C.A.O.S. (com avatar): guarda o jeito e a cor e desenha no tamanho do ::before
 function caosBalaoRedesenhar(toast) {
   try {
-    if (!toast || !toast._balK || !toast.classList.contains("toast-av-on") || !toast.classList.contains("caos-emo")) {
+    if (!toast || !toast._balK || toast._balTipo !== "grito" || !toast.classList.contains("toast-av-on") || !toast.classList.contains("caos-emo")) {
       if (toast) toast.classList.remove("bal-svg");
       return;
     }
@@ -109,9 +126,11 @@ function caosBalaoJeito(toast, emo, forma) {
     if (!toast) return;
     const grito = !!emo && CAOS_BALAO_GRITO.has(emo);
     const sussurro = !!emo && !grito && CAOS_BALAO_SUSSURRO.has(emo);
+    const oval = !!emo && !grito && !sussurro && CAOS_BALAO_OVAL.has(emo);
     toast.classList.toggle("bal-grito", grito);
     toast.classList.toggle("bal-sussurro", sussurro);
-    toast._balTipo = grito ? "grito" : sussurro ? "sussurro" : "normal";
+    toast.classList.toggle("bal-oval", oval);
+    toast._balTipo = grito ? "grito" : sussurro ? "sussurro" : oval ? "oval" : "pilula";
     toast._balK = emo && typeof caosBalaoCores === "function" ? caosBalaoCores(emo, forma) : null;
     caosBalaoVigiarTamanho(toast);
     caosBalaoRedesenhar(toast);

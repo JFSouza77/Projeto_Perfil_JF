@@ -67,6 +67,16 @@ segura**. Sem rodeio: é pra achar rápido.
 - **Jeito do balão (pedido do JF):** espetado no grito (raiva, fúria, festa), tracejado no sussurro (calmo, carinho,
   alívio, recompondo, vergonha). A moldura espetada é um svg na cor da forma repetido pela borda (`border-image`,
   `caosBalaoJeito` em `17d-pensar-alto.js`). Teste: `teste_avatar` (balaoGrito, balaoSussurro).
+- **Balões grandes demais, frase fora do centro, grito esquisito e nuvem cortada (JF, prints do Code).** Causas: o
+  avatar do balão tinha crescido pra 108 px e o desenho passava 10 px pra fora; a frase ficava espremida numa coluna
+  fina (balão de 90% da tela menos o avatar); a nuvem e os espetos eram espalhados pelo ÂNGULO, então o meio das bordas
+  retas ficava com um vão grande (gomo gigante, cortado na borda). Mudou (2.0.9.6, um padrão só, no fim do
+  `12-avatar.css`): avatar 88 px (108 no computador), vão de 10 px, balão de 96% da tela, etiqueta e botões (pular e
+  mutar, 34 px) numa linha em cima e a frase embaixo na largura toda. Jeitos: pílula (o de sempre), oval (pensando,
+  surpresa, orgulho, esperança, nostalgia), pílula tracejada (sussurro) e grito 🗯️ (único desenhado: espetos desiguais
+  de 5 a 10 px, um a cada ~38 px, pelo comprimento do contorno). A nuvem também é espalhada pelo comprimento (gomos
+  iguais de ~28 px, cada um sobe ~9 px dentro da folga). Teste: `teste_avatar` (balaoTamanhosPadrao confere avatar,
+  botões e texto dentro do balão nos 3 lados; balaoOval, balaoPilula, balaoGrito, balaoSussurro).
 - **Balões quadrados demais (JF: "um pouquinho mais arredondados, menos retangular, pra dar um ar mais natural à
   fala").** Mudou: o contorno do balão com avatar virou desenho (svg) no tamanho exato de cada balão, numa superelipse
   (n = 3: oval, mas sem cortar o texto nos cantos), 10 px maior que a caixa do texto. Normal: oval liso; sussurro: oval
