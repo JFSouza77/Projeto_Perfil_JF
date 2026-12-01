@@ -88,6 +88,28 @@ const ARQ = acharMestre(process.argv[2]);
     })();
     return o;
   }));
+  // 2.0.9.1 (pedido do JF, 01/12/2026): a tela de carregamento de cada modo (8 modos, 5 frases cada, forma que existe,
+  // não pega o toque, fecha sozinha e com um toque)
+  Object.assign(out, await p.evaluate(async () => {
+    const o = {};
+    const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    o.carrModoTodos = TELA_INICIAL_MODOS.every((m) => { const i = carregarModoInfo(m.id); return i && i.frases.length === 5 && !!CaosAvatar.FORMAS[i.forma]; });
+    o.carrModoFrases0ou5 = Object.values(CARREGAR_MODO).reduce((n, m) => n + m.frases.length, 0) % 5 === 0;
+    carregarModoMostrar("hardcore");
+    const el = document.getElementById("carrModo");
+    o.carrModoAparece = !!el && /Hardcore/.test(el.textContent) && !!el.querySelector(".carr-modo-av svg") && el.querySelectorAll(".carr-cartas i").length === 4;
+    o.carrModoNaoPegaToque = !!el && getComputedStyle(el).pointerEvents === "none";
+    carregarModoFechar(true);
+    o.carrModoDesconhecido = (carregarModoMostrar("__proto__"), !document.getElementById("carrModo"));
+    carregarModoMostrar("caos");
+    await espera(CARREGAR_MODO_MS + 600);
+    o.carrModoFechaSozinha = !document.getElementById("carrModo");
+    carregarModoMostrar("junior");
+    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    await espera(500);
+    o.carrModoToqueFecha = !document.getElementById("carrModo");
+    return o;
+  }));
   out.erros = erros.slice(0, 3);
   await b.close();
   const falhas = Object.entries(out).filter(([, v]) => v === false);

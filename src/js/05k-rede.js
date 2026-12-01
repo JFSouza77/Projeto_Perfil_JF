@@ -2436,6 +2436,8 @@ function redeConvidadoReceber(m) {
     const r = redeRetratoLimpo(m.r), ant = rede.retrato;
     if (ant && ant.matchId === r.matchId && r.revisao < ant.revisao) return; // atrasado
     rede.retrato = r;
+    // 2.0.9.1 (pedido do JF, 01/12/2026): o host começou a partida: o celular do convidado também mostra a tela do modo
+    if (ant && !ant.iniciada && r.iniciada && !r.fim && typeof carregarModoMostrar === "function") carregarModoMostrar(r.modo);
     // trava 3: a resposta sai da memória quando a carta acaba ou quando não sou mais o Mestre
     if (rede.segredo && (r.mestreId !== rede.eu || !r.carta || r.fim || r.matchId !== rede.segredo.matchId)) rede.segredo = null;
     // o pacote de recuperação só fica com quem é o sucessor agora

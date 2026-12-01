@@ -39,6 +39,17 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 01/12/2026 · 2.0.9.1 · tela de carregamento de cada modo (pedido do JF)
+
+- **Pedido:** "uma tela de carregamento pra cada modo antes de iniciar as partidas: dá mais dinamismo e cara de game
+  sério, além de já ir aquecendo os players". As cartas embaralhando ficam (marca do jogo).
+- **Mudou:** `05z5-carregar-modo.js` (novo): por modo, a forma do C.A.O.S. e 5 frases (8 modos, 40 frases); cor e
+  ícone vêm de `TELA_INICIAL_MODOS`. Chamada em `beginGameplay` só na largada e, no convidado, quando o retrato passa
+  a `iniciada`. A tela não pega o toque (a partida começa por baixo), fecha sozinha em 3,4 s ou num toque.
+- **Cuidado:** o modo vem da rede no convidado: só aceita os ids da lista (`hasOwnProperty`).
+- **Teste que segura:** `teste_tela_inicial` (8 modos com 5 frases e forma que existe, não pega toque, fecha
+  sozinha e com toque, modo desconhecido não abre).
+
 ### 01/12/2026 · 2.0.9 · balão de fala, cutucar o C.A.O.S. e tela de abertura nova (pedidos do JF)
 
 - **O que o JF viu/pediu:** balão igual ao da tela inicial (avatar fora, balão com rabinho); emoções ligadas ao

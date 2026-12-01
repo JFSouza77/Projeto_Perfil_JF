@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.0.9** · Beta 2.0.9 · Cara Nova (01/12/2026). Núcleo 2.0.8.
+**Versão atual no Perfil:** C.A.O.S. **6.1.0** · Beta 2.0.9.1 · Cara Nova (01/12/2026). Núcleo 2.0.8.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
@@ -12,6 +12,7 @@ Como ler a coluna **Porte**:
 
 | Versão | Data | O que mudou | Porte |
 |---|---|---|---|
+| 6.1.0 | 01/12 | Tela de carregamento de cada modo: uma forma do C.A.O.S. e 5 frases por modo (40 no total) | 🔶 A Carteira pode ter uma por tela grande (Simulador, Relatório) |
 | 6.0.9 | 01/12 | Balão de fala de verdade (avatar fora, rabinho); tabela única cérebro → emoção → avatar → rostos; cor pelo círculo das cores; cutucar enquanto fala (3 avisos, no 4º esquece e fica bravo); quem cutuca fica marcado; rostos trocando devagar; tela de abertura nova | ✅ Tabela, cor, cutucar e marcado estão no núcleo 2.0.8 |
 | 6.0.8 | 30/11 | Fala pelo avatar no balão (rostinhos de texto aposentados), rosto variando dentro da emoção, toque no avatar responde no humor; Papai Noel novo | ✅ Avatar no balão e toque (a Carteira já tem balão com avatar; vale padronizar) |
 | 6.0.7 | 30/11 | Perfil às Cegas: o C.A.O.S. vira o Mestre e julga a resposta digitada (tolera digitação e sobrenome), com falas de certo, quase, errado e absurdo | 🔶 O juiz de resposta digitada serve pra Carteira só se um dia ela tiver quiz |
