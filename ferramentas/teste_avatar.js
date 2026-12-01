@@ -378,6 +378,8 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       const nuvem = document.getElementById("caosPensa");
       o.pensaAparece = !!nuvem && !!nuvem.querySelector(".cp-av svg") && /Teste de pensamento/.test(nuvem.textContent);
       o.pensaSemBoca = !nuvem.querySelector(".av-boca.falando");
+      // 2.0.9.5 (JF: "pensando não é dormindo, ele só está distraído"; "pensamento é 💭"): sem Sonolento, nuvem com moldura
+      o.pensaDistraidoNaoDormindo = !CAOS_PENSA_FORMAS.includes("sonolento") && CAOS_PENSA_FORMAS.includes("distraido") && /svg/.test(nuvem.style.getPropertyValue("--nuvem-img"));
       caosAvatarAtualizar();
       o.pensaEscondeOCanto = document.getElementById("caosAvatarMesa").hidden === true;
       // pulou: ele pede desculpa (sem raiva); no 3º pulo da partida para
@@ -476,6 +478,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Pensamentos e desculpas: 0 ou 5", r.pensamentosEm0ou5],
     ["Pensar alto: nuvem com o avatar", r.pensaAparece],
     ["Pensar alto: sem voz, boca parada", r.pensaSemBoca],
+    ["Pensar alto: distraído (não sonolento), nuvem 💭", r.pensaDistraidoNaoDormindo],
     ["Pensar alto: o avatar do canto some", r.pensaEscondeOCanto],
     ["Pulou o pensamento: ele pede desculpa", r.pulouPedeDesculpa],
     ["3º pulo: ele avisa e para de pensar alto", r.terceiroPuloPara],
