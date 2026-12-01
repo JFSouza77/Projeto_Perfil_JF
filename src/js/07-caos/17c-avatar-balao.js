@@ -94,7 +94,9 @@ function caosBalaoAvatar(toast, emo) {
     if (toast.firstChild !== box) toast.prepend(box);
     const forma = caosBalaoForma(emo);
     if (!toast._av || !box.firstChild) toast._av = CaosAvatar.criarAvatar(box, { tamanho: "pequeno", forma });
-    else toast._av.mostrar(forma, { imediato: true });
+    // 2.0.9.2 (JF: "se no meio da fala ele vai se acalmando, o rosto muda pra se adequar"): com o balão já aberto
+    // (virada de emoção no meio da fala), a forma troca suave (rosto esmaece, cor passa pelo círculo das cores)
+    else toast._av.mostrar(forma, { imediato: !(toast.classList.contains("toast-av-on") && toast.classList.contains("show")) });
     toast._avEmo = emo;
     toast._avForma = forma;
     toast._avI = 0;
@@ -109,8 +111,17 @@ function caosBalaoAvatar(toast, emo) {
 function caosBalaoFalar(toast) {
   try {
     if (!toast || !toast._av) return;
-    const txt = toast.querySelector(".toast-txt") || toast;
-    const t = String(txt.textContent || "").replace(/^\s*\[C\.A\.O\.S\.\]\s*/, "");
+    // pensando ("💭 ···"): boca fechada, ele ainda não começou a falar
+    if (toast.classList.contains("caos-thinking")) return toast._av.falando(false);
+    // o texto do balão sem o avatar (o desenho tem palavras, como "VAR" e "PRIII!", que não são fala)
+    const txt = toast.querySelector(".toast-txt, .rede-fala-txt");
+    const bruto = txt ? txt.textContent : [...toast.childNodes].filter((n) => n !== toast._avBox).map((n) => n.textContent).join(" ");
+    const t = String(bruto || "").replace(/^\s*\[C\.A\.O\.S\.\]\s*/, "");
+    // a mesma fala de novo (a virada de emoção repinta o balão): só o rosto muda, a boca segue de onde estava
+    const serial = typeof activeToastState !== "undefined" && activeToastState ? activeToastState.serial : null;
+    if (toast.id === "jfToast" && toast._falaTxt === t && toast._falaSerial === serial && toast.classList.contains("toast-av-on")) return;
+    toast._falaTxt = t;
+    toast._falaSerial = serial;
     if (toast._av.falarPor) toast._av.falarPor(t);
     else toast._av.falando(true);
   } catch (e) {}

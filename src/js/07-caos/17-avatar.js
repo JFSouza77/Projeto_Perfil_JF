@@ -1305,6 +1305,82 @@ function garantirFiltro() {
   document.body.appendChild(s);
 }
 
+// 2.0.9.2 (regra do JF, 01/12/2026: a boca acompanha a fala, milimetricamente): os trechos da fala, como a voz diz.
+// Devolve [[ms falando, ms de respiração depois], ...]. Teto de 9 s no total (fala longa fica proporcional).
+function linhaDaFala(texto) {
+  const t = String(texto || '').replace(/^\s*\[C\.A\.O\.S\.\]\s*/, '').replace(/\s+/g, ' ').trim();
+  const pedacos = t.match(/[^,;:.!?…]+[,;:.!?…]*/g) || [];
+  let trechos = pedacos.map(p => {
+    const letras = p.replace(/[^\p{L}\p{N}]/gu, '').length;
+    if (!letras) return null;
+    const fim = p.trim().slice(-1);
+    const pausa = /[.!?…]/.test(fim) ? 460 : /[;:]/.test(fim) ? 320 : fim === ',' ? 230 : 120;
+    return [Math.max(220, letras * 58), pausa];
+  }).filter(Boolean);
+  if (!trechos.length) return []; // sem letra nenhuma ("💭 ···"): não tem o que falar
+  const total = trechos.reduce((n, [f, p]) => n + f + p, 0);
+  if (total > 9000) trechos = trechos.map(([f, p]) => [Math.round(f * 9000 / total), Math.round(p * 9000 / total)]);
+  return trechos;
+}
+// quem está seguindo a voz agora (o avatar que mostra a fala que está sendo dita)
+const vozOuvintes = new Set();
+const vozPendentes = new Map(); // avatar → quando começou a mostrar uma fala (a voz pode pedir logo em seguida)
+let vozUltimoPedido = 0;
+function vozSeguir(a) {
+  a._pararLinha();
+  a._boca(false); // boca fechada até o som começar
+  a._voz = { nivel: false, silencioDesde: 0, soou: false };
+  vozOuvintes.add(a);
+  // a voz não começou em 4,5 s (sem som, sem internet): fala pelo texto, pra não ficar de boca fechada
+  clearTimeout(a._vozEspera);
+  a._vozEspera = setTimeout(() => { if (vozOuvintes.has(a)) { vozLargar(a); a._falarEstimado(a._falaTexto); } }, 4500);
+}
+function vozLargar(a) {
+  clearTimeout(a._vozEspera);
+  clearTimeout(a._vozRespira);
+  vozOuvintes.delete(a);
+  vozPendentes.delete(a);
+  a._voz = null;
+}
+if (typeof window !== 'undefined') window.addEventListener('caos-voz', ev => {
+  const d = ev.detail || {};
+  if (d.fase === 'pedido') {
+    vozUltimoPedido = d.t;
+    for (const a of [...vozOuvintes]) { vozLargar(a); a._boca(false); }
+    for (const [a, quando] of [...vozPendentes]) {
+      vozPendentes.delete(a);
+      if (d.t - quando < 900 && a.el.isConnected) vozSeguir(a);
+    }
+    return;
+  }
+  for (const a of [...vozOuvintes]) {
+    if (!a.el.isConnected) { vozLargar(a); continue; }
+    const v = a._voz;
+    if (d.fase === 'inicio') { v.soou = true; clearTimeout(a._vozEspera); if (!v.nivel) a._boca(true); }
+    else if (d.fase === 'palavra') {
+      // voz do aparelho: cada palavra reabre a boca; palavra com vírgula fecha logo depois dela (respiração)
+      clearTimeout(a._vozRespira);
+      if (!v.nivel) a._boca(true);
+      if (d.fecharEm) a._vozRespira = setTimeout(() => a._voz && a._boca(false), d.fecharEm);
+    }
+    else if (d.fase === 'pausa') { clearTimeout(a._vozRespira); a._boca(false); }
+    else if (d.fase === 'fim') {
+      a._boca(false);
+      vozLargar(a);
+      // a voz acabou sem ter soado (erro, aparelho sem voz): o texto continua no balão, então a boca fala pelo texto
+      if (!v.soou && d.t - vozUltimoPedido < 6000) a._falarEstimado(a._falaTexto);
+    }
+    else if (d.fase === 'nivel') {
+      v.soou = true;
+      // voz natural: o volume manda. Silêncio por 90 ms (fim de frase, respiração) fecha a boca; o som volta, abre.
+      v.nivel = true;
+      if (d.n > 0.07) { v.silencioDesde = 0; a.nivel(Math.min(1, d.n * 1.6)); }
+      else if (!v.silencioDesde) v.silencioDesde = d.t;
+      else if (d.t - v.silencioDesde > 90) a._boca(false);
+    }
+  }
+});
+
 /**
  * Cria um avatar dentro de `el`. Devolve { mostrar(nome), falando(sim), forma, destruir() }.
  * tamanho: 'grande' (abertura), 'medio' (painel) ou 'pequeno' (Início, conversa): o pequeno usa menos pedacinhos
@@ -1404,32 +1480,58 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     e.setAttribute('rx', rx.toFixed(1)); e.setAttribute('ry', (rx * 0.78).toFixed(1));
   };
   a._bocaPos = bocaFalaPosicionar;
-  a.falando = sim => {
+  // a boca aberta agora? (só a boca; quem decide QUANDO é a fala abaixo)
+  const boca = sim => {
     const fala = !!sim && !parar();
-    if (fala) bocaFalaPosicionar();
+    if (fala && !q('rosto')?.classList.contains('fala')) bocaFalaPosicionar();
     q('rosto')?.classList.toggle('fala', fala);
     q('bigodeVivo')?.classList.toggle('falando', fala);
-    if (!fala) { clearTimeout(a._falaAte); a._falaAte = null; }
+    if (!fala) { q('rosto')?.classList.remove('voz'); const e = q('bocaFala'); if (e) e.style.scale = ''; }
   };
-  // fala pelo tempo do texto (≈ 60 ms por letra, de 1,2 a 7 s); passa um número pra dar o tempo direto
+  const pararLinha = () => { (a._linha || []).forEach(clearTimeout); a._linha = []; clearTimeout(a._falaAte); a._falaAte = null; };
+  // falando(true/false) de fora: liga ou desliga na hora (e larga a voz que estava seguindo)
+  a.falando = sim => {
+    pararLinha();
+    if (!sim) vozLargar(a);
+    boca(sim);
+  };
+  // 2.0.9.2 (regra do JF, 01/12/2026: "parou de falar ou foi respirar, a boca para junto; tudo milimetricamente
+  // sincronizado"): a fala é dita em pedaços, como a voz faz. Cada trecho até a vírgula ou o ponto mexe a boca pelo
+  // tamanho dele (≈ 58 ms por letra) e, entre os trechos, a boca fecha pra respirar (vírgula 0,23 s; ponto-e-vírgula e
+  // dois-pontos 0,32 s; ponto, exclamação e pergunta 0,46 s). Passa um número pra falar direto por esse tempo.
+  const falarEstimado = t => {
+    pararLinha();
+    const trechos = typeof t === 'number' ? [[t, 0]] : linhaDaFala(t);
+    let em = 0;
+    trechos.forEach(([fala, pausa], k) => {
+      a._linha.push(setTimeout(() => boca(true), em));
+      em += fala;
+      a._linha.push(setTimeout(() => boca(false), em));
+      if (k < trechos.length - 1) em += pausa;
+    });
+    a._falaAte = setTimeout(() => { a._falaAte = null; }, em);
+  };
   a.falarPor = t => {
-    const ms = typeof t === 'number' ? t : Math.max(1200, Math.min(7000, String(t || '').trim().length * 60));
-    a.falando(true);
-    clearTimeout(a._falaAte);
-    a._falaAte = setTimeout(() => a.falando(false), ms);
+    a._falaTexto = t;
+    // com a voz ligada, quem manda é a voz: a boca espera o som começar (o "pedido" chega logo depois, no mesmo
+    // instante; se já chegou há pouco, segue a voz direto)
+    if (Date.now() - vozUltimoPedido < 900) return vozSeguir(a);
+    vozPendentes.set(a, Date.now());
+    falarEstimado(t);
   };
-  // 2.1.7 (JF, 17/11: "seria muito legal se a boca dele mexesse quando a voz estivesse ligada"): com a voz natural, a
-  // boca abre na medida do volume da fala (0 a 1); null volta ao normal. "Menos movimento" deixa a boca parada.
+  a._falarEstimado = falarEstimado;
+  a._boca = boca;
+  a._pararLinha = pararLinha;
+  // 2.1.7 (JF, 17/11) / 2.0.9.2: com a voz natural, a boca abre na medida do volume do som (0 a 1); null fecha
   a.nivel = x => {
     const r = q('rosto'), e = q('bocaFala');
     if (!r || !e) return;
-    if (x == null || parar()) { e.style.scale = ''; r.classList.remove('voz'); if (!a._falaAte) r.classList.remove('fala'); return; }
-    // 2.0.9.2: com a voz natural, a boca de fala abre na medida do volume (sem a animação sozinha)
+    if (x == null || parar()) return boca(false);
     if (!r.classList.contains('fala')) bocaFalaPosicionar();
     r.classList.add('fala', 'voz');
     e.style.scale = `${(1 + x * 0.12).toFixed(3)} ${(0.15 + x * 0.95).toFixed(3)}`;
   };
-  a.destruir = () => { vivos.delete(a); el.innerHTML = ''; };
+  a.destruir = () => { vivos.delete(a); vozLargar(a); pararLinha(); el.innerHTML = ''; };
   a.mostrar(forma, { imediato: true });
   vivos.add(a);
   if (!laco) laco = requestAnimationFrame(quadro);
@@ -1529,5 +1631,5 @@ function balanca(a, agora, q, semMoeda) {
   }
 }
 
-  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor };
+  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor, linhaDaFala }; // 2.0.9.2: linhaDaFala (os trechos da fala, pro teste)
 })();

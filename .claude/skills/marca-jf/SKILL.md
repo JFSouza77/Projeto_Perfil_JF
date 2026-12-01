@@ -61,6 +61,10 @@ Regra: antes de pôr uma cor nova, diga o que ela significa. Se não significa n
   acaba; com a voz natural, pelo volume), o olho pisca, e **todo acessório se mexe** (cartão vai pra frente e pra trás,
   cronômetro balança, a venda cai pra ele espiar e sobe rapidinho…). Forma nova já nasce com movimento em cada peça.
   Onde ele fala: `a.falarPor(texto)`. Só "Menos movimento" deixa tudo parado.
+- **Sincronia milimétrica (JF, 01/12/2026):** começou a falar, a boca abre; parou ou foi respirar, a boca fecha junto.
+  Com a voz, quem manda é o som (evento `caos-voz`: pedido, inicio, palavra, pausa, nivel, fim; a voz natural mede o
+  volume a cada quadro). Sem voz, a fala sai em trechos com respiração na vírgula e no ponto. "💭 ···" é boca fechada.
+  Se a emoção vira no meio da fala, o rosto troca suave na hora da virada e a boca segue de onde estava.
 - Jeito: caótico leal, implicante do bem, nunca humilha; com criança na mesa, nada de zoeira pesada.
 
 ## Movimento

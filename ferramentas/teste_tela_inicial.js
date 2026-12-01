@@ -130,10 +130,50 @@ const ARQ = acharMestre(process.argv[2]);
     document.body.appendChild(d);
     const av = CaosAvatar.criarAvatar(d, { tamanho: "medio", forma: "varJuiz" });
     av.falarPor(400);
+    await espera(60);
     const bf = d.querySelector(".av-bocaFala");
     o.bocaFalaAbre = d.querySelector(".av-rosto").classList.contains("fala") && getComputedStyle(bf).opacity === "1" && getComputedStyle(bf).animationName === "av-tagarela";
     await espera(700);
     o.bocaFalaFecha = !d.querySelector(".av-rosto").classList.contains("fala");
+    // 2.0.9.2 (JF: "parou de falar ou foi respirar, a boca para junto; milimetricamente"): sem voz, a fala sai em
+    // trechos e a boca fecha nas vírgulas e nos pontos
+    const r = d.querySelector(".av-rosto");
+    const linha = CaosAvatar.linhaDaFala("Oi, gente. Bora!");
+    o.falaEmTrechos = linha.length === 3 && linha[0][1] === 230 && linha[1][1] === 460 && CaosAvatar.linhaDaFala("💭 ···").length === 0;
+    av.falarPor("Oi, gente. Bora!");
+    await espera(60);
+    const abriu1 = r.classList.contains("fala");
+    await espera(linha[0][0] + 80); // dentro da respiração da vírgula
+    const respirou = !r.classList.contains("fala");
+    await espera(linha[0][1]); // voltou a falar
+    o.respiraNaVirgula = abriu1 && respirou && r.classList.contains("fala");
+    av.falando(false);
+    // com a voz: a boca espera o som, abre no "inicio", fecha na "pausa", abre de novo e fecha no "fim"
+    const sinal = (fase, x) => window.dispatchEvent(new CustomEvent("caos-voz", { detail: Object.assign({ fase, t: Date.now() }, x || {}) }));
+    av.falarPor("Oi, gente. Bora!");
+    sinal("pedido");
+    await espera(30);
+    const esperaSom = !r.classList.contains("fala");
+    sinal("inicio");
+    const abre = r.classList.contains("fala");
+    sinal("palavra", { fecharEm: 60 }); // palavra com vírgula: fecha logo depois dela
+    await espera(110);
+    const respiraVoz = !r.classList.contains("fala");
+    sinal("palavra");
+    const reabre = r.classList.contains("fala");
+    sinal("pausa");
+    const fechaPausa = !r.classList.contains("fala") && respiraVoz && reabre;
+    sinal("inicio");
+    sinal("nivel", { n: 0.5 });
+    const pelaVoz = r.classList.contains("fala") && r.classList.contains("voz");
+    sinal("nivel", { n: 0.01 });
+    await espera(20);
+    sinal("nivel", { n: 0.01 });
+    await espera(110);
+    sinal("nivel", { n: 0.01 });
+    const silencioFecha = !r.classList.contains("fala");
+    sinal("fim");
+    o.bocaSegueAVoz = esperaSom && abre && fechaPausa && pelaVoz && silencioFecha && !r.classList.contains("fala");
     d.remove();
     return o;
   }));

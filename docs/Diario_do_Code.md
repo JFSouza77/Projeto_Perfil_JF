@@ -55,8 +55,16 @@ segura**. Sem rodeio: é pra achar rápido.
   em todo lugar onde ele fala (balão, cutucada, tela inicial, tutorial, veredito, tela de cada modo; a abertura, que é
   desenho fixo, alterna fala e pausa pelo CSS). Os 8 acessórios parados (rabo, chifres, cachecol, boné, barba do Noel,
   chapéu de bruxa, máscara, flor) ganharam movimento; o Vendado espia.
+- **Sincronia (3º pedido do JF no dia: "milimetricamente sincronizado").** Achados: a voz não avisava ninguém (o
+  `a.nivel` existia, mas ninguém chamava); a voz do aparelho só separa pedaços nos pontos; o balão trocava a emoção
+  ANTES do texto (a boca media a fala anterior); a virada de emoção reiniciava a boca e trocava o rosto seco; voz que
+  falhava sem soar deixava a boca fechada a fala toda; o avatar do canto mexia a boca enquanto existisse balão.
+  Agora: a voz manda sinais (`caosVozSinal`: pedido, inicio, palavra, pausa, nivel, fim), a voz natural passa por um
+  medidor de volume (RMS a cada quadro), o avatar segue a voz (`vozSeguir`) ou fala em trechos (`linhaDaFala`), o
+  `caosToastTexto` manda falar o texto novo, a virada troca o rosto suave sem recomeçar a boca.
 - **Teste que segura:** `teste_tela_inicial` (formas na casa Perfil, total em 0/5, Hardcore sem cartão, VAR com 📺,
-  todo acessório se mexe, a boca de fala abre e fecha).
+  todo acessório se mexe, a boca de fala abre e fecha, fala em trechos, respira na vírgula, segue a voz: espera o som,
+  abre, respira na palavra com vírgula, fecha na pausa, abre pelo volume, silêncio fecha).
   Pegadinha: a 1ª versão do teste procurava "VAR" no texto, e uma das 5 falas não tinha a palavra (falhava 1 em 5).
 
 ### 01/12/2026 · 2.0.9.1 · tela de carregamento de cada modo (pedido do JF)

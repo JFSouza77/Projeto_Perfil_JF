@@ -168,8 +168,16 @@ function caosAvatarAtualizar() {
     // 2.0.8 (JF: "dois rostos ao mesmo tempo fica confuso"): com o balão na tela, quem fala é o avatar do balão
     caosAvatarMesa.el.hidden = typeof caosBalaoComAvatarNaTela === "function" && caosBalaoComAvatarNaTela();
     caosAvatarMesa.mostrar(caosAvatarForma());
-    // boca mexendo enquanto o balão do C.A.O.S. está na tela
-    caosAvatarMesa.falando(!!(typeof activeToastState !== "undefined" && activeToastState));
+    // 2.0.9.2 (regra do JF: a boca acompanha a fala): fala uma vez a fala da vez (antes a boca mexia o tempo todo
+    // enquanto houvesse balão). Com o balão com avatar na tela, ele está escondido e quem fala é o do balão.
+    const st = typeof activeToastState !== "undefined" ? activeToastState : null;
+    if (!st || caosAvatarMesa.el.hidden) {
+      if (caosAvatarMesa._falaSerial != null) caosAvatarMesa.falando(false);
+      caosAvatarMesa._falaSerial = null;
+    } else if (caosAvatarMesa._falaSerial !== st.serial) {
+      caosAvatarMesa._falaSerial = st.serial;
+      caosAvatarMesa.falarPor(st.msg || "");
+    }
   } catch (e) {}
 }
 /* 2.0.8 (pedido do JF, 30/11/2026: "quando você clica no avatar, o C.A.O.S. começa a falar com você de acordo com o

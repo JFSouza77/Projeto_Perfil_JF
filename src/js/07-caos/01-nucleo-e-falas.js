@@ -824,6 +824,8 @@ function caosToastTexto(toast, texto) {
   // 2.0.9: o texto acabou de ser refeito (apagou tudo): o avatar do balão volta pro começo na hora (antes dependia de
   // um observador e, em algumas sequências de "pensando" → fala, o avatar ficava de fora)
   if (toast._avBox && toast.classList.contains("toast-av-on") && toast.firstChild !== toast._avBox) toast.prepend(toast._avBox);
+  // 2.0.9.2 (regra do JF: a boca acompanha a fala): o texto novo entrou agora: a boca fala ESTE texto
+  if (toast._av && toast.classList.contains("toast-av-on") && typeof caosBalaoFalar === "function") caosBalaoFalar(toast);
 }
 function caosTetoVozMs(msg) {
   const n = caosSpeechText(msg).length;

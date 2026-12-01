@@ -43,7 +43,18 @@ function caosPickVoice() {
   }
   return list.find((v) => v.localService) || list[0] || null;
 }
+// 2.0.9.2 (regra do JF, 01/12/2026: "se o C.A.O.S. começou a falar, a boca começa a mexer; parou de falar ou foi
+// respirar, a boca para junto. Tudo milimetricamente sincronizado"): a voz avisa os avatares de cada passo da fala
+// (evento "caos-voz" na janela): "pedido" (a fala vai sair), "inicio" (o som de um pedaço começou), "pausa" (o pedaço
+// acabou: é a respiração entre as frases), "nivel" (o volume do som agora, de 0 a 1, na voz natural) e "fim".
+// Quem escuta e mexe a boca é o avatar (17-avatar.js).
+function caosVozSinal(fase, extra) {
+  try {
+    window.dispatchEvent(new CustomEvent("caos-voz", { detail: Object.assign({ fase, t: Date.now() }, extra || {}) }));
+  } catch (e) {}
+}
 function caosVoiceCancel() {
+  caosVozSinal("fim");
   try {
     if (typeof vozNuvemParar === "function") vozNuvemParar();
     if (CAOS_VOICE_OK) window.speechSynthesis.cancel();
@@ -196,6 +207,7 @@ function caosSpeak(msg, humorForcado, onEnd, onPedaco, vir) {
       return [vel, stP[1] + (end === "?" ? 0.08 : end === "!" ? 0.05 : 0), hmV && pi >= corteV ? vir.para : emo0];
     });
     // 1.7.10.2: com internet, a voz nova (servidor → Azure); sem ela, ou se demorar, a voz do aparelho
+    caosVozSinal("pedido"); // 2.0.9.2: o avatar que está mostrando esta fala passa a seguir a voz
     if (vozNuvemUsa()) caosFalarNuvem(partes, jeitos, onEnd, onPedaco, corteV);
     else caosFalarAparelho(partes.map(caosSemPausa), jeitos, onEnd, onPedaco, corteV, voice);
     caosVoiceSpoken++;
@@ -217,22 +229,35 @@ function caosFalarAparelho(partes, jeitos, onEnd, onPedaco, corteV, voice) {
     if (voice) u.voice = voice;
     u.rate = Math.max(0.93 * caosVelVoz(), Math.min(2, jeitos[pi][0] + (Math.random() - 0.5) * 0.06));
     u.pitch = Math.max(Math.max(0.4, 0.88 * tom), Math.min(2, (jeitos[pi][1] + (Math.random() - 0.5) * 0.08) * tom));
-    if (corteV >= 0 && typeof onPedaco === "function")
-      u.onstart = () => {
+    // 2.0.9.2: a voz do aparelho avisa o começo de cada palavra. A boca reabre na palavra e, se ela termina em vírgula
+    // (ou ponto-e-vírgula, dois-pontos), fecha logo depois dela: é a respiração no meio da frase
+    u.onboundary = (ev) => {
+      if (ev.name && ev.name !== "word") return;
+      const w = (String(chunk).slice(ev.charIndex || 0).match(/^\S+/) || [""])[0];
+      const letras = w.replace(/[^\p{L}\p{N}]/gu, "").length;
+      caosVozSinal("palavra", /[,;:]$/.test(w) ? { fecharEm: Math.max(120, (letras * 65) / (u.rate || 1)) } : {});
+    };
+    // 2.0.9.2: começou o som do pedaço = a boca abre; acabou = a boca fecha (a respiração entre as frases)
+    u.onstart = () => {
+      caosVozSinal("inicio", { pedaco: pi });
+      if (corteV >= 0 && typeof onPedaco === "function")
         try {
           onPedaco(pi, corteV);
         } catch (e) {}
-      };
-    if (pi === partes.length - 1 && typeof onEnd === "function") {
+    };
+    if (pi === partes.length - 1) {
       let feito = false;
       const fim = () => {
         if (!feito) {
           feito = true;
-          onEnd();
+          caosVozSinal("fim");
+          if (typeof onEnd === "function") onEnd();
         }
       };
       u.onend = fim;
       u.onerror = fim;
+    } else {
+      u.onend = () => caosVozSinal("pausa", { pedaco: pi });
     }
     window.speechSynthesis.speak(u);
   });
@@ -309,6 +334,32 @@ function vozNuvemJuntar(partes, jeitos, corteV) {
   const tom = jeitos[0][1] - (fim === "?" ? 0.08 : fim === "!" ? 0.05 : 0);
   return { partes: [texto], jeitos: [[jeitos[0][0], tom, jeitos[0][2]]] };
 }
+// 2.0.9.2: medidor de volume da voz natural. A cada quadro da tela, mede o som que está saindo (RMS) e avisa o avatar;
+// silêncio (fim de frase, respiração) fecha a boca na hora.
+function vozNuvemMedidor(ctx) {
+  if (!vozNuvem.medidor || vozNuvem.medidor.context !== ctx) {
+    vozNuvem.medidor = ctx.createAnalyser();
+    vozNuvem.medidor.fftSize = 512;
+    vozNuvem.medidorBuf = new Uint8Array(vozNuvem.medidor.fftSize);
+  }
+  return vozNuvem.medidor;
+}
+function vozNuvemMedir(fonte) {
+  const m = vozNuvem.medidor, buf = vozNuvem.medidorBuf;
+  if (!m || typeof requestAnimationFrame !== "function") return;
+  const passo = () => {
+    if (vozNuvem.fonte !== fonte) return;
+    m.getByteTimeDomainData(buf);
+    let s = 0;
+    for (let k = 0; k < buf.length; k++) {
+      const v = (buf[k] - 128) / 128;
+      s += v * v;
+    }
+    caosVozSinal("nivel", { n: Math.min(1, Math.sqrt(s / buf.length) * 5) });
+    requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
 function caosFalarNuvem(partes, jeitos, onEnd, onPedaco, corteV) {
   vozNuvemParar();
   try {
@@ -337,6 +388,7 @@ function caosFalarNuvem(partes, jeitos, onEnd, onPedaco, corteV) {
     if (token !== vozNuvem.token) return;
     if (i >= partes.length) {
       vozNuvem.fonte = null;
+      caosVozSinal("fim"); // 2.0.9.2
       if (typeof onEnd === "function") onEnd();
       return;
     }
@@ -348,14 +400,20 @@ function caosFalarNuvem(partes, jeitos, onEnd, onPedaco, corteV) {
         const f = ctx.createBufferSource(), g = ctx.createGain();
         f.buffer = audio;
         g.gain.value = acessVolVoz();
-        f.connect(g).connect(ctx.destination);
-        f.onended = () => tocar(i + 1);
+        // 2.0.9.2: o som passa por um medidor de volume a caminho da saída; a boca abre na medida do som de verdade
+        f.connect(g).connect(vozNuvemMedidor(ctx)).connect(ctx.destination);
+        f.onended = () => {
+          if (token === vozNuvem.token) caosVozSinal("pausa", { pedaco: i });
+          tocar(i + 1);
+        };
         vozNuvem.fonte = f;
         if (corteV >= 0 && typeof onPedaco === "function")
           try {
             onPedaco(i, corteV);
           } catch (e) {}
+        caosVozSinal("inicio", { pedaco: i });
         f.start();
+        vozNuvemMedir(f);
       })
       .catch(() => {
         clearTimeout(espera);
