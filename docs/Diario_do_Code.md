@@ -67,6 +67,12 @@ segura**. Sem rodeio: é pra achar rápido.
 - **Jeito do balão (pedido do JF):** espetado no grito (raiva, fúria, festa), tracejado no sussurro (calmo, carinho,
   alívio, recompondo, vergonha). A moldura espetada é um svg na cor da forma repetido pela borda (`border-image`,
   `caosBalaoJeito` em `17d-pensar-alto.js`). Teste: `teste_avatar` (balaoGrito, balaoSussurro).
+- **Balões quadrados demais (JF: "um pouquinho mais arredondados, menos retangular, pra dar um ar mais natural à
+  fala").** Mudou: o contorno do balão com avatar virou desenho (svg) no tamanho exato de cada balão, numa superelipse
+  (n = 3: oval, mas sem cortar o texto nos cantos), 10 px maior que a caixa do texto. Normal: oval liso; sussurro: oval
+  tracejado; grito: espetos desiguais em volta do oval (sem rabinho); pensamento: gomos de nuvem em volta do oval. Um
+  `ResizeObserver` refaz o desenho quando o balão muda de tamanho (`caosBalaoRedesenhar`). Teste: `teste_avatar`
+  (balaoOval, balaoGrito, balaoSussurro).
 - **Ajuste no mesmo dia (JF: "pensamento é 💭, grito é 🗯️; o sussurro tá certinho"; "pensando não é dormindo, ele só
   está distraído"):** a moldura do grito passou a ter espetos desiguais e maiores, pra fora do balão (margem negativa,
   sem apertar o texto); a nuvem do pensamento ganhou gomos redondos em toda a volta (`CAOS_MOLDURA_NUVEM`, na cor da

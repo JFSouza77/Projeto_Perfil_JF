@@ -424,28 +424,34 @@ html.acess-calmo .rede-fala.toast-av-on::before { animation: none; }
 .pc-piada { width:100%; margin:4px 0 8px; }
 
 /* 2.0.9.5 (pedido do JF: "eufórico ou brigando, o balão fica espetadinho, como balão de grito; calmo ou sussurrando,
-   fica pontilhado, tracejado, como se falasse em voz baixa"). A moldura espetada é um desenho na cor da forma
-   (--grito-img, feito no 17d-pensar-alto.js) que se repete pelas bordas; o brilho vem do filtro. */
-/* os espetos ficam pra fora do balão (margem negativa), pra não apertar o texto */
-.jf-toast-overlay.caos-emo.toast-av-on.bal-grito::before {
-  margin: -9px;
-  height: calc(100% + 18px);
-  border: 22px solid transparent;
-  border-image: var(--grito-img) 16 fill round;
-  background: none;
+   fica pontilhado, tracejado"; ajuste: "os balões estão muito quadrados… mais arredondados, pra dar um ar mais natural
+   à fala"). O contorno do balão é um desenho (--bal-img, feito no 17d-pensar-alto.js) no tamanho exato dele: oval liso,
+   tracejado (sussurro), espetado (grito) ou de nuvem (pensamento). O desenho passa 10 px da caixa do texto, pra parte
+   redonda não apertar as palavras; o rabinho anda junto. */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg::before {
+  margin: -10px;
+  height: calc(100% + 20px);
+  border: none;
   border-radius: 0;
+  background: var(--bal-img) center / 100% 100% no-repeat !important;
   box-shadow: none;
-  filter: drop-shadow(0 0 calc(3px + 8px * var(--emo-k, 0.4)) var(--emo-cor));
+  filter: drop-shadow(0 8px 16px #0009) drop-shadow(0 0 calc(3px + 9px * var(--emo-k, 0.3)) var(--emo-cor));
 }
-.jf-toast-overlay.caos-emo.toast-av-on.bal-grito.av-cima::before { height: calc(100% - 110px + 18px); }
-@media (min-width: 900px) { .jf-toast-overlay.caos-emo.toast-av-on.bal-grito.av-cima::before { height: calc(100% - 134px + 18px); } }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::before { height: calc(100% - 110px + 20px); }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg::after { left: 98px; }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-dir::after { left: auto; right: 98px; }
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::after { left: 50%; top: 100px; }
+@media (min-width: 900px) {
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::before { height: calc(100% - 134px + 20px); }
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg::after { left: 122px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-dir::after { left: auto; right: 122px; }
+  .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.av-cima::after { left: 50%; top: 124px; }
+}
+/* o grito não tem rabinho de pano: os espetos já apontam pra todo lado */
+.jf-toast-overlay.caos-emo.toast-av-on.bal-svg.bal-grito::after { display: none; }
 .jf-toast-overlay.caos-emo.toast-av-on.bal-grito .toast-txt { font-weight: 800; letter-spacing: 0.01em; }
 .jf-toast-overlay.toast-av-on.bal-grito.show .toast-txt { animation: avBalaoGrito 0.42s 0.16s ease-out both; }
 @keyframes avBalaoGrito { 0% { opacity: 0; transform: scale(0.9); } 40% { opacity: 1; transform: scale(1.04) rotate(-1deg); } 70% { transform: scale(0.99) rotate(0.6deg); } 100% { transform: none; } }
-.jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro::before {
-  border-style: dashed;
-  box-shadow: 0 8px 30px #0009, 0 0 6px color-mix(in srgb, var(--emo-cor) 45%, transparent);
-}
 .jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro .toast-txt { font-style: italic; opacity: 0.94; }
 .jf-toast-overlay.caos-emo.toast-av-on.bal-sussurro::after { border-left-style: dashed; border-bottom-style: dashed; }
 html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation: none !important; }
@@ -474,15 +480,15 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 @keyframes cpEntra { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } to { opacity: 1; transform: translateX(-50%); } }
 @keyframes cpSai { to { opacity: 0; transform: translateX(-50%) translateY(-6px); } }
 .caos-pensa .cp-av { position: absolute; left: 0; top: 50%; width: 100px; margin-top: -50px; filter: drop-shadow(0 0 4px var(--cor)); }
-/* 2.0.9.5 (JF: "pensamento é 💭"): nuvem com gomos redondos em toda a volta (moldura --nuvem-img, na cor da forma) */
+/* 2.0.9.5 (JF: "pensamento é 💭"; "menos quadrado"): nuvem oval com gomos em toda a volta (--nuvem-img, desenhada no
+   tamanho do texto, na cor da forma) */
 .caos-pensa .cp-nuvem {
   position: relative;
   flex: 1;
   pointer-events: auto;
   cursor: pointer;
-  padding: 4px 40px 4px 8px;
-  border: 22px solid transparent;
-  border-image: var(--nuvem-img) 16 fill round;
+  padding: 22px 50px 22px 26px;
+  background: var(--nuvem-img) center / 100% 100% no-repeat;
   color: #eef;
   filter: drop-shadow(0 6px 14px #0009) drop-shadow(0 0 6px var(--cor));
   font-size: 0.98rem;
@@ -492,7 +498,7 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 .caos-pensa .cp-txt { font-style: italic; }
 .caos-pensa .cp-pula {
   position: absolute;
-  right: 8px;
+  right: 16px;
   top: 50%;
   transform: translateY(-50%);
   width: 34px;

@@ -364,10 +364,14 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       carregarModoDepois(() => rodou++);
       o.semCarregamentoRodaNaHora = rodou === 2;
       // 2.0.9.5 (pedido do JF): balão de grito espetado, de sussurro tracejado, o resto normal
+      // 2.0.9.5 (ajuste, JF: "menos quadrado"): o contorno é desenhado (oval), espetado no grito e tracejado no sussurro
+      const desenho = () => decodeURIComponent(toast.style.getPropertyValue("--bal-img"));
+      toast.classList.add("toast-av-on");
       caosToastEmo(toast, "raiva", null);
-      o.balaoGrito = toast.classList.contains("bal-grito") && /svg/.test(toast.style.getPropertyValue("--grito-img")) && getComputedStyle(toast, "::before").borderImageSource !== "none";
+      o.balaoGrito = toast.classList.contains("bal-grito") && toast.classList.contains("bal-svg") && /<path/.test(desenho()) && !/dasharray/.test(desenho());
       caosToastEmo(toast, "calmo", null);
-      o.balaoSussurro = toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito") && getComputedStyle(toast, "::before").borderTopStyle === "dashed";
+      o.balaoSussurro = toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito") && /dasharray/.test(desenho());
+      o.balaoOval = getComputedStyle(toast, "::before").borderTopStyle === "none" && /background|url/.test(getComputedStyle(toast, "::before").backgroundImage);
       caosToastEmo(toast, "pensando", null);
       o.balaoNormal = !toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito");
       caosToastEmo(toast, null);
@@ -379,7 +383,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       o.pensaAparece = !!nuvem && !!nuvem.querySelector(".cp-av svg") && /Teste de pensamento/.test(nuvem.textContent);
       o.pensaSemBoca = !nuvem.querySelector(".av-boca.falando");
       // 2.0.9.5 (JF: "pensando não é dormindo, ele só está distraído"; "pensamento é 💭"): sem Sonolento, nuvem com moldura
-      o.pensaDistraidoNaoDormindo = !CAOS_PENSA_FORMAS.includes("sonolento") && CAOS_PENSA_FORMAS.includes("distraido") && /svg/.test(nuvem.style.getPropertyValue("--nuvem-img"));
+      o.pensaDistraidoNaoDormindo = !CAOS_PENSA_FORMAS.includes("sonolento") && CAOS_PENSA_FORMAS.includes("distraido") && /<path/.test(decodeURIComponent(nuvem.querySelector(".cp-nuvem").style.getPropertyValue("--nuvem-img")));
       caosAvatarAtualizar();
       o.pensaEscondeOCanto = document.getElementById("caosAvatarMesa").hidden === true;
       // pulou: ele pede desculpa (sem raiva); no 3º pulo da partida para
@@ -475,6 +479,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Balão de grito espetado (raiva, festa)", r.balaoGrito],
     ["Balão de sussurro tracejado (calmo, carinho)", r.balaoSussurro],
     ["Outras emoções: balão de sempre", r.balaoNormal],
+    ["Balão oval desenhado (não mais retângulo)", r.balaoOval],
     ["Pensamentos e desculpas: 0 ou 5", r.pensamentosEm0ou5],
     ["Pensar alto: nuvem com o avatar", r.pensaAparece],
     ["Pensar alto: sem voz, boca parada", r.pensaSemBoca],
