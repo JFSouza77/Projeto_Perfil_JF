@@ -240,3 +240,7 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
 
 - [x] **Corrida contra o Tempo só online?** JF (01/12/2026): "acho que seria legal ser online". Feito na 2.0.9.3 (a chave
   `CORRIDA_SO_ONLINE` volta atrás se ele mudar de ideia).
+
+## Combinado com o JF em 02/12/2026
+- **Cartas de Ano:** o JF vai olhar outro dia, com calma (dia longo). Lembrar de leve quando ele vier.
+- **Piadas com IA (rota no servidor + chave):** só depois do dia 05/12 (salário). Não cobrar antes disso.

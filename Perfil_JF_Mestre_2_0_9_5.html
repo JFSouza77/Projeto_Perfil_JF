@@ -13124,21 +13124,22 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
    antigo de pílula, outros podem ser mais dinâmicos"). Um tamanho só, medido, pra todos os jeitos:
    · avatar 88 px no celular (108 no computador), 10 px de vão até o balão, rabinho no meio do vão;
    · balão mais largo no celular (96% da tela), pra frase não virar uma coluna fininha;
-   · etiqueta e botões (pular, mutar) numa linha em cima, botões de 34 px, sempre dentro do balão;
+   · etiqueta e botões (pular, mutar) numa linha em cima, botões de 44 px (o mínimo de toque), sempre dentro do balão;
    · jeitos: pílula (o de sempre), oval (pensando, surpresa, orgulho, esperança, nostalgia), pílula tracejada
      (sussurro) e grito 🗯️ (espetos desiguais pra fora da pílula, desenhados; o texto fica onde sempre ficou). ===== */
 .jf-toast-overlay.caos-emo.toast-av-on {
-  --av: 88px;
+  --av: 104px; /* 2.0.9.6 (JF, 02/12: "avatares muito pequenos em relação ao balão; um pouco maiores, pra ter destaque"): 88 → 104 */
+  --pad: 20px; /* 2.0.9.6 (JF: "algumas frases muito próximas da borda esquerda"): 14 → 20 px de cada lado */
   --vao: 10px;
   width: min(96vw, 560px);
-  padding: 12px 14px 12px calc(var(--av) + var(--vao) + 14px);
+  padding: 12px var(--pad) 12px calc(var(--av) + var(--vao) + var(--pad));
   min-height: calc(var(--av) + 8px);
   box-sizing: border-box;
   align-items: center;
   align-content: center;
 }
 @media (min-width: 900px) {
-  .jf-toast-overlay.caos-emo.toast-av-on { --av: 108px; width: min(70vw, 600px); }
+  .jf-toast-overlay.caos-emo.toast-av-on { --av: 128px; width: min(70vw, 620px); }
 }
 .jf-toast-overlay.toast-av-on .toast-av { width: var(--av); margin-top: calc(var(--av) / -2); left: 0; }
 .jf-toast-overlay.caos-emo.toast-av-on::before {
@@ -13148,12 +13149,12 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 }
 .jf-toast-overlay.caos-emo.toast-av-on::after { left: calc(var(--av) + var(--vao) - 8px); }
 /* direita */
-.jf-toast-overlay.caos-emo.toast-av-on.av-dir { padding: 12px calc(var(--av) + var(--vao) + 14px) 12px 14px; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-dir { padding: 12px calc(var(--av) + var(--vao) + var(--pad)) 12px var(--pad); }
 .jf-toast-overlay.caos-emo.toast-av-on.av-dir::before { inset: 0 calc(var(--av) + var(--vao)) 0 0; border-radius: 26px; }
 .jf-toast-overlay.caos-emo.toast-av-on.av-dir::after { left: auto; right: calc(var(--av) + var(--vao) - 8px); transform: rotate(-135deg); }
 .jf-toast-overlay.toast-av-on.av-dir .toast-av { left: auto; right: 0; }
 /* em cima */
-.jf-toast-overlay.caos-emo.toast-av-on.av-cima { padding: calc(var(--av) + var(--vao) + 12px) 14px 12px; min-height: 0; }
+.jf-toast-overlay.caos-emo.toast-av-on.av-cima { padding: calc(var(--av) + var(--vao) + 12px) var(--pad) 12px; min-height: 0; }
 .jf-toast-overlay.caos-emo.toast-av-on.av-cima::before { inset: calc(var(--av) + var(--vao)) 0 auto 0; height: calc(100% - var(--av) - var(--vao)); border-radius: 26px; }
 .jf-toast-overlay.caos-emo.toast-av-on.av-cima::after { left: 50%; top: calc(var(--av) + var(--vao)); margin: -8px 0 0 -8px; transform: rotate(135deg); }
 .jf-toast-overlay.toast-av-on.av-cima .toast-av { left: 50%; top: 0; margin: 0 0 0 calc(var(--av) / -2); }
@@ -13163,7 +13164,7 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 .jf-toast-overlay.caos-emo.toast-av-on .toast-acoes { order: 2; flex-direction: row; margin-left: auto; gap: 6px; }
 .jf-toast-overlay.caos-emo.toast-av-on .toast-txt { order: 3; flex: 1 1 100%; text-align: left; line-height: 1.32; }
 .jf-toast-overlay.caos-emo.toast-av-on .toast-skip,
-.jf-toast-overlay.caos-emo.toast-av-on .toast-mute { min-width: 34px; min-height: 34px; width: 34px; height: 34px; padding: 0; font-size: 0.92rem; }
+.jf-toast-overlay.caos-emo.toast-av-on .toast-mute { min-width: 44px; min-height: 44px; width: 44px; height: 44px; padding: 0; font-size: 1rem; } /* 2.0.9.6: 44 px, o mínimo de toque (auditoria dos botões) */
 /* oval: cantos bem redondos e um respiro a mais dos lados (as palavras não encostam na curva) */
 .jf-toast-overlay.caos-emo.toast-av-on.bal-oval::before { border-radius: 48px / 40px; }
 .jf-toast-overlay.caos-emo.toast-av-on.bal-oval { padding-right: 22px; }
@@ -13186,17 +13187,17 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 .jf-toast-overlay.caos-emo.toast-av-on.bal-svg.bal-grito::after { display: none; }
 
 /* nuvem do pensar alto no mesmo padrão: avatar 88 (108), nuvem com gomos pequenos e o texto bem no meio */
-.caos-pensa { width: min(96vw, 560px); min-height: 96px; padding-left: 98px; }
-.caos-pensa .cp-av { width: 88px; margin-top: -44px; }
-.caos-pensa .cp-b1 { left: 86px; }
-.caos-pensa .cp-b2 { left: 93px; }
+.caos-pensa { width: min(96vw, 560px); min-height: 112px; padding-left: 114px; }
+.caos-pensa .cp-av { width: 104px; margin-top: -52px; }
+.caos-pensa .cp-b1 { left: 102px; }
+.caos-pensa .cp-b2 { left: 109px; }
 .caos-pensa .cp-nuvem { padding: 20px 54px 20px 24px; }
 .caos-pensa .cp-pula { right: 16px; width: 34px; height: 34px; }
 @media (min-width: 900px) {
-  .caos-pensa { width: min(70vw, 600px); padding-left: 120px; min-height: 116px; }
-  .caos-pensa .cp-av { width: 108px; margin-top: -54px; }
-  .caos-pensa .cp-b1 { left: 106px; }
-  .caos-pensa .cp-b2 { left: 113px; }
+  .caos-pensa { width: min(70vw, 620px); padding-left: 140px; min-height: 136px; }
+  .caos-pensa .cp-av { width: 128px; margin-top: -64px; }
+  .caos-pensa .cp-b1 { left: 126px; }
+  .caos-pensa .cp-b2 { left: 133px; }
 }
 /* 2.0 · Tela inicial nova (pedido do JF, 30/11/2026: "essa tela inicial já deu, precisa de uma nova cara").
    Regras da skill marca-jf: Jogar continua vermelho e manda na tela; cada cor quer dizer algo (o balão é da cor da
