@@ -67,6 +67,10 @@ segura**. Sem rodeio: é pra achar rápido.
 - **Jeito do balão (pedido do JF):** espetado no grito (raiva, fúria, festa), tracejado no sussurro (calmo, carinho,
   alívio, recompondo, vergonha). A moldura espetada é um svg na cor da forma repetido pela borda (`border-image`,
   `caosBalaoJeito` em `17d-pensar-alto.js`). Teste: `teste_avatar` (balaoGrito, balaoSussurro).
+- **02/12 (JF: "balões 99% perfeitos; avatares muito pequenos em relação ao balão; algumas frases muito próximas da
+  borda esquerda").** Avatar do balão 88 → 104 px (128 no computador), também na nuvem do pensar alto; respiro de 20 px
+  dos dois lados do texto (era 14). Os botões de pular e mutar voltaram a 44 px (a 2.0.9.6 tinha baixado pra 34 e a
+  `auditar_botoes` pegou: abaixo do mínimo de toque). Teste: `teste_avatar` (balaoTamanhosPadrao mede 104 e 44 px).
 - **Balões grandes demais, frase fora do centro, grito esquisito e nuvem cortada (JF, prints do Code).** Causas: o
   avatar do balão tinha crescido pra 108 px e o desenho passava 10 px pra fora; a frase ficava espremida numa coluna
   fina (balão de 90% da tela menos o avatar); a nuvem e os espetos eram espalhados pelo ÂNGULO, então o meio das bordas

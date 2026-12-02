@@ -378,7 +378,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       caosToastEmo(toast, "pensando", null);
       o.balaoNormal = !toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-grito");
       caosToastEmo(toast, null);
-      // tamanhos (celular): avatar 88 px, botões de 34 px dentro do balão, texto dentro do balão, nos 3 lados
+      // tamanhos (celular): avatar 104 px (2.0.9.6, JF: maior), botões de 34 px dentro do balão, texto dentro do balão, nos 3 lados
       closeActiveToast();
       showToastMessage("[C.A.O.S.] Uma fala de teste com tamanho normal, pra conferir o balão.", null, false, true);
       await espera(900);
@@ -399,7 +399,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
         const av = tela.querySelector(".toast-av").getBoundingClientRect();
         const bts = [...tela.querySelectorAll(".toast-skip, .toast-mute")].map((x) => x.getBoundingClientRect());
         const tx = tela.querySelector(".toast-txt").getBoundingClientRect();
-        const ok = Math.abs(av.width - 88) <= 3 && bts.length > 0 && bts.every((r) => dentro(r, q) && Math.abs(r.height - 34) <= 2) && dentro(tx, q) && tela.getBoundingClientRect().width <= window.innerWidth;
+        const ok = Math.abs(av.width - 104) <= 3 && bts.length > 0 && bts.every((r) => dentro(r, q) && Math.abs(r.height - 44) <= 2) && dentro(tx, q) && tela.getBoundingClientRect().width <= window.innerWidth;
         if (!ok) {
           tamanhosOk = false;
           o.diagTamanho = (o.diagTamanho || "") + ` [${lado || "esq"}] av=${av.width} bts=${bts.map((r) => [r.left, r.top, r.right, r.bottom, r.height].map(Math.round).join(",")).join("|")} tx=${[tx.left, tx.top, tx.right, tx.bottom].map(Math.round).join(",")} balao=${[q.left, q.top, q.right, q.bottom].map(Math.round).join(",")} largura=${Math.round(tela.getBoundingClientRect().width)}/${window.innerWidth}`;
@@ -513,7 +513,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Outras emoções: balão de sempre", r.balaoNormal],
     ["Balão oval (pensando, surpresa…)", r.balaoOval],
     ["Balão pílula (o de sempre)", r.balaoPilula],
-    ["Balão: avatar 88 px, botões de 34 px e texto dentro, nos 3 lados", r.balaoTamanhosPadrao],
+    ["Balão: avatar 104 px, botões de 44 px e texto dentro, nos 3 lados", r.balaoTamanhosPadrao],
     ["Pensamentos e desculpas: 0 ou 5", r.pensamentosEm0ou5],
     ["Pensar alto: nuvem com o avatar", r.pensaAparece],
     ["Pensar alto: sem voz, boca parada", r.pensaSemBoca],
