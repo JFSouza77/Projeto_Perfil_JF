@@ -250,3 +250,5 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
   posto se os jogadores já voltaram do save; senão fica no `hostEuSalvo` e `redeHostEuReligar` só religa quem NÃO está
   online nos assentos, e o assento antigo do Beto (de quando ele era convidado) pode ainda constar como online. Ver na
   quinta (03/12), com calma, no `teste_rede` (modo TURN).
+
+- **auditar_botoes, contraste do nome no placar (03/12, Code):** na 2.0.9.9 o nome "Ana" saiu vermelho (#e94560, 3.78:1) uma vez e passou na repetição. Parece cor de jogador sorteada; ver na quinta se alguma cor da paleta de jogadores fica abaixo de 4.5 no placar.
