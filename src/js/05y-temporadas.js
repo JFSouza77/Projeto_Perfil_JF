@@ -740,3 +740,59 @@ function temporadaPresenteForaDeEpoca(nome) {
   const banco = temporadaPresenteFalaBanco();
   if (banco.length) temporadaEspiritoFalar(getRandomReaction(banco, nome));
 }
+
+/* --- 2.0.9.6 · Ho, ho, ho! (pedido do JF, 02/12/2026; quem percebeu foi a Anne: "o C.A.O.S. não fala ho ho ho") ---
+ * No Natal, as falas comuns do C.A.O.S. às vezes ganham um tempero natalino: um "Ho, ho, ho!" na frente ou um trocadilho
+ * de Natal no fim. Com medida: no máximo 1 a cada 3 falas (e só 30% das vezes que pode), nunca na fala particular,
+ * nunca nas falas importantes (prioridade), nem quando a fala já é natalina. 10 aberturas e 15 trocadilhos (0 ou 5). */
+const TEMPORADA_HOHOHO = [
+  "Ho, ho, ho!",
+  "Ho, ho, ho…",
+  "Ho, ho… ho?",
+  "Ho, ho, ho, minha gente!",
+  "Jingle bells!",
+  "Ho, ho, ho! Feliz Natal!",
+  "Ho, ho, ho, e lá vamos nós!",
+  "Ho, ho, ho! Atenção, mesa!",
+  "Ho, ho, ho! Gorro firme na cabeça.",
+  "Ho, ho, ho! Hoje eu tô inspirado.",
+];
+const TEMPORADA_TROCADILHOS_NATAL = [
+  "Vai direto pra minha lista. Bonzinhos ou malvados, ainda tô decidindo.",
+  "Foi mais rápido que rena com pressa.",
+  "Essa vale um panetone. Sem uva-passa.",
+  "Natal é tempo de perdão… mas eu anotei.",
+  "Se deu ruim, pede pro Papai Noel no ano que vem.",
+  "Calma, que o peru ainda nem saiu do forno.",
+  "Essa mesa tá mais animada que amigo secreto.",
+  "Quem chutou isso ganhou meia de presente.",
+  "Brilhou mais que pisca-pisca!",
+  "Tô mais embrulhado que presente de última hora.",
+  "Respira: o trenó não sai sem você.",
+  "Essa dica veio de trenó expresso.",
+  "Nem o Grinch faria isso.",
+  "Isso merece um cartão de Natal. Ou um puxão de orelha natalino.",
+  "Anota aí, que o Papai Noel tá de olho.",
+];
+const TEMPORADA_TEMPERO_CHANCE = 0.3;
+const TEMPORADA_TEMPERO_INTERVALO = 3; // falas, no mínimo, entre um tempero e outro
+let temporadaTemperoConta = 99;
+function temporadaTempero(msg) {
+  try {
+    if (typeof msg !== "string" || msg.indexOf("[C.A.O.S.]") === -1) return msg;
+    const t = typeof temporadaAtual === "function" ? temporadaAtual() : null;
+    if (!t || t.id !== "natal") return msg;
+    temporadaTemperoConta++;
+    if (temporadaTemperoConta <= TEMPORADA_TEMPERO_INTERVALO) return msg;
+    const corpo = msg.replace(/^\s*\[C\.A\.O\.S\.\]\s*/, "");
+    // já é fala de Natal, longa demais, ou pergunta/escolha: fica como está
+    if (/\bho,? ho|natal|papai noel|rena|trenó|presente|gorro|panetone/i.test(corpo) || corpo.length > 150 || /\?\s*$/.test(corpo)) return msg;
+    if (Math.random() >= TEMPORADA_TEMPERO_CHANCE) return msg;
+    temporadaTemperoConta = 0;
+    const sorteia = (l) => l[Math.floor(Math.random() * l.length)];
+    if (Math.random() < 0.5) return "[C.A.O.S.] " + sorteia(TEMPORADA_HOHOHO) + " " + corpo;
+    return "[C.A.O.S.] " + corpo.replace(/\s*$/, "") + (/[.!…]$/.test(corpo.trim()) ? " " : ". ") + sorteia(TEMPORADA_TROCADILHOS_NATAL);
+  } catch (e) {
+    return msg;
+  }
+}

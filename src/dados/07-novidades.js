@@ -11,7 +11,7 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    ate: "2.0.9.5", // a lista junta os ajustes até essa versão
+    ate: "2.0.9.6", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
     nome: "Brand New Game", // 2.0.9.4 (JF, 01/12/2026): o nome de toda a 2.0, trocadilho com "Brand New Day"
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",
@@ -26,7 +26,7 @@ const NOVIDADES = [
       "🎅 Formas novas do C.A.O.S.: Papai Noel no Natal, Crupiê embaralhando as cartas, Apresentador chamando o Mestre, Juiz pra resolver a teima, VAR quando alguém contesta a resposta, e uma cara pra cada modo (Capeta no Hardcore, Relâmpago no Express, Cronometrista na Corrida e Vendado no Às Cegas).",
       "🕵️ C.A.O.S. que reage: na mesa ele veste a roupa do momento (Detetive na carta de Pessoa, Turista na de Lugar, Cartão vermelho no chute absurdo). Agora ele fala pelo avatar no balão, mexendo a boca junto com a fala, no lugar dos rostinhos, e responde quando você toca nele, conforme o humor (orgulhoso, ele desconfia; entediado, se estressa). Ele também fala com quem mexe nos ajustes, briga com o dedo nervoso fora da vez, conta piada no Peça ao C.A.O.S. e reclama com a galera de quem cala ele toda hora. O balão tem o jeito da fala: espetado quando ele grita, tracejado quando sussurra, e às vezes ele pensa alto numa nuvenzinha, sem voz (dá pra pular: ele pede desculpa e, se você pular muito, para).",
       "🏆 Memória do aparelho: a tela inicial mostra quem foi o último campeão neste aparelho.",
-      "🎃 C.A.O.S. de temporada: em cada data ele veste a roupa dela (Papai Noel, Ano Novo, Folião, Coelhinho, Caipira, Abóbora e mais).",
+      "🎃 C.A.O.S. de temporada: nas festas, todas as caras dele vestem a roupa da data (no Natal, gorro de Papai Noel, galhada de rena ou cachecol; no Halloween, abóbora, dente de vampiro ou parafuso de Frankenstein; na Festa Junina, chapéu de palha e trancinhas…), e o Papai Noel ganhou gorro e barba de verdade. No Natal ele solta uns ho, ho, ho.",
       "📅 Datas novas: Dia dos Povos Indígenas (19/4), Dia do Orgulho Nerd (25/5) e Dia dos Professores (15/10), cada uma com a roupa do C.A.O.S. e presente no dia.",
     ],
   },

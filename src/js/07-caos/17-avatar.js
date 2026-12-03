@@ -433,9 +433,10 @@ const FORMAS = Object.freeze({
   noel:      { nome:'🎅 Papai Noel', quando:'temporada de Natal', cor:'#ef4444', modo:'festa', grupo:'temporada',
     // 2.0.8 (JF, 30/11/2026: "achei meio feinho, o gorro dele é preto, não tem tanto branco além do bigode"): gorro
     // vermelho de verdade com a barra e o pompom brancos, e barba branca embaixo do bigode
-    acc:['gorroNoel','barbaNoel','bigodao','bochechas'], corpo:'translateY(-4px)', anim:'ri',
-    olhoE:{ d:'M150 206 Q 161 194, 172 206', cheio:false }, olhoD:{ d:'M228 206 Q 239 194, 250 206', cheio:false },
-    sob:'', boca:'M182 246 Q 200 260, 218 246', extra:'' },
+    // 2.0.9.6: bigode próprio (emenda na barba) e a boca logo abaixo dele, à vista entre o bigode e a barba
+    acc:['gorroNoel','barbaNoel','bigodeNoel','bochechas'], corpo:'translateY(-4px)', anim:'ri',
+    olhoE:{ d:'M150 202 Q 161 190, 172 202', cheio:false }, olhoD:{ d:'M228 202 Q 239 190, 250 202', cheio:false },
+    sob:'', boca:'M186 264 Q 200 274, 214 264', extra:'' },
   // 2.0.3 (pedido do JF, 30/11/2026: "formas de temporada"): Campeão e Torcedor fecham as 5 da casa Perfil, e as 9 abaixo
   // completam as 10 de temporada com o Papai Noel; o Torcedor também é da casa (regra do 0 ou 5: 64 + 5 + 10 + 1 = 80 formas; 85 com o lote da 2.0.4, 90 com o da 2.0.5). Wally avisado.
   campeao:   { nome:'🏆 Campeão', quando:'quem venceu, Hall da Fama', cor:'#fbbf24', modo:'anel', grupo:'casaPerfil',
@@ -601,7 +602,72 @@ const ANIM_ACC = Object.freeze({
   rabo:'balanca', chifres:'assenta', bone:'assenta', barbaNoel:'bigode', chapeuBruxa:'assenta', mascara:'assenta', flor:'balanca',
   orelhasCoelho:'assenta', ovo:'balanca', bandeiraBR:'tremula', etiqueta:'pendulo', bolo:'pulsa', // 2.0.4 (Perfil)
   medidor:'balanca', evolucao:'sobe', capelo:'assenta', bochechas:'pulsa', monoculo:'balanca', fone:'sobe', controle:'balanca', bilhete:'balanca', olheiras:'pulsa',
+  // 2.0.9.6 (Perfil, pedido do JF): o bigode do Papai Noel novo e as roupas de temporada (chapéu assenta, pano respira)
+  bigodeNoel:'bigode', tChifreRena:'assenta', tAbobora:'assenta', tPlumas:'assenta', tCachecolNatal:'respira', tLencoXadrez:'respira',
+  tTrancas:'respira', tSardas:'pulsa', tOculosEstrela:'sobe', tSerpentina:'balanca',
+  tFrank:'pulsa', tVampiro:'respira', tLinguaSogra:'vaivem', tAzevinho:'balanca',
 });
+
+/* 2.0.9.6 · Roupa de temporada em TODAS as formas (pedido do JF, 02/12/2026)
+ * "Toda vez que o C.A.O.S. está calmo, ele está com o rosto do Papai Noel. Não era pra ser assim. Durante as temporadas,
+ * todos os avatares terão as características daquela temporada: o Diabinho no Natal fica com o gorro de Papai Noel. E
+ * com variações: no Halloween, cabeça de abóbora, dentes de vampiro, parafusos de Frankenstein; na Festa Junina, chapéu
+ * de palha, trancinhas. Datas temáticas (Dia das Mães, dos Pais…) não precisam de tanta firula."
+ *  · cada forma veste UMA roupa da temporada, sempre a mesma pra mesma forma (sorteio fixo pelo nome);
+ *  · a roupa ocupa uma vaga (cabeça, rosto, pescoço, boca, lados); se a forma já tem algo naquela vaga (chapéu, óculos,
+ *    gravata…), ela veste a próxima roupa da lista que caiba. Chifre e topete não contam: o gorro vai por cima;
+ *  · as formas da própria temporada (Papai Noel, Abóbora…) já são a roupa: ficam como estão;
+ *  · só nas temporadas de festa (Natal, Ano Novo, aniversários, Carnaval, Páscoa, Festa Junina, Halloween). */
+const VESTE_TEMPORADA = {
+  // o gorro é a cara do Natal: aparece mais (3 de 5); quem tem chifre usa o gorro (o exemplo do JF: o Diabinho de gorro de
+  // Papai Noel) e nunca a galhada de rena por cima do chifre. O nariz de rena saiu: nas formas de boca grande, caía em
+  // cima do sorriso.
+  natal: [{ acc: ['gorroNoel'], vaga: 'cabeca', prefere: ['chifres'] }, { acc: ['tCachecolNatal'], vaga: 'pescoco' }, { acc: ['gorroNoel'], vaga: 'cabeca' },
+    { acc: ['tChifreRena'], vaga: 'cabeca', evita: ['chifres'] }, { acc: ['gorroNoel'], vaga: 'cabeca' },
+    { acc: ['tAzevinho'], vaga: 'livre', reserva: true }], // reserva: quem já tem chapéu E gravata (Pomposo, Crupiê) fica com o raminho
+  halloween: [{ acc: ['tAbobora'], vaga: 'cabeca' }, { acc: ['tVampiro'], vaga: 'boca' }, { acc: ['tFrank'], vaga: 'lados' }, { acc: ['chapeuBruxa'], vaga: 'cabeca' }],
+  junina: [{ acc: ['chapeuPalha', 'tSardas'], vaga: 'cabeca' }, { acc: ['tTrancas', 'tSardas'], vaga: 'lados' }, { acc: ['tLencoXadrez', 'tSardas'], vaga: 'pescoco' }],
+  anoNovo: [{ acc: ['chapeu'], vaga: 'cabeca' }, { acc: ['tOculosEstrela'], vaga: 'rosto' }, { acc: ['tSerpentina'], vaga: 'livre' }],
+  aniversario: [{ acc: ['chapeu'], vaga: 'cabeca' }, { acc: ['tLinguaSogra'], vaga: 'boca' }, { acc: ['tSerpentina'], vaga: 'livre' }],
+  aniversarioJogo: [{ acc: ['chapeu'], vaga: 'cabeca' }, { acc: ['tLinguaSogra'], vaga: 'boca' }, { acc: ['tSerpentina'], vaga: 'livre' }],
+  aniversarioCaos: [{ acc: ['chapeu'], vaga: 'cabeca' }, { acc: ['tLinguaSogra'], vaga: 'boca' }, { acc: ['tSerpentina'], vaga: 'livre' }],
+  carnaval: [{ acc: ['tPlumas'], vaga: 'cabeca' }, { acc: ['mascara'], vaga: 'rosto' }, { acc: ['tSerpentina'], vaga: 'livre' }],
+  pascoa: [{ acc: ['orelhasCoelho'], vaga: 'cabeca' }, { acc: ['ovo'], vaga: 'livre' }], // (nariz de coelho saiu: caía no sorriso)
+};
+// a vaga de cada acessório que já existe nas formas (o que não está aqui não ocupa vaga nenhuma)
+const VAGA_DO_ACC = {};
+['cartola', 'chapeuPraia', 'touca', 'chapeu', 'coroa', 'boneCobrador', 'viseira', 'chapeuDetetive', 'turbante', 'capacete', 'chapeuPalha',
+  'chapeuChef', 'chapeuGuia', 'gorroNoel', 'cocar', 'chapeuBruxa', 'bone', 'capelo', 'aureola', 'orelhasCoelho', 'orelhasPet', 'faixa',
+  'tChifreRena', 'tAbobora', 'tPlumas', 'nuvem', 'lampada', 'interrogacao', 'zzz'].forEach(a => { VAGA_DO_ACC[a] = 'cabeca'; }); // o que flutua em cima da cabeça também ocupa
+['oculos', 'oculosEscuros', 'oculos3d', 'oculosNerd', 'monoculo', 'mascara', 'venda', 'nariz', 'lupa', 'binoculo', 'tOculosEstrela'].forEach(a => { VAGA_DO_ACC[a] = 'rosto'; });
+['gravata', 'cachecol', 'cracha', 'terno', 'etiqueta', 'barbaNoel', 'tCachecolNatal', 'tLencoXadrez'].forEach(a => { VAGA_DO_ACC[a] = 'pescoco'; });
+['lingua', 'bigode', 'bigodao', 'bigodeNoel', 'apito', 'apitoVermelho', 'microfone', 'tVampiro', 'tLinguaSogra'].forEach(a => { VAGA_DO_ACC[a] = 'boca'; });
+['asas', 'fone', 'tFrank', 'tTrancas'].forEach(a => { VAGA_DO_ACC[a] = 'lados'; });
+// a temporada de agora (o app informa em configurarAvatar; no Perfil, lê a temporada do jogo se ninguém informar)
+let temporadaDoApp = null;
+function temporadaAgora() {
+  try {
+    if (temporadaDoApp) return temporadaDoApp() || null;
+    if (typeof temporadaAtual === 'function') { const t = temporadaAtual(); return t ? t.id : null; }
+  } catch (e) {}
+  return null;
+}
+function vesteDaTemporada(nome, f) {
+  const lista = VESTE_TEMPORADA[temporadaAgora()];
+  if (!lista || !f || f.grupo === 'temporada') return [];
+  const ocupadas = new Set(f.acc.map(x => VAGA_DO_ACC[x]).filter(Boolean));
+  const quer = lista.find(v => v.prefere && v.prefere.some(x => f.acc.includes(x)) && !ocupadas.has(v.vaga));
+  if (quer) return quer.acc.filter(x => !f.acc.includes(x));
+  let h = 0;
+  for (const c of String(nome)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let k = 0; k < lista.length; k++) {
+    const v = lista[(h + k) % lista.length];
+    if (v.reserva || (v.evita && v.evita.some(x => f.acc.includes(x)))) continue;
+    if (v.vaga === 'livre' || !ocupadas.has(v.vaga)) return v.acc.filter(x => !f.acc.includes(x));
+  }
+  const reserva = lista.find(v => v.reserva);
+  return reserva ? reserva.acc.filter(x => !f.acc.includes(x)) : [];
+}
 
 /* 2.0.9.4 (JF: "a venda está muito curta pra cabeça; quando é puxada, desce como se fosse uma barra. Seria mais natural
    se tivesse desnível, mais parecida com tecido"): a venda passa das bordas da cabeça (dá a volta, com o nó do lado) e
@@ -955,14 +1021,22 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <path class="av-rota neon" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" d="M56 360 C 110 320, 160 380, 214 346 S 312 318, 344 344"/>
 <path class="neon" fill="#0f1320" stroke-width="3" stroke-linejoin="round" d="M344 344 V 312 L 368 320 L 344 328"/>
 </g>
-<!-- 2.0.8 (pedido do JF, 30/11/2026): Papai Noel com gorro vermelho, barra e pompom brancos, e barba branca -->
+<!-- 2.0.9.6 (JF, 02/12: "o gorro tá muito mal desenhado e não parece o gorro do Papai Noel; a barba deveria ser mais pra
+     baixo do queixo e o bigode acompanhar melhor a barba"): gorro de Papai Noel de verdade (cone vermelho que tomba pro
+     lado, barra de pelo branco grossa e pompom na ponta), barba que desce por baixo do queixo, com cachinhos, e bigode
+     que sai do meio e vai até os lados, emendando na barba. -->
 <g class="acc" data-acc="gorroNoel">
-<path fill="color-mix(in srgb, #ef4444 72%, #0f1320)" stroke="#ef4444" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M132 140 Q 146 74, 212 66 Q 272 64, 306 128 L 290 140 Q 266 102, 230 102 Q 180 104, 152 136 Z"/>
-<path fill="#f8fafc" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M116 134 Q 200 112, 288 128 Q 294 140, 290 152 Q 200 136, 114 158 Q 110 146, 116 134 Z"/>
-<circle cx="306" cy="132" r="14" fill="#f8fafc" stroke="#f8fafc" stroke-width="2" filter="url(#av-brilho)"/>
+<path fill="#dc2626" stroke="#ef4444" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M104 140 C 108 86, 156 48, 212 46 C 262 46, 302 72, 322 114 C 326 124, 314 130, 306 122 C 290 98, 270 86, 252 88 C 272 106, 286 122, 294 140 Z"/>
+<path fill="none" stroke="#991b1b" stroke-width="4" stroke-linecap="round" d="M252 88 C 236 78, 214 74, 192 80 M150 118 C 162 96, 180 82, 202 76"/>
+<path fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M96 138 Q 200 114, 304 138 A 12 12 0 0 1 304 162 Q 200 138, 96 162 A 12 12 0 0 1 96 138 Z"/>
+<circle cx="322" cy="124" r="15" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" filter="url(#av-brilho)"/>
 </g>
 <g class="acc" data-acc="barbaNoel">
-<path fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M140 236 Q 136 286, 168 302 Q 184 312, 200 306 Q 216 312, 232 302 Q 264 286, 260 236 Q 246 262, 226 266 Q 200 272, 174 266 Q 154 262, 140 236 Z"/>
+<path fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M108 222 C 100 282, 128 322, 158 330 Q 170 346, 186 337 Q 200 352, 214 337 Q 230 346, 242 330 C 272 322, 300 282, 292 222 Q 282 268, 244 278 Q 200 288, 156 278 Q 118 268, 108 222 Z"/>
+<path fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" d="M146 304 q 8 8 16 0 M184 316 q 8 8 16 0 M222 306 q 8 8 16 0 M128 274 q 6 8 14 2 M258 276 q 8 6 14 -2"/>
+</g>
+<g class="acc" data-acc="bigodeNoel">
+<path fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M200 242 C 188 230, 164 228, 146 240 C 132 250, 122 256, 112 252 C 116 270, 140 274, 160 266 C 178 262, 192 256, 200 252 C 208 256, 222 262, 240 266 C 260 274, 284 270, 288 252 C 278 256, 268 250, 254 240 C 236 228, 212 230, 200 242 Z"/>
 </g>
 <g class="acc" data-acc="touca">
 <path class="neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round" d="M142 144 Q 160 98, 214 96 Q 262 98, 300 150 Q 270 128, 246 128 Q 210 126, 176 146 Z"/>
@@ -1362,6 +1436,78 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <path fill="#fff" d="M196 228 a 3 3 0 1 0 0.1 0 Z"/>
 <circle class="brilhinho" cx="168" cy="196" r="3" fill="#fff"/><circle class="brilhinho" cx="246" cy="196" r="3" fill="#fff" style="animation-delay:.4s"/>
 </g>
+<!-- 2.0.9.6 (pedido do JF, 02/12/2026: "durante as temporadas, todos os avatares terão as características daquela
+     temporada: Diabinho no Natal com gorro de Papai Noel; no Halloween cabeça de abóbora, dentes de vampiro, parafusos de
+     Frankenstein; na Festa Junina chapéu de palha, trancinhas"). Roupas que vestem QUALQUER forma (ver VESTE_TEMPORADA). -->
+<g class="acc" data-acc="tChifreRena">
+<path fill="none" stroke="#b07a4a" stroke-width="7" stroke-linecap="round" filter="url(#av-brilho)" d="M112 148 Q 200 122, 288 148"/>
+<path fill="none" stroke="#b07a4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#av-brilho)" d="M140 138 C 132 112, 120 96, 112 72 M127 106 C 114 102, 104 94, 98 84 M119 88 C 127 78, 129 68, 127 60 M260 138 C 268 112, 280 96, 288 72 M273 106 C 286 102, 296 94, 302 84 M281 88 C 273 78, 271 68, 273 60"/>
+</g>
+<g class="acc" data-acc="tAzevinho">
+<path fill="#16a34a" stroke="#4ade80" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M282 150 Q 270 140, 256 146 Q 264 152, 260 162 Q 272 156, 282 150 Z M282 150 Q 292 138, 306 140 Q 300 148, 306 158 Q 292 156, 282 150 Z"/>
+<circle cx="278" cy="152" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/><circle cx="287" cy="155" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/><circle cx="282" cy="144" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/>
+</g>
+<g class="acc" data-acc="tCachecolNatal">
+<path fill="#dc2626" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M102 278 Q 200 304, 298 278 L 300 298 Q 200 326, 100 298 Z"/>
+<path fill="none" stroke="#f8fafc" stroke-width="4" d="M132 286 l -4 18 M166 292 l -3 19 M200 294 v 20 M234 292 l 3 19 M268 286 l 4 18"/>
+<path fill="#dc2626" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" d="M258 296 L 266 352 L 290 348 L 280 290 Z"/>
+<path fill="none" stroke="#f8fafc" stroke-width="4" d="M262 318 L 284 314 M264 334 L 287 330"/>
+<path fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" d="M270 353 l -2 9 M278 352 l 0 9 M286 350 l 2 9"/>
+</g>
+<g class="acc" data-acc="tAbobora">
+<path fill="#f97316" stroke="#fb923c" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M146 142 C 134 104, 168 90, 200 96 C 232 90, 266 104, 254 142 Z"/>
+<path fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" d="M200 98 Q 192 120, 200 142 M176 100 Q 166 120, 176 142 M224 100 Q 234 120, 224 142"/>
+<path fill="#65a30d" stroke="#84cc16" stroke-width="2" stroke-linejoin="round" d="M195 97 Q 192 84, 202 76 L 208 80 Q 201 88, 204 97 Z M206 86 Q 222 72, 234 82 Q 220 92, 206 86 Z"/>
+</g>
+<g class="acc" data-acc="tVampiro">
+<path fill="#1f0a2e" stroke="#c026d3" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M104 258 L 76 318 L 140 292 Z M296 258 L 324 318 L 260 292 Z"/>
+<g class="av-ancoraBoca" data-ancora="baixo"><path fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" stroke-linejoin="round" d="M186 248 L 192 264 L 197 248 Z M203 248 L 208 264 L 214 248 Z"/></g>
+</g>
+<g class="acc" data-acc="tFrank">
+<rect x="82" y="214" width="18" height="16" rx="3" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="72" y="217" width="10" height="10" rx="2" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="300" y="214" width="18" height="16" rx="3" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="318" y="217" width="10" height="10" rx="2" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
+<path fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round" filter="url(#av-brilho)" d="M116 270 L 156 260 M124 262 l 3 12 M136 259 l 3 12 M148 256 l 3 12"/>
+</g>
+<g class="acc" data-acc="tTrancas">
+<g fill="#a16207" stroke="#facc15" stroke-width="2.5">
+<ellipse cx="94" cy="172" rx="10" ry="13"/><ellipse cx="94" cy="196" rx="10" ry="13"/><ellipse cx="94" cy="220" rx="10" ry="13"/><ellipse cx="94" cy="244" rx="9" ry="12"/>
+<ellipse cx="306" cy="172" rx="10" ry="13"/><ellipse cx="306" cy="196" rx="10" ry="13"/><ellipse cx="306" cy="220" rx="10" ry="13"/><ellipse cx="306" cy="244" rx="9" ry="12"/>
+</g>
+<path fill="#ef4444" stroke="#fca5a5" stroke-width="2" stroke-linejoin="round" d="M94 262 l -16 -8 v 16 Z M94 262 l 16 -8 v 16 Z M306 262 l -16 -8 v 16 Z M306 262 l 16 -8 v 16 Z"/>
+</g>
+<g class="acc" data-acc="tLencoXadrez">
+<path fill="#dc2626" stroke="#f87171" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M124 280 Q 200 300, 276 280 L 200 338 Z"/>
+<path fill="none" stroke="#fecaca" stroke-width="2" d="M160 290 L 184 320 M200 296 V 330 M240 290 L 216 320 M150 292 Q 200 306, 250 292 M172 312 Q 200 320, 228 312"/>
+</g>
+<g class="acc" data-acc="tSardas">
+<g fill="#c2410c" opacity=".8"><circle cx="136" cy="232" r="2.6"/><circle cx="146" cy="240" r="2.6"/><circle cx="128" cy="242" r="2.6"/><circle cx="264" cy="232" r="2.6"/><circle cx="254" cy="240" r="2.6"/><circle cx="272" cy="242" r="2.6"/></g>
+</g>
+<g class="acc" data-acc="tOculosEstrela">
+<path fill="#fde04755" stroke="#facc15" stroke-width="3" stroke-linejoin="round" filter="url(#av-brilho)" d="M161.0 168.0 L169.2 186.7 L189.5 188.7 L174.3 202.3 L178.6 222.3 L161.0 212.0 L143.4 222.3 L147.7 202.3 L132.5 188.7 L152.8 186.7 Z M241.0 168.0 L249.2 186.7 L269.5 188.7 L254.3 202.3 L258.6 222.3 L241.0 212.0 L223.4 222.3 L227.7 202.3 L212.5 188.7 L232.8 186.7 Z"/>
+<path fill="none" stroke="#facc15" stroke-width="3" d="M186 194 Q 201 186, 216 194"/>
+</g>
+<g class="acc" data-acc="tSerpentina">
+<path fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round" d="M64 128 C 84 106, 104 146, 124 122 S 160 98, 178 114"/>
+<path fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" d="M226 108 C 246 92, 266 124, 286 104 S 318 96, 336 118"/>
+<g stroke="none"><rect x="86" y="168" width="9" height="5" fill="#facc15" transform="rotate(30 90 170)"/><rect x="312" y="178" width="9" height="5" fill="#4ade80" transform="rotate(-25 316 180)"/><rect x="76" y="240" width="9" height="5" fill="#a78bfa" transform="rotate(60 80 242)"/><rect x="320" y="248" width="9" height="5" fill="#fb923c" transform="rotate(15 324 250)"/><rect x="128" y="86" width="9" height="5" fill="#22d3ee" transform="rotate(-40 132 88)"/><rect x="268" y="70" width="9" height="5" fill="#f472b6" transform="rotate(20 272 72)"/></g>
+</g>
+<g class="acc" data-acc="tLinguaSogra">
+<g class="av-ancoraBoca" data-ancora="direita"><path fill="#f472b6" stroke="#fbcfe8" stroke-width="2" stroke-linejoin="round" d="M0 -5 h 12 v 10 h -12 Z"/>
+<path fill="#22d3ee" stroke="#a5f3fc" stroke-width="2" stroke-linejoin="round" d="M12 -6 h 48 a 6 6 0 0 1 0 12 h -48 Z"/>
+<path fill="none" stroke="#fde047" stroke-width="2.5" d="M24 -6 v 12 M38 -6 v 12 M52 -6 v 12"/></g>
+</g>
+<g class="acc" data-acc="tPlumas">
+<g stroke-width="2.5" filter="url(#av-brilho)">
+<ellipse cx="200" cy="96" rx="10" ry="34" fill="#a855f7" stroke="#d8b4fe" transform="rotate(-50 200 138)"/>
+<ellipse cx="200" cy="96" rx="10" ry="34" fill="#22d3ee" stroke="#a5f3fc" transform="rotate(-25 200 138)"/>
+<ellipse cx="200" cy="92" rx="11" ry="38" fill="#facc15" stroke="#fef08a"/>
+<ellipse cx="200" cy="96" rx="10" ry="34" fill="#4ade80" stroke="#bbf7d0" transform="rotate(25 200 138)"/>
+<ellipse cx="200" cy="96" rx="10" ry="34" fill="#f472b6" stroke="#fbcfe8" transform="rotate(50 200 138)"/>
+</g>
+<path fill="#f59e0b" stroke="#fde68a" stroke-width="3" stroke-linejoin="round" d="M134 144 Q 200 124, 266 144 L 264 154 Q 200 136, 136 154 Z"/>
+</g>
 </g></g>`;
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -1412,8 +1558,9 @@ function trocarCor(el, prop, para, ms = 450) {
 }
 
 /** O app diz como saber se a pessoa quer menos movimento. */
-function configurarAvatar({ menosMovimento } = {}) {
+function configurarAvatar({ menosMovimento, temporada } = {}) {
   if (typeof menosMovimento === 'function') parar = menosMovimento;
+  if (typeof temporada === 'function') temporadaDoApp = temporada; // 2.0.9.6: o id da temporada de agora (ou null)
 }
 
 function garantirFiltro() {
@@ -1607,6 +1754,15 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     q('boca').classList.toggle('oscila', !parar() && !f.bocaTreme);
     q('boca').classList.toggle('tremula', !parar() && !!f.bocaTreme);
     q('extra').textContent = f.extra;
+    // 2.0.9.6: o que vai na boca (dente de vampiro, língua de sogra) acompanha a boca desta forma
+    el.querySelectorAll('.av-ancoraBoca').forEach(g => {
+      let x = 200, y = 250;
+      try {
+        const bb = q('boca').getBBox();
+        if (bb && bb.width > 2) { x = g.dataset.ancora === 'direita' ? bb.x + bb.width : bb.x + bb.width / 2; y = g.dataset.ancora === 'direita' ? bb.y + bb.height / 2 : bb.y + bb.height; }
+      } catch (e) {}
+      g.setAttribute('transform', g.dataset.ancora === 'direita' ? `translate(${x.toFixed(1)} ${y.toFixed(1)})` : `translate(${(x - 200).toFixed(1)} ${(y - 250).toFixed(1)})`);
+    });
     // 2.0.9.2: trocou o rosto no meio da fala: a boca de fala vai pro lugar da boca nova
     if (a._bocaPos && q('rosto').classList.contains('fala')) a._bocaPos();
   }
@@ -1617,7 +1773,10 @@ function criarAvatar(el, { tamanho = 'pequeno', forma = 'calmo' } = {}) {
     a.atual = FORMAS[nome] ? nome : 'calmo';
     trocarCor(el, '--cor', f.cor); // 2.0.9: suave, pelo círculo das cores
     el.dataset.forma = a.atual;
-    el.querySelectorAll('.acc').forEach(g => g.classList.toggle('on', f.acc.includes(g.dataset.acc)));
+    // 2.0.9.6 (pedido do JF): na temporada, a forma veste também a roupa da temporada
+    const veste = vesteDaTemporada(a.atual, f);
+    el.dataset.veste = veste.join(' ');
+    el.querySelectorAll('.acc').forEach(g => g.classList.toggle('on', f.acc.includes(g.dataset.acc) || veste.includes(g.dataset.acc)));
     corpo.style.transform = f.corpo;
     corpo.classList.toggle('treme', !!f.treme);
     for (const x of ANIM_CORPO) corpo.classList.toggle(x, f.anim === x);
@@ -1823,5 +1982,5 @@ function balanca(a, agora, q, semMoeda) {
 }
 
   // 2.0.9.2: os trechos e os sons da fala (pro teste); 2.0.9.4: a venda de pano e o jeito de mexer de cada acessório
-  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor, linhaDaFala, visemasDe, ANIM_ACC, venda: { queda: vendaQueda, pano: vendaPanoD } };
+  return { criarAvatar, configurarAvatar, formaPara, FORMAS, trocarCor, linhaDaFala, visemasDe, ANIM_ACC, venda: { queda: vendaQueda, pano: vendaPanoD }, VESTE_TEMPORADA, vesteDaTemporada };
 })();

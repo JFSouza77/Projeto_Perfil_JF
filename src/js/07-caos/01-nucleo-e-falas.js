@@ -837,6 +837,8 @@ function caosToastTexto(toast, texto) {
   if (toast._av && toast.classList.contains("toast-av-on") && typeof caosBalaoFalar === "function") caosBalaoFalar(toast);
   // 2.0.9.5 (pedido do JF: o avatar às vezes à direita ou em cima do balão): o lado é sorteado quando o texto novo entra
   if (toast.classList.contains("toast-av-on") && !/^💭/.test(limpo) && typeof caosBalaoLado === "function") caosBalaoLado(toast);
+  // 2.0.9.6: o texto novo entrou: confere se a fala é particular (balão de sussurro) ou da mesa
+  if (toast.classList.contains("toast-av-on") && typeof caosBalaoJeito === "function") caosBalaoJeito(toast, toast.dataset.emo, toast._avForma);
 }
 function caosTetoVozMs(msg) {
   const n = caosSpeechText(msg).length;
