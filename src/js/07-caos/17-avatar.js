@@ -628,7 +628,9 @@ const VESTE_TEMPORADA = {
     { acc: ['tChifreRena'], vaga: 'cabeca', evita: ['chifres'] }, { acc: ['gorroNoel'], vaga: 'cabeca' },
     // 2.0.9.7 (pedido do JF, 03/12: "duendezinhos de Papai Noel, chapeuzinho de rena, tiarinha de rena"): o gorro de
     // duende leva as orelhas pontudas junto quando os lados estão livres (extra); a touca de rena evita quem tem chifre
-    { acc: ['tGorroDuende'], vaga: 'cabeca', extra: { acc: ['tOrelhaDuende'], vaga: 'lados' } },
+    // 2.0.9.9 (JF, 03/12: "o cartão amarelo vai ter que pegar outro modelo; a orelha com o cartão fica conflitante"):
+    // duende sem orelha não existe. Quem não pode ter a orelha (Bronca, VAR…) veste outra peça do Natal
+    { acc: ['tGorroDuende'], vaga: 'cabeca', extra: { acc: ['tOrelhaDuende'], vaga: 'lados' }, soComExtra: true },
     { acc: ['tGorroRena'], vaga: 'cabeca', evita: ['chifres'] }, { acc: ['gorroNoel'], vaga: 'cabeca' },
     { acc: ['tAzevinho'], vaga: 'livre', reserva: true }], // reserva: quem já tem chapéu E gravata (Pomposo, Crupiê) fica com o raminho
   halloween: [{ acc: ['tAbobora'], vaga: 'cabeca' }, { acc: ['tVampiro'], vaga: 'boca' }, { acc: ['tFrank'], vaga: 'lados' }, { acc: ['chapeuBruxa'], vaga: 'cabeca' }],
@@ -679,6 +681,7 @@ function vesteDaTemporada(nome, f) {
   for (let k = 0; k < lista.length; k++) {
     const v = lista[(h + k) % lista.length];
     if (v.reserva || (v.evita && v.evita.some(x => f.acc.includes(x)))) continue;
+    if (v.soComExtra && !extraCabe(v.extra)) continue; // 2.0.9.9: o duende só vai com as orelhas
     if (v.vaga === 'livre' || !ocupadas.has(v.vaga)) return veste(v);
   }
   const reserva = lista.find(v => v.reserva);

@@ -472,7 +472,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       // 2.0.9.8 (JF: orelha na frente do cartão; dobra do gorro feia): a orelha é o 1º acessório (fica atrás de tudo) e os gorros não têm a linha da dobra
       { const sv = document.createElement("div"); document.body.appendChild(sv); CaosAvatar.criarAvatar(sv, { tamanho: "pequeno", forma: "calmo" });
         const primeira = sv.querySelector(".acc"); const semDobra = !sv.querySelector('.acc[data-acc="gorroNoel"] path[stroke="#991b1b"], .acc[data-acc="tGorroDuende"] path[stroke="#166534"]');
-        o.orelhaSemObjeto = o.orelhaSemObjeto && primeira && primeira.dataset.acc === "tOrelhaDuende" && semDobra; sv.remove(); }
+        o.orelhaSemObjeto = o.orelhaSemObjeto && comTemporada("natal", () => natalDe().every(([, v]) => !v.includes("tGorroDuende") || v.includes("tOrelhaDuende"))) && primeira && primeira.dataset.acc === "tOrelhaDuende" && semDobra; sv.remove(); }
       o.renaSemChifre = comTemporada("natal", () => natalDe().every(([n, v]) => !(v.includes("tGorroRena") || v.includes("tChifreRena")) || !F[n].acc.includes("chifres")));
       o.chapeuNovoNaoBriga = comTemporada("natal", () => natalDe().every(([n, v]) => !(v.includes("tGorroDuende") || v.includes("tGorroRena")) || !F[n].acc.some((x) => ["cartola", "chapeuDetetive", "coroa", "chapeu", "chapeuPalha", "chapeuBruxa", "touca", "bone", "capacete"].includes(x))));
       // na tela: o avatar veste a roupa de verdade (o grupo acende)
@@ -585,7 +585,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Calmo nem sempre é o Papai Noel", r.calmoNemSempreNoel],
     ["Natal: gorro de duende aparece", r.duendeNoNatal],
     ["Natal: touca e tiara de rena aparecem", r.renaNoNatal],
-    ["Orelha de duende nunca em cima de objeto do lado e sempre atrás; gorros sem dobra", r.orelhaSemObjeto],
+    ["Duende sempre com orelha, nunca com objeto do lado (Bronca, VAR); orelha atrás; gorros sem dobra", r.orelhaSemObjeto],
     ["Rena nunca por cima de chifre", r.renaSemChifre],
     ["Gorro de duende e touca de rena não vão em cima de chapéu", r.chapeuNovoNaoBriga],
     ["Papai Noel novo (barba abaixo do queixo, bigode próprio)", r.noelNovo],

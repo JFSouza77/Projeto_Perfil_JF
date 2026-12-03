@@ -39,6 +39,12 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 03/12/2026 · 2.0.9.9 · duende só com orelha (a Bronca troca de roupa)
+- **O JF pediu:** "o cartão amarelo vai ter que pegar outro modelo; a orelha com o cartão fica conflitante; outro avatar fica com a orelhinha".
+- **O que mudou:** o gorro de duende ganhou `soComExtra`: só entra se a orelha couber. Bronca, VAR e Sobrevivente vestem
+  a touca de rena; o duende fica com quem pode ter as orelhas (Calmo, Envergonhado).
+- **Teste que segura:** `teste_avatar` (nenhuma forma de duende sem orelha).
+
 ### 03/12/2026 · 2.0.9.8 · orelha de duende atrás do cartão, gorros sem dobra
 - **O JF viu:** "no cartão amarelo, a orelhinha de elfo acabou ficando na frente do cartão" e "a dobrinha dos gorros
   (Papai Noel e duende) não ficou tão boa; pode deixar sem aquilo, reto".
