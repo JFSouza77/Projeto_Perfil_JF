@@ -757,6 +757,12 @@ function vendaSoltar(a) {
 
 const SVG = `<g class="av-particulas"></g>
 <g class="av-flutua"><g class="av-forma">
+<!-- 2.0.9.8 (JF: "no cartão amarelo, a orelhinha de elfo ficou na frente do cartão"): a orelha de duende é o
+     primeiro acessório desenhado, então fica sempre ATRÁS de qualquer objeto que a forma segure -->
+<g class="acc" data-acc="tOrelhaDuende">
+<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M104 192 Q 82 176, 58 150 Q 66 196, 102 232 Z"/>
+<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M296 192 Q 318 176, 342 150 Q 334 196, 298 232 Z"/>
+</g>
 <g class="acc" data-acc="asas">
 <path class="av-asaE asa neon" fill="#0f1320" stroke-width="4" stroke-linejoin="round"
 d="M104 196 C 72 160, 34 168, 40 198 C 44 222, 72 232, 104 226 C 86 218, 74 210, 104 210 Z"/>
@@ -1043,7 +1049,7 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
      que sai do meio e vai até os lados, emendando na barba. -->
 <g class="acc" data-acc="gorroNoel">
 <path fill="#dc2626" stroke="#ef4444" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M104 140 C 108 86, 156 48, 212 46 C 262 46, 302 72, 322 114 C 326 124, 314 130, 306 122 C 290 98, 270 86, 252 88 C 272 106, 286 122, 294 140 Z"/>
-<path fill="none" stroke="#991b1b" stroke-width="4" stroke-linecap="round" d="M252 88 C 236 78, 214 74, 192 80 M150 118 C 162 96, 180 82, 202 76"/>
+<!-- 2.0.9.8 (JF: "a dobrinha do gorro não ficou tão boa; pode deixar sem aquilo, como se fosse reto"): sem a linha escura da dobra -->
 <path fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M96 138 Q 200 114, 304 138 A 12 12 0 0 1 304 162 Q 200 138, 96 162 A 12 12 0 0 1 96 138 Z"/>
 <circle cx="322" cy="124" r="15" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" filter="url(#av-brilho)"/>
 </g>
@@ -1465,16 +1471,11 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
      de rena é a tChifreRena aí de cima. -->
 <g class="acc" data-acc="tGorroDuende">
 <path fill="#15803d" stroke="#22c55e" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M108 146 C 116 98, 160 62, 214 46 C 252 36, 290 42, 312 70 C 316 80, 306 86, 300 78 C 288 64, 272 62, 262 68 C 278 92, 288 120, 292 146 Z"/>
-<path fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round" d="M262 68 C 244 62, 222 64, 204 72 M150 120 C 164 98, 184 82, 208 72"/>
 <path fill="#dc2626" stroke="#ef4444" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M98 138 Q 200 116, 302 138 L 302 156 Q 200 134, 98 156 Z"/>
 <path fill="none" stroke="#f8fafc" stroke-width="5" d="M124 150 l 8 -16 M156 143 l 8 -16 M188 139 l 8 -16 M220 138 l 8 -16 M252 141 l 8 -16 M284 146 l 8 -16"/>
 <path fill="#15803d" stroke="#22c55e" stroke-width="2.5" stroke-linejoin="round" d="M98 156 L 112 170 L 126 152 L 142 166 L 156 148 L 172 162 L 186 146 L 200 160 L 214 146 L 228 162 L 244 148 L 258 166 L 274 152 L 288 170 L 302 156 Q 200 134, 98 156 Z"/>
 <circle cx="306" cy="90" r="11" fill="#facc15" stroke="#fde68a" stroke-width="2" filter="url(#av-brilho)"/>
 <path fill="none" stroke="#a16207" stroke-width="2.5" stroke-linecap="round" d="M300 92 h 12 M306 94 v 5"/>
-</g>
-<g class="acc" data-acc="tOrelhaDuende">
-<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M104 192 Q 82 176, 58 150 Q 66 196, 102 232 Z"/>
-<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M296 192 Q 318 176, 342 150 Q 334 196, 298 232 Z"/>
 </g>
 <g class="acc" data-acc="tGorroRena">
 <path fill="#b07a4a" stroke="#d6a575" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#av-brilho)" d="M174 102 C 164 74, 156 58, 146 46 M160 70 C 150 68, 142 62, 138 54 M226 102 C 236 74, 244 58, 254 46 M240 70 C 250 68, 258 62, 262 54" style="stroke-width:7"/>
