@@ -464,6 +464,13 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       o.semFirulaNasDatas = comTemporada("maes", () => V("calmo", F.calmo).length === 0) && comTemporada(null, () => V("calmo", F.calmo).length === 0);
       // não briga com o que a forma já tem: chapéu não vai em cima de chapéu
       o.vesteNaoBriga = comTemporada("natal", () => Object.keys(F).every((n) => { const v = V(n, F[n]); return !(v.includes("gorroNoel") && F[n].acc.some((a) => ["cartola", "chapeuDetetive", "coroa", "chapeu", "chapeuPalha", "chapeuBruxa"].includes(a))); }));
+      // 2.0.9.7 (pedido do JF): duende e rena no Natal; orelha de duende nunca em cima de objeto segurado do lado
+      const natalDe = () => Object.keys(F).filter((n) => F[n].grupo !== "temporada").map((n) => [n, V(n, F[n])]);
+      o.duendeNoNatal = comTemporada("natal", () => natalDe().some(([, v]) => v.includes("tGorroDuende")));
+      o.renaNoNatal = comTemporada("natal", () => natalDe().some(([, v]) => v.includes("tGorroRena")) && natalDe().some(([, v]) => v.includes("tChifreRena")));
+      o.orelhaSemObjeto = comTemporada("natal", () => !V("bronca", F.bronca).includes("tOrelhaDuende") && !V("varJuiz", F.varJuiz).includes("tOrelhaDuende") && natalDe().some(([, v]) => v.includes("tOrelhaDuende")) && natalDe().every(([n, v]) => !v.includes("tOrelhaDuende") || !F[n].acc.some((x) => ["cartao", "telaVar", "fone", "asas", "cartaoVermelho", "microfone"].includes(x))));
+      o.renaSemChifre = comTemporada("natal", () => natalDe().every(([n, v]) => !(v.includes("tGorroRena") || v.includes("tChifreRena")) || !F[n].acc.includes("chifres")));
+      o.chapeuNovoNaoBriga = comTemporada("natal", () => natalDe().every(([n, v]) => !(v.includes("tGorroDuende") || v.includes("tGorroRena")) || !F[n].acc.some((x) => ["cartola", "chapeuDetetive", "coroa", "chapeu", "chapeuPalha", "chapeuBruxa", "touca", "bone", "capacete"].includes(x))));
       // na tela: o avatar veste a roupa de verdade (o grupo acende)
       const cx2 = document.createElement("div");
       document.body.appendChild(cx2);
@@ -572,6 +579,11 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Roupa da temporada não vai em cima de chapéu", r.vesteNaoBriga],
     ["A roupa aparece de verdade no avatar", r.vesteAcende],
     ["Calmo nem sempre é o Papai Noel", r.calmoNemSempreNoel],
+    ["Natal: gorro de duende aparece", r.duendeNoNatal],
+    ["Natal: touca e tiara de rena aparecem", r.renaNoNatal],
+    ["Orelha de duende nunca em cima de objeto do lado (Bronca, VAR)", r.orelhaSemObjeto],
+    ["Rena nunca por cima de chifre", r.renaSemChifre],
+    ["Gorro de duende e touca de rena não vão em cima de chapéu", r.chapeuNovoNaoBriga],
     ["Papai Noel novo (barba abaixo do queixo, bigode próprio)", r.noelNovo],
     ["Natal: ho, ho, ho com medida (não em seguida, não fora do Natal)", r.hoHoHo],
     ["Ho, ho, ho e trocadilhos: 0 ou 5", r.hoHoHoEm0ou5],
