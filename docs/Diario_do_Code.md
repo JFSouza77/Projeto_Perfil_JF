@@ -39,6 +39,15 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 03/12/2026 · 2.0.9.7 · Natal com duende e rena
+- **O JF pediu:** "pro Natal eu pensei também em duende, os duendezinhos de Papai Noel, chapeuzinho de rena, tiarinha de rena".
+- **O que mudou:** `tGorroDuende` (verde, ponta caída com guizo, barra listrada e franja), `tOrelhaDuende` (orelhas pontudas
+  na cor da forma) e `tGorroRena` (touca marrom com galhinhos e orelhinhas). A tiara de rena já existia (`tChifreRena`).
+  `VESTE_TEMPORADA.natal` ganhou as duas peças; uma roupa pode levar um `extra` que só entra se a vaga dele estiver livre.
+- **Cuidado que apareceu na conferência:** as orelhas batiam no cartão da Bronca e na tela do VAR. Medi a caixa de cada
+  desenho e listei os que ficam na altura da orelha (`NA_ALTURA_DA_ORELHA`); com qualquer um deles, o duende vai sem orelha.
+- **Teste que segura:** `teste_avatar` (duende e rena aparecem no Natal; orelha nunca junto de objeto do lado).
+
 ### 02/12/2026 · 2.0.9.6 · temporada em todos os avatares, Papai Noel novo, sussurro só no particular, ho ho ho
 
 - **"Toda vez que o C.A.O.S. está calmo, ele está com o rosto do Papai Noel."** Causa: `caosAvatarNatal` trocava o

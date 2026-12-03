@@ -606,6 +606,8 @@ const ANIM_ACC = Object.freeze({
   bigodeNoel:'bigode', tChifreRena:'assenta', tAbobora:'assenta', tPlumas:'assenta', tCachecolNatal:'respira', tLencoXadrez:'respira',
   tTrancas:'respira', tSardas:'pulsa', tOculosEstrela:'sobe', tSerpentina:'balanca',
   tFrank:'pulsa', tVampiro:'respira', tLinguaSogra:'vaivem', tAzevinho:'balanca',
+  // 2.0.9.7 (pedido do JF): duende e rena no Natal (gorro e touca assentam; a orelha pontuda pulsa de leve)
+  tGorroDuende:'assenta', tGorroRena:'assenta', tOrelhaDuende:'pulsa',
 });
 
 /* 2.0.9.6 · Roupa de temporada em TODAS as formas (pedido do JF, 02/12/2026)
@@ -624,6 +626,10 @@ const VESTE_TEMPORADA = {
   // cima do sorriso.
   natal: [{ acc: ['gorroNoel'], vaga: 'cabeca', prefere: ['chifres'] }, { acc: ['tCachecolNatal'], vaga: 'pescoco' }, { acc: ['gorroNoel'], vaga: 'cabeca' },
     { acc: ['tChifreRena'], vaga: 'cabeca', evita: ['chifres'] }, { acc: ['gorroNoel'], vaga: 'cabeca' },
+    // 2.0.9.7 (pedido do JF, 03/12: "duendezinhos de Papai Noel, chapeuzinho de rena, tiarinha de rena"): o gorro de
+    // duende leva as orelhas pontudas junto quando os lados estão livres (extra); a touca de rena evita quem tem chifre
+    { acc: ['tGorroDuende'], vaga: 'cabeca', extra: { acc: ['tOrelhaDuende'], vaga: 'lados' } },
+    { acc: ['tGorroRena'], vaga: 'cabeca', evita: ['chifres'] }, { acc: ['gorroNoel'], vaga: 'cabeca' },
     { acc: ['tAzevinho'], vaga: 'livre', reserva: true }], // reserva: quem já tem chapéu E gravata (Pomposo, Crupiê) fica com o raminho
   halloween: [{ acc: ['tAbobora'], vaga: 'cabeca' }, { acc: ['tVampiro'], vaga: 'boca' }, { acc: ['tFrank'], vaga: 'lados' }, { acc: ['chapeuBruxa'], vaga: 'cabeca' }],
   junina: [{ acc: ['chapeuPalha', 'tSardas'], vaga: 'cabeca' }, { acc: ['tTrancas', 'tSardas'], vaga: 'lados' }, { acc: ['tLencoXadrez', 'tSardas'], vaga: 'pescoco' }],
@@ -638,11 +644,17 @@ const VESTE_TEMPORADA = {
 const VAGA_DO_ACC = {};
 ['cartola', 'chapeuPraia', 'touca', 'chapeu', 'coroa', 'boneCobrador', 'viseira', 'chapeuDetetive', 'turbante', 'capacete', 'chapeuPalha',
   'chapeuChef', 'chapeuGuia', 'gorroNoel', 'cocar', 'chapeuBruxa', 'bone', 'capelo', 'aureola', 'orelhasCoelho', 'orelhasPet', 'faixa',
-  'tChifreRena', 'tAbobora', 'tPlumas', 'nuvem', 'lampada', 'interrogacao', 'zzz'].forEach(a => { VAGA_DO_ACC[a] = 'cabeca'; }); // o que flutua em cima da cabeça também ocupa
+  'tChifreRena', 'tGorroDuende', 'tGorroRena', 'tAbobora', 'tPlumas', 'nuvem', 'lampada', 'interrogacao', 'zzz'].forEach(a => { VAGA_DO_ACC[a] = 'cabeca'; }); // o que flutua em cima da cabeça também ocupa
 ['oculos', 'oculosEscuros', 'oculos3d', 'oculosNerd', 'monoculo', 'mascara', 'venda', 'nariz', 'lupa', 'binoculo', 'tOculosEstrela'].forEach(a => { VAGA_DO_ACC[a] = 'rosto'; });
 ['gravata', 'cachecol', 'cracha', 'terno', 'etiqueta', 'barbaNoel', 'tCachecolNatal', 'tLencoXadrez'].forEach(a => { VAGA_DO_ACC[a] = 'pescoco'; });
 ['lingua', 'bigode', 'bigodao', 'bigodeNoel', 'apito', 'apitoVermelho', 'microfone', 'tVampiro', 'tLinguaSogra'].forEach(a => { VAGA_DO_ACC[a] = 'boca'; });
-['asas', 'fone', 'tFrank', 'tTrancas'].forEach(a => { VAGA_DO_ACC[a] = 'lados'; });
+['asas', 'fone', 'tFrank', 'tTrancas', 'tOrelhaDuende'].forEach(a => { VAGA_DO_ACC[a] = 'lados'; });
+// 2.0.9.7: objetos que ficam do lado da cabeça, na altura das orelhas de duende (medido pela caixa de cada desenho)
+const NA_ALTURA_DA_ORELHA = new Set(['asas', 'lousa', 'coracao', 'cartao', 'cofrinho', 'fedor', 'alvo', 'bilhete', 'microfone', 'fone',
+  'controle', 'maleta', 'seta', 'medidor', 'calculadora', 'baralho', 'cartoes', 'praia', 'tesoura', 'carimbo', 'prancheta', 'chama',
+  'bengala', 'calendario', 'cartaoVermelho', 'evolucao', 'fumaca', 'curto', 'gps', 'chapeuGuia', 'bandeira', 'borboleta', 'binoculo',
+  'bombaGas', 'orelhasPet', 'casinha', 'cruzFarmacia', 'chaveInglesa', 'trevo', 'pipoca', 'mascara', 'bandeiraBR', 'colher',
+  'chapeuPraia', 'faixa', 'venda', 'telaVar', 'cronometro', 'raio', 'vento', 'fogo', 'viseira', 'espanto']);
 // a temporada de agora (o app informa em configurarAvatar; no Perfil, lê a temporada do jogo se ninguém informar)
 let temporadaDoApp = null;
 function temporadaAgora() {
@@ -657,13 +669,17 @@ function vesteDaTemporada(nome, f) {
   if (!lista || !f || f.grupo === 'temporada') return [];
   const ocupadas = new Set(f.acc.map(x => VAGA_DO_ACC[x]).filter(Boolean));
   const quer = lista.find(v => v.prefere && v.prefere.some(x => f.acc.includes(x)) && !ocupadas.has(v.vaga));
-  if (quer) return quer.acc.filter(x => !f.acc.includes(x));
+  // 2.0.9.7: uma roupa pode levar um "extra" (ex.: orelha de duende) que só entra se a vaga dele estiver livre
+  // (e só se nenhum objeto da forma estiver no lugar dela: as orelhas batiam no cartão da Bronca e na tela do VAR)
+  const extraCabe = e => e && !ocupadas.has(e.vaga) && !f.acc.some(x => NA_ALTURA_DA_ORELHA.has(x));
+  const veste = v => v.acc.concat(extraCabe(v.extra) ? v.extra.acc : []).filter(x => !f.acc.includes(x));
+  if (quer) return veste(quer);
   let h = 0;
   for (const c of String(nome)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   for (let k = 0; k < lista.length; k++) {
     const v = lista[(h + k) % lista.length];
     if (v.reserva || (v.evita && v.evita.some(x => f.acc.includes(x)))) continue;
-    if (v.vaga === 'livre' || !ocupadas.has(v.vaga)) return v.acc.filter(x => !f.acc.includes(x));
+    if (v.vaga === 'livre' || !ocupadas.has(v.vaga)) return veste(v);
   }
   const reserva = lista.find(v => v.reserva);
   return reserva ? reserva.acc.filter(x => !f.acc.includes(x)) : [];
@@ -1442,6 +1458,30 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <g class="acc" data-acc="tChifreRena">
 <path fill="none" stroke="#b07a4a" stroke-width="7" stroke-linecap="round" filter="url(#av-brilho)" d="M112 148 Q 200 122, 288 148"/>
 <path fill="none" stroke="#b07a4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#av-brilho)" d="M140 138 C 132 112, 120 96, 112 72 M127 106 C 114 102, 104 94, 98 84 M119 88 C 127 78, 129 68, 127 60 M260 138 C 268 112, 280 96, 288 72 M273 106 C 286 102, 296 94, 302 84 M281 88 C 273 78, 271 68, 273 60"/>
+</g>
+<!-- 2.0.9.7 (pedido do JF, 03/12/2026: "pro Natal eu pensei também em duende, os duendezinhos de Papai Noel,
+     chapeuzinho de rena, tiarinha de rena"): gorro de duende (verde, ponta caída com guizo, barra listrada) com as
+     orelhas pontudas (só quando os lados estão livres), e a touca de rena (marrom, galhinhos e orelhinhas). A tiara
+     de rena é a tChifreRena aí de cima. -->
+<g class="acc" data-acc="tGorroDuende">
+<path fill="#15803d" stroke="#22c55e" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M108 146 C 116 98, 160 62, 214 46 C 252 36, 290 42, 312 70 C 316 80, 306 86, 300 78 C 288 64, 272 62, 262 68 C 278 92, 288 120, 292 146 Z"/>
+<path fill="none" stroke="#166534" stroke-width="4" stroke-linecap="round" d="M262 68 C 244 62, 222 64, 204 72 M150 120 C 164 98, 184 82, 208 72"/>
+<path fill="#dc2626" stroke="#ef4444" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M98 138 Q 200 116, 302 138 L 302 156 Q 200 134, 98 156 Z"/>
+<path fill="none" stroke="#f8fafc" stroke-width="5" d="M124 150 l 8 -16 M156 143 l 8 -16 M188 139 l 8 -16 M220 138 l 8 -16 M252 141 l 8 -16 M284 146 l 8 -16"/>
+<path fill="#15803d" stroke="#22c55e" stroke-width="2.5" stroke-linejoin="round" d="M98 156 L 112 170 L 126 152 L 142 166 L 156 148 L 172 162 L 186 146 L 200 160 L 214 146 L 228 162 L 244 148 L 258 166 L 274 152 L 288 170 L 302 156 Q 200 134, 98 156 Z"/>
+<circle cx="306" cy="90" r="11" fill="#facc15" stroke="#fde68a" stroke-width="2" filter="url(#av-brilho)"/>
+<path fill="none" stroke="#a16207" stroke-width="2.5" stroke-linecap="round" d="M300 92 h 12 M306 94 v 5"/>
+</g>
+<g class="acc" data-acc="tOrelhaDuende">
+<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M104 192 Q 82 176, 58 150 Q 66 196, 102 232 Z"/>
+<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M296 192 Q 318 176, 342 150 Q 334 196, 298 232 Z"/>
+</g>
+<g class="acc" data-acc="tGorroRena">
+<path fill="#b07a4a" stroke="#d6a575" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#av-brilho)" d="M174 102 C 164 74, 156 58, 146 46 M160 70 C 150 68, 142 62, 138 54 M226 102 C 236 74, 244 58, 254 46 M240 70 C 250 68, 258 62, 262 54" style="stroke-width:7"/>
+<path fill="#92400e" stroke="#c2410c" stroke-width="2" stroke-linejoin="round" d="M128 108 Q 108 96, 100 112 Q 112 124, 132 120 Z M272 108 Q 292 96, 300 112 Q 288 124, 268 120 Z"/>
+<path fill="#7c4a24" stroke="#b07a4a" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M112 146 C 114 102, 154 80, 200 80 C 246 80, 286 102, 288 146 Z"/>
+<path fill="#f5e6d3" stroke="#e7d3bb" stroke-width="2" stroke-linejoin="round" d="M104 138 Q 200 118, 296 138 L 296 158 Q 200 138, 104 158 Z"/>
+<path fill="none" stroke="#d6bfa3" stroke-width="2" d="M128 146 v 10 M152 140 v 12 M176 137 v 12 M200 136 v 12 M224 137 v 12 M248 140 v 12 M272 146 v 10"/>
 </g>
 <g class="acc" data-acc="tAzevinho">
 <path fill="#16a34a" stroke="#4ade80" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M282 150 Q 270 140, 256 146 Q 264 152, 260 162 Q 272 156, 282 150 Z M282 150 Q 292 138, 306 140 Q 300 148, 306 158 Q 292 156, 282 150 Z"/>

@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.1.5** · Beta 2.0.9.6 · Brand New Game (02/12/2026). Núcleo 2.1.1.
+**Versão atual no Perfil:** C.A.O.S. **6.1.6** · Beta 2.0.9.7 · Brand New Game (03/12/2026). Núcleo 2.1.1.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
@@ -12,6 +12,7 @@ Como ler a coluna **Porte**:
 
 | Versão | Data | O que mudou | Porte |
 |---|---|---|---|
+| 6.1.6 | 03/12 | Natal com **duende e rena** (pedido do JF): gorro de duende com guizo (orelhas pontudas só quando não há nada segurado do lado: `extra` + `NA_ALTURA_DA_ORELHA`) e touca de rena; somam com a tiara de rena, o gorro e o cachecol | ✅ Avisado ao Wally |
 | 6.1.5 | 02/12 | **Roupa de temporada em todas as formas** (`VESTE_TEMPORADA`: cada forma veste uma peça fixa da festa, numa vaga livre: cabeça, rosto, pescoço, boca, lados; quem tem chifre usa gorro; só nas festas, nada nas datas temáticas); o calmo só vira a forma da data 1 minuto a cada 3; Papai Noel redesenhado; **sussurro só na fala particular**; ho, ho, ho e trocadilhos de Natal (com medida) | ✅ Avisado ao Wally (o JF vai pedir o mesmo na Carteira) |
 | 6.1.4 | 01/12 | **A cor do balão é a cor do avatar que fala** (não a da emoção; a etiqueta continua dizendo a emoção); avatar do balão maior e às vezes à direita ou em cima do balão; avatar da mesa maior, arrastável (lugar salvo por aparelho) e que escorrega pra fora de botão e texto; Treinador sem a chama da ofensiva (só no Perfil); **jeito do balão**: espetado no grito (raiva, fúria, festa), tracejado no sussurro (calmo, carinho, alívio, recompondo, vergonha); **pensar em voz alta**: nuvem sem voz, boca parada, pular faz ele pedir desculpa (nunca bravo) e no 3º pulo da partida ele para | ✅ Regra da cor vale na Carteira também (avisado ao Wally) |
 | 6.1.3 | 01/12 | Voz e boca leem "Caos" (nunca soletram nem pausam nos pontos do nome); recado da tela inicial com voz (sem falatório: 30 s); cachecol de tecido (só a ponta balança); lupa que aumenta o olho de baixo e aperta o outro; Vendado: venda de pano (passa das bordas da cabeça, cai com desnível, quica, ele olha pros lados, pisca e ela sobe); **tecido é tecido, sólido é sólido** (`ANIM_ACC`: assenta, pêndulo, tremula, respira) | ✅ Vale na Carteira também (voz, cachecol, lupa: avisado ao Wally pelo correio) |
