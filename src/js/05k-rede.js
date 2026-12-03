@@ -1288,7 +1288,8 @@ function redeHostFala(f) {
   if (f.privado || redeFalaSoLonge(f)) {
     ids.forEach((id) => {
       const a = rede.assentos[id];
-      if (a && redeOnline(a) && !redeNoHost(id)) redeEnviar("fala", { texto: f.texto, quem: [id], ...visual }, a.sessao);
+      // 2.0.9.6 (JF: "o balão de sussurro é só quando a mensagem é privada"): a fala particular leva a marca priv
+      if (a && redeOnline(a) && !redeNoHost(id)) redeEnviar("fala", { texto: f.texto, quem: [id], ...(f.privado ? { priv: 1 } : {}), ...visual }, a.sessao);
     });
     return;
   }
@@ -1339,7 +1340,9 @@ function redeFalaMostrar(m) {
     rede.falasVistas.push(m.ev);
     if (rede.falasVistas.length > 60) rede.falasVistas.shift();
   }
-  rede.falas = (rede.falas || []).concat({ texto: m.texto, minha: Array.isArray(m.quem) && m.quem.includes(rede.eu), emo: m.emo || null, face: m.face || null, rotulo: m.rotulo || null, t: Date.now() });
+  const minha = Array.isArray(m.quem) && m.quem.includes(rede.eu);
+  // 2.0.9.6: particular de verdade (só pra este jogador) = balão de sussurro
+  rede.falas = (rede.falas || []).concat({ texto: m.texto, minha, priv: m.priv === 1 && minha, emo: m.emo || null, face: m.face || null, rotulo: m.rotulo || null, t: Date.now() });
   // no máximo 3 esperando: a mais antiga das que esperam sai
   while (rede.falas.length > 3) rede.falas.shift();
   if (!rede.falaAtiva) redeFalaProxima();
@@ -1386,7 +1389,9 @@ function redeFalaProxima() {
     `<div class="rede-fala-topo"><span class="rede-fala-rosto">${escapeHtml(face || "🤖")}</span>${rotulo ? `<span class="rede-fala-rotulo">${escapeHtml(rotulo)}</span>` : ""}</div>` +
     `<div class="rede-fala-txt"><span class="toast-pref">[C.A.O.S.] </span>${escapeHtml(f.texto)}</div>`; // 2.0.9.3 (print do JF): com avatar, o prefixo some (CSS)
   // 2.0.9 (pedido do JF): no celular também fala o avatar, num balão com rabinho (o rostinho de texto sai)
+  el.dataset.priv = f.priv ? "1" : ""; // 2.0.9.6: sussurro só na fala particular
   if (typeof caosBalaoAvatar === "function") caosBalaoAvatar(el, E ? f.emo : null);
+  if (typeof caosBalaoJeito === "function") caosBalaoJeito(el, E ? f.emo : null);
   // 1.7.10.3 (relato do JF: a voz só saía no host): o celular fala tudo o que mostra, se a voz dele estiver ligada
   // (cada aparelho liga a sua no botão 🗣️ Voz do C.A.O.S.; começa desligada, então não vira eco na mesma sala)
   // C.A.O.S. 4.4.2: a voz do dispositivo usa a emoção da fala (antes saía sempre no tom calmo)

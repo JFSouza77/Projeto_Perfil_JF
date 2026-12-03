@@ -113,9 +113,14 @@ function caosAvatarOuvirJogada(e) {
   }
 }
 // 2.0.3: na temporada, o Anjinho vira a forma da data (Papai Noel no Natal, Abóbora no Halloween...)
+// 2.0.9.6 (JF, 02/12: "toda vez que o C.A.O.S. está calmo, ele está com o rosto do Papai Noel; não era pra ser assim"):
+// agora, nas temporadas de festa, TODAS as formas vestem a roupa da temporada (17-avatar.js, VESTE_TEMPORADA), e o calmo
+// só vira a forma da data de vez em quando: 1 minuto a cada 3. Nas datas temáticas (sem roupa nas formas), continua
+// assim também, pra data aparecer sem firula.
 function caosAvatarNatal(f) {
   const tf = typeof temporadaForma === "function" ? temporadaForma() : null;
-  return f === "anjinho" && tf ? tf : f;
+  if (f !== "anjinho" || !tf) return f;
+  return Math.floor(Date.now() / 60000) % 3 === 0 ? tf : f;
 }
 function caosAvatarForma() {
   if (caosAvatarMom.forma && Date.now() < caosAvatarMom.ate) return caosAvatarNatal(caosAvatarMom.forma);

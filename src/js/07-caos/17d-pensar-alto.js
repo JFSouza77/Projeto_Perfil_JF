@@ -2,7 +2,7 @@
  * Jeito do balão: "se ele tá eufórico, brigando com alguém, o balão fica espetadinho, como um balão de grito; se ele
  * tá calmo, ou sussurrando algo pra alguém, o balão fica pontilhado, tracejado, como se falasse em voz baixa."
  *  · grito (espetado): raiva, fúria e festa (eufórico) — e a bronca de quando cutucam demais;
- *  · sussurro (tracejado): calmo, carinho, alívio, recompondo e vergonha;
+ *  · sussurro (tracejado): 2.0.9.6, só a fala particular (pra um jogador só), seja qual for a emoção;
  *  · o resto continua no balão de sempre. A cor segue a regra: a cor do avatar que fala.
  * Pensar em voz alta: "ele vai chegar falando alguma coisa, só que sem voz: um balãozinho de pensamento (nuvenzinha),
  * com o avatarzinho dele; a boquinha não mexe. Dá pra pular. Ele não fica bravo: 'ah, desculpa, tava pensando aqui'.
@@ -12,7 +12,23 @@
  *  · pulou: some e ele pede desculpa (com voz, calmo); no 3º pulo da partida ele avisa que vai parar e para;
  *  · não pulou: a nuvem some sozinha (8 s) e ninguém leva bronca. Nunca mexe com a raiva dele. */
 const CAOS_BALAO_GRITO = new Set(["raiva", "furia", "festa"]);
-const CAOS_BALAO_SUSSURRO = new Set(["calmo", "carinho", "alivio", "recompondo", "vergonha"]);
+// 2.0.9.6 (JF, 02/12: "nem todo balão onde a fala é calma é sussurrado; só quando realmente for sussurrar pra algum
+// player, uma mensagem privada; mesmo com vergonha ele fala normal, balão cheio"): o sussurro não depende mais da
+// emoção. É o balão da fala particular: a que o C.A.O.S. manda só pra um jogador (caosFalarPara com privado) e, no
+// celular, a que chega marcada como particular (priv).
+function caosBalaoPrivado(toast) {
+  try {
+    if (!toast) return false;
+    if (toast.id === "redeFala") return toast.dataset.priv === "1";
+    if (typeof caosUltimaFalaPrivada === "undefined" || !caosUltimaFalaPrivada) return false;
+    // compara pelo texto do próprio balão (o estado da fala às vezes ainda não foi marcado quando o texto entra)
+    const limpa = (t) => String(t || "").replace(/^\s*\[C\.A\.O\.S\.\]\s*/, "").trim();
+    const tx = toast.querySelector(".toast-txt");
+    return !!tx && limpa(tx.textContent) === limpa(caosUltimaFalaPrivada);
+  } catch (e) {
+    return false;
+  }
+}
 // 2.0.9.6 (JF: "alguns podem manter o formato antigo de pílula, outros podem ser mais dinâmicos"): o oval
 const CAOS_BALAO_OVAL = new Set(["pensando", "surpresa", "orgulho", "esperanca", "nostalgia"]);
 // 2.0.9.5 (ajuste, JF: "os balões estão muito quadrados… um pouquinho mais arredondados, menos retangular e quadradão,
@@ -125,7 +141,7 @@ function caosBalaoJeito(toast, emo, forma) {
   try {
     if (!toast) return;
     const grito = !!emo && CAOS_BALAO_GRITO.has(emo);
-    const sussurro = !!emo && !grito && CAOS_BALAO_SUSSURRO.has(emo);
+    const sussurro = !grito && caosBalaoPrivado(toast);
     const oval = !!emo && !grito && !sussurro && CAOS_BALAO_OVAL.has(emo);
     toast.classList.toggle("bal-grito", grito);
     toast.classList.toggle("bal-sussurro", sussurro);

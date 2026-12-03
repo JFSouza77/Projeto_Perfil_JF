@@ -67,6 +67,10 @@ Regra: antes de pôr uma cor nova, diga o que ela significa. Se não significa n
   bandeira **tremula** a partir do mastro; terno e faixa **respiram** com o corpo; pano solto (venda, ponta do cachecol)
   é desenhado como tecido, com desnível e ondinha (nunca descer reto como barra); placa, apito, cartão e afins
   **balançam ou vão e voltam inteiros**. Lupa: o olho embaixo aumenta e o outro aperta.
+- **Temporada em todos os avatares (JF, 02/12/2026):** nas festas, toda forma veste uma peça da data numa vaga livre
+  (cabeça, rosto, pescoço, boca, lados), sem brigar com o que ela já tem; Papai Noel de verdade (gorro que tomba, barba
+  abaixo do queixo, bigode emendado). Peça nova: conferir por imagem em várias formas antes de publicar (nariz no meio
+  da cara cai em cima do sorriso). Sussurro (balão tracejado) só na fala particular.
 - **Cor do balão = cor do avatar (JF, 01/12/2026):** "cadê a regra do as cores correspondem ao avatar?". Com avatar, o
   balão usa a cor da forma que fala (`caosBalaoCores`); a etiqueta diz a emoção. O avatar do balão é proporcional ao
   balão e varia de lado (esquerda, direita, em cima). O avatar flutuante nunca cobre botão nem texto: arrastável, lugar

@@ -369,8 +369,23 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       toast.classList.add("toast-av-on");
       caosToastEmo(toast, "raiva", null);
       o.balaoGrito = toast.classList.contains("bal-grito") && toast.classList.contains("bal-svg") && /<path/.test(desenho());
+      // 2.0.9.6 (JF: "sussurro só quando é mensagem privada; mesmo calmo ou com vergonha, fala normal"): calmo e vergonha
+      // da mesa = balão cheio; a fala particular (caosFalarPara com privado) = tracejado
       caosToastEmo(toast, "calmo", null);
-      o.balaoSussurro = toast.classList.contains("bal-sussurro") && !toast.classList.contains("bal-svg") && getComputedStyle(toast, "::before").borderTopStyle === "dashed";
+      const calmoCheio = !toast.classList.contains("bal-sussurro");
+      caosToastEmo(toast, "vergonha", null);
+      const vergonhaCheio = !toast.classList.contains("bal-sussurro");
+      closeActiveToast();
+      caosUltimaFalaPrivada = null;
+      // (caosFalarPara marca a fala como particular; aqui a fala é mostrada direto, sem o orçamento de comentários)
+      caosUltimaFalaPrivada = "[C.A.O.S.] Psiu, só entre nós: essa você sabe.";
+      showToastMessage(caosUltimaFalaPrivada, null, true, true);
+      await espera(900);
+      const priv = document.getElementById("jfToast");
+      o.balaoSussurro = calmoCheio && vergonhaCheio && priv.classList.contains("bal-sussurro") && getComputedStyle(priv, "::before").borderTopStyle === "dashed";
+      closeActiveToast();
+      caosUltimaFalaPrivada = null;
+      toast.classList.add("toast-av-on");
       caosToastEmo(toast, "surpresa", null);
       o.balaoOval = toast.classList.contains("bal-oval") && !toast.classList.contains("bal-svg") && parseFloat(getComputedStyle(toast, "::before").borderTopLeftRadius) >= 40;
       caosToastEmo(toast, "desafio", null);
@@ -441,6 +456,47 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       // limite do arrasto: nunca acima da barra de notificações nem abaixo da linha do aparelho
       const cx = caosAvatarLugarCaixa(el);
       o.arrastoComLimite = cx.yMin >= 56 && cx.yMax + cx.h <= window.innerHeight - 24;
+      // 2.0.9.6 (pedido do JF): roupa de temporada em todas as formas; Diabinho de gorro no Natal; nada nas datas temáticas
+      const V = CaosAvatar.vesteDaTemporada, F = CaosAvatar.FORMAS;
+      const comTemporada = (t, fn) => { CaosAvatar.configurarAvatar({ temporada: () => t }); try { return fn(); } finally { CaosAvatar.configurarAvatar({ temporada: () => null }); } };
+      o.vesteTodasAsFormas = Object.keys(CaosAvatar.VESTE_TEMPORADA).every((t) => comTemporada(t, () => Object.keys(F).filter((n) => F[n].grupo !== "temporada").every((n) => V(n, F[n]).length > 0)));
+      o.diabinhoDeGorro = comTemporada("natal", () => V("tentado", F.tentado).includes("gorroNoel"));
+      o.semFirulaNasDatas = comTemporada("maes", () => V("calmo", F.calmo).length === 0) && comTemporada(null, () => V("calmo", F.calmo).length === 0);
+      // não briga com o que a forma já tem: chapéu não vai em cima de chapéu
+      o.vesteNaoBriga = comTemporada("natal", () => Object.keys(F).every((n) => { const v = V(n, F[n]); return !(v.includes("gorroNoel") && F[n].acc.some((a) => ["cartola", "chapeuDetetive", "coroa", "chapeu", "chapeuPalha", "chapeuBruxa"].includes(a))); }));
+      // na tela: o avatar veste a roupa de verdade (o grupo acende)
+      const cx2 = document.createElement("div");
+      document.body.appendChild(cx2);
+      const avT = comTemporada("halloween", () => CaosAvatar.criarAvatar(cx2, { tamanho: "pequeno", forma: "calmo" }));
+      o.vesteAcende = !!cx2.dataset.veste && cx2.dataset.veste.split(" ").every((a) => cx2.querySelector(`.acc.on[data-acc="${a}"]`));
+      avT.destruir();
+      cx2.remove();
+      // o calmo não é mais o Papai Noel o tempo todo (só 1 minuto a cada 3)
+      const tfOrig = window.temporadaForma;
+      window.temporadaForma = () => "noel";
+      const nowOrig = Date.now;
+      const vistos = new Set();
+      for (let m = 0; m < 6; m++) { Date.now = () => m * 60000 + 1000; vistos.add(caosAvatarNatal("anjinho")); }
+      Date.now = nowOrig;
+      window.temporadaForma = tfOrig;
+      o.calmoNemSempreNoel = vistos.has("anjinho") && vistos.has("noel");
+      // Papai Noel novo: gorro, barba que passa do queixo (y > 285, o fim da caixa) e bigode próprio
+      o.noelNovo = F.noel.acc.includes("bigodeNoel") && !F.noel.acc.includes("bigodao") && (() => { const d = document.createElement("div"); document.body.appendChild(d); CaosAvatar.criarAvatar(d, { tamanho: "pequeno", forma: "noel" }); const bb = d.querySelector('[data-acc="barbaNoel"] path').getBBox(); d.remove(); return bb.y + bb.height > 320; })();
+      // Ho, ho, ho! (só no Natal, com medida, nunca na fala particular)
+      const taOrig = window.temporadaAtual;
+      window.temporadaAtual = () => ({ id: "natal" });
+      const rOrig = Math.random;
+      Math.random = () => 0.01;
+      temporadaTemperoConta = 99;
+      const t1 = temporadaTempero("[C.A.O.S.] Boa jogada, mesa.");
+      const t2 = temporadaTempero("[C.A.O.S.] Outra fala logo depois.");
+      window.temporadaAtual = () => ({ id: "maes" });
+      temporadaTemperoConta = 99;
+      const t3 = temporadaTempero("[C.A.O.S.] Fala no Dia das Mães.");
+      Math.random = rOrig;
+      window.temporadaAtual = taOrig;
+      o.hoHoHo = t1 !== "[C.A.O.S.] Boa jogada, mesa." && /Ho, ho|Jingle|panetone|trenó|rena|Natal|Grinch|pisca|presente|lista|peru|amigo secreto|meia|Papai Noel/i.test(t1) && t2 === "[C.A.O.S.] Outra fala logo depois." && t3 === "[C.A.O.S.] Fala no Dia das Mães.";
+      o.hoHoHoEm0ou5 = TEMPORADA_HOHOHO.length % 5 === 0 && TEMPORADA_TROCADILHOS_NATAL.length % 5 === 0;
       // o varal de luzinhas é o teto: fixo, por cima da partida, sem pegar toque
       document.documentElement.dataset.temporada = "natal";
       temporadaAplicar();
@@ -509,7 +565,16 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Sem tela de carregamento, roda na hora", r.semCarregamentoRodaNaHora],
     ["Varal de luzinhas fixo no teto, sem pegar toque", r.varalNoTeto],
     ["Balão de grito espetado (raiva, festa)", r.balaoGrito],
-    ["Balão de sussurro tracejado (calmo, carinho)", r.balaoSussurro],
+    ["Sussurro só na fala particular (calmo e vergonha falam normal)", r.balaoSussurro],
+    ["Temporada: todas as formas vestem a roupa (7 festas)", r.vesteTodasAsFormas],
+    ["Natal: o Diabinho fica de gorro de Papai Noel", r.diabinhoDeGorro],
+    ["Datas temáticas e dia comum: sem firula", r.semFirulaNasDatas],
+    ["Roupa da temporada não vai em cima de chapéu", r.vesteNaoBriga],
+    ["A roupa aparece de verdade no avatar", r.vesteAcende],
+    ["Calmo nem sempre é o Papai Noel", r.calmoNemSempreNoel],
+    ["Papai Noel novo (barba abaixo do queixo, bigode próprio)", r.noelNovo],
+    ["Natal: ho, ho, ho com medida (não em seguida, não fora do Natal)", r.hoHoHo],
+    ["Ho, ho, ho e trocadilhos: 0 ou 5", r.hoHoHoEm0ou5],
     ["Outras emoções: balão de sempre", r.balaoNormal],
     ["Balão oval (pensando, surpresa…)", r.balaoOval],
     ["Balão pílula (o de sempre)", r.balaoPilula],

@@ -93,6 +93,10 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
   sólido (placa, apito, cartão) se mexe inteiro, firme.
   **A cor do balão é a cor do avatar que fala (JF, 01/12/2026):** borda, brilho e fundo do balão seguem a forma na
   tela, não a emoção da fala (a etiqueta continua dizendo a emoção). O avatar nunca cobre botão nem texto.
+  **Balão de sussurro só na fala particular (JF, 02/12/2026):** calmo ou com vergonha, fala na mesa = balão cheio.
+  **Temporada em todos os avatares (JF, 02/12/2026):** nas festas (Natal, Ano Novo, aniversários, Carnaval, Páscoa,
+  Junina, Halloween) TODAS as formas vestem uma peça da data (`VESTE_TEMPORADA`); datas temáticas sem firula. Forma
+  nova já nasce funcionando com as roupas de temporada (conferir no `teste_avatar`).
 - **Marca JF (13/11/2026):** Perfil e Carteira são da mesma "casa": escuro com neon, ícones de traço, a mesma fonte de
   título (Baloo 2), o mesmo C.A.O.S. (núcleo). **Cores:** pode ser colorido e dinâmico, desde que cada cor queira dizer
   alguma coisa; nunca "carnaval de cor" ("às vezes o menos é mais", JF).

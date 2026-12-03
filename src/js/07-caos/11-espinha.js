@@ -273,6 +273,8 @@ function caosFalarPara(quem, msg, privado) {
   const p = jogadorPorId(quem) || players.find((q) => q && q.name === quem) || null;
   caosCanalPrivado = !!privado;
   caosCanalDestinoExplicito = p && p.id ? { ids: [p.id], privado: !!privado } : null;
+  // 2.0.9.6 (JF: "sussurro só quando é mensagem privada pra um player"): o balão desta fala sai tracejado
+  if (privado) caosUltimaFalaPrivada = String(msg);
   try {
     showToastMessage(msg);
   } finally {
@@ -281,6 +283,7 @@ function caosFalarPara(quem, msg, privado) {
   }
 }
 let caosCanalPrivado = false;
+let caosUltimaFalaPrivada = null; // 2.0.9.6: o texto da última fala particular (o balão dela é o de sussurro)
 // Instala a espinha (chamada no iniciar, depois de tudo definido).
 function caosEspinhaInstalar() {
   if (caosEspinha.instalada) return;
@@ -290,6 +293,15 @@ function caosEspinhaInstalar() {
   const toast = window.showToastMessage;
   if (typeof toast === "function" && !toast.__canal) {
     const viaCanal = function (msg, afterClose) {
+      // 2.0.9.6 (pedido do JF: "ho ho ho" e trocadilhos natalinos): no Natal, às vezes a fala ganha o tempero (nunca a
+      // particular nem a importante, que tem prioridade)
+      if (typeof temporadaTempero === "function" && !caosCanalPrivado && !arguments[2] && !arguments[3]) {
+        const temperada = temporadaTempero(msg);
+        if (temperada !== msg) {
+          msg = temperada;
+          arguments[0] = temperada;
+        }
+      }
       if (typeof msg === "string" && msg.indexOf("[C.A.O.S.]") !== -1) {
         caosCanalRegistrar(msg, caosCanalPrivado);
         const ev = caosCanal[caosCanal.length - 1];

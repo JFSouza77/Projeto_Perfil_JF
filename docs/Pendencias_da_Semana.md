@@ -244,3 +244,9 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
 ## Combinado com o JF em 02/12/2026
 - **Cartas de Ano:** o JF vai olhar outro dia, com calma (dia longo). Lembrar de leve quando ele vier.
 - **Piadas com IA (rota no servidor + chave):** só depois do dia 05/12 (salário). Não cobrar antes disso.
+- **Teste da rede, troca de host pela internet (TURN):** às vezes o novo host não volta sozinho com o próprio jogador
+  (`rede.hostEu` fica vazio; os outros 5 passos da troca passam: a sala é a mesma, nada se perde, o outro celular volta).
+  Acontece também na 2.0.9.4, não é das mudanças de 02/12. Pista: em `redeIrPraSala`/`redeAbrirSala` o `hostEu` só é
+  posto se os jogadores já voltaram do save; senão fica no `hostEuSalvo` e `redeHostEuReligar` só religa quem NÃO está
+  online nos assentos, e o assento antigo do Beto (de quando ele era convidado) pode ainda constar como online. Ver na
+  quinta (03/12), com calma, no `teste_rede` (modo TURN).

@@ -39,6 +39,27 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 02/12/2026 · 2.0.9.6 · temporada em todos os avatares, Papai Noel novo, sussurro só no particular, ho ho ho
+
+- **"Toda vez que o C.A.O.S. está calmo, ele está com o rosto do Papai Noel."** Causa: `caosAvatarNatal` trocava o
+  Anjinho pela forma da temporada SEMPRE (e o calmo usa o Anjinho no balão e na mesa). Mudou (ideia do JF): nas
+  temporadas de festa, TODAS as formas vestem a roupa da data (`VESTE_TEMPORADA` em `17-avatar.js`): cada forma pega
+  uma peça fixa (sorteio pelo nome) numa vaga livre (cabeça, rosto, pescoço, boca, lados; quem já tem chapéu não ganha
+  outro; quem tem chifre ganha o gorro, como o Diabinho do exemplo do JF). O calmo só vira a forma da data 1 minuto a
+  cada 3. Datas temáticas (Mães, Pais…) sem firula. Peças novas: galhada de rena, cachecol listrado, azevinho
+  (reserva), abóbora, vampiro (capa + dentes que acompanham a boca da forma), Frankenstein, trancinhas, lenço xadrez,
+  sardas, óculos de estrela, serpentina, língua de sogra, plumas. Saíram na revisão por imagem: nariz de rena e de
+  coelho (caíam em cima do sorriso). Teste: `teste_avatar` (vesteTodasAsFormas, diabinhoDeGorro, vesteNaoBriga…).
+- **Papai Noel feio (JF):** gorro redesenhado (cone que tomba pro lado, barra de pelo grossa, pompom), barba descendo
+  abaixo do queixo com cachinhos, bigode próprio (`bigodeNoel`) emendando na barba e a boca logo abaixo dele.
+- **Sussurro em toda fala calma (JF: "só quando for mensagem privada"):** o balão tracejado agora depende de a fala ser
+  particular (`caosFalarPara(..., true)` marca `caosUltimaFalaPrivada`; no celular, a fala chega com `priv: 1`), não da
+  emoção. Calmo e vergonha falam no balão cheio. A comparação é pelo texto do balão (o estado da fala às vezes ainda
+  não está marcado quando o texto entra).
+- **"O C.A.O.S. não fala ho ho ho" (a Anne percebeu):** no Natal, as falas comuns às vezes ganham "Ho, ho, ho!" na
+  frente ou um trocadilho natalino no fim (`temporadaTempero`, no canal das falas): 30% das vezes, no máximo 1 a cada 3
+  falas, nunca na particular nem na importante, nem quando a fala já é natalina. 10 + 15 falas. Teste: `teste_avatar`.
+
 ### 01/12/2026 · 2.0.9.5 · prints do JF jogando o Júnior (varal, sorteio, avatar arrastável, balões)
 
 - **Varal de luzinhas descia com a tela e sumia debaixo dos cartões.** Causa: as luzinhas moravam na camada do fundo

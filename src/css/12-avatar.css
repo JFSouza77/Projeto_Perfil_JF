@@ -578,3 +578,7 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
   .caos-pensa .cp-b1 { left: 126px; }
   .caos-pensa .cp-b2 { left: 133px; }
 }
+
+/* 2.0.9.6: no celular, a fala particular (só pra este jogador) também vem no balão tracejado de sussurro */
+.rede-fala.toast-av-on.bal-sussurro::before { border-style: dashed; }
+.rede-fala.toast-av-on.bal-sussurro .rede-fala-txt { font-style: italic; }
