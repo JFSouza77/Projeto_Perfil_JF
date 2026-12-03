@@ -39,6 +39,15 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 03/12/2026 · 2.0.9.8 · orelha de duende atrás do cartão, gorros sem dobra
+- **O JF viu:** "no cartão amarelo, a orelhinha de elfo acabou ficando na frente do cartão" e "a dobrinha dos gorros
+  (Papai Noel e duende) não ficou tão boa; pode deixar sem aquilo, reto".
+- **Causa:** a orelha era desenhada depois de todos os acessórios (na frente). A regra `NA_ALTURA_DA_ORELHA` já tira a
+  orelha da Bronca na hora de vestir, mas não achei o caminho em que ela apareceu junto do cartão; pra não depender disso,
+  a orelha virou o 1º acessório do desenho (fica atrás de qualquer objeto).
+- **O que mudou:** `tOrelhaDuende` no começo dos acessórios; saíram as linhas escuras da dobra do `gorroNoel` e do `tGorroDuende`.
+- **Teste que segura:** `teste_avatar` (orelha é o 1º acessório; gorros sem a linha da dobra).
+
 ### 03/12/2026 · 2.0.9.7 · Natal com duende e rena
 - **O JF pediu:** "pro Natal eu pensei também em duende, os duendezinhos de Papai Noel, chapeuzinho de rena, tiarinha de rena".
 - **O que mudou:** `tGorroDuende` (verde, ponta caída com guizo, barra listrada e franja), `tOrelhaDuende` (orelhas pontudas
