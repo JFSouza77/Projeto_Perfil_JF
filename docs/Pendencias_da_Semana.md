@@ -252,3 +252,5 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
   quinta (03/12), com calma, no `teste_rede` (modo TURN).
 
 - **auditar_botoes, contraste do nome no placar (03/12, Code):** na 2.0.9.9 o nome "Ana" saiu vermelho (#e94560, 3.78:1) uma vez e passou na repetição. Parece cor de jogador sorteada; ver na quinta se alguma cor da paleta de jogadores fica abaixo de 4.5 no placar.
+
+- **Diabinho de gorro (04/12, JF):** fica de gorro de Papai Noel mesmo ("vamo deixar assim kkk"). Ajuste pequeno pra juntar no próximo lote: a pontinha do chifre aparece pelo vão entre a ponta caída e o corpo do gorro (bolinha roxa no print); fechar o vão ou esconder o chifre debaixo do gorro.
