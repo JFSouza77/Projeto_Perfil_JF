@@ -254,3 +254,5 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
 - **auditar_botoes, contraste do nome no placar (03/12, Code):** na 2.0.9.9 o nome "Ana" saiu vermelho (#e94560, 3.78:1) uma vez e passou na repetição. Parece cor de jogador sorteada; ver na quinta se alguma cor da paleta de jogadores fica abaixo de 4.5 no placar.
 
 - **Diabinho de gorro (04/12, JF):** fica de gorro de Papai Noel mesmo ("vamo deixar assim kkk"). Ajuste pequeno pra juntar no próximo lote: a pontinha do chifre aparece pelo vão entre a ponta caída e o corpo do gorro (bolinha roxa no print); fechar o vão ou esconder o chifre debaixo do gorro.
+
+- **Correio do Wally (04/12, Code):** (1) bug achado pelo macaco da Carteira: em `17-avatar.js`, `a.forma` e `a.rosto` fazem `q('rosto').classList.remove('troca')` dentro do setTimeout de 150 ms; se o avatar sai da tela nesse tempo, dá TypeError (não trava o jogo, mas suja o console). Corrigir com `?.` nos dois lugares no próximo lote. (2) O Wally agora importa o avatar direto do `main` do Perfil (`importar_avatar_perfil.cjs`): mudança de avatar é só aqui. (3) Ele pediu o CSS do mini avatar do balão: respondido no correio.
