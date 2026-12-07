@@ -112,3 +112,54 @@ function caosAplicarCara(el, emo, v) {
   el.dataset.cara = String(v);
   return true;
 }
+
+// 2.6.4 (JF, 07/12: "durante as falas, de 1 a 2 carinhas, bem sutil; vale no Perfil e na Carteira"): enquanto o avatar
+// fala, a cara passa por 1 (fala curta) ou 2 (fala longa, mais de 70 letras) das caras extras da emoção e volta pra cara
+// de antes no fim. A troca esmaece de leve: precisa do CSS
+//   .av-rosto.cara-troca { opacity: .62; transform: scale(.985); }  (com a transição de opacity/transform do rosto)
+// Com "menos movimento" ligado, não mexe. aoTrocar (opcional) é chamado depois de cada troca (ex.: reposicionar a boca).
+function caosCarasDaFala(texto, atual, sorte) {
+  const qtd = String(texto || '').length > 70 ? 2 : 1;
+  const livres = [1, 2, 3, 4].filter(v => v !== Number(atual || 0));
+  const out = [];
+  const r = sorte || Math.random;
+  while (out.length < qtd && livres.length) out.push(livres.splice(Math.floor(r() * livres.length), 1)[0]);
+  return out;
+}
+function caosPararExpressao(el) {
+  if (!el || !el._caraTimers) return;
+  el._caraTimers.forEach(clearTimeout);
+  el._caraTimers = [];
+  const rosto = el.querySelector('.av-rosto');
+  if (rosto) rosto.classList.remove('cara-troca');
+}
+function caosExpressaoNaFala(el, emo, texto, opcoes) {
+  const o = opcoes || {};
+  if (!el) return;
+  caosPararExpressao(el);
+  if (o.menosMov || !texto) return;
+  const timers = el._caraTimers || (el._caraTimers = []);
+  const dur = Math.max(1600, Math.min(9000, String(texto).length * 65)); // mais ou menos o tempo da boca falando
+  const caras = caosCarasDaFala(texto, el.dataset.cara);
+  const formaDaFala = el.dataset.forma; // trocou de forma no meio: para e não pinta a cara velha por cima
+  const mesmaForma = () => { if (el.dataset.forma === formaDaFala) return true; caosPararExpressao(el); return false; };
+  const suave = fazer => {
+    const rosto = el.querySelector('.av-rosto');
+    if (!rosto) { fazer(); return; }
+    rosto.classList.add('cara-troca');
+    timers.push(setTimeout(() => { fazer(); rosto.classList.remove('cara-troca'); if (o.aoTrocar) o.aoTrocar(); }, 220));
+  };
+  let antes = null, caraAntes;
+  caras.forEach((v, i) => timers.push(setTimeout(() => mesmaForma() && suave(() => {
+    if (!antes) { // guardada na 1ª troca: o rosto pode ainda estar sendo redesenhado quando a fala começa
+      antes = ['olhoE', 'olhoD', 'sobrancelhas', 'boca'].map(n => el.querySelector('.av-' + n)).filter(Boolean)
+        .map(e => ({ e, d: e.getAttribute('d'), fill: e.style.fill, display: e.style.display }));
+      caraAntes = el.dataset.cara;
+    }
+    caosAplicarCara(el, emo, v);
+  }), Math.round(dur * (i + 1) / (caras.length + 1)))));
+  timers.push(setTimeout(() => antes && mesmaForma() && suave(() => {
+    for (const r of antes) { r.e.setAttribute('d', r.d); r.e.style.fill = r.fill; r.e.style.display = r.display; }
+    if (caraAntes == null) delete el.dataset.cara; else el.dataset.cara = caraAntes;
+  }), dur + 400));
+}

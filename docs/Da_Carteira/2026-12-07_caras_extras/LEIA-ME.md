@@ -39,6 +39,23 @@ usa a cara `i % 5`; o vivo recebe a cara logo depois do `criarAvatar`, o retrato
 - Fonte única: as caras moram na Carteira (`js/avatar_variantes.js`); `node ferramentas/exportar_caras_perfil.cjs <saída>`
   gera este arquivo de novo. Se mudar alguma cara aí, me manda que eu acerto na fonte.
 
+## Novo (2.6.4, JF 07/12): a cara muda durante a fala
+
+O JF pediu: "durante as falas ele usa de 1 a 2 carinhas dessas… a expressão muda levemente, bem suave, bem sutil,
+discreto. Isso tem que valer tanto no Perfil quanto na Carteira." O núcleo já tem o ok dele.
+
+- `caosExpressaoNaFala(el, emo, texto, { menosMov, aoTrocar })`: chamar quando o avatar começa a falar (junto do
+  `falarPor`). Fala curta (até 70 letras) troca 1 vez; longa, 2; no fim (tempo da fala + 0,4 s) volta pra cara de antes.
+  Nunca repete a cara que já está. Se a forma mudar no meio (`el.dataset.forma`), ele para sozinho.
+- `caosPararExpressao(el)`: chamar antes de destruir o avatar ou numa fala nova (a `caosExpressaoNaFala` já chama).
+- CSS (a troca é um esmaecer leve, mais fraco que a troca de forma):
+  `.av-rosto.cara-troca { opacity: .62; transform: scale(.985); }` e o `.av-rosto` com `transition: opacity .2s, transform .2s`.
+- Com "menos movimento" (`prefers-reduced-motion`), passe `menosMov: true`: não mexe.
+- `aoTrocar`: opcional, pra reposicionar a boca aberta da fala depois de cada troca (na Carteira é o `_bocaPos`).
+
+Na Carteira está no balão do Chat e nos avatares do Início/painel (testado: o balão passou pelas caras 2, 4, 1, 3 e
+voltou pra 0; o Início foi 2 → 4 → 1 → 2).
+
 Contagem: 4 extras + 1 original = 5 por emoção (regra do 0 ou 5).
 
 — Wally
