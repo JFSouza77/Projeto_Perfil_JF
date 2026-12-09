@@ -92,6 +92,10 @@ Regra: antes de pôr uma cor nova, diga o que ela significa. Se não significa n
   inteira e trava aparelho fraco (lição do Natal, 29/11/2026: a neve deixava os botões sem responder).
 - Respeitar "Menos movimento" (`html.acess-calmo` no Perfil, `.menos-mov` na Carteira), `prefers-reduced-motion` e o
   Modo Batata (Perfil): parado ou sem enfeite.
+- **Celular fraco (regra do JF, 08/12/2026: "nem todo celular tem um Snapdragon"):** todo avatar novo e toda animação
+  nova são pensados pra Android fraco, iPhone e computador, sem travar e sem atraso. Lições da Carteira (2.8.1.x):
+  `filter: url(#...)` em cada peça faz o Safari desenhar na CPU (use um `drop-shadow` só no `svg`); acessório escondido
+  (`.acc:not(.on)`) fica com a animação pausada; nada de ler `offsetParent`/`getComputedStyle` a cada quadro.
 
 ## Acessibilidade (sempre)
 

@@ -97,6 +97,9 @@ Todas as regras combinadas (conversa, agenda, quem decide, versões, segurança)
   **Temporada em todos os avatares (JF, 02/12/2026):** nas festas (Natal, Ano Novo, aniversários, Carnaval, Páscoa,
   Junina, Halloween) TODAS as formas vestem uma peça da data (`VESTE_TEMPORADA`); datas temáticas sem firula. Forma
   nova já nasce funcionando com as roupas de temporada (conferir no `teste_avatar`).
+- **Celular fraco (JF, 08/12/2026, regra dos dois projetos):** "nem todo celular tem um Snapdragon". Todo avatar novo e
+  toda animação nova têm que rodar liso em Android fraco, iPhone e computador, sem travar nem atrasar. Detalhes na skill
+  `marca-jf` (parte "Movimento").
 - **Marca JF (13/11/2026):** Perfil e Carteira são da mesma "casa": escuro com neon, ícones de traço, a mesma fonte de
   título (Baloo 2), o mesmo C.A.O.S. (núcleo). **Cores:** pode ser colorido e dinâmico, desde que cada cor queira dizer
   alguma coisa; nunca "carnaval de cor" ("às vezes o menos é mais", JF).
