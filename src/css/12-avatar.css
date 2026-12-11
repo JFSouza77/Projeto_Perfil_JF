@@ -582,3 +582,14 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 /* 2.0.9.6: no celular, a fala particular (só pra este jogador) também vem no balão tracejado de sussurro */
 .rede-fala.toast-av-on.bal-sussurro::before { border-style: dashed; }
 .rede-fala.toast-av-on.bal-sussurro .rede-fala-txt { font-style: italic; }
+
+/* 2.1.0.1 · Avatar leve em celular fraco (regra do JF, 08/12/2026: "nem todo celular tem um Snapdragon"; receitas que o
+   Wally mediu na Carteira, 2.8.1.1 e 2.8.1.2).
+   1) Acessório escondido não anima: cada avatar carrega os acessórios de todas as formas, e os invisíveis (~190
+      animações) faziam o navegador recalcular estilo a cada quadro. Quando a forma usa o acessório (.on), ele volta.
+   2) Brilho num filtro só: o filter:url(#av-brilho) em cada peça (~357 no avatar grande) fazia o Safari desenhar na CPU
+      (a abertura mexia ~5 vezes por segundo no iPhone). Agora é um drop-shadow só no svg, como o pequeno já fazia. */
+.caos-avatar .acc:not(.on), .caos-avatar .acc:not(.on) * { animation-play-state: paused; }
+.caos-avatar .neon, .caos-avatar svg [filter] { filter: none; }
+.caos-avatar svg { filter: drop-shadow(0 0 4px var(--cor)); }
+.caos-avatar.caos-avatar-pequeno svg { filter: drop-shadow(0 0 3px var(--cor)); }
