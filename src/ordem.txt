@@ -73,6 +73,7 @@ js/07-caos/17-avatar.js
 js/07-caos/17b-avatar-mesa.js
 js/07-caos/17c-avatar-balao.js
 js/07-caos/17d-pensar-alto.js
+js/07-caos/17e-caras-extras.js
 js/07-caos/18-reativo.js
 js/07-caos/17-afeto-da-ficha.js
 js/08-salvamento.js

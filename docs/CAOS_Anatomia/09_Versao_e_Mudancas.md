@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.1.9** · Beta 2.0.9.9.1 · Brand New Game (03/12/2026). Núcleo 2.1.1.
+**Versão atual no Perfil:** C.A.O.S. **6.2.0** · Beta 2.0.9.9.2 · Brand New Game (03/12/2026). Núcleo 2.1.1.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:
@@ -12,6 +12,7 @@ Como ler a coluna **Porte**:
 
 | Versão | Data | O que mudou | Porte |
 |---|---|---|---|
+| 6.2.0 | 11/12 | **Caras extras** (pedido do JF, desenho do Wally): 4 caras a mais pra cada uma das 25 emoções (`17e-caras-extras.js`, cópia da fonte da Carteira); no balão, até 2 trocas por fala usam uma cara extra, com esmaecer leve (`cara-troca`), sem repetir a que está. Núcleo 2.1.4 | ✅ Avisado ao Wally |
 | 6.1.9 | 11/12 | Avatar leve em celular fraco (regra do JF de 08/12, receitas do Wally): acessório escondido parado, brilho num `drop-shadow` só no svg, laço confere se o avatar aparece a cada 0,5 s; rosto que some no meio da troca não dá erro. Com a CPU 4x mais lenta: 15 → 56 quadros/s | ✅ Avisado ao Wally |
 | 6.1.8 | 03/12 | Duende só com orelha (`soComExtra`): quem segura algo do lado (Bronca, VAR) veste outra peça do Natal (pedido do JF) | ✅ Avisado ao Wally |
 | 6.1.7 | 03/12 | Orelha de duende sempre atrás do que a forma segura (1º acessório do desenho); gorros de Papai Noel e de duende lisos, sem a linha escura da dobra (pedido do JF) | ✅ Avisado ao Wally |

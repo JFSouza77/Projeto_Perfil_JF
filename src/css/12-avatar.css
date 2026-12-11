@@ -583,7 +583,7 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 .rede-fala.toast-av-on.bal-sussurro::before { border-style: dashed; }
 .rede-fala.toast-av-on.bal-sussurro .rede-fala-txt { font-style: italic; }
 
-/* 2.1.0.1 · Avatar leve em celular fraco (regra do JF, 08/12/2026: "nem todo celular tem um Snapdragon"; receitas que o
+/* 2.0.9.9.1 · Avatar leve em celular fraco (regra do JF, 08/12/2026: "nem todo celular tem um Snapdragon"; receitas que o
    Wally mediu na Carteira, 2.8.1.1 e 2.8.1.2).
    1) Acessório escondido não anima: cada avatar carrega os acessórios de todas as formas, e os invisíveis (~190
       animações) faziam o navegador recalcular estilo a cada quadro. Quando a forma usa o acessório (.on), ele volta.
@@ -593,3 +593,7 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 .caos-avatar .neon, .caos-avatar svg [filter] { filter: none; }
 .caos-avatar svg { filter: drop-shadow(0 0 4px var(--cor)); }
 .caos-avatar.caos-avatar-pequeno svg { filter: drop-shadow(0 0 3px var(--cor)); }
+
+/* 2.0.9.9.2 (pedido do JF, 07/12: caras extras "bem suave, bem sutil"): a troca pra uma cara extra esmaece menos que a
+   troca de forma (receita do Wally, igual na Carteira; a transição é a do .av-rosto lá em cima) */
+.caos-avatar .av-rosto.cara-troca { opacity: .62; transform: scale(.985); }

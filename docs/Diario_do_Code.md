@@ -39,6 +39,13 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 11/12/2026 · 2.0.9.9.2 · caras extras do C.A.O.S.
+- **O JF pediu:** "as caras extras você pode fazer; veja se tem alguma do Perfil em si que não está na listagem".
+- **Conferência:** as 25 emoções do Perfil (`CAOS_EMOS` e `CAOS_ROSTOS_DA_EMO`) estão todas na lista do Wally (ele mandou 27; `analista` e `espantado` são só da Carteira). Nenhuma faltando.
+- **O que mudou:** `src/js/07-caos/17e-caras-extras.js` (cópia do arquivo gerado na Carteira, sem editar à mão); no balão, `caosBalaoRostoTique` usa uma cara extra em até 2 trocas por fala (`caosBalaoCaraExtra`, `caosBalaoCaraEscolher`), zerando a conta a cada fala nova (`caosBalaoFalar`); CSS `.av-rosto.cara-troca` (esmaecer mais leve que a troca de forma). A `caosExpressaoNaFala` do Wally veio junto, mas o Perfil usa o relógio do balão que já existia (não duas trocas brigando).
+- **Cuidado:** restaurar o Mestre da versão anterior antes de subir a versão apaga a montagem nova (o `montar.js` escreve no Mestre da versão do `<title>`): subir a versão primeiro, montar depois.
+- **Teste que segura:** `teste_avatar` (25 emoções com 4 caras; cara troca olho e boca e mantém a forma; no máximo 2 por fala; nunca repete).
+
 ### 11/12/2026 · 2.0.9.9.1 · avatar leve em celular fraco
 - **O JF pediu:** "pode fazer as correções do avatar no celular fraco" (regra de 08/12: "nem todo celular tem um Snapdragon"; o Wally mediu na Carteira e o iPhone mostrava a abertura a ~5 quadros por segundo).
 - **Causas:** (1) os acessórios escondidos de todas as formas seguiam animando (`opacity:0` não para animação); (2) cada peça `.neon` (e ~45 enfeites coloridos) tinha o próprio `filter:url(#av-brilho)`, que o Safari desenha na CPU; (3) o laço lia `offsetParent`/`getComputedStyle` a cada quadro.
