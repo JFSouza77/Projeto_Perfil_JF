@@ -11,7 +11,7 @@
 const NOVIDADES = [
   {
     v: "Beta 2.0",
-    ate: "2.0.9.9.1", // a lista junta os ajustes até essa versão
+    ate: "2.0.9.9.2", // a lista junta os ajustes até essa versão
     data: "30/11/2026",
     nome: "Brand New Game", // 2.0.9.4 (JF, 01/12/2026): o nome de toda a 2.0, trocadilho com "Brand New Day"
     t: "O jogo ganhou cara nova: o C.A.O.S. aparece de corpo inteiro, apresenta a tela inicial, explica o tutorial e acompanha a partida.",

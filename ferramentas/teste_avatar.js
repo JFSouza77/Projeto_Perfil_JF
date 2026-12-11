@@ -74,7 +74,9 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     const tf = await page.evaluate(() => (typeof temporadaForma === "function" ? temporadaForma() : null)); // 2.0.3
     // 2.0.2: calmo e carinho giram entre formas tranquilas (CAOS_AVATAR_CALMOS); no Natal o Anjinho vira Papai Noel
     const calmos = await page.evaluate(() => CAOS_AVATAR_CALMOS.slice());
-    const ok = forma === "anjinho" ? calmos.map((c) => (tf && c === "anjinho" ? tf : c)).includes(f) : f === forma;
+    // 2.0.9.9.2: desde a 2.0.9.6 o Anjinho só vira a forma da temporada 1 minuto em 3 (caosAvatarNatal): os dois valem
+    // (antes o teste dependia do minuto em que rodava e falhava 2 vezes em 3 no Natal)
+    const ok = forma === "anjinho" ? calmos.concat(tf ? [tf] : []).includes(f) : f === forma;
     r.formas[emo] = ok;
     if (PRINTS) {
       await page.waitForTimeout(900);
@@ -475,6 +477,21 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
         o.orelhaSemObjeto = o.orelhaSemObjeto && comTemporada("natal", () => natalDe().every(([, v]) => !v.includes("tGorroDuende") || v.includes("tOrelhaDuende"))) && primeira && primeira.dataset.acc === "tOrelhaDuende" && semDobra; sv.remove(); }
       o.renaSemChifre = comTemporada("natal", () => natalDe().every(([n, v]) => !(v.includes("tGorroRena") || v.includes("tChifreRena")) || !F[n].acc.includes("chifres")));
       o.chapeuNovoNaoBriga = comTemporada("natal", () => natalDe().every(([n, v]) => !(v.includes("tGorroDuende") || v.includes("tGorroRena")) || !F[n].acc.some((x) => ["cartola", "chapeuDetetive", "coroa", "chapeu", "chapeuPalha", "chapeuBruxa", "touca", "bone", "capacete"].includes(x))));
+      // 2.0.9.9.2 (pedido do JF): caras extras do Wally (4 por emoção + a da forma = 5), até 2 por fala no balão
+      { const emos = Object.keys(CAOS_ROSTOS_DA_EMO);
+        o.carasTodas = emos.length === 25 && emos.every((e) => CAOS_CARAS_EXTRAS[e] && caosCarasDaEmo(e).length === 4);
+        const cx3 = document.createElement("div"); document.body.appendChild(cx3);
+        CaosAvatar.criarAvatar(cx3, { tamanho: "pequeno", forma: "calmo" });
+        const antes = cx3.querySelector(".av-boca").getAttribute("d") + cx3.querySelector(".av-olhoE").getAttribute("d");
+        o.caraMuda = caosAplicarCara(cx3, "calmo", 2) && cx3.dataset.cara === "2" && antes !== cx3.querySelector(".av-boca").getAttribute("d") + cx3.querySelector(".av-olhoE").getAttribute("d");
+        // a cara extra é só olho, sobrancelha e boca: a forma (corpo e acessórios) continua
+        o.caraMantemForma = cx3.dataset.forma === "calmo" && !!cx3.querySelector(".acc.on");
+        // no balão: fala nova zera a conta; no máximo 2 caras extras por fala; nunca repete a que está
+        const fake = { _avBox: cx3, _avEmo: "calmo", _av: null, _avExtras: 0 };
+        for (let i = 0; i < 20; i++) if (fake._avExtras < 2) caosBalaoCaraExtra(fake);
+        o.caraNoMaximo2 = fake._avExtras === 2;
+        o.caraSemRepetir = [0, 1, 2, 3, 4].every((at) => Array.from({ length: 40 }, () => caosBalaoCaraEscolher(at)).every((v) => v >= 1 && v <= 4 && v !== at));
+        cx3.remove(); }
       // na tela: o avatar veste a roupa de verdade (o grupo acende)
       const cx2 = document.createElement("div");
       document.body.appendChild(cx2);
@@ -587,6 +604,11 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Roupa da temporada não vai em cima de chapéu", r.vesteNaoBriga],
     ["A roupa aparece de verdade no avatar; avatar leve (acessório escondido parado, brilho num filtro só)", r.vesteAcende],
     ["Calmo nem sempre é o Papai Noel", r.calmoNemSempreNoel],
+    ["Caras extras: as 25 emoções têm 4 caras a mais", r.carasTodas],
+    ["Cara extra troca olho e boca", r.caraMuda],
+    ["Cara extra mantém a forma (corpo e acessório)", r.caraMantemForma],
+    ["Balão: no máximo 2 caras extras por fala", r.caraNoMaximo2],
+    ["Cara extra nunca repete a que está", r.caraSemRepetir],
     ["Natal: gorro de duende aparece", r.duendeNoNatal],
     ["Natal: touca e tiara de rena aparecem", r.renaNoNatal],
     ["Duende sempre com orelha, nunca com objeto do lado (Bronca, VAR); orelha atrás; gorros sem dobra", r.orelhaSemObjeto],

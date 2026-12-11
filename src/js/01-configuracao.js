@@ -14,7 +14,7 @@
 // 1.7.10 (pedido do Klaus pra Release 1.0) · BUILD: inteiro que só cresce a cada versão publicada (nunca volta).
 // É ele que diz qual versão é mais nova (rede e ferramentas, versao.js). O nome que aparece pra quem joga
 // ("Beta 1.7.10", "Release 1.0", no <title>) é só texto: pode até "voltar" de 1.7.x pra 1.0 sem confundir nada.
-const JOGO_BUILD = 2100; // 2.0.9.9.1 (2.0.9.9 era 2099; ajuste da versão aberta: o build só cresce, então a próxima 2.1.0.0 usa 2101): segue o padrão 1.9.7.1 = 1971 (a.b.c.d → a·1000 + b·100 + c·10 + d); tem que ser maior que o da 2.0.5.2 (2052)
+const JOGO_BUILD = 2101; // 2.0.9.9.2 (2.0.9.9.1 era 2100; ajustes da versão aberta: o build só cresce, então a próxima 2.1.0.0 usa um número maior que este): segue o padrão 1.9.7.1 = 1971 (a.b.c.d → a·1000 + b·100 + c·10 + d); tem que ser maior que o da 2.0.5.2 (2052)
 
 /* ======================================================================
  * 1. CONFIGURAÇÃO (CONSTANTES DE REGRA, LIMITES, TEMPOS E CHAVES DE SALVAMENTO)

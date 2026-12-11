@@ -175,6 +175,7 @@ function caosBalaoFalar(toast) {
     if (toast.id === "jfToast" && toast._falaTxt === t && toast._falaSerial === serial && toast.classList.contains("toast-av-on")) return;
     toast._falaTxt = t;
     toast._falaSerial = serial;
+    toast._avExtras = 0; // 2.0.9.9.2: fala nova, conta de novo as caras extras (até 2 por fala)
     if (toast._av.falarPor) toast._av.falarPor(t);
     else toast._av.falando(true);
   } catch (e) {}
@@ -196,10 +197,37 @@ function caosBalaoRostoTique(toast) {
     if (typeof semMovimento === "function" && semMovimento()) return;
     if (Date.now() < (toast._avProx || 0)) return;
     toast._avProx = caosBalaoRostoProximo();
+    // 2.0.9.9.2 (pedido do JF, 07/12: "durante as falas ele usa de 1 a 2 carinhas dessas, bem suave, bem sutil"; caras
+    // extras do Wally): em cada fala, até 2 trocas usam uma cara extra da emoção (olhos, sobrancelha e boca; corpo, cor e
+    // acessório ficam). Nunca a mesma cara duas vezes seguidas. As outras trocas seguem pelos rostos das 3 formas.
+    if (typeof caosAplicarCara === "function" && (toast._avExtras || 0) < 2 && Math.random() < 0.5 && caosBalaoCaraExtra(toast)) return;
     const pool = CAOS_ROSTOS_DA_EMO[toast._avEmo] || CAOS_ROSTOS_DA_EMO.calmo;
     toast._avI = (toast._avI + 1) % pool.length;
     toast._av.rosto(toast._avI === 0 ? toast._avForma : pool[toast._avI]);
   } catch (e) {}
+}
+// 2.0.9.9.2: sorteia uma cara extra (1 a 4) que não seja a que já está
+function caosBalaoCaraEscolher(atual) {
+  const livres = [1, 2, 3, 4].filter((v) => v !== Number(atual || 0));
+  return livres[Math.floor(Math.random() * livres.length)];
+}
+// 2.0.9.9.2: põe uma cara extra (1 a 4) no avatar do balão, com o esmaecer leve; a boca de fala vai pro lugar da boca nova
+function caosBalaoCaraExtra(toast) {
+  const el = toast._avBox;
+  const rosto = el && el.querySelector(".av-rosto");
+  if (!rosto) return false;
+  const v = caosBalaoCaraEscolher(el.dataset.cara);
+  toast._avExtras = (toast._avExtras || 0) + 1;
+  rosto.classList.add("cara-troca");
+  setTimeout(() => {
+    try {
+      if (!toast._avBox || !toast._avBox.isConnected) return;
+      caosAplicarCara(el, toast._avEmo, v);
+      if (toast._av && toast._av._bocaPos && rosto.classList.contains("fala")) toast._av._bocaPos();
+    } catch (e) {}
+    rosto.classList.remove("cara-troca");
+  }, 220);
+  return true;
 }
 // o balão do C.A.O.S. está na tela com o avatar? (o avatar do canto some nessa hora)
 function caosBalaoComAvatarNaTela() {

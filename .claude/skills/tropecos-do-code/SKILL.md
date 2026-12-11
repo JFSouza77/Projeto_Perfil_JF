@@ -15,6 +15,8 @@ O `docs/Diario_do_Code.md` conta o que aconteceu. Aqui fica só o que conferir, 
       "Beta X · C.A.O.S. Y" (salvamento, cérebro ADM, hall), `ate` das novidades, `09_Versao`, Diário. Conferir com
       `grep -rn "<versão antiga>" src` depois (sobrar = esqueceu).
 - [ ] Inserir linha no HISTÓRICO muda o número da linha do `<title>`: editar o título antes ou procurar de novo.
+- [ ] Subir a versão ANTES de montar: o `montar.js` escreve no Mestre da versão do `<title>`; restaurar esse Mestre
+      depois apaga a montagem nova (11/12, caras extras).
 
 ## 2. Regras da casa que têm teste
 - [ ] Quantidades em 0 ou 5, contadas de verdade (falas, trocadilhos, checagens do teste também: o `teste_avatar` está
