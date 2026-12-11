@@ -39,6 +39,14 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 11/12/2026 · 2.0.9.9.1 · avatar leve em celular fraco
+- **O JF pediu:** "pode fazer as correções do avatar no celular fraco" (regra de 08/12: "nem todo celular tem um Snapdragon"; o Wally mediu na Carteira e o iPhone mostrava a abertura a ~5 quadros por segundo).
+- **Causas:** (1) os acessórios escondidos de todas as formas seguiam animando (`opacity:0` não para animação); (2) cada peça `.neon` (e ~45 enfeites coloridos) tinha o próprio `filter:url(#av-brilho)`, que o Safari desenha na CPU; (3) o laço lia `offsetParent`/`getComputedStyle` a cada quadro.
+- **O que mudou:** CSS no fim de `12-avatar.css` (acessório escondido pausado; filtro por peça desligado; `drop-shadow` no svg) e, no `17-avatar.js`, a visibilidade guardada por 0,5 s (`a._vistoAte`) e o `setTimeout` da troca de rosto sai cedo se o rosto sumiu (achado do macaco da Carteira).
+- **Medida:** avatar grande + médio, CPU 4x mais lenta (Chromium): 15,5 → 56,3 quadros/s. Visual conferido em 6 formas de Natal.
+- **Teste que segura:** `teste_avatar` ("avatar leve": acessório escondido pausado, `.neon` sem filtro, svg com `drop-shadow`).
+- **Mapa:** "avatar travando / animação lenta no celular" → procurar `filter:url(` por peça, animação em `.acc:not(.on)` e leitura de layout dentro do `quadro`.
+
 ### 03/12/2026 · 2.0.9.9 · duende só com orelha (a Bronca troca de roupa)
 - **O JF pediu:** "o cartão amarelo vai ter que pegar outro modelo; a orelha com o cartão fica conflitante; outro avatar fica com a orelhinha".
 - **O que mudou:** o gorro de duende ganhou `soComExtra`: só entra se a orelha couber. Bronca, VAR e Sobrevivente vestem

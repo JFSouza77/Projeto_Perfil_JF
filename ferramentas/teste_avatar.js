@@ -480,6 +480,10 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       document.body.appendChild(cx2);
       const avT = comTemporada("halloween", () => CaosAvatar.criarAvatar(cx2, { tamanho: "pequeno", forma: "calmo" }));
       o.vesteAcende = !!cx2.dataset.veste && cx2.dataset.veste.split(" ").every((a) => cx2.querySelector(`.acc.on[data-acc="${a}"]`));
+      // 2.0.9.9.1 (regra do JF, celular fraco): acessório escondido parado, peça neon sem filtro próprio, brilho só no svg
+      { const esc = cx2.querySelector(".acc:not(.on)"), neon = cx2.querySelector(".neon"), sv = cx2.querySelector("svg");
+        o.vesteAcende = o.vesteAcende && !!esc && getComputedStyle(esc).animationPlayState.split(",").every((x) => x.trim() === "paused") &&
+          (!neon || getComputedStyle(neon).filter === "none") && /drop-shadow/.test(getComputedStyle(sv).filter); }
       avT.destruir();
       cx2.remove();
       // o calmo não é mais o Papai Noel o tempo todo (só 1 minuto a cada 3)
@@ -581,7 +585,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Natal: o Diabinho fica de gorro de Papai Noel", r.diabinhoDeGorro],
     ["Datas temáticas e dia comum: sem firula", r.semFirulaNasDatas],
     ["Roupa da temporada não vai em cima de chapéu", r.vesteNaoBriga],
-    ["A roupa aparece de verdade no avatar", r.vesteAcende],
+    ["A roupa aparece de verdade no avatar; avatar leve (acessório escondido parado, brilho num filtro só)", r.vesteAcende],
     ["Calmo nem sempre é o Papai Noel", r.calmoNemSempreNoel],
     ["Natal: gorro de duende aparece", r.duendeNoNatal],
     ["Natal: touca e tiara de rena aparecem", r.renaNoNatal],
