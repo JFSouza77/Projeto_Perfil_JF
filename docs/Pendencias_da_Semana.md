@@ -266,3 +266,5 @@ O que o Code viu (confirmar com o JF antes de mexer no que não for pedido):
 - **auditar_botoes, roleta do Tabuleiro (11/12, Code):** na 2.0.9.9.1 o texto "🎲 TABULEIRO" da `#casaReel` foi medido no meio do esmaecer (opacity 0.41) na letra Enorme e reprovou; passou na repetição. É o mesmo tipo de falha intermitente do nome no placar: o teste pega animação no meio. Ver se o auditor espera a roleta parar.
 
 - **Agenda nova (JF, 11/12/2026):** a tarefa diária virou uma janela por semana, quinta 23h → sexta 8h (Brasília), até o fim de janeiro de 2027; depois volta a programação normal. Cartas de Ano: o JF ainda não viu (ele esquece; lembrar de leve). Piadas com IA: adiadas, o JF avisa se comprar uma chave nova.
+
+- **Avatares novos a partir de emojis (JF, 11/12/2026; fazer na janela de quinta 17/12, sem pressa):** 😥🫡🥲🥹🥺🫢😅🙃🤓☹️😤😫🥶😳🤯😱🫠😓🫣🤐. Ver quais já se encaixam nas formas e caras que existem, quais viram avatares novos (com variações de rosto e caras extras) e quais servem pra Carteira. No fim, mandar o resultado pro Wally e sugerir quais entram lá. Regras: forma nova já nasce animada, com roupa de temporada e leve em celular fraco; quantidades em 0 ou 5.
