@@ -74,7 +74,9 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     const tf = await page.evaluate(() => (typeof temporadaForma === "function" ? temporadaForma() : null)); // 2.0.3
     // 2.0.2: calmo e carinho giram entre formas tranquilas (CAOS_AVATAR_CALMOS); no Natal o Anjinho vira Papai Noel
     const calmos = await page.evaluate(() => CAOS_AVATAR_CALMOS.slice());
-    const ok = forma === "anjinho" ? calmos.map((c) => (tf && c === "anjinho" ? tf : c)).includes(f) : f === forma;
+    // 2.0.9.9.2: desde a 2.0.9.6 o Anjinho só vira a forma da temporada 1 minuto em 3 (caosAvatarNatal): os dois valem
+    // (antes o teste dependia do minuto em que rodava e falhava 2 vezes em 3 no Natal)
+    const ok = forma === "anjinho" ? calmos.concat(tf ? [tf] : []).includes(f) : f === forma;
     r.formas[emo] = ok;
     if (PRINTS) {
       await page.waitForTimeout(900);
