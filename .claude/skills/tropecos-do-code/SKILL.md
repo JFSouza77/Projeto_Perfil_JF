@@ -35,6 +35,8 @@ O `docs/Diario_do_Code.md` conta o que aconteceu. Aqui fica só o que conferir, 
 
 ## 4. Git e segurança
 - [ ] Nunca `git reset --hard`, reescrever histórico, force-push, `pkill -f`/`pgrep -f` (matar por PID ou TaskStop).
+- [ ] `git add` com a lista de arquivos (ou pastas certas), não `-A`: o build e os testes deixam arquivo solto (ideia
+      da lista do Wally, 10/12).
 - [ ] Branch nova a partir do `main` atualizado (`git pull`) antes de mexer; nunca commitar direto no `main`.
 - [ ] PR: só `gh api` (REST); rascunho → pronto → merge; o bot de deploy não pede nada.
 - [ ] Carteira: só correio e documento; código da Carteira é do Wally. Recado nunca leva senha, chave, PIN nem nome de criança.
