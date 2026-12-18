@@ -76,6 +76,8 @@ const EMO_DA_FORMA = Object.freeze({
   indigenas: 'calmo', professores: 'carinho', nerd: 'festa', consciencia: 'calmo', aniversarioJogo: 'festa', // 2.0.5 (Perfil, 30/11)
   hardcore: 'deboche', varJuiz: 'julgando', vendado: 'deboche', cronometrista: 'pensando', relampago: 'festa', // 2.0.9.2 (Perfil, 01/12)
   todoProsa: 'orgulho', apavorado: 'medo', ansioso: 'preocupado', entediado: 'ombros', estressado: 'raiva', // 2.0.9.2 (humores)
+  aliviado: 'alivio', continencia: 'desafio', sorrisoAmarelo: 'recompondo', emocionado: 'carinho', pidao: 'carinho', // 2.1.0 (pedido do JF, 11/12/2026: "novas ideias de avatares com base nos emojis")
+  exausto: 'tedio', congelado: 'medo', explodindo: 'surpresa', derretendo: 'vergonha', bocaDeSiri: 'calmo',
 });
 
 // 2.1.3.2 (JF, 16/11: "os rostinhos não acompanham os avatares; avatar pensador com rostinho tímido não dá"):
@@ -135,6 +137,8 @@ const KAOMOJI_DA_FORMA = Object.freeze({
   indigenas: ['(ᵔᴗᵔ)🪶', '(•‿•)🌿'], professores: ['(ᵔᴗᵔ)🍎', '(•‿•)📚'], nerd: ['(⌐■_■)🎲', '(＾▽＾)🤓'], consciencia: ['(◕‿◕)', '(•ᴗ•)'], aniversarioJogo: ['(＾▽＾)🃏', '(•ᴗ•)🎉'], // 2.0.5 (Perfil)
   hardcore: ['(▼皿▼)🔥', '(¬‿¬)😈'], varJuiz: ['(¬_•)📺', '(•_•)📺 ?'], vendado: ['(━‿━)🙈', '(━ᴗ━)'], cronometrista: ['(•_•)⏱️', '(•̀ᴗ•́)⏱️'], relampago: ['(•̀ᴗ•́)⚡', '(＞▽＜)⚡'], // 2.0.9.2 (Perfil)
   todoProsa: ['(￣▽￣)✨', '(¬‿¬)👑'], apavorado: ['(⊙_⊙;)', '(°□°;)'], ansioso: ['(•_•;)💭', '(°ー°;)'], entediado: ['(－_－)', '(￣ー￣)…'], estressado: ['(╬ಠ益ಠ)', '(ಠ_ಠ)💢'], // 2.0.9.2 (humores)
+  aliviado: ['(´-ω-`)', '(；´∀｀)ﾌｩ'], continencia: ['(•̀ᴗ•́)ゞ', '(￣^￣)ゞ'], sorrisoAmarelo: ['(ᵔᴗᵔ;)', '(˘ᴗ˘)💧'], emocionado: ['(｡•́︿•̀｡)', '(ᵕ﹏ᵕ)♡'], pidao: ['(っ˘̩╭╮˘̩)っ', '(◕︿◕✿)'], // 2.1.0 (pedido do JF, 11/12/2026: "novas ideias de avatares com base nos emojis")
+  exausto: ['(>﹏<)', '(×_×)🔋'], congelado: ['(ﾟ∀ﾟ;)❄', '(((ﾟДﾟ;)))'], explodindo: ['(⊙_⊙)💥', '(ﾟοﾟ)💥'], derretendo: ['(ᵔ◡ᵔ)~~', '(◕‿◕)~~'], bocaDeSiri: ['(￣ｘ￣)', '(・ｘ・)'],
   vovo: ['(ᵔ_ᵔ)', '(ᵔᴗᵔ) ~'],
 });
 
@@ -577,6 +581,49 @@ const FORMAS = Object.freeze({
     acc:['veia','fumaca'], corpo:'scale(1.04)', treme:true,
     olhoE:{ d:'M148 194 L 174 202 V 214 H 148 Z', cheio:true }, olhoD:{ d:'M252 194 L 226 202 V 214 H 252 Z', cheio:true },
     sob:'', boca:'M172 252 l 9 -7 l 9 7 l 9 -7 l 9 7 l 9 -7 l 9 7', extra:'' },
+  // 2.1.0 (pedido do JF, 11/12/2026: "novas ideias de avatares com base nos emojis 😥🫡🥲🥹🥺🫢😅🙃🤓☹️😤😫🥶😳🤯😱🫠😓🫣🤐;
+  // vê quais se encaixam e quais podem virar novos avatares"). Os que já tinham cara (😅 😳 😤 😱 ☹️ 🤓 🫣) ficaram
+  // nas formas que existem; estes 10 nasceram, cada um na cor da emoção que ele mostra (a mesma do balão).
+  aliviado:  { nome:'😥 Ufa!', quando:'escapou por pouco: alívio depois do aperto', cor:'#6ee7b7', modo:'calmo', grupo:'emojis',
+    acc:['suor'], corpo:'translateY(4px) rotate(-3deg)',
+    olhoE:{ d:'M148 204 Q 161 214, 174 204', cheio:false }, olhoD:{ d:'M226 204 Q 239 214, 252 204', cheio:false },
+    sob:'M146 186 L 172 180 M228 180 L 254 186', boca:'M184 254 Q 200 262, 216 254', extra:'' },
+  continencia: { nome:'🫡 Sim, Senhor!', quando:'missão aceita: topou o desafio', cor:'#22d3ee', modo:'calmo', grupo:'emojis',
+    acc:['maoContinencia'], corpo:'translateY(-4px)',
+    olhoE:{ d:'M150 198 h22 v14 h-22 z', cheio:true }, olhoD:{ d:'M228 198 h22 v14 h-22 z', cheio:true },
+    sob:'M148 188 h26 M226 188 h26', boca:'M186 252 h28', extra:'' },
+  sorrisoAmarelo: { nome:'🥲 Sorriso Amarelo', quando:'rindo pra não chorar: perdeu, mas leva na boa', cor:'#5eead4', modo:'calmo', grupo:'emojis',
+    acc:['lagrima'], corpo:'rotate(2deg)',
+    olhoE:{ d:'M148 206 Q 161 194, 174 206', cheio:false }, olhoD:{ d:'M226 206 Q 239 194, 252 206', cheio:false },
+    sob:'M148 186 L 172 182 M228 182 L 252 186', boca:'M174 246 Q 200 264, 226 246', extra:'' },
+  emocionado: { nome:'🥹 Emocionado', quando:'segurando o choro: homenagem, vitória suada, abraço', cor:'#f472b6', modo:'abraco', grupo:'emojis',
+    acc:['marejados','bochechas'], corpo:'translateY(-2px) scale(1.02)',
+    olhoE:{ d:'M148 204 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0', cheio:false }, olhoD:{ d:'M226 204 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0', cheio:false },
+    sob:'M146 184 L 172 178 M228 178 L 254 184', boca:'M182 256 q 6 -6 12 0 t 12 0 t 12 0', extra:'' },
+  pidao:     { nome:'🥺 Pidão', quando:'pedindo com jeitinho: mais uma rodada, não me silencia', cor:'#f472b6', modo:'abraco', grupo:'emojis',
+    acc:['brilhoPidao','maosJuntas'], corpo:'translateY(4px) rotate(-4deg)',
+    olhoE:{ d:'M149 204 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0', cheio:true }, olhoD:{ d:'M227 204 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0', cheio:true },
+    sob:'M146 184 L 172 176 M228 176 L 254 184', boca:'M190 250 q 5 -5 10 0 q 5 -5 10 0', extra:'' },
+  exausto:   { nome:'😫 Exausto', quando:'acabado: partida longa, madrugada, cartas sem fim', cor:'#94a3b8', modo:'lento', grupo:'emojis',
+    acc:['bateriaFraca','suor'], corpo:'translateY(10px) rotate(-5deg) scale(.97)',
+    olhoE:{ d:'M150 196 L 172 204 L 150 212', cheio:false }, olhoD:{ d:'M250 196 L 228 204 L 250 212', cheio:false },
+    sob:'M146 192 L 172 184 M228 184 L 254 192', boca:'M180 242 Q 200 236, 220 242 Q 224 266, 200 268 Q 176 266, 180 242 Z', extra:'' },
+  congelado: { nome:'🥶 Congelado', quando:'deu branco: travou na resposta com o tempo passando', cor:'#38bdf8', modo:'medo', grupo:'emojis',
+    acc:['gelo'], corpo:'scale(.97)', treme:true,
+    olhoE:{ d:'M150 204 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0', cheio:false }, olhoD:{ d:'M228 204 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0', cheio:false },
+    sob:'M148 184 h26 M226 184 h26', boca:'M176 246 h48 v14 h-48 Z M184 246 v14 M192 246 v14 M200 246 v14 M208 246 v14 M216 246 v14', bocaTreme:true, extra:'' },
+  explodindo: { nome:'🤯 Mente Explodida', quando:'não acredito: resposta absurda, virada impossível', cor:'#a3e635', modo:'agitado', grupo:'emojis',
+    acc:['explosao'], corpo:'translateY(8px) scale(1.02)',
+    olhoE:{ d:'M147 204 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0', cheio:false }, olhoD:{ d:'M225 204 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0', cheio:false },
+    sob:'', boca:'M188 252 a12 14 0 1 0 24 0 a12 14 0 1 0 -24 0', extra:'' },
+  derretendo: { nome:'🫠 Derretendo', quando:'derreti: vergonha demais, calor ou a paciência indo embora', cor:'#fda4af', modo:'lento', grupo:'emojis',
+    acc:['poca'], corpo:'translateY(14px) scale(1.02, .9)',
+    olhoE:{ d:'M148 208 Q 161 198, 174 208', cheio:false }, olhoD:{ d:'M226 208 Q 239 198, 252 208', cheio:false },
+    sob:'', boca:'M178 250 q 7 6 14 0 t 14 0 t 14 0', extra:'' },
+  bocaDeSiri: { nome:'🤐 Boca de Siri', quando:'nem um pio: silenciado ou guardando a resposta', cor:'#60a5fa', modo:'calmo', grupo:'emojis',
+    acc:['ziper'], corpo:'translateY(2px)',
+    olhoE:{ d:'M152 196 h14 v16 h-14 z', cheio:true }, olhoD:{ d:'M230 196 h14 v16 h-14 z', cheio:true },
+    sob:'M148 186 h26 M226 186 h26', boca:'M174 252 h52', extra:'' },
 });
 
 const ANIM_CORPO = ['nega', 'ri', 'levita', 'cambaleia', 'varre', 'respira', 'balanca', 'encolhe', 'trocaOlho', 'apitando', 'pulo'];
@@ -608,6 +655,9 @@ const ANIM_ACC = Object.freeze({
   tFrank:'pulsa', tVampiro:'respira', tLinguaSogra:'vaivem', tAzevinho:'balanca',
   // 2.0.9.7 (pedido do JF): duende e rena no Natal (gorro e touca assentam; a orelha pontuda pulsa de leve)
   tGorroDuende:'assenta', tGorroRena:'assenta', tOrelhaDuende:'pulsa',
+  // 2.1.0 (avatares dos emojis): a mão da continência e a bateria são sólidas; lágrima e brilho pulsam; a poça respira
+  maoContinencia:'balanca', marejados:'pulsa', brilhoPidao:'pulsa', maosJuntas:'vaivem', bateriaFraca:'pulsa', gelo:'assenta',
+  explosao:'pulsa', poca:'respira', ziper:'balanca',
 });
 
 /* 2.0.9.6 · Roupa de temporada em TODAS as formas (pedido do JF, 02/12/2026)
@@ -646,17 +696,17 @@ const VESTE_TEMPORADA = {
 const VAGA_DO_ACC = {};
 ['cartola', 'chapeuPraia', 'touca', 'chapeu', 'coroa', 'boneCobrador', 'viseira', 'chapeuDetetive', 'turbante', 'capacete', 'chapeuPalha',
   'chapeuChef', 'chapeuGuia', 'gorroNoel', 'cocar', 'chapeuBruxa', 'bone', 'capelo', 'aureola', 'orelhasCoelho', 'orelhasPet', 'faixa',
-  'tChifreRena', 'tGorroDuende', 'tGorroRena', 'tAbobora', 'tPlumas', 'nuvem', 'lampada', 'interrogacao', 'zzz'].forEach(a => { VAGA_DO_ACC[a] = 'cabeca'; }); // o que flutua em cima da cabeça também ocupa
+  'tChifreRena', 'tGorroDuende', 'tGorroRena', 'gelo', 'explosao', 'bateriaFraca', 'tAbobora', 'tPlumas', 'nuvem', 'lampada', 'interrogacao', 'zzz'].forEach(a => { VAGA_DO_ACC[a] = 'cabeca'; }); // o que flutua em cima da cabeça também ocupa
 ['oculos', 'oculosEscuros', 'oculos3d', 'oculosNerd', 'monoculo', 'mascara', 'venda', 'nariz', 'lupa', 'binoculo', 'tOculosEstrela'].forEach(a => { VAGA_DO_ACC[a] = 'rosto'; });
-['gravata', 'cachecol', 'cracha', 'terno', 'etiqueta', 'barbaNoel', 'tCachecolNatal', 'tLencoXadrez'].forEach(a => { VAGA_DO_ACC[a] = 'pescoco'; });
-['lingua', 'bigode', 'bigodao', 'bigodeNoel', 'apito', 'apitoVermelho', 'microfone', 'tVampiro', 'tLinguaSogra'].forEach(a => { VAGA_DO_ACC[a] = 'boca'; });
-['asas', 'fone', 'tFrank', 'tTrancas', 'tOrelhaDuende'].forEach(a => { VAGA_DO_ACC[a] = 'lados'; });
+['gravata', 'cachecol', 'cracha', 'terno', 'etiqueta', 'barbaNoel', 'tCachecolNatal', 'tLencoXadrez', 'maosJuntas'].forEach(a => { VAGA_DO_ACC[a] = 'pescoco'; });
+['lingua', 'bigode', 'bigodao', 'bigodeNoel', 'apito', 'apitoVermelho', 'microfone', 'tVampiro', 'tLinguaSogra', 'ziper'].forEach(a => { VAGA_DO_ACC[a] = 'boca'; });
+['asas', 'fone', 'tFrank', 'tTrancas', 'tOrelhaDuende', 'maoContinencia'].forEach(a => { VAGA_DO_ACC[a] = 'lados'; });
 // 2.0.9.7: objetos que ficam do lado da cabeça, na altura das orelhas de duende (medido pela caixa de cada desenho)
 const NA_ALTURA_DA_ORELHA = new Set(['asas', 'lousa', 'coracao', 'cartao', 'cofrinho', 'fedor', 'alvo', 'bilhete', 'microfone', 'fone',
   'controle', 'maleta', 'seta', 'medidor', 'calculadora', 'baralho', 'cartoes', 'praia', 'tesoura', 'carimbo', 'prancheta', 'chama',
   'bengala', 'calendario', 'cartaoVermelho', 'evolucao', 'fumaca', 'curto', 'gps', 'chapeuGuia', 'bandeira', 'borboleta', 'binoculo',
   'bombaGas', 'orelhasPet', 'casinha', 'cruzFarmacia', 'chaveInglesa', 'trevo', 'pipoca', 'mascara', 'bandeiraBR', 'colher',
-  'chapeuPraia', 'faixa', 'venda', 'telaVar', 'cronometro', 'raio', 'vento', 'fogo', 'viseira', 'espanto']);
+  'chapeuPraia', 'faixa', 'venda', 'telaVar', 'cronometro', 'raio', 'vento', 'fogo', 'viseira', 'espanto', 'maoContinencia']);
 // a temporada de agora (o app informa em configurarAvatar; no Perfil, lê a temporada do jogo se ninguém informar)
 let temporadaDoApp = null;
 function temporadaAgora() {
@@ -1486,6 +1536,49 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <path fill="#7c4a24" stroke="#b07a4a" stroke-width="4" stroke-linejoin="round" filter="url(#av-brilho)" d="M112 146 C 114 102, 154 80, 200 80 C 246 80, 286 102, 288 146 Z"/>
 <path fill="#f5e6d3" stroke="#e7d3bb" stroke-width="2" stroke-linejoin="round" d="M104 138 Q 200 118, 296 138 L 296 158 Q 200 138, 104 158 Z"/>
 <path fill="none" stroke="#d6bfa3" stroke-width="2" d="M128 146 v 10 M152 140 v 12 M176 137 v 12 M200 136 v 12 M224 137 v 12 M248 140 v 12 M272 146 v 10"/>
+</g>
+<!-- 2.1.0 (pedido do JF, 11/12/2026: avatares novos a partir dos emojis) -->
+<g class="acc" data-acc="maoContinencia">
+<path class="neon" fill="none" stroke-width="8" stroke-linecap="round" d="M302 176 Q 328 212, 316 262"/>
+<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M218 170 Q 216 156, 230 152 L 282 136 Q 300 132, 306 148 Q 310 164, 300 172 L 242 198 Q 222 204, 218 188 Z"/>
+<path class="neon" fill="none" stroke-width="2.5" stroke-linecap="round" d="M230 166 L 292 144 M232 178 L 296 156 M234 190 L 296 168"/>
+</g>
+<g class="acc" data-acc="marejados">
+<path fill="#9fd8ff" opacity=".75" d="M149 207 Q 161 222, 173 207 Z M227 207 Q 239 222, 251 207 Z"/>
+<circle cx="156" cy="199" r="3" fill="#fff"/><circle cx="234" cy="199" r="3" fill="#fff"/>
+</g>
+<g class="acc" data-acc="brilhoPidao">
+<circle cx="166" cy="199" r="4.5" fill="#fff"/><circle cx="244" cy="199" r="4.5" fill="#fff"/>
+<circle cx="156" cy="210" r="2" fill="#fff"/><circle cx="234" cy="210" r="2" fill="#fff"/>
+</g>
+<g class="acc" data-acc="maosJuntas">
+<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="3.5" stroke-linejoin="round" d="M200 272 Q 188 266, 176 272 Q 166 282, 172 294 Q 180 304, 200 300 Q 220 304, 228 294 Q 234 282, 224 272 Q 212 266, 200 272 Z"/>
+<path class="neon" fill="none" stroke-width="2.5" stroke-linecap="round" d="M200 274 V 298 M184 276 v 8 M216 276 v 8"/>
+</g>
+<g class="acc" data-acc="bateriaFraca">
+<rect class="neon" x="102" y="96" width="44" height="22" rx="4" fill="#0f1320" stroke-width="3"/>
+<rect class="neon" x="146" y="102" width="5" height="10" rx="1.5" fill="none" stroke-width="2.5"/>
+<rect x="106" y="100" width="9" height="14" rx="2" fill="#ef4444"/>
+</g>
+<g class="acc" data-acc="gelo">
+<path fill="#e0f2fe" stroke="#bae6fd" stroke-width="2" stroke-linejoin="round" d="M104 144 Q 140 128, 200 134 Q 260 128, 296 144 Q 268 152, 200 146 Q 132 152, 104 144 Z"/>
+<path fill="#bae6fd" stroke="#e0f2fe" stroke-width="1.5" stroke-linejoin="round" d="M120 148 l 6 16 l 6 -17 Z M158 147 l 5 13 l 5 -13 Z M196 146 l 5 18 l 5 -18 Z M236 147 l 5 12 l 5 -12 Z M270 148 l 7 15 l 6 -16 Z"/>
+<path fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" d="M80 186 v 16 M72 194 h 16 M74 188 l 12 12 M86 188 l -12 12 M322 214 v 12 M316 220 h 12"/>
+</g>
+<g class="acc" data-acc="explosao">
+<path class="neon" fill="color-mix(in srgb, var(--cor) 25%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M150 138 C 136 112, 158 92, 178 102 C 180 78, 220 78, 222 102 C 242 92, 264 112, 250 138 Z"/>
+<path class="neon" fill="none" stroke-width="3.5" stroke-linecap="round" d="M200 72 v -14 M166 78 l -9 -10 M234 78 l 9 -10 M138 100 l -13 -4 M262 100 l 13 -4"/>
+<path class="neon" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M186 138 l 8 8 l -6 6 l 9 6"/>
+</g>
+<g class="acc" data-acc="poca">
+<ellipse class="neon" cx="200" cy="312" rx="112" ry="11" fill="color-mix(in srgb, var(--cor) 25%, #0f1320)" stroke-width="3"/>
+<path class="neon" fill="color-mix(in srgb, var(--cor) 25%, #0f1320)" stroke-width="3" d="M132 282 q 6 18 0 24 q -6 -6 0 -24 Z M262 282 q 7 22 0 28 q -7 -6 0 -28 Z"/>
+</g>
+<g class="acc" data-acc="ziper">
+<path class="neon" fill="none" stroke-width="4" stroke-linecap="round" d="M170 252 h 60"/>
+<path class="neon" fill="none" stroke-width="2.5" stroke-linecap="round" d="M176 246 v 12 M184 246 v 12 M192 246 v 12 M200 246 v 12 M208 246 v 12 M216 246 v 12 M224 246 v 12"/>
+<rect class="neon" x="230" y="246" width="11" height="15" rx="3" fill="#0f1320" stroke-width="3"/>
+<circle class="neon" cx="235.5" cy="267" r="4" fill="none" stroke-width="2.5"/>
 </g>
 <g class="acc" data-acc="tAzevinho">
 <path fill="#16a34a" stroke="#4ade80" stroke-width="2" stroke-linejoin="round" filter="url(#av-brilho)" d="M282 150 Q 270 140, 256 146 Q 264 152, 260 162 Q 272 156, 282 150 Z M282 150 Q 292 138, 306 140 Q 300 148, 306 158 Q 292 156, 282 150 Z"/>
