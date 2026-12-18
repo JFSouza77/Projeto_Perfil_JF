@@ -617,7 +617,7 @@ const FORMAS = Object.freeze({
     olhoE:{ d:'M147 204 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0', cheio:false }, olhoD:{ d:'M225 204 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0', cheio:false },
     sob:'', boca:'M188 252 a12 14 0 1 0 24 0 a12 14 0 1 0 -24 0', extra:'' },
   derretendo: { nome:'🫠 Derretendo', quando:'derreti: vergonha demais, calor ou a paciência indo embora', cor:'#fda4af', modo:'lento', grupo:'emojis',
-    acc:['poca'], corpo:'translateY(14px) scale(1.02, .9)',
+    acc:['poca'], corpo:'translateY(-4px) scale(1.02, .97)',
     olhoE:{ d:'M148 208 Q 161 198, 174 208', cheio:false }, olhoD:{ d:'M226 208 Q 239 198, 252 208', cheio:false },
     sob:'', boca:'M178 250 q 7 6 14 0 t 14 0 t 14 0', extra:'' },
   bocaDeSiri: { nome:'🤐 Boca de Siri', quando:'nem um pio: silenciado ou guardando a resposta', cor:'#60a5fa', modo:'calmo', grupo:'emojis',
@@ -1539,9 +1539,17 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 </g>
 <!-- 2.1.0 (pedido do JF, 11/12/2026: avatares novos a partir dos emojis) -->
 <g class="acc" data-acc="maoContinencia">
-<path class="neon" fill="none" stroke-width="8" stroke-linecap="round" d="M302 176 Q 328 212, 316 262"/>
-<path class="neon" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4" stroke-linejoin="round" d="M218 170 Q 216 156, 230 152 L 282 136 Q 300 132, 306 148 Q 310 164, 300 172 L 242 198 Q 222 204, 218 188 Z"/>
-<path class="neon" fill="none" stroke-width="2.5" stroke-linecap="round" d="M230 166 L 292 144 M232 178 L 296 156 M234 190 L 296 168"/>
+<!-- 2.1.0 (JF, 18/12: "a mão ficou esquisita; é a primeira vez que ele tem mãos"): mão de verdade, de luva, com 4 dedos
+     juntos, o polegar por baixo e o braço saindo do lado, encostada na sobrancelha como na continência -->
+<path class="neon" fill="none" stroke-width="9" stroke-linecap="round" d="M294 152 Q 332 172, 322 262"/>
+<g transform="translate(214 150) rotate(-12)">
+<rect class="neon" x="30" y="0" width="56" height="36" rx="10" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="4"/>
+<rect class="neon" x="6" y="0" width="40" height="9" rx="4.5" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="3"/>
+<rect class="neon" x="0" y="9" width="46" height="9" rx="4.5" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="3"/>
+<rect class="neon" x="2" y="18" width="44" height="9" rx="4.5" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="3"/>
+<rect class="neon" x="10" y="27" width="36" height="9" rx="4.5" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="3"/>
+<rect class="neon" x="44" y="30" width="26" height="10" rx="5" transform="rotate(-25 57 35)" fill="color-mix(in srgb, var(--cor) 30%, #0f1320)" stroke-width="3"/>
+</g>
 </g>
 <g class="acc" data-acc="marejados">
 <path fill="#9fd8ff" opacity=".75" d="M149 207 Q 161 222, 173 207 Z M227 207 Q 239 222, 251 207 Z"/>
@@ -1571,8 +1579,12 @@ d="M150 96 C 136 96, 132 76, 148 72 C 150 56, 174 52, 182 66 C 192 50, 222 54, 2
 <path class="neon" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M186 138 l 8 8 l -6 6 l 9 6"/>
 </g>
 <g class="acc" data-acc="poca">
-<ellipse class="neon" cx="200" cy="312" rx="112" ry="11" fill="color-mix(in srgb, var(--cor) 25%, #0f1320)" stroke-width="3"/>
-<path class="neon" fill="color-mix(in srgb, var(--cor) 25%, #0f1320)" stroke-width="3" d="M132 282 q 6 18 0 24 q -6 -6 0 -24 Z M262 282 q 7 22 0 28 q -7 -6 0 -28 Z"/>
+<!-- 2.1.0 (JF, 18/12: "é pra ele realmente parecer que está derretendo, não só pingando; a borda já meio derretida"):
+     a parte de baixo da tela escorre: esconde a borda reta e desenha uma borda mole, com 3 pingos de tamanhos diferentes
+     e uma poça embaixo do maior. Começa abaixo da boca, então o rosto continua inteiro. -->
+<path fill="#0f1320" d="M100 256 L 100 262 C 100 280, 96 292, 108 300 C 118 306, 120 318, 124 330 C 127 338, 136 338, 136 328 C 136 314, 142 304, 156 304 L 182 304 C 192 304, 194 316, 196 330 C 198 346, 210 346, 210 332 C 210 316, 214 306, 226 306 L 246 305 C 256 305, 258 312, 260 318 C 262 324, 270 324, 270 316 C 270 306, 284 302, 292 296 C 300 290, 300 280, 300 262 L 300 256 Z"/>
+<path class="neon" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M100 244 L 100 262 C 100 280, 96 292, 108 300 C 118 306, 120 318, 124 330 C 127 338, 136 338, 136 328 C 136 314, 142 304, 156 304 L 182 304 C 192 304, 194 316, 196 330 C 198 346, 210 346, 210 332 C 210 316, 214 306, 226 306 L 246 305 C 256 305, 258 312, 260 318 C 262 324, 270 324, 270 316 C 270 306, 284 302, 292 296 C 300 290, 300 280, 300 262 L 300 244"/>
+<ellipse class="neon" cx="203" cy="358" rx="34" ry="5" fill="color-mix(in srgb, var(--cor) 25%, #0f1320)" stroke-width="3"/>
 </g>
 <g class="acc" data-acc="ziper">
 <path class="neon" fill="none" stroke-width="4" stroke-linecap="round" d="M170 252 h 60"/>
