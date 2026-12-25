@@ -39,6 +39,11 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 24/12/2026 · 2.0.9.9.3 · ajustes pequenos acumulados
+- **"Rapaz…" sem chamamento (núcleo 2.1.3, pedido do JF pela Carteira):** o `caosBordao` só pulava fala que começava com nome ou apelido em maiúscula; agora pula também "galera,", "criador,", "mano,", "meu chapa," etc. Teste: `teste_bordao` (semNome).
+- **Chifre no vão do gorro (print do JF, 04/12):** a ponta caída do gorro deixa um vão, e a pontinha do chifre aparecia nele. Com o gorro de Papai Noel na cabeça, o chifre fica escondido (CSS `:has`). Teste: `teste_avatar` (Diabinho de gorro, chifre com opacidade 0).
+- **Teste da Corrida instável:** media o relógio do jogo contra um "espere 1 s" fixo; com a máquina lenta a espera passava de 1 s. Agora compara com o tempo real que passou (velocidade 1,5× e 2× com folga). Só o teste mudou.
+
 ### 11/12/2026 · 2.0.9.9.2 · caras extras do C.A.O.S.
 - **O JF pediu:** "as caras extras você pode fazer; veja se tem alguma do Perfil em si que não está na listagem".
 - **Conferência:** as 25 emoções do Perfil (`CAOS_EMOS` e `CAOS_ROSTOS_DA_EMO`) estão todas na lista do Wally (ele mandou 27; `analista` e `espantado` são só da Carteira). Nenhuma faltando.

@@ -597,3 +597,7 @@ html.acess-calmo .jf-toast-overlay.toast-av-on.bal-grito .toast-txt { animation:
 /* 2.0.9.9.2 (pedido do JF, 07/12: caras extras "bem suave, bem sutil"): a troca pra uma cara extra esmaece menos que a
    troca de forma (receita do Wally, igual na Carteira; a transição é a do .av-rosto lá em cima) */
 .caos-avatar .av-rosto.cara-troca { opacity: .62; transform: scale(.985); }
+
+/* 2.0.9.9.3 (print do JF, 04/12: a pontinha do chifre do Diabinho aparecia no vão do gorro de Papai Noel): com o gorro na
+   cabeça, o chifre fica escondido embaixo dele (o rabo continua dizendo quem ele é) */
+.caos-avatar:has(.acc.on[data-acc="gorroNoel"]) .acc[data-acc="chifres"] { opacity: 0; }
