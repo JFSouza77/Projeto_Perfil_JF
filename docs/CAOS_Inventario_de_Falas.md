@@ -525,15 +525,15 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
 | 232 | showToastMessage | - |
-| 627 | caosGerarFala | gerador pausaHumor |
-| 628 | getRandomReaction | pausaHumor |
-| 657 | caosFalaAgendar | - |
-| 659 | caosGerarFala | gerador pausaVolta |
-| 660 | getRandomReaction | pausaVolta |
-| 684 | caosFalaAgendar | - |
-| 685 | getRandomReaction | retaFinal |
-| 704 | getRandomReaction | - |
-| 706 | showToastMessage | - |
+| 630 | caosGerarFala | gerador pausaHumor |
+| 631 | getRandomReaction | pausaHumor |
+| 660 | caosFalaAgendar | - |
+| 662 | caosGerarFala | gerador pausaVolta |
+| 663 | getRandomReaction | pausaVolta |
+| 687 | caosFalaAgendar | - |
+| 688 | getRandomReaction | retaFinal |
+| 707 | getRandomReaction | - |
+| 709 | showToastMessage | - |
 
 ## js/07-caos/09-vinculos-silencio-e-balao.js (25)
 
