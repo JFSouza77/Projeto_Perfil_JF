@@ -356,18 +356,22 @@ const ARQ = acharMestre(process.argv[2]);
     o.hcSemEspecial = currentCard.clues.every((c) => c.type === "clue");
     o.hcAbreSozinha = pendingIndex !== null;
     parar();
-    const c0 = corridaCartaRestaMs;
+    // 2.0.9.9.3: mede a velocidade contra o tempo que passou de verdade (com a máquina lenta, "esperar 1 s" passava de
+    // 1 s e o teste falhava sem o jogo ter errado nada)
+    const c0 = corridaCartaRestaMs, t0 = performance.now();
     await esp(1000);
-    o.hcCorre15 = c0 - corridaCartaMs() >= 1300 && c0 - corridaCartaMs() <= 1800;
+    const vHc = (c0 - corridaCartaMs()) / (performance.now() - t0);
+    o.hcCorre15 = vHc >= 1.2 && vHc <= 1.8;
     // 1.8 · Extreme: o Hardcore com a carta correndo 2×
     await comecar("tempo-ex");
     await esp(1300);
     f();
     o.exEhHardcore2x = corridaHardcore && corridaExtreme && corridaCartaDuracao() === 90e3 && corridaVelocidade() === 2 && currentCard.clues.every((c) => c.type === "clue");
     parar();
-    const e0 = corridaCartaRestaMs;
+    const e0 = corridaCartaRestaMs, t1 = performance.now(); // 2.0.9.9.3: idem, contra o tempo real
     await esp(1000);
-    o.exCorre2 = e0 - corridaCartaMs() >= 1750 && e0 - corridaCartaMs() <= 2400;
+    const vEx = (e0 - corridaCartaMs()) / (performance.now() - t1);
+    o.exCorre2 = vEx >= 1.6 && vEx <= 2.4;
     await comecar("tempo-hc");
     o.hcNaoEhExtreme = corridaHardcore && !corridaExtreme;
     // Duelo: geral congela, carta 2×, só os dois, quem vence rouba 25, o Mestre volta

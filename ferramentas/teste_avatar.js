@@ -463,6 +463,11 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       const comTemporada = (t, fn) => { CaosAvatar.configurarAvatar({ temporada: () => t }); try { return fn(); } finally { CaosAvatar.configurarAvatar({ temporada: () => null }); } };
       o.vesteTodasAsFormas = Object.keys(CaosAvatar.VESTE_TEMPORADA).every((t) => comTemporada(t, () => Object.keys(F).filter((n) => F[n].grupo !== "temporada").every((n) => V(n, F[n]).length > 0)));
       o.diabinhoDeGorro = comTemporada("natal", () => V("tentado", F.tentado).includes("gorroNoel"));
+      // 2.0.9.9.3 (print do JF): com o gorro, o chifre fica escondido (não aparece no vão da ponta do gorro)
+      { const dx = document.createElement("div"); document.body.appendChild(dx);
+        comTemporada("natal", () => CaosAvatar.criarAvatar(dx, { tamanho: "pequeno", forma: "tentado" }));
+        const ch = dx.querySelector('.acc[data-acc="chifres"]');
+        o.diabinhoDeGorro = o.diabinhoDeGorro && !!ch && getComputedStyle(ch).opacity === "0"; dx.remove(); }
       o.semFirulaNasDatas = comTemporada("maes", () => V("calmo", F.calmo).length === 0) && comTemporada(null, () => V("calmo", F.calmo).length === 0);
       // não briga com o que a forma já tem: chapéu não vai em cima de chapéu
       o.vesteNaoBriga = comTemporada("natal", () => Object.keys(F).every((n) => { const v = V(n, F[n]); return !(v.includes("gorroNoel") && F[n].acc.some((a) => ["cartola", "chapeuDetetive", "coroa", "chapeu", "chapeuPalha", "chapeuBruxa"].includes(a))); }));
@@ -599,7 +604,7 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
     ["Balão de grito espetado (raiva, festa)", r.balaoGrito],
     ["Sussurro só na fala particular (calmo e vergonha falam normal)", r.balaoSussurro],
     ["Temporada: todas as formas vestem a roupa (7 festas)", r.vesteTodasAsFormas],
-    ["Natal: o Diabinho fica de gorro de Papai Noel", r.diabinhoDeGorro],
+    ["Natal: o Diabinho fica de gorro de Papai Noel (chifre escondido embaixo)", r.diabinhoDeGorro],
     ["Datas temáticas e dia comum: sem firula", r.semFirulaNasDatas],
     ["Roupa da temporada não vai em cima de chapéu", r.vesteNaoBriga],
     ["A roupa aparece de verdade no avatar; avatar leve (acessório escondido parado, brilho num filtro só)", r.vesteAcende],

@@ -282,6 +282,9 @@ function caosBordao(msg) {
     // 1.9.7 · núcleo 2.0.1 (pedido do JF, 25/11): "Rapaz… JF, ..." é chamar a pessoa duas vezes. Fala que já começa
     // chamando alguém (nome de quem está na mesa, ou um apelido seguido de vírgula, como "Campeã, ...") fica sem bordão.
     if (/^\p{Lu}[\p{L}\p{N}'’ .-]{0,24},/u.test(corpo)) return msg;
+    // 2.0.9.9.3 · núcleo 2.1.3 (JF, 10/12, pela Carteira): depois do "Rapaz…" não vem chamamento nenhum, nem em
+    // minúscula ("criador, ...", "galera, ...", "mano, ..."): quem disse "Rapaz…" já entrou na conversa
+    if (/^(criador|chefe|galera|gente|pessoal|povo|mano|mana|brother|parceir[oa]|parça|amig[oa]s?|campe[ãa]o?|meu (chapa|consagrado|querido|amigo|caro)|minha (gente|querida|cara)|senhor[a]?|jovem|meu povo)\s*[,!]/iu.test(corpo)) return msg;
     const ini = corpo.toLowerCase();
     if ((players || []).some((p) => p && p.name && ini.indexOf(String(p.name).toLowerCase()) === 0)) return msg;
     if (!caosBordaoPode() || Math.random() >= CAOS_BORDAO_CHANCE) return msg;
@@ -570,7 +573,7 @@ function caosReviewReport() {
     if (e.rated && e.r === -1) b.down++;
   });
   const linhas = [
-    "PERFIL JF — RELATÓRIO DO C.A.O.S. (Beta 2.0.9.9.2 · C.A.O.S. 6.2.0)",
+    "PERFIL JF — RELATÓRIO DO C.A.O.S. (Beta 2.0.9.9.3 · C.A.O.S. 6.2.1)",
     `Data: ${new Date().toLocaleString("pt-BR")} · Modo: ${modo} (${CURRENT_FORMAT === "equipe" ? "Equipe" : "Versus"}) · Jogadores: ${players.length} · Cartas: ${stats.totalDrawn} · Falas: ${caosMatchLog.length}`,
     `Notas: 👍 ${up} · 😐 ${meh} · 👎 ${down} · sem nota ${sem}`,
     "",

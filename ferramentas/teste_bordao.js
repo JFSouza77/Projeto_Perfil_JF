@@ -58,7 +58,10 @@ const ARQ = acharMestre(process.argv[2]);
     stats.totalDrawn = 60;
     out.semNome =
       caosBordao("[C.A.O.S.] J1 acertou de novo e a mesa inteira já está desconfiada disso.").indexOf("Rapaz") === -1 &&
-      caosBordao("[C.A.O.S.] Campeã, essa resposta veio antes de eu terminar de ler a dica.").indexOf("Rapaz") === -1;
+      caosBordao("[C.A.O.S.] Campeã, essa resposta veio antes de eu terminar de ler a dica.").indexOf("Rapaz") === -1 &&
+      // 2.0.9.9.3 · núcleo 2.1.3: chamamento em minúscula também conta
+      caosBordao("[C.A.O.S.] galera, essa resposta veio antes de eu terminar de ler a dica.").indexOf("Rapaz") === -1 &&
+      caosBordao("[C.A.O.S.] criador, essa rodada está mais apertada do que parecia no começo.").indexOf("Rapaz") === -1;
     out.reticencias = caosBordao(fala).indexOf("[C.A.O.S.] Rapaz… ") === 0;
     Math.random = () => 0.99;
     caosBordaoReset();
