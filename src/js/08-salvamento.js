@@ -411,6 +411,7 @@ function saveGameState() {
       pausedAt,
       pausaExpirada,
       consecutiveDiscards,
+      duelosSeguidos, // 2.0.9.9.4
       // 1.7.7.4: variáveis de regra que não iam pro save (ver docs/Estado_da_Partida.md)
       consecutiveExhausted,
       streakId: jogadorIdDe(streakScorerIdx),
@@ -648,7 +649,7 @@ function sanitizeLoadedState(s) {
       (e) =>
         e && entityOk(e.landerIdx) && (e.opponentIdx === null || e.opponentIdx === void 0 || entityOk(e.opponentIdx)),
     )
-    .map((e) => ({ landerIdx: e.landerIdx, opponentIdx: e.opponentIdx === void 0 ? null : e.opponentIdx, readerIdx: idxOk(e.readerIdx) ? e.readerIdx : null }));
+    .map((e) => ({ landerIdx: e.landerIdx, opponentIdx: e.opponentIdx === void 0 ? null : e.opponentIdx, readerIdx: idxOk(e.readerIdx) ? e.readerIdx : null, ...(e.contado ? { contado: true } : {}) }));
   if (s.currentCardBonusData && typeof s.currentCardBonusData === "object") {
     const b = s.currentCardBonusData;
     if (
@@ -878,6 +879,7 @@ function loadGameState() {
     )
       pausaExpirada = true;
     consecutiveDiscards = state.consecutiveDiscards || 0;
+    duelosSeguidos = Math.max(0, Math.min(9, Number(state.duelosSeguidos) || 0)); // 2.0.9.9.4
     const inteiro = (v, max) => (Number.isInteger(v) && v >= 0 ? Math.min(v, max) : 0);
     consecutiveExhausted = inteiro(state.consecutiveExhausted, 99);
     streakScorerIdx = state.streakId ? jogadorIdxPorId(state.streakId) : -1;
@@ -1835,7 +1837,7 @@ function caosPartidaMarkdown() {
   const minutos = caosPartidaInicioAt ? caosMinutosPartida() : null;
   L.push("# Perfil JF — Dados da partida", "");
   L.push("- **Exportado em:** " + agora.toLocaleString("pt-BR"));
-  L.push("- **Versão:** Beta 2.0.9.9.3 · C.A.O.S. 6.2.1");
+  L.push("- **Versão:** Beta 2.0.9.9.4 · C.A.O.S. 6.2.2");
   if (matchId) L.push("- **Partida:** `" + matchId + "`");
   L.push("- **Modo:** " + modoNome + " · **Formato:** " + (equipe ? "Equipe" : "Versus"));
   L.push("- **Condição de vitória:** " + wcLabel);
@@ -2377,7 +2379,7 @@ function caosPartidaMarkdown() {
     raw = JSON.stringify(
       {
         exportadoEm: agora.toISOString(),
-        versao: "Beta 2.0.9.9.3 · C.A.O.S. 6.2.1",
+        versao: "Beta 2.0.9.9.4 · C.A.O.S. 6.2.2",
         modo: CURRENT_MODE,
         formato: CURRENT_FORMAT,
         condicaoVitoria: wc,

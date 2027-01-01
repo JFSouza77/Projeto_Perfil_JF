@@ -535,8 +535,12 @@ const PRINTS = (process.argv.find((a) => a.startsWith("--prints=")) || "").slice
       o.hoHoHo = t1 !== "[C.A.O.S.] Boa jogada, mesa." && /Ho, ho|Jingle|panetone|trenó|rena|Natal|Grinch|pisca|presente|lista|peru|amigo secreto|meia|Papai Noel/i.test(t1) && t2 === "[C.A.O.S.] Outra fala logo depois." && t3 === "[C.A.O.S.] Fala no Dia das Mães.";
       o.hoHoHoEm0ou5 = TEMPORADA_HOHOHO.length % 5 === 0 && TEMPORADA_TROCADILHOS_NATAL.length % 5 === 0;
       // o varal de luzinhas é o teto: fixo, por cima da partida, sem pegar toque
+      // 2.0.9.9.4: força o Natal também no temporadaAplicar (ele lê a data; em 1º de janeiro já é Ano Novo e o teste caía)
       document.documentElement.dataset.temporada = "natal";
+      const taNatal = window.temporadaAtual;
+      window.temporadaAtual = () => TEMPORADAS.find((x) => x.id === "natal") || { id: "natal" };
       temporadaAplicar();
+      window.temporadaAtual = taNatal;
       const teto = document.getElementById("temporadaTeto");
       const cs = teto && getComputedStyle(teto);
       o.varalNoTeto = !!cs && cs.position === "fixed" && +cs.zIndex > 1000 && cs.pointerEvents === "none" && !!teto.querySelector(".tmp-luzes");

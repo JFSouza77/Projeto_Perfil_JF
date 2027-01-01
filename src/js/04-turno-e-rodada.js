@@ -326,6 +326,7 @@ function resetDeck() {
   caosPrediction = null;
   caosCardPrediction = null;
   pendingBonusQueue = [];
+  duelosSeguidos = 0; // 2.0.9.9.4: partida nova começa sem sequência de duelos
   bonusOrigMestreIdx = null;
   caosMatchLog = [];
   caosLastPick = null;
@@ -395,7 +396,7 @@ function discardAndDraw() {
   stats.totalDiscarded++;
   caosCardPrediction = null;
   if (currentCard && currentCard.isBonus) {
-    pendingBonusQueue.unshift({ landerIdx: currentCard.bonusLandedByIdx, opponentIdx: currentCard.bonusMestreIdx, readerIdx: currentCard.bonusReaderIdx });
+    pendingBonusQueue.unshift({ landerIdx: currentCard.bonusLandedByIdx, opponentIdx: currentCard.bonusMestreIdx, readerIdx: currentCard.bonusReaderIdx, contado: true });
   }
   if (deck.length === 0) {
     currentCard = null;
@@ -467,6 +468,8 @@ function drawHidden() {
   }
   if (CURRENT_MODE !== "express" && pendingBonusQueue.length > 0) {
     const entry = pendingBonusQueue.shift();
+    // 2.0.9.9.4: conta o duelo uma vez só (carta descartada ou devolvida volta pra fila marcada e não conta de novo)
+    if (!entry.contado) duelosSeguidos++;
     currentCard.isBonus = true;
     currentCard.bonusLandedByIdx = entry.landerIdx;
     currentCard.bonusMestreIdx = entry.opponentIdx;
@@ -479,6 +482,7 @@ function drawHidden() {
     duelAnunciar();
   } else {
     currentCard.isBonus = false;
+    duelosSeguidos = 0; // 2.0.9.9.4: carta comum quebra a sequência de duelos
   }
   if (caosCardPrediction && caosCardPrediction.category !== gemCategoryFor(currentCard.category)) {
     showToastMessage(getRandomReaction(REACTIVE_VOICE.previsaoCartaCategoriaErrada));
@@ -2370,7 +2374,7 @@ function desistirCarta() {
     caosEmoNudge(-0.2, -0.4);
   } catch (e) {}
   if (currentCard.isBonus) {
-    pendingBonusQueue.unshift({ landerIdx: currentCard.bonusLandedByIdx, opponentIdx: currentCard.bonusMestreIdx, readerIdx: currentCard.bonusReaderIdx });
+    pendingBonusQueue.unshift({ landerIdx: currentCard.bonusLandedByIdx, opponentIdx: currentCard.bonusMestreIdx, readerIdx: currentCard.bonusReaderIdx, contado: true });
     if (deck.length === 0) {
       currentCard = null;
       cardState = "none";
@@ -2471,7 +2475,8 @@ function maybeTriggerMercyEvent() {
   if (!target) return;
   mercyEventUsed = true;
   const targetIdx = players.indexOf(target);
-  if (players.length < 3 || sorteioRegra() < 0.5) {
+  // 2.0.9.9.4 (pedido do JF): com 2 duelos seguidos, a ajudinha vira pontos em vez de mais um duelo
+  if (players.length < 3 || !dueloCabeMais() || sorteioRegra() < 0.5) {
     const roll = 1 + sorteioIndice(10);
     const bonusPoints = roll * 2;
     creditPoints(targetIdx, bonusPoints);
@@ -2594,7 +2599,7 @@ function admDevolverCarta() {
   pausedCardRemaining = null;
   if (currentCard) {
     if (currentCard.isBonus && CURRENT_MODE !== "express")
-      pendingBonusQueue.unshift({ landerIdx: currentCard.bonusLandedByIdx, opponentIdx: currentCard.bonusMestreIdx, readerIdx: currentCard.bonusReaderIdx });
+      pendingBonusQueue.unshift({ landerIdx: currentCard.bonusLandedByIdx, opponentIdx: currentCard.bonusMestreIdx, readerIdx: currentCard.bonusReaderIdx, contado: true });
     devolverAoBaralho(cardsByAnswer.get(currentCard.answer) || currentCard);
   }
   restoreBonusReader();

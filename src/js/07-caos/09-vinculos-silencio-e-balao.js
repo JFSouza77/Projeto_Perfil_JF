@@ -428,6 +428,10 @@ function caosSilenciarCarta() {
   const quem = players[mestreIndex] ? players[mestreIndex].name : null;
   caosMudoCarta = true;
   caosMudoPor = quem;
+  // 2.0.9.9.4 (ok do JF aos avatares dos emojis): silenciado, ele fecha o zíper da boca (Boca de Siri 🤐)
+  try {
+    if (typeof caosAvatarMomento === "function") caosAvatarMomento("bocaDeSiri", 6000, "silenciado na carta");
+  } catch (e) {}
   try {
     caosLog("silenciado", "C.A.O.S. silenciado nesta carta por " + (quem || "?"));
   } catch (e) {}

@@ -92,7 +92,9 @@ function caosAvatarOuvirJogada(e) {
     case "acertou":
     case "palpiteAcertou":
     case "acertouNaVez":
-      caosAvatarMomento(reais <= 2 ? "surpreso" : "feliz", 4000, reais <= 2 ? "acerto logo de cara" : "acerto");
+      // 2.0.9.9.4 (ok do JF aos avatares dos emojis, 01/01/2027): acerto na última hora = Ufa!
+      if (reais >= 8) caosAvatarMomento("aliviado", 4000, "acerto no sufoco");
+      else caosAvatarMomento(reais <= 2 ? "surpreso" : "feliz", 4000, reais <= 2 ? "acerto logo de cara" : "acerto");
       break;
     case "palpitarAgora":
       caosAvatarMomento("vidente", 4000, "palpite");
@@ -101,14 +103,14 @@ function caosAvatarOuvirJogada(e) {
       caosAvatarMomento("distraido", 3500, "carta descartada");
       break;
     case "desistirCarta":
-      caosAvatarMomento("decepcionado", 4000, "desistiram da carta");
+      caosAvatarMomento(Math.random() < 0.5 ? "sorrisoAmarelo" : "decepcionado", 4000, "desistiram da carta"); // 2.0.9.9.4: 🥲
       break;
     case "tempoAcabou":
-      caosAvatarMomento("lembrete", 3500, "tempo acabou");
+      caosAvatarMomento(Math.random() < 0.5 ? "congelado" : "lembrete", 3500, "tempo acabou"); // 2.0.9.9.4: 🥶 deu branco
       break;
     case "bonusAdversario":
     case "bonusMestre":
-      caosAvatarMomento(Math.random() < 0.5 ? "sortudo" : "torcedor", 4000, "casa de bônus"); // 2.0.3: o Torcedor torce no duelo
+      caosAvatarMomento(["sortudo", "torcedor", "continencia"][Math.floor(Math.random() * 3)], 4000, "casa de bônus"); // 2.0.9.9.4: 🫡 desafio aceito // 2.0.3: o Torcedor torce no duelo
       break;
   }
 }

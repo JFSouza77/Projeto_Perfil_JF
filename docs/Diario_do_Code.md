@@ -36,8 +36,30 @@ segura**. Sem rodeio: é pra achar rápido.
 | Teste abrindo a versão velha / online achando que o host é mais velho | `JOGO_BUILD` fora do padrão (a.b.c.d → a·1000 + b·100 + c·10 + d; 2.0.5.2 = 2052, 2.0.6 = 2060): o build tem que sempre subir |
 | Jogo lento / botão demorando a responder só numa temporada | enfeite animando `background-position` (redesenha a tela toda): `11-temporadas.css`, tem que ser `transform` |
 | Voz do C.A.O.S. mais lenta que o normal | alguém de 60+ na mesa: `caosVelVoz` (06-voz) e `mesaTem60` (05d) |
+| Duelo atrás de duelo / descartar no duelo não vai / dica pedida no celular não abre | `dueloCabeMais` e `duelosSeguidos` (02-estado); `redeVotacaoPrecisa` (05k-rede); `pedirDica` (03-regras) |
 
 ## Registro (mais novo primeiro)
+
+### 01/01/2027 · 2.0.9.9.4 · partida online com a galera (relato do JF)
+
+- **O que o JF viu:** "uns 3 a 4 duelos seguidos em casa bônus"; "nas cartas de duelo não tá dando pra pular a carta";
+  "o pessoal escolhia uma dica, mas a dica não aparecia e acabava perdendo tempo". Jogaram online, cada um no celular;
+  o botão que não funcionou no duelo foi o Descartar; a dica era pedida por quem estava na vez, no celular.
+- **Causas:**
+  - Duelos: nada limitava a sequência. Cada casa de bônus (e a ajudinha do C.A.O.S.) enfileirava mais um duelo.
+  - Descartar no duelo: no online o Descartar vira votação da mesa inteira (maioria de todos os jogadores). No duelo
+    só 2 jogam, os outros não votavam a tempo e a carta ficava ("A mesa disse NÃO"). Num aparelho só funcionava.
+  - Dica: o pedido de quem está na vez só avisava o Mestre (regra 1.7.9.6/1.7.10.5); a dica abria quando o Mestre
+    tocava no "Abrir a dica N". Mestre distraído = dica que "não aparece" e tempo correndo.
+- **Mudou (escolhas do JF):**
+  - `duelosSeguidos` + `dueloCabeMais()` (02-estado.js): no máximo 2 duelos seguidos; o 3º não abre (a casa vale como
+    comum) e a ajudinha vira pontos. Carta comum zera. Carta de duelo descartada/devolvida volta marcada (`contado`)
+    e não conta duas vezes. Vai no salvamento.
+  - `redeVotacaoPrecisa()`: no duelo, descartar e desistir não têm votação (o Mestre do duelo decide).
+  - `pedirDica()`: o pedido abre a dica na hora pra todo mundo (a trava do Mestre continua pra ele não abrir outra).
+- **Junto:** os 10 avatares dos emojis (ok do JF) entraram nos rostos do balão e nos momentos da mesa.
+- **Testes:** `teste_duelo` (limite e votação), `teste_acoes` (a dica pedida abre na hora), `teste_avatar` (o varal de
+  luzinhas agora força o Natal; falhava em 1º de janeiro porque lia a data).
 
 ### 24/12/2026 · 2.0.9.9.3 · ajustes pequenos acumulados
 - **"Rapaz…" sem chamamento (núcleo 2.1.3, pedido do JF pela Carteira):** o `caosBordao` só pulava fala que começava com nome ou apelido em maiúscula; agora pula também "galera,", "criador,", "mano,", "meu chapa," etc. Teste: `teste_bordao` (semNome).

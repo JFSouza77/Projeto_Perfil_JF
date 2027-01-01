@@ -407,12 +407,12 @@ const ARQ = acharMestre(process.argv[2]);
       const opsBeto = redeOpcoes(b2.id);
       const temNumeros = opsBeto.filter((o) => o.a === 'pedirDica').length === 10;
       const naoDeOutro = !redePodeComandar('pedirDica', c.id, [6]) && redePodeComandar('pedirDica', b2.id, [6]);
+      // 1.7.10.5.3: trava da dica (Beto em outro aparelho): sem pedido, o Mestre não abre outra; forçar passa
+      const trava = dicaTravada() && dispatchAction({ type: 'escolherDica', data: [3], actorId: a.id }).ok === false && dicaPodeAbrir(3, true);
+      // 2.0.9.9.4 (relato do JF: "o pessoal escolhia uma dica, mas a dica não aparecia"): o pedido de quem está na vez
+      // abre a dica na hora, pra todo mundo, sem esperar o Mestre confirmar
       const rPed = dispatchAction({ type: 'pedirDica', data: [6], actorId: b2.id });
-      // 1.7.10.5.3: trava da dica (Beto em outro aparelho): o Mestre só abre a pedida; forçar passa
-      const trava = rPed.ok && dicaTravada() && dispatchAction({ type: 'escolherDica', data: [3], actorId: a.id }).ok === false && dicaPodeAbrir(3, true) && dicaPodeAbrir(6);
-      const opsMestre = redeOpcoes(a.id);
-      const pedido = !!opsMestre.find((o) => o.a === 'escolherDica' && o.d[0] === 6 && /pedida por/.test(o.t)) && retratoPartida('mesa').pedidoDica.pos === 6 && pendingIndex === null;
-      chooseClue(6);
+      const pedido = rPed.ok && pendingIndex === 6 && revealedOrder.some((x) => x.index === 6);
       if (activeToastState) closeActiveToast();
       const pedidoSome = !pedidoDicaAtual() && retratoPartida('mesa').pedidoDica === null;
       // Palpitar agora: Caio tem a ficha; vê o botão no aparelho dele; Duda (sem ficha) não vê
@@ -810,7 +810,7 @@ const ARQ = acharMestre(process.argv[2]);
     ['Sem a pergunta das Travas ADM: a partida segue direto, o JF e a Anne reconhecidos pelo nome (o tratamento ainda pede o cadastro)', r.travasAdm],
     ['C.A.O.S. 4.3: comentário espera a fala anterior terminar + respiro (até 10 por carta), aviso de regra passa, no online Alt-Tab não pausa e pular fala não marca ninguém, e o que ele já apresentou volta no save', r.caos42],
     ['C.A.O.S. 4.3: pular fala marca quem pulou (aparelho do host e celular); todos calaram = quieto (regra passa); parte calou = ciúmes; quem religa traz ele de volta', r.caos43],
-    ['1.7.10.5: quem está na vez pede a dica no aparelho (o Mestre recebe o pedido); quem tem a ficha toca em Palpitar agora e o Mestre julga só esse palpite; errou, a ficha volta e a vez segue', r.palpiteAgora],
+    ['1.7.10.5 / 2.0.9.9.4: quem está na vez pede a dica no aparelho e ela abre na hora; quem tem a ficha toca em Palpitar agora e o Mestre julga só esse palpite; errou, a ficha volta e a vez segue', r.palpiteAgora],
     ['1.7.10.5.3: trava da dica (o Mestre só abre a pedida, forçar passa); C.A.O.S. 4.4.1: tocar na dica aberta faz ele responder mesmo no respiro', r.dicaRepetida && r.palpiteAgora],
     ['Quem o C.A.O.S. conhece (JF, amigos, sobrinhos) é reconhecido antes da piada do nick demorado', r.reconheceAntes],
     ['O C.A.O.S. lembra o emoji de cada um e comenta a troca (💀 → 🍦 mais calmo, 🍦 → 💀 mau humor)', r.trocouEmoji],

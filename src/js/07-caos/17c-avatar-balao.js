@@ -32,23 +32,23 @@ const CAOS_ROSTOS_DA_EMO = {
   raiva: ["tentado", "estressado", "bronca"],
   furia: ["perturbado", "vermelho", "bronca"],
   deboche: ["tentado", "humorista", "desconfiado"],
-  tedio: ["entediado", "sonolento", "distraido"],
-  carinho: ["anjinho", "parceiro", "amigao"],
-  desafio: ["treinador", "confiante", "tentado"],
+  tedio: ["entediado", "exausto", "sonolento"], // 2.0.9.9.4: avatares dos emojis (ok do JF)
+  carinho: ["anjinho", "emocionado", "pidao"], // 2.0.9.9.4
+  desafio: ["treinador", "continencia", "confiante"], // 2.0.9.9.4
   pensando: ["pensando", "curioso", "pesquisador"],
   preocupado: ["preocupado", "alerta", "medo"],
   festa: ["feliz", "apresentador", "sortudo"],
-  surpresa: ["surpreso", "chocado", "curioso"],
+  surpresa: ["surpreso", "explodindo", "chocado"], // 2.0.9.9.4
   triste: ["triste", "decepcionado", "envergonhado"],
   julgando: ["desconfiado", "juiz", "auditor"],
   espiando: ["detetive", "desconfiado", "curioso"],
-  recompondo: ["envergonhado", "calmo", "zen"],
+  recompondo: ["sorrisoAmarelo", "envergonhado", "zen"], // 2.0.9.9.4
   ombros: ["pensando", "distraido", "curioso"],
-  medo: ["apavorado", "medo", "alerta"],
+  medo: ["apavorado", "congelado", "medo"], // 2.0.9.9.4
   nojo: ["nojinho", "desconfiado", "chocado"],
   ansiedade: ["ansioso", "preocupado", "alerta"],
-  vergonha: ["envergonhado", "triste", "calmo"],
-  alivio: ["anjinho", "calmo", "zen"],
+  vergonha: ["envergonhado", "derretendo", "triste"], // 2.0.9.9.4
+  alivio: ["aliviado", "anjinho", "zen"], // 2.0.9.9.4: Ufa! tem cara própria
   inveja: ["desconfiado", "tentado", "nojinho"],
   nostalgia: ["vovo", "pensando", "triste"],
   esperanca: ["anjinho", "curioso", "feliz"],

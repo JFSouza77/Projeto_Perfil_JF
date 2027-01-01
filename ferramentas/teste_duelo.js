@@ -157,6 +157,26 @@ const ARQ = acharMestre(process.argv[2]);
       if (!awardGemIfEarned(0, 1)) problemas.push('carta bônus não deu joia');
       WIN_CONDITION = wc;
     }
+    // 2.0.9.9.4 (relato do JF, 01/01/2027: "uns 3 a 4 duelos seguidos"): no máximo 2 duelos seguidos; no duelo, o
+    // descarte online não vira votação
+    {
+      gameEnded = false; CURRENT_FORMAT = 'versus'; WINNING_SCORE = 9999;
+      pendingBonusQueue = []; duelosSeguidos = 2;
+      checkBonusLanding(0, 5, BONUS_HOUSE_INTERVAL);
+      if (pendingBonusQueue.length) problemas.push('limite: abriu o 3º duelo seguido');
+      duelosSeguidos = 1; checkBonusLanding(0, 5, BONUS_HOUSE_INTERVAL);
+      if (pendingBonusQueue.length !== 1) problemas.push('limite: não abriu o 2º duelo');
+      checkBonusLanding(1, 5, BONUS_HOUSE_INTERVAL);
+      if (pendingBonusQueue.length !== 1) problemas.push('limite: 1 jogado + 1 na fila, abriu mais um');
+      pendingBonusQueue = []; duelosSeguidos = 0;
+      const cc = currentCard, rd = typeof rede !== 'undefined' ? rede : null;
+      currentCard = { isBonus: true, clues: [] };
+      rede = { papel: 'host', hostEu: players[0].id, hostJunto: [], assentos: Object.fromEntries(players.slice(1).map((p) => [p.id, { visto: Date.now(), sessao: 's' + p.id }])) };
+      if (redeVotacaoPrecisa()) problemas.push('duelo: descartar ainda pede votação');
+      currentCard = { isBonus: false, clues: [] };
+      if (!redeVotacaoPrecisa()) problemas.push('carta comum: votação sumiu');
+      currentCard = cc; rede = rd;
+    }
     return { duelos, palpites, passos, desfeitos, escolhas, problemas: problemas.slice(0, 15) };
   });
   console.log(JSON.stringify(r, null, 1));

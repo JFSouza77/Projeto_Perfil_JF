@@ -2179,6 +2179,9 @@ function redeVotacaoMaioria() {
 }
 // Vale votação quando tem mais alguém na sala além de quem pede.
 function redeVotacaoPrecisa() {
+  // 2.0.9.9.4 (relato do JF, 01/01/2027: no duelo não dava pra descartar a carta; a mesa inteira tinha que votar e a
+  // carta ficava): no duelo da casa de bônus o Mestre do duelo descarta ou desiste direto, sem votação (decisão do JF)
+  if (typeof currentCard !== "undefined" && currentCard && currentCard.isBonus) return false;
   return !!rede && rede.papel === "host" && redeVotantes().length >= 2;
 }
 function redeVotacaoAbrir(tipo, pedidoPor) {

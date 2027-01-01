@@ -1,5 +1,21 @@
 # Pendências da semana
 
+## Partida com a família (JF, 01/01/2027, 5 a 6 jogadores, modo pontos, meta 200)
+
+Já resolvido na 2.0.9.9.4: no máximo 2 duelos seguidos, descartar no duelo sem votação, dica pedida abre na hora.
+Pra ver com o JF:
+- **Avance/Volte casas no modo pontos:** foi o que mais deu briga. Sem tabuleiro, a dica dizia "avance 2 casas" e
+  ninguém sabia o que fazer (hoje mexe só na casa do tabuleiro, que nem aparece). Opções: virar pontos (ex.: avance 1
+  casa = +N pontos, volte = −N; "escolha um jogador" dá ou tira de outro), ou tirar essas especiais no modo pontos
+  (como já é na Corrida). Espera a decisão do JF.
+- **Irmão do JF (primeira partida) quase nunca jogava:** levou umas 5 a 7 cartas pra ser Mestre e, quando chegava a
+  vez, pulava. Suspeita: o duelo pega um Mestre emprestado e a vez/rodízio do Mestre não anda nas cartas de duelo; com
+  muitos duelos seguidos, a fila travava. O limite de 2 ajuda; conferir o rodízio com 5 a 6 jogadores.
+- **C.A.O.S. falante com a mesa cheia:** o JF achou "um pouquinho falante", mas entende que é a empolgação com 4 a 6
+  jogadores. Só observar.
+- **PIN do nick:** o JF não conseguiu trocar (precisa da senha dos reportes pro painel /contas). Passo a passo enviado
+  no chat (trocar a senha no Cloudflare e depois zerar o PIN). Ele vê amanhã com calma.
+
 ## Ideias do JF pra depois da chave da IA (30/11/2026)
 
 Rascunho lapidado em `docs/Ideias_Curiosidades_e_Perfil_as_Cegas.md`. O JF disse que é só brainstorm, sem nada
