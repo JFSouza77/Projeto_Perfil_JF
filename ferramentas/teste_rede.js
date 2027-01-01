@@ -416,13 +416,12 @@ async function rodar(b, modo, porta, turn) {
   conf("Abrir sem pedido passa pela trava (e só ele)", await H((o) => dicaPodeAbrir(o, true) && !dicaPodeAbrir(o), outra));
   // fail safe automático: o aparelho de quem está na vez cai e a trava sai sozinha
   conf("Fail safe automático: aparelho de quem está na vez caiu, trava sai", await H((id) => { const a = rede.assentos[id], v = a.visto; a.visto = 0; const solta = !dicaTravada(); a.visto = v; return solta && dicaTravada(); }, ids.vez));
-  r = await mandar(gV, "pedirDica", livre);
-  conf("Quem está na vez pede a dica no aparelho dele", r && r.ok && (await esperar(gM, (i) => rede.retrato.pedidoDica && rede.retrato.pedidoDica.pos === i, livre)));
-  r = await mandar(gM, "escolherDica", outra);
-  conf("Trava: com pedido, outro número continua travado", r && !r.ok);
+  // 2.0.9.9.4 (relato do JF, 01/01/2027: "a dica não aparecia"): o pedido de quem está na vez abre a dica na hora
   const revAntesAbrir = await H(() => partidaRevisao);
-  r = await mandar(gM, "escolherDica", livre);
-  conf("O Mestre abre a dica", r && r.ok && (await H((i) => revealedOrder.some((x) => x.index === i), livre)));
+  r = await mandar(gV, "pedirDica", livre);
+  conf("Quem está na vez pede a dica no aparelho dele e ela abre na hora", r && r.ok && (await H((i) => revealedOrder.some((x) => x.index === i) && pendingIndex === i, livre)));
+  r = await mandar(gM, "escolherDica", outra);
+  conf("Com a dica aberta, o Mestre não abre outra", r && !r.ok);
   // 1.7.10.5.2 (bug achado pela Júlia e pelo Henrique): o Mestre em outro aparelho via "Dica N: null"
   const txtPend = await H(() => String(currentCard.clues[pendingIndex].text));
   conf("Mestre remoto vê o texto da dica pendente (não null)", (await esperar(gM, (t) => rede.segredo && rede.segredo.dica && rede.segredo.dica.texto === t, txtPend)) && !/null/.test(await gM.evaluate(() => (document.body.innerText.match(/Dica \d+:[^\n]*/g) || []).join(" "))) && (await gV.evaluate(() => !rede.segredo)));
