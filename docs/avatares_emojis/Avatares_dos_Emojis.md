@@ -3,8 +3,8 @@
 > "Novas ideias de avatares com base nos emojis: 😥🫡🥲🥹🥺🫢😅🙃🤓☹️😤😫🥶😳🤯😱🫠😓🫣🤐. Vê aí quais se encaixam, quais
 > podem virar novos avatares com variações de rostinhos e caras, e quais podem entrar no Carteira." (JF)
 
-Feito na janela de quinta 17/12. **Prévia**: as 10 formas novas estão desenhadas no código (branch `avatares-emoji`),
-mas ainda não aparecem no jogo; isso espera o ok do JF (onde cada uma entra está na última parte).
+Feito na janela de quinta 17/12. **No jogo desde a 2.0.9.9.4** (ok do JF em 01/01/2027): as 10 formas novas
+estão ligadas nos rostos do balão e nos momentos da mesa (parte 3).
 
 ## 1. Os que já se encaixam (já têm cara no C.A.O.S.)
 

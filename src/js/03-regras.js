@@ -326,6 +326,11 @@ function checkBonusLanding(playerIdx, oldPosition, newPosition) {
     newPosition < WINNING_SCORE &&
     (CURRENT_FORMAT === "equipe" || players.length >= 3)
   ) {
+    // 2.0.9.9.4 (pedido do JF): no máximo 2 duelos seguidos; o terceiro não abre (a casa vale como casa comum)
+    if (!dueloCabeMais()) {
+      caosLog("duelo", "casa de bônus sem duelo: já teve 2 seguidos");
+      return;
+    }
     pendingBonusQueue.push({ landerIdx: playerIdx, opponentIdx: null });
   }
 }
@@ -575,6 +580,14 @@ function pedirDica(idx) {
   if (idx < 0 || idx >= currentCard.clues.length || revealedOrder.some((r) => r.index === idx)) return;
   pedidoDica = { idx, por: jogadorIdDe(responderIndex), carta: cartaSeq };
   caosLog("dica", `${(players[responderIndex] || {}).name} pediu a dica ${idx + 1}`);
+  // 2.0.9.9.4 (relato do JF, partida online com o pessoal, 01/01/2027: "o pessoal escolhia uma dica, mas a dica não
+  // aparecia e acabava perdendo tempo"; JF escolheu "abre na hora"): o pedido de quem está na vez abre a dica direto
+  // pra todo mundo, sem esperar o Mestre confirmar. O Mestre só lê em voz alta.
+  if (typeof chooseClue === "function" && (typeof dicaPodeAbrir !== "function" || dicaPodeAbrir(idx))) {
+    chooseClue(idx);
+    redeAvisarJa();
+    return;
+  }
   playSfx("pick");
   render();
   redeAvisarJa();

@@ -32,6 +32,13 @@ let expressStealSavedResponder = null;
 let deck = [];
 let currentCard = null;
 let pendingBonusQueue = [];
+// 2.0.9.9.4 (relato do JF, 01/01/2027: "uns 3 a 4 duelos seguidos em casa bônus"; limite pedido: no máximo 2 seguidos)
+let duelosSeguidos = 0; // quantas cartas de duelo saíram em sequência (carta comum zera)
+const DUELOS_SEGUIDOS_MAX = 2;
+// Pode abrir mais um duelo? Conta o que já saiu em sequência mais o que está na fila.
+function dueloCabeMais() {
+  return duelosSeguidos + pendingBonusQueue.length < DUELOS_SEGUIDOS_MAX;
+}
 let cardState = "none";
 let players = [];
 let gameEnded = false;
