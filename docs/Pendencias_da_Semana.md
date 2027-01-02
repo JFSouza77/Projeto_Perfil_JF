@@ -4,10 +4,7 @@
 
 Já resolvido na 2.0.9.9.4: no máximo 2 duelos seguidos, descartar no duelo sem votação, dica pedida abre na hora.
 Pra ver com o JF:
-- **Avance/Volte casas no modo pontos:** foi o que mais deu briga. Sem tabuleiro, a dica dizia "avance 2 casas" e
-  ninguém sabia o que fazer (hoje mexe só na casa do tabuleiro, que nem aparece). Opções: virar pontos (ex.: avance 1
-  casa = +N pontos, volte = −N; "escolha um jogador" dá ou tira de outro), ou tirar essas especiais no modo pontos
-  (como já é na Corrida). Espera a decisão do JF.
+- **Avance/Volte casas no modo pontos:** FEITO na 2.0.9.9.5 (JF, 02/01: "pode virar pontos"): 1 casa = 1 ponto.
 - **Irmão do JF (primeira partida) quase nunca jogava:** levou umas 5 a 7 cartas pra ser Mestre e, quando chegava a
   vez, pulava. Suspeita: o duelo pega um Mestre emprestado e a vez/rodízio do Mestre não anda nas cartas de duelo; com
   muitos duelos seguidos, a fila travava. O limite de 2 ajuda; conferir o rodízio com 5 a 6 jogadores.

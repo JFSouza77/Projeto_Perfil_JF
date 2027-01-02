@@ -668,6 +668,8 @@ function maybeShowAcertoFlavor(scorerIdx, realCluesRevealed, timeTakenMs, ctx) {
 }
 function maybeShowMoveSpecialFlavor(entityName, amount, wasChosenByAnother) {
   if (!entityName || !amount) return;
+  // 2.0.9.9.5: no modo pontos as falas de "andou casas" não cabem; o aviso "+N pontos · nome" já aparece na tela
+  if (typeof movePorPontos === "function" && movePorPontos()) return;
   if (caosOS() && Math.random() < 0.5) return;
   if (wasChosenByAnother && REACTIVE_VOICE.especialEscolhaJogador && REACTIVE_VOICE.especialEscolhaJogador.length > 0) {
     const msg2 = getRandomReaction(REACTIVE_VOICE.especialEscolhaJogador, entityName, amount > 0);

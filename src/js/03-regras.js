@@ -293,9 +293,41 @@ function applyTeamRosters(ids, rosters) {
     });
   });
 }
+// 2.0.9.9.5 (pedido do JF, 02/01/2027: "avance tantas casas" no modo pontos deu briga, não tem tabuleiro pra andar):
+// quando a partida vale por pontos, as especiais de casa viram pontos, 1 casa = 1 ponto (o mesmo peso do tabuleiro,
+// onde cada ponto do acerto já é uma casa). Avance ganha, Volte perde (nunca abaixo de zero).
+function movePorPontos() {
+  return winCond() === "pontos";
+}
+function moveAcaoTxt(n) {
+  const a = Math.abs(n);
+  if (movePorPontos()) return `${n > 0 ? "Ganhar" : "Perder"} ${a} ponto${a === 1 ? "" : "s"}`;
+  return `${n > 0 ? "Avançar" : "Voltar"} ${a} casa${a === 1 ? "" : "s"}`;
+}
+function moveMudarPontos(p, amount) {
+  const antes = p.score || 0;
+  p.score = Math.max(0, antes + amount);
+  if (amount > 0) maybeShowScoreMilestone(p, antes, p.score);
+}
 function applyTeamSpecialMove(teamId, amount, wasChosenByAnother) {
   if (gameEnded || !teams[teamId]) return;
   const t = teams[teamId];
+  if (movePorPontos()) {
+    // 2.0.9.9.5: na equipe, o ponto vai pra quem está respondendo por ela (a soma da equipe muda igual)
+    const ms = t.members && t.members.length ? t.members : players.map((p, i) => i).filter((i) => players[i].team === teamId);
+    const pi = ms.length ? ms[(t.memberCursor || 0) % ms.length] : -1;
+    if (players[pi]) moveMudarPontos(players[pi], amount);
+    renderMiniScoreboard();
+    renderScoreboard();
+    if (victoryReached() && !ultimaRodadaAtiva()) {
+      saveGameState();
+      endGame();
+      return;
+    }
+    maybeShowMoveSpecialFlavor("Equipe " + (TEAM_INFO[teamId] ? TEAM_INFO[teamId].label : teamId), amount, wasChosenByAnother);
+    afterMoveSpecial();
+    return;
+  }
   t.position = Math.max(0, Math.min(Math.max(WINNING_SCORE, t.position), t.position + amount));
   renderMiniScoreboard();
   renderScoreboard();
@@ -425,7 +457,7 @@ function winCondRuleTextBase(goal) {
   if (w === "joias")
     return `Vence quem juntar as <b>${GEMS_TO_WIN} joias</b>. O tabuleiro anda, mas chegar na casa ${g} não vence. Máximo de <b>${JOIAS_POR_RODADA} joias por ${CURRENT_FORMAT === "equipe" ? "equipe" : "jogador"} em cada rodada</b>.`;
   if (w === "pontos")
-    return `Vence quem somar <b>${metaPontos()} pontos</b> primeiro${CURRENT_FORMAT === "equipe" ? " (soma da equipe)" : ""}. Avance/Volte mexem só na casa — o tabuleiro é enfeite.`;
+    return `Vence quem somar <b>${metaPontos()} pontos</b> primeiro${CURRENT_FORMAT === "equipe" ? " (soma da equipe)" : ""}. Avance e Volte viram pontos: cada casa vale 1 ponto (Avance ganha, Volte perde).`;
   if (w === "tabuleiro") return `Vence quem chegar primeiro na <b>casa ${g}</b>. Sem joias; pontos não decidem nada.`;
   if (casaSorteado !== "misto")
     return `No começo da partida o C.A.O.S. gira a roleta e sorteia o modo da mesa (nunca repete o da partida anterior): <b>Tabuleiro</b> (chegar na casa ${g}), <b>Pontos</b> (somar ${CASA_META_PONTOS[Math.max(2, Math.min(6, players.length || 2))]} pontos) ou <b>Joias</b> (as ${GEMS_TO_WIN} joias, valendo com até ${(GEM_CLUE_LIMIT[CURRENT_MODE] || 5) + CASA_JOIA_DICAS_EXTRA} dicas, no máximo ${JOIAS_POR_RODADA} por rodada).`;
@@ -667,7 +699,7 @@ function applySpecialMove(targetIdx, amount) {
   if (players[targetIdx] && amount) {
     vibrar(amount > 0 ? "avanca" : "volta");
     fxFloat(
-      `${amount > 0 ? "⬆️ +" : "⬇️ "}${amount} ${Math.abs(amount) === 1 ? "casa" : "casas"} · ${players[targetIdx].name}`,
+      `${amount > 0 ? "⬆️ +" : "⬇️ "}${amount} ${movePorPontos() ? (Math.abs(amount) === 1 ? "ponto" : "pontos") : Math.abs(amount) === 1 ? "casa" : "casas"} · ${players[targetIdx].name}`,
       amount > 0 ? "#60a5fa" : "#f87171",
     );
   }
@@ -676,7 +708,8 @@ function applySpecialMove(targetIdx, amount) {
   }
   if (!players[targetIdx]) return;
   const p = players[targetIdx];
-  p.position = Math.max(0, Math.min(Math.max(WINNING_SCORE, p.position), p.position + amount));
+  if (movePorPontos()) moveMudarPontos(p, amount); // 2.0.9.9.5: no modo pontos, casa vira ponto
+  else p.position = Math.max(0, Math.min(Math.max(WINNING_SCORE, p.position), p.position + amount));
   renderMiniScoreboard();
   renderScoreboard();
   if (victoryReached() && !ultimaRodadaAtiva()) {

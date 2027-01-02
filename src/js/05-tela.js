@@ -789,28 +789,29 @@ function render() {
           controlsHtml = `
             <div class="pending-box spotlight-box"><span class="pending-num">Dica ${num}:</span> ⭐ ${item.text}</div>
             ${spotlightTimerHtml}
-            <button class="btn-correct btn-acao" onclick="applySpecialMove(${responderIndex}, 1)">➡️ Avançar 1 casa e passar a vez</button>`;
+            <button class="btn-correct btn-acao" onclick="applySpecialMove(${responderIndex}, 1)">➡️ ${moveAcaoTxt(1)} e passar a vez</button>`;
         } else if (txt.includes("avance 2 casas") && !txt.includes("escolha")) {
           controlsHtml = `
             <div class="pending-box spotlight-box"><span class="pending-num">Dica ${num}:</span> ⭐ ${item.text}</div>
             ${spotlightTimerHtml}
-            <button class="btn-correct btn-acao" onclick="applySpecialMove(${responderIndex}, 2)">➡️ Avançar 2 casas e passar a vez</button>`;
+            <button class="btn-correct btn-acao" onclick="applySpecialMove(${responderIndex}, 2)">➡️ ${moveAcaoTxt(2)} e passar a vez</button>`;
         } else if (txt.includes("volte 2 casas") && !txt.includes("escolha")) {
           controlsHtml = `
             <div class="pending-box spotlight-box"><span class="pending-num">Dica ${num}:</span> ⭐ ${item.text}</div>
             ${spotlightTimerHtml}
-            <button class="btn-wrong btn-acao" onclick="applySpecialMove(${responderIndex}, -2)">⬅️ Voltar 2 casas e passar a vez</button>`;
+            <button class="btn-wrong btn-acao" onclick="applySpecialMove(${responderIndex}, -2)">⬅️ ${moveAcaoTxt(-2)} e passar a vez</button>`;
         } else if (txt.includes("volte 3 casas")) {
           controlsHtml = `
             <div class="pending-box spotlight-box"><span class="pending-num">Dica ${num}:</span> ⭐ ${item.text}</div>
             ${spotlightTimerHtml}
-            <button class="btn-wrong btn-acao" onclick="applySpecialMove(${responderIndex}, -3)">⬅️ Voltar 3 casas e passar a vez</button>`;
+            <button class="btn-wrong btn-acao" onclick="applySpecialMove(${responderIndex}, -3)">⬅️ ${moveAcaoTxt(-3)} e passar a vez</button>`;
         } else if (txt.includes("escolha um jogador")) {
           const moveVal = txt.includes("avançar") ? 2 : -2;
-          const moveText = txt.includes("avançar") ? "avançar" : "voltar";
+          // 2.0.9.9.5 (pedido do JF): no modo pontos, "avançar 2 casas" vira "ganhar 2 pontos"
+          const moveText = moveAcaoTxt(txt.includes("avançar") ? 2 : -2).toLowerCase();
           let targetBtns, promptLabel;
           if (CURRENT_FORMAT === "equipe") {
-            promptLabel = `${responderName}, escolha qual equipe vai ${moveText} 2 casas:`;
+            promptLabel = `${responderName}, escolha qual equipe vai ${moveText}:`;
             targetBtns = teamOrder
               .filter((id) => id !== (players[responderIndex] && players[responderIndex].team))
               .map((id) => {
@@ -820,7 +821,7 @@ function render() {
               })
               .join("");
           } else {
-            promptLabel = `${responderName}, escolha quem vai ${moveText} 2 casas:`;
+            promptLabel = `${responderName}, escolha quem vai ${moveText}:`;
             targetBtns = players
               .map((p, i) => {
                 if (i === responderIndex) return "";

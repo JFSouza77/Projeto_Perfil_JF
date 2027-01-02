@@ -1817,11 +1817,11 @@ function redeOpcoes(jid) {
         } else if (CONTINUE_SAME_PLAYER_SPECIALS.has(item.text)) add("especialSeguir", [], "→ Continuar, escolhe outra dica", "ok");
         else {
           const mv = acoesMovimento();
-          if (mv && !mv.escolha) add("moverJogador", [resp, mv.n], `${mv.n > 0 ? "➡️ Avançar" : "⬅️ Voltar"} ${Math.abs(mv.n)} casa${Math.abs(mv.n) === 1 ? "" : "s"} e passar a vez`, mv.n > 0 ? "ok" : "nao");
+          if (mv && !mv.escolha) add("moverJogador", [resp, mv.n], `${mv.n > 0 ? "➡️" : "⬅️"} ${moveAcaoTxt(mv.n)} e passar a vez`, mv.n > 0 ? "ok" : "nao");
           else if (mv && mv.escolha && alvoNoAparelho()) {
             // 1.7.10.5.7: o alvo está com quem abriu a dica (seletor na T2); o Mestre só espera
           } else if (mv && mv.escolha) {
-            const g = `Quem vai ${mv.n > 0 ? "avançar" : "voltar"} ${Math.abs(mv.n)} casas?`;
+            const g = `Quem vai ${moveAcaoTxt(mv.n).toLowerCase()}?`; // 2.0.9.9.5: no modo pontos fala em pontos
             if (CURRENT_FORMAT === "equipe") {
               const minha = players[resp] && players[resp].team;
               teamOrder.filter((id) => id !== minha).forEach((id) => add("moverEquipe", [id, mv.n, true], `${TEAM_INFO[id].emoji} Equipe ${TEAM_INFO[id].label}`, "", g));
@@ -3038,7 +3038,7 @@ function redeConvidadoDesenhar() {
     if (sel) {
       sel.classList.add("ta-minha");
       const tit = sel.querySelector(".ta-tit");
-      if (tit) tit.innerHTML = `🎯 <b>Você</b> escolhe quem vai ${ae.n > 0 ? "avançar" : "voltar"} ${Math.abs(ae.n)} casas`;
+      if (tit) tit.innerHTML = `🎯 <b>Você</b> escolhe quem vai ${moveAcaoTxt(ae.n).toLowerCase()}`;
       sel.querySelectorAll(".ta-alvo").forEach((b) => {
         b.disabled = false;
         b.addEventListener("click", () => {

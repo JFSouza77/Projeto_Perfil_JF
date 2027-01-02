@@ -176,6 +176,18 @@ const ARQ = acharMestre(process.argv[2]);
       currentCard = { isBonus: false, clues: [] };
       if (!redeVotacaoPrecisa()) problemas.push('carta comum: votação sumiu');
       currentCard = cc; rede = rd;
+      // 2.0.9.9.5 (pedido do JF): no modo pontos, Avance/Volte viram pontos (1 casa = 1 ponto, nunca abaixo de zero)
+      const wc = WIN_CONDITION, cs = casaSorteado, fe = afterMoveSpecial;
+      WIN_CONDITION = 'casa'; casaSorteado = 'pontos'; window.afterMoveSpecial = () => {};
+      players[1].score = 5; const pos = players[1].position;
+      applySpecialMove(1, 2);
+      if (players[1].score !== 7 || players[1].position !== pos) problemas.push('pontos: avance 2 não deu +2 pontos');
+      players[1].score = 1; applySpecialMove(1, -3);
+      if (players[1].score !== 0) problemas.push('pontos: volte 3 passou de zero');
+      if (moveAcaoTxt(2) !== 'Ganhar 2 pontos') problemas.push('pontos: botão ainda fala em casas');
+      casaSorteado = 'tabuleiro';
+      if (moveAcaoTxt(-2) !== 'Voltar 2 casas') problemas.push('tabuleiro: botão perdeu as casas');
+      WIN_CONDITION = wc; casaSorteado = cs; window.afterMoveSpecial = fe;
     }
     return { duelos, palpites, passos, desfeitos, escolhas, problemas: problemas.slice(0, 15) };
   });

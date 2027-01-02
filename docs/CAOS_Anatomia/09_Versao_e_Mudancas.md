@@ -1,6 +1,6 @@
 # Versão do C.A.O.S. e o que mudou (pra manter os projetos em dia)
 
-**Versão atual no Perfil:** C.A.O.S. **6.2.2** · Beta 2.0.9.9.4 · Brand New Game (03/12/2026). Núcleo 2.1.1.
+**Versão atual no Perfil:** C.A.O.S. **6.2.2** · Beta 2.0.9.9.5 · Brand New Game (03/12/2026). Núcleo 2.1.1.
 **Versão atual na Carteira (conferida em 05/11/2026):** C.A.O.S. 1.3.0 da Carteira.
 
 Como ler a coluna **Porte**:

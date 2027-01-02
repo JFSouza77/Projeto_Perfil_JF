@@ -40,6 +40,16 @@ segura**. Sem rodeio: é pra achar rápido.
 
 ## Registro (mais novo primeiro)
 
+### 02/01/2027 · 2.0.9.9.5 · Avance/Volte no modo pontos (pedido do JF)
+
+- **O que o JF viu:** na partida por pontos (meta 200), a dica especial dizia "avance 2 casas" e não tinha tabuleiro
+  pra andar; foi o que mais deu briga na mesa.
+- **Causa:** as especiais de casa só mexiam em `position` (o tabuleiro fica escondido no modo pontos).
+- **Mudou:** `movePorPontos`, `moveAcaoTxt` e `moveMudarPontos` (03-regras): no modo pontos, 1 casa = 1 ponto (Avance
+  ganha, Volte perde, nunca abaixo de zero; na equipe vai pra quem responde por ela). Botões, celular, escolha de
+  jogador e regra falam em pontos; as falas de "andou casas" ficam de fora nesse modo.
+- **Teste:** `teste_duelo` (bloco do modo pontos).
+
 ### 01/01/2027 · 2.0.9.9.4 · partida online com a galera (relato do JF)
 
 - **O que o JF viu:** "uns 3 a 4 duelos seguidos em casa bônus"; "nas cartas de duelo não tá dando pra pular a carta";
