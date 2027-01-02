@@ -18,7 +18,7 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 
 | Linha | Chamada | Banco ou gerador |
 |---|---|---|
-| 609 | showToastMessage | - |
+| 641 | showToastMessage | - |
 
 ## js/04-turno-e-rodada.js (47)
 
@@ -79,28 +79,28 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 166 | showToastMessage | - |
 | 467 | showToastMessage, getRandomReaction | memoria.apagada |
 | 517 | showToastMessage, getRandomReaction | especialExpressSemAlvo |
-| 1331 | showToastMessage | - |
-| 1332 | getRandomReaction | conferirResposta |
-| 1703 | getRandomReaction | nomeRepetido |
-| 1704 | showToastMessage | - |
-| 1717 | getRandomReaction | escolhaExclusiva |
-| 1721 | getRandomReaction | escolhaTomada |
-| 1723 | showToastMessage | - |
-| 2002 | getRandomReaction | nickDemora |
-| 2003 | showToastMessage | - |
-| 2324 | showToastMessage | - |
-| 2820 | showToastMessage, getRandomReaction | - |
-| 3342 | showToastMessage | - |
-| 3452 | admFala, getRandomReaction | admHumorMudou |
-| 3474 | admFala | - |
-| 3475 | getRandomReaction | admHumorMudou |
-| 3551 | admFala, getRandomReaction | caosVoltouDaPartida |
-| 3687 | showToastMessage, getRandomReaction | pausaExpirada.continuou |
-| 3698 | showToastMessage, getRandomReaction | pausaExpirada.recomecou |
-| 3849 | showToastMessage | - |
-| 3940 | getRandomReaction | vozCalada |
-| 4144 | getRandomReaction | - |
-| 4145 | showToastMessage | - |
+| 1332 | showToastMessage | - |
+| 1333 | getRandomReaction | conferirResposta |
+| 1704 | getRandomReaction | nomeRepetido |
+| 1705 | showToastMessage | - |
+| 1718 | getRandomReaction | escolhaExclusiva |
+| 1722 | getRandomReaction | escolhaTomada |
+| 1724 | showToastMessage | - |
+| 2003 | getRandomReaction | nickDemora |
+| 2004 | showToastMessage | - |
+| 2325 | showToastMessage | - |
+| 2821 | showToastMessage, getRandomReaction | - |
+| 3343 | showToastMessage | - |
+| 3453 | admFala, getRandomReaction | admHumorMudou |
+| 3475 | admFala | - |
+| 3476 | getRandomReaction | admHumorMudou |
+| 3552 | admFala, getRandomReaction | caosVoltouDaPartida |
+| 3688 | showToastMessage, getRandomReaction | pausaExpirada.continuou |
+| 3699 | showToastMessage, getRandomReaction | pausaExpirada.recomecou |
+| 3850 | showToastMessage | - |
+| 3941 | getRandomReaction | vozCalada |
+| 4145 | getRandomReaction | - |
+| 4146 | showToastMessage | - |
 
 ## js/05d-ajuda-do-mestre.js (2)
 
@@ -499,26 +499,26 @@ e o funil anota tudo em `caosEmit` (`src/js/07-caos/15-cerebro-sombra.js`).
 | 643 | getRandomReaction | nivelZero.acerto |
 | 648 | getRandomReaction | reacaoCurta |
 | 666 | showToastMessage | - |
-| 673 | getRandomReaction | especialEscolhaJogador |
-| 675 | showToastMessage | - |
-| 682 | getRandomReaction | - |
-| 684 | showToastMessage | - |
-| 690 | getRandomReaction | especialAvancou |
-| 691 | getRandomReaction | especialVoltou |
-| 692 | showToastMessage | - |
-| 704 | getRandomReaction | especialPalpite |
-| 705 | getRandomReaction | especialPercaVez |
-| 706 | showToastMessage | - |
-| 710 | getRandomReaction | especialExpressSkip |
-| 711 | getRandomReaction | especialExpressReverse |
-| 712 | getRandomReaction | especialExpressBlock |
-| 713 | getRandomReaction | especialExpressSteal |
-| 728 | showToastMessage | - |
-| 769 | getRandomReaction | - |
-| 770 | getRandomReaction | iniciante.fimDasDicas |
-| 780 | showToastMessage | - |
-| 785 | showToastMessage, getRandomReaction | iniciante.acerto |
-| 815 | showToastMessage, getRandomReaction | iniciante.formatura |
+| 675 | getRandomReaction | especialEscolhaJogador |
+| 677 | showToastMessage | - |
+| 684 | getRandomReaction | - |
+| 686 | showToastMessage | - |
+| 692 | getRandomReaction | especialAvancou |
+| 693 | getRandomReaction | especialVoltou |
+| 694 | showToastMessage | - |
+| 706 | getRandomReaction | especialPalpite |
+| 707 | getRandomReaction | especialPercaVez |
+| 708 | showToastMessage | - |
+| 712 | getRandomReaction | especialExpressSkip |
+| 713 | getRandomReaction | especialExpressReverse |
+| 714 | getRandomReaction | especialExpressBlock |
+| 715 | getRandomReaction | especialExpressSteal |
+| 730 | showToastMessage | - |
+| 771 | getRandomReaction | - |
+| 772 | getRandomReaction | iniciante.fimDasDicas |
+| 782 | showToastMessage | - |
+| 787 | showToastMessage, getRandomReaction | iniciante.acerto |
+| 817 | showToastMessage, getRandomReaction | iniciante.formatura |
 
 ## js/07-caos/08-hall-janelas-e-pausa.js (10)
 
